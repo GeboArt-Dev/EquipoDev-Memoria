@@ -1,0 +1,243 @@
+{
+  "main": {
+    "id": "bca7dba3d3470dc6",
+    "type": "split",
+    "children": [
+      {
+        "id": "1bbdf264866739ec",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "af785f098ef1214b",
+            "type": "leaf",
+            "pinned": true,
+            "state": {
+              "type": "graph",
+              "state": {},
+              "pinned": true,
+              "icon": "lucide-git-fork",
+              "title": "Vista gráfica"
+            }
+          },
+          {
+            "id": "199ab6d4da0c41ee",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Proyectos/Municipalidad En Tus Manos/Versión 2/12-Integraciones/JCE.md",
+                "mode": "source",
+                "source": true
+              },
+              "icon": "lucide-file",
+              "title": "JCE"
+            }
+          }
+        ],
+        "currentTab": 1
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "33cde195cc8033ed",
+    "type": "split",
+    "children": [
+      {
+        "id": "186baf40c9045778",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "a6a512fda6fb9abe",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Explorador de archivos"
+            }
+          },
+          {
+            "id": "158e5972e5d04429",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Buscar"
+            }
+          },
+          {
+            "id": "b6193bdcca9ee7aa",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-bookmark",
+              "title": "Marcadores"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 463.1000061035156
+  },
+  "right": {
+    "id": "8b1df03a502de142",
+    "type": "split",
+    "children": [
+      {
+        "id": "7b15503a62f0b02a",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "598b99dc9056c5f4",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Enlaces entrantes"
+            }
+          },
+          {
+            "id": "48f6223cce9d7879",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Enlaces salientes"
+            }
+          },
+          {
+            "id": "4c281047d8ea66bd",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Etiquetas"
+            }
+          },
+          {
+            "id": "b3cf8d22b20844f7",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "Todas las propiedades"
+            }
+          },
+          {
+            "id": "3cffcbdc909edb30",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Esquema"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Abrir selector rápido": false,
+      "graph:Abrir vista gráfica": false,
+      "canvas:Crear nuevo lienzo": false,
+      "daily-notes:Abrir la nota de hoy": false,
+      "templates:Insertar plantilla": false,
+      "command-palette:Abrir paleta de comandos": false,
+      "bases:Crear nueva base": false
+    }
+  },
+  "active": "199ab6d4da0c41ee",
+  "lastOpenFiles": [
+    "README.md",
+    "Proyectos/Municipalidad En Tus Manos/Versión 2/14-Engineering/Definition-of-Done.md",
+    "Proyectos/Municipalidad En Tus Manos/Versión 2/15-AI-Development/Prompt-Standards.md",
+    "Proyectos/Municipalidad En Tus Manos/Versión 2/15-AI-Development/AI-Workforce.md",
+    "Proyectos/Municipalidad En Tus Manos/Versión 2/04-Datos/Modelo-Relacional.md",
+    "Proyectos/Municipalidad En Tus Manos/Versión 2/13-Modulos/Observatorio-Municipal.md",
+    "Proyectos/Municipalidad En Tus Manos/Versión 2/13-Modulos/Directorio-Municipal.md",
+    "Proyectos/Municipalidad En Tus Manos/Versión 2/13-Modulos/Copiloto-Municipal.md",
+    "Proyectos/Municipalidad En Tus Manos/Versión 2/13-Modulos",
+    "Proyectos/Municipalidad En Tus Manos/Versión 2/15-AI-Development",
+    "Proyectos/Municipalidad En Tus Manos/Versión 2/14-Engineering/Testing-Strategy.md",
+    "Proyectos/Municipalidad En Tus Manos/Versión 2/14-Engineering",
+    "Proyectos/Municipalidad En Tus Manos/Versión 2/04-Datos/Convenciones-BD.md",
+    "Proyectos/Municipalidad En Tus Manos/Versión 2/Sin título.base",
+    "Proyectos/Municipalidad En Tus Manos/Versión 2/12-Integraciones/DIGEIG.md",
+    "Proyectos/Municipalidad En Tus Manos/Versión 2/12-Integraciones/Hacienda.md",
+    "Proyectos/Municipalidad En Tus Manos/Versión 2/12-Integraciones/JCE.md",
+    "Proyectos/Municipalidad En Tus Manos/Versión 2/12-Integraciones/ONE.md",
+    "Proyectos/Municipalidad En Tus Manos/Versión 2/08-DevOps/Backups.md",
+    "Proyectos/Municipalidad En Tus Manos/Versión 2/08-DevOps/Observabilidad.md",
+    "Proyectos/Municipalidad En Tus Manos/Versión 2/08-DevOps/GitHub-Actions.md",
+    "Proyectos/Municipalidad En Tus Manos/Versión 2/07-Seguridad/Auditoria.md",
+    "Proyectos/Municipalidad En Tus Manos/Versión 2/07-Seguridad/Roles-Permisos.md",
+    "Proyectos/Municipalidad En Tus Manos/Versión 2/06-IA/Prompts.md",
+    "Proyectos/Municipalidad En Tus Manos/Versión 2/06-IA/Qdrant.md",
+    "Proyectos/Municipalidad En Tus Manos/Versión 2/06-IA/Embeddings.md",
+    "Proyectos/Municipalidad En Tus Manos/Versión 2/06-IA/RAG.md",
+    "Proyectos/Municipalidad En Tus Manos/Versión 2/04-Datos/Modelo-Geoespacial.md",
+    "EquipoDev-Memoria/README.md",
+    "EquipoDev-Memoria",
+    "Proyectos/Municipalidad En Tus Manos/Versión 2/Dashboard.md",
+    "Proyectos/Municipalidad En Tus Manos/Versión 2/12-Integraciones",
+    "Proyectos/Municipalidad En Tus Manos/Versión 2/11-Modelado-DDD",
+    "Proyectos/Municipalidad En Tus Manos/Versión 2/10-API",
+    "Proyectos/Municipalidad En Tus Manos/Versión 2/08-DevOps",
+    "Proyectos/Municipalidad En Tus Manos/Versión 2/MunicipalidadManifest.txt",
+    "Proyectos/Municipalidad En Tus Manos/Versión 2/Sin título.canvas",
+    "Proyectos/Municipalidad En Tus Manos/Sin título.canvas",
+    "Sin título.canvas"
+  ]
+}

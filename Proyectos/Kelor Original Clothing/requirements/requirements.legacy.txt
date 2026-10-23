@@ -1,0 +1,133 @@
+Arquitectura recomendada (Frontend)
+
+Framework: Next.js (App Router) + React.
+Estrategia de render:
+ISR (revalidate) para listados y detalles de producto (rápido + SEO + actualizable).
+SSR para páginas con sesión (carrito, checkout, perfil).
+CSR para interacciones del cliente (filtros, carrito local, favoritos).
+i18n: rutas /[locale]/... y diccionarios cargados por idioma.
+Estado: React + Zustand o React Context (carrito, sesión, preferencias).
+SEO: metadata dinámica por producto/categoría; OpenGraph y JSON‑LD.
+Imágenes: next/image + optimización automática.
+Performance: paginación server‑side, prefetch de rutas, lazy loading.
+Estrategia para 4 000+ productos
+
+Generar páginas de producto con ISR (evita builds enormes).
+Cacheo de catálogos en servidor (Redis o memoria) para respuestas rápidas.
+Filtros y búsqueda server‑side (evita cargar todo en cliente).
+Login + Carrito
+
+Auth por cookie HttpOnly (token o sesión en backend).
+Carrito:
+Anónimo: localStorage + sincronización al loguear.
+Autenticado: persistido en backend.
+Pasarela
+
+Checkout como SSR (seguro y confiable).
+Flujo recomendado: redirección a pasarela (Stripe/MercadoPago/PayPal) + webhook en backend.
+Hosting propio (frontend)
+
+Ejecutar Next.js en Node detrás de Nginx/Apache/IIS (reverse proxy).
+Habilitar gzip/brotli, cache de assets estáticos y HTTPS.
+Opción robusta: Docker + PM2 (auto‑restart).
+CDN opcional para assets (/_next/static, imágenes).
+Sugerencia de estructura
+
+app/[locale]/ para rutas por idioma.
+src/components/, src/hooks/, src/lib/, src/services/ para mantener orden.
+
+📌 Lineamientos de diseño (basados en la propuesta)
+- Paleta de colores:
+- Negro profundo (#000000) → fondo principal
+- Blanco puro (#FFFFFF) → tipografía y contraste
+- Gris oscuro (#333333) → elementos secundarios
+- Tipografía:
+- Primaria: Montserrat / Bebas Neue (bold, mayúsculas)
+- Secundaria: Open Sans / Lato (regular, textos largos)
+- Estilo visual:
+- Minimalismo gráfico, espacios negativos, líneas limpias
+- Estética editorial monocromática
+- Actitud masculina y urbana
+- Componentes base:
+- Layout global (Layout.tsx)
+- Header con logo + menú principal
+- Footer con enlaces básicos
+- ProductCard con imagen, nombre, precio y botón minimalista
+- BannerSlideshow con productos destacados
+
+📚 Fuentes de mejores prácticas
+- Next.js: Documentación oficial
+- React: React Docs – Beta
+- Tailwind CSS: Tailwind Best Practices (tailwindcss.com in Bing)
+- Framer Motion: Framer Motion Guide
+- i18next: i18next React Integration
+- Testing: React Testing Library Docs (testing-library.com in Bing)
+- Accesibilidad (WCAG): W3C Accessibility Guidelines (w3.org in Bing)
+
+Administración del Frontend desde el backend
+CMS Headless (recomendado)
+
+Ejemplos: Strapi, Directus, Sanity, Contentful, Payload.
+El cliente edita textos, banners, páginas, promociones, etc.
+El frontend solo consume datos vía API.
+Panel administrativo propio
+
+Un mini backoffice donde editen banners, promociones, textos y links.
+Útil si ya tienes backend ASP.NET y quieres todo en un solo lugar.
+Contenido en archivos JSON administrados
+
+Más simple, pero aún requiere alguien con acceso técnico (menos ideal).
+Qué recomiendo para tu caso:
+
+Para cambios frecuentes (banner, homepage, promociones, textos legales): CMS.
+Para catálogo y precios: backend (ya lo tienes).
+Para textos del frontend (i18n): podemos cargar desde CMS y no tocar código.
+Dime qué tipo de cambios hará el cliente:
+
+¿Solo textos y banners?
+¿También páginas completas?
+¿Imágenes y carruseles?
+Con eso te propongo la solución exacta (y el CMS que más conviene).
+
+Tengo pensado que el cliente pueda
+1. modificar las opciones del menu y su orden.
+2. Modificar lo que se presente en los banners basado en el comportamiento de las ventas de los productos.
+
+Actualmente las imagenes el cliente las maneja desde el backend.
+
+Perfecto, con esos dos puntos no necesitas tocar el frontend. La solución es mover esas decisiones al backend y que el frontend solo consuma.
+
+Propuesta práctica (sin CMS externo):
+
+Menú editable desde backend
+Crear una tabla/configuración MenuItems (título, url, orden, activo, locale).
+Endpoint: GET /menu?locale=es
+El cliente cambia orden/títulos desde un panel simple (o desde el admin actual si ya existe).
+Frontend renderiza el menú dinámicamente según la respuesta.
+Banners dinámicos según ventas
+Backend calcula “productos destacados” o “promos activas” con lógica de negocio:
+top ventas 7/30 días
+stock alto + margen alto
+productos nuevos
+Endpoint: GET /banners?locale=es
+El cliente puede forzar un banner desde admin (override) o dejarlo automático.
+Como ya gestionan imágenes en backend, lo ideal es que el banner solo devuelva:
+
+texto (título, subtítulo, CTA)
+url del producto o categoría
+url de imagen existente en backend
+prioridad/activo/expiración
+Frontend:
+
+Solo consume y renderiza.
+ISR/SSR para cachear banners sin recargar todo.
+Si quieres, te diseño:
+
+estructura exacta de tablas,
+endpoints en ASP.NET,
+y el contrato JSON que consumiría Next.
+Dime:
+
+¿El backend actual ya tiene panel admin?
+¿Prefieres un “modo manual” (el cliente decide) o “modo automático” basado en ventas?
+¿Quieres ambos y que el manual tenga prioridad?

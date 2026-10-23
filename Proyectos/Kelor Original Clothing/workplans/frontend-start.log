@@ -1,0 +1,12 @@
+
+> catalogo-kelor@0.1.0 start
+> node server.js --port 4010
+
+⨯ Another next dev server is already running.
+
+- Local:        http://localhost:3000
+- PID:          44976
+- Dir:          D:\GeboArt.Dev\kelororiginalclothing.com\frontend
+- Log:          .next\dev\logs\next-development.log
+
+Run taskkill /PID 44976 /F to stop it.

@@ -1,0 +1,23 @@
+---
+tags: [kelor, wiki]
+origen: "frontend/docs/wiki/Home.md"
+---
+
+# Wiki del Proyecto Frontend Kelor
+
+Bienvenido a la Wiki centralizada del Frontend de Tienda/Catálogo Kelor.
+
+Esta Wiki está diseñada para separar la documentación según el perfil y la etapa de trabajo en el proyecto. 
+
+## 📂 Estructura de la Wiki
+
+- **[Instalación](Instalacion.md)**: Requisitos previos, configuración de variables de entorno y cómo levantar el proyecto en tu entorno local.
+- **[Uso](Uso.md)**: Guía operativa, checklist de validación funcional, scripts de uso diario y salud del backend.
+- **[Desarrollo](Desarrollo.md)**: Bitácora técnica, decisiones de arquitectura, manejo de estado, contratos BFF y convenciones de código histórico.
+- **[Mantenimiento](Mantenimiento.md)**: Configuración de CI/CD, reglas estáticas, React Doctor, y mantenimiento a largo plazo.
+
+---
+*Nota: Esta Wiki debe mantenerse actualizada con cada release y cambio arquitectónico importante, dividiendo adecuadamente la información para evitar un único documento saturado.*
+
+---
+Proyecto: [[Proyectos/Kelor Original Clothing/Inicio]]
