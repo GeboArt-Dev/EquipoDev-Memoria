@@ -1,0 +1,101 @@
+{
+  "archivos": 443,
+  "movimientos": 323,
+  "transformaciones": 402,
+  "enlaces": {
+    "resuelto": 672,
+    "roto": 12,
+    "externo": 199
+  },
+  "pendientes": [
+    {
+      "source": "GeboArt.Dev/Proyectos/Municipalidad En Tus Manos/Contexto/Versión 2/Dashboard.md",
+      "kind": "wiki",
+      "target": "Context-Map",
+      "status": "roto",
+      "destinations": []
+    },
+    {
+      "source": "GeboArt.Dev/Proyectos/Municipalidad En Tus Manos/Contexto/Versión 2/00-Home/Dashboard.md",
+      "kind": "wiki",
+      "target": "Context-Map",
+      "status": "roto",
+      "destinations": []
+    },
+    {
+      "source": "GeboArt.Dev/Proyectos/Municipalidad En Tus Manos/Contexto/Versión 2/00-Home/Dashboard.md",
+      "kind": "wiki",
+      "target": "Aggregates",
+      "status": "roto",
+      "destinations": []
+    },
+    {
+      "source": "GeboArt.Dev/Proyectos/Municipalidad En Tus Manos/Contexto/Versión 2/00-Home/Dashboard.md",
+      "kind": "wiki",
+      "target": "Domain-Events",
+      "status": "roto",
+      "destinations": []
+    },
+    {
+      "source": "GeboArt.Dev/Proyectos/Municipalidad En Tus Manos/Contexto/Versión 2/00-Home/Dashboard.md",
+      "kind": "wiki",
+      "target": "Fase-2",
+      "status": "roto",
+      "destinations": []
+    },
+    {
+      "source": "GeboArt.Dev/Proyectos/Municipalidad En Tus Manos/Contexto/Versión 2/00-Home/Inicio.md",
+      "kind": "wiki",
+      "target": "Arquitectura-Microservicios",
+      "status": "roto",
+      "destinations": []
+    },
+    {
+      "source": "GeboArt.Dev/Proyectos/Municipalidad En Tus Manos/Contexto/Versión 2/00-Home/Inicio.md",
+      "kind": "wiki",
+      "target": "Transparencia",
+      "status": "roto",
+      "destinations": []
+    },
+    {
+      "source": "GeboArt.Dev/Proyectos/Municipalidad En Tus Manos/Contexto/Versión 2/00-Home/Inicio.md",
+      "kind": "wiki",
+      "target": "Participacion-Ciudadana",
+      "status": "roto",
+      "destinations": []
+    },
+    {
+      "source": "GeboArt.Dev/Proyectos/Municipalidad En Tus Manos/Contexto/Versión 2/00-Home/Inicio.md",
+      "kind": "wiki",
+      "target": "Gestion-Obras",
+      "status": "roto",
+      "destinations": []
+    },
+    {
+      "source": "GeboArt.Dev/Proyectos/Municipalidad En Tus Manos/Contexto/Versión 2/00-Home/Inicio.md",
+      "kind": "wiki",
+      "target": "Analitica-Predictiva",
+      "status": "roto",
+      "destinations": []
+    },
+    {
+      "source": "GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - 012-carrito-compartido-flag-volumen-y-token.md",
+      "kind": "markdown",
+      "target": "evidence/012/npm-test.log",
+      "status": "roto",
+      "destinations": []
+    },
+    {
+      "source": "GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - 012-carrito-compartido-flag-volumen-y-token.md",
+      "kind": "markdown",
+      "target": "evidence/012/dotnet-test.log",
+      "status": "roto",
+      "destinations": []
+    }
+  ],
+  "regresiones": [],
+  "errores": [
+    "Destino modificado: GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio.md",
+    "Destino modificado: GeboArt.Dev/Proyectos/Kelor Original Clothing/Pendientes.md"
+  ]
+}

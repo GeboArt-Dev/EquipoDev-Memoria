@@ -1,0 +1,252 @@
+{
+  "originales": 401,
+  "conservados_sin_cambios": 395,
+  "modificados_declarados": [
+    "GeboArt.Dev/Guía de trabajo para agentes.md",
+    "GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio.md",
+    "GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Fix - registro-web-cliente-duplicado.md",
+    "GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - fix-c2-acceso-carrito-cuenta.md",
+    "Inicio.md",
+    "README.md"
+  ],
+  "archivos_nuevos": [
+    ".gitattributes",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "GeboArt.Dev/Estructura de proyectos.md",
+    "GeboArt.Dev/Inicio.md",
+    "GeboArt.Dev/Plantillas/Inicio.md",
+    "GeboArt.Dev/Plantillas/Plantilla - ADR.md",
+    "GeboArt.Dev/Plantillas/Plantilla - QA.md",
+    "GeboArt.Dev/Plantillas/Plantilla - aprendizaje.md",
+    "GeboArt.Dev/Plantillas/Plantilla - contexto.md",
+    "GeboArt.Dev/Plantillas/Plantilla - decisión.md",
+    "GeboArt.Dev/Plantillas/Plantilla - proyecto.md",
+    "GeboArt.Dev/Plantillas/Plantilla - spec.md",
+    "GeboArt.Dev/Proyectos/AgendyDB/Inicio.md",
+    "GeboArt.Dev/Proyectos/AgendyDB/Pendientes.md",
+    "GeboArt.Dev/Proyectos/Equipo-Dev/Inicio.md",
+    "GeboArt.Dev/Proyectos/Equipo-Dev/Pendientes.md",
+    "GeboArt.Dev/Proyectos/EquipoDev-Memoria/ADR/ADR 001 - estructura escalable de memoria.md",
+    "GeboArt.Dev/Proyectos/EquipoDev-Memoria/Herramientas/test_validar_memoria.py",
+    "GeboArt.Dev/Proyectos/EquipoDev-Memoria/Herramientas/validar_memoria.py",
+    "GeboArt.Dev/Proyectos/EquipoDev-Memoria/Inicio.md",
+    "GeboArt.Dev/Proyectos/EquipoDev-Memoria/Pendientes.md",
+    "GeboArt.Dev/Proyectos/EquipoDev-Memoria/Specs/Spec - estructura escalable de memoria.md",
+    "GeboArt.Dev/Proyectos/EquipoDev-Memoria/Validacion/Evidencia - estructura escalable de memoria.md",
+    "GeboArt.Dev/Proyectos/EquipoDev-Memoria/Validacion/linea-base.json",
+    "GeboArt.Dev/Proyectos/EquipoDev-Memoria/Validacion/resultado.json",
+    "GeboArt.Dev/Proyectos/EquipoDev-Memoria/Validacion/transformaciones.json",
+    "GeboArt.Dev/Proyectos/Municipalidad En Tus Manos/Inicio.md",
+    "GeboArt.Dev/Proyectos/Municipalidad En Tus Manos/Pendientes.md"
+  ],
+  "conteos_enlaces": {
+    "resuelto": 402,
+    "externo_o_repositorio": 198,
+    "roto": 28,
+    "ambiguo": 3
+  },
+  "defectos_historicos": [
+    {
+      "source": "GeboArt.Dev/Proyectos/Kelor Original Clothing/ADR/ADR 001 - mejorar-mensaje-conexion-backend.md",
+      "target": "?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9]",
+      "kind": "markdown",
+      "status": "roto"
+    },
+    {
+      "source": "GeboArt.Dev/Proyectos/Kelor Original Clothing/ADR/ADR 001 - mejorar-mensaje-conexion-backend.md",
+      "target": "?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9]",
+      "kind": "markdown",
+      "status": "roto"
+    },
+    {
+      "source": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Frontend/Wiki frontend - Desarrollo.md",
+      "target": "/d:/GeboArt.Dev/kelororiginalclothing.com/backend/README.TECNICO.md#L19",
+      "kind": "markdown",
+      "status": "roto"
+    },
+    {
+      "source": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Frontend/Wiki frontend - Home.md",
+      "target": "Instalacion.md",
+      "kind": "markdown",
+      "status": "roto"
+    },
+    {
+      "source": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Frontend/Wiki frontend - Home.md",
+      "target": "Uso.md",
+      "kind": "markdown",
+      "status": "roto"
+    },
+    {
+      "source": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Frontend/Wiki frontend - Home.md",
+      "target": "Desarrollo.md",
+      "kind": "markdown",
+      "status": "roto"
+    },
+    {
+      "source": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Frontend/Wiki frontend - Home.md",
+      "target": "Mantenimiento.md",
+      "kind": "markdown",
+      "status": "roto"
+    },
+    {
+      "source": "GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - 012-carrito-compartido-flag-volumen-y-token.md",
+      "target": "evidence/012/npm-test.log",
+      "kind": "markdown",
+      "status": "roto"
+    },
+    {
+      "source": "GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - 012-carrito-compartido-flag-volumen-y-token.md",
+      "target": "evidence/012/dotnet-test.log",
+      "kind": "markdown",
+      "status": "roto"
+    },
+    {
+      "source": "GeboArt.Dev/Proyectos/Municipalidad En Tus Manos/Versión 2/00-Home/Dashboard.md",
+      "target": "Vision-General",
+      "kind": "wiki",
+      "status": "roto"
+    },
+    {
+      "source": "GeboArt.Dev/Proyectos/Municipalidad En Tus Manos/Versión 2/00-Home/Dashboard.md",
+      "target": "Objetivos-Estrategicos",
+      "kind": "wiki",
+      "status": "roto"
+    },
+    {
+      "source": "GeboArt.Dev/Proyectos/Municipalidad En Tus Manos/Versión 2/00-Home/Dashboard.md",
+      "target": "Principios-Arquitectonicos",
+      "kind": "wiki",
+      "status": "roto"
+    },
+    {
+      "source": "GeboArt.Dev/Proyectos/Municipalidad En Tus Manos/Versión 2/00-Home/Dashboard.md",
+      "target": "Context-Map",
+      "kind": "wiki",
+      "status": "roto"
+    },
+    {
+      "source": "GeboArt.Dev/Proyectos/Municipalidad En Tus Manos/Versión 2/00-Home/Dashboard.md",
+      "target": "Aggregates",
+      "kind": "wiki",
+      "status": "roto"
+    },
+    {
+      "source": "GeboArt.Dev/Proyectos/Municipalidad En Tus Manos/Versión 2/00-Home/Dashboard.md",
+      "target": "Domain-Events",
+      "kind": "wiki",
+      "status": "roto"
+    },
+    {
+      "source": "GeboArt.Dev/Proyectos/Municipalidad En Tus Manos/Versión 2/00-Home/Dashboard.md",
+      "target": "Copiloto-Municipal",
+      "kind": "wiki",
+      "status": "ambiguo",
+      "destinations": [
+        "GeboArt.Dev/Proyectos/Municipalidad En Tus Manos/Versión 2/06-IA/Copiloto-Municipal.md",
+        "GeboArt.Dev/Proyectos/Municipalidad En Tus Manos/Versión 2/13-Modulos/Copiloto-Municipal.md"
+      ]
+    },
+    {
+      "source": "GeboArt.Dev/Proyectos/Municipalidad En Tus Manos/Versión 2/00-Home/Dashboard.md",
+      "target": "AI-First-Development",
+      "kind": "wiki",
+      "status": "roto"
+    },
+    {
+      "source": "GeboArt.Dev/Proyectos/Municipalidad En Tus Manos/Versión 2/00-Home/Dashboard.md",
+      "target": "Fase-2",
+      "kind": "wiki",
+      "status": "roto"
+    },
+    {
+      "source": "GeboArt.Dev/Proyectos/Municipalidad En Tus Manos/Versión 2/00-Home/Dashboard.md",
+      "target": "ADR-004-Arquitectura-Modular-Evolutiva",
+      "kind": "wiki",
+      "status": "roto"
+    },
+    {
+      "source": "GeboArt.Dev/Proyectos/Municipalidad En Tus Manos/Versión 2/00-Home/Inicio.md",
+      "target": "Vision-General",
+      "kind": "wiki",
+      "status": "roto"
+    },
+    {
+      "source": "GeboArt.Dev/Proyectos/Municipalidad En Tus Manos/Versión 2/00-Home/Inicio.md",
+      "target": "1.2-Objetivos-Estrategicos",
+      "kind": "wiki",
+      "status": "roto"
+    },
+    {
+      "source": "GeboArt.Dev/Proyectos/Municipalidad En Tus Manos/Versión 2/00-Home/Inicio.md",
+      "target": "Principios-Arquitectonicos",
+      "kind": "wiki",
+      "status": "roto"
+    },
+    {
+      "source": "GeboArt.Dev/Proyectos/Municipalidad En Tus Manos/Versión 2/00-Home/Inicio.md",
+      "target": "Arquitectura-Microservicios",
+      "kind": "wiki",
+      "status": "roto"
+    },
+    {
+      "source": "GeboArt.Dev/Proyectos/Municipalidad En Tus Manos/Versión 2/00-Home/Inicio.md",
+      "target": "Transparencia",
+      "kind": "wiki",
+      "status": "roto"
+    },
+    {
+      "source": "GeboArt.Dev/Proyectos/Municipalidad En Tus Manos/Versión 2/00-Home/Inicio.md",
+      "target": "Participacion-Ciudadana",
+      "kind": "wiki",
+      "status": "roto"
+    },
+    {
+      "source": "GeboArt.Dev/Proyectos/Municipalidad En Tus Manos/Versión 2/00-Home/Inicio.md",
+      "target": "Gestion-Obras",
+      "kind": "wiki",
+      "status": "roto"
+    },
+    {
+      "source": "GeboArt.Dev/Proyectos/Municipalidad En Tus Manos/Versión 2/00-Home/Inicio.md",
+      "target": "Copiloto-Municipal",
+      "kind": "wiki",
+      "status": "ambiguo",
+      "destinations": [
+        "GeboArt.Dev/Proyectos/Municipalidad En Tus Manos/Versión 2/06-IA/Copiloto-Municipal.md",
+        "GeboArt.Dev/Proyectos/Municipalidad En Tus Manos/Versión 2/13-Modulos/Copiloto-Municipal.md"
+      ]
+    },
+    {
+      "source": "GeboArt.Dev/Proyectos/Municipalidad En Tus Manos/Versión 2/00-Home/Inicio.md",
+      "target": "Analitica-Predictiva",
+      "kind": "wiki",
+      "status": "roto"
+    },
+    {
+      "source": "GeboArt.Dev/Proyectos/Municipalidad En Tus Manos/Versión 2/Dashboard.md",
+      "target": "ADR-004-Arquitectura-Modular-Evolutiva",
+      "kind": "wiki",
+      "status": "roto"
+    },
+    {
+      "source": "GeboArt.Dev/Proyectos/Municipalidad En Tus Manos/Versión 2/Dashboard.md",
+      "target": "Context-Map",
+      "kind": "wiki",
+      "status": "roto"
+    },
+    {
+      "source": "GeboArt.Dev/Proyectos/Municipalidad En Tus Manos/Versión 2/Dashboard.md",
+      "target": "Copiloto-Municipal",
+      "kind": "wiki",
+      "status": "ambiguo",
+      "destinations": [
+        "GeboArt.Dev/Proyectos/Municipalidad En Tus Manos/Versión 2/06-IA/Copiloto-Municipal.md",
+        "GeboArt.Dev/Proyectos/Municipalidad En Tus Manos/Versión 2/13-Modulos/Copiloto-Municipal.md"
+      ]
+    }
+  ],
+  "regresiones": [],
+  "errores": [],
+  "limites": "Comprobación estática; no verifica anclas, clientes IA, grafo MCP ni interfaz Obsidian. Markdown inline y wikilinks; enlaces de referencia HTML no soportados. Lectura UTF-8 con fallback CP1252 para notas históricas."
+}

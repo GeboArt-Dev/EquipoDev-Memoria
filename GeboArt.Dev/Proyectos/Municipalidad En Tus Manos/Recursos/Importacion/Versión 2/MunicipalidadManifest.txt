@@ -1,0 +1,15 @@
+=== FILE: 21-Standards/Commit-Convention.md ===
+# Commit Convention
+
+Formato:
+
+type(scope): description
+
+Ejemplo:
+
+feat(obras): agregar geolocalización
+
+fix(auth): corregir refresh token
+
+docs(adr): actualizar ADR-004
+=== END FILE ===

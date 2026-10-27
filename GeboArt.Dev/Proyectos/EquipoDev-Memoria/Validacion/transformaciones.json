@@ -1,0 +1,32 @@
+{
+  "Inicio.md": {
+    "destino": "Inicio.md",
+    "motivo": "Sustituir enlaces de carpeta obsoletos por entrada profesional y guía.",
+    "sha256_final": "4b327b837d2a47df486cc354e570486b999965c8964613aad8fe42bda7657d78"
+  },
+  "README.md": {
+    "destino": "README.md",
+    "motivo": "Documentar navegación, protocolo y validación reproducible.",
+    "sha256_final": "ee32eb322bcd47bd3555e4df789de2abbebf8bb71222aff33f71a0bab803399d"
+  },
+  "GeboArt.Dev/Guía de trabajo para agentes.md": {
+    "destino": "GeboArt.Dev/Guía de trabajo para agentes.md",
+    "motivo": "Actualizar protocolo de filesystem, estructura y enlaces, conservando controles de flujo y seguridad.",
+    "sha256_final": "6417a97534d0620d0f392a72ad1f09e6496b65943eedc151d05d65fa840a9515"
+  },
+  "GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio.md": {
+    "destino": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio.md",
+    "motivo": "Calificar navegación y añadir enlaces comunes sin cambiar documentación previa.",
+    "sha256_final": "92bd031a43f9df35c81e90fee300b4e275429d787b3be17ede39449b55fbbb81"
+  },
+  "GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Fix - registro-web-cliente-duplicado.md": {
+    "destino": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Fix - registro-web-cliente-duplicado.md",
+    "motivo": "Resolver ambigüedad de Pendientes causada por nuevas entradas de otros proyectos; solo cambio de wikilink.",
+    "sha256_final": "43b06f685ad250e6a8c8b098d3408911337b9856c52e52929358c2250489a0e2"
+  },
+  "GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - fix-c2-acceso-carrito-cuenta.md": {
+    "destino": "GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - fix-c2-acceso-carrito-cuenta.md",
+    "motivo": "Resolver ambigüedad de Pendientes causada por nuevas entradas de otros proyectos; solo cambio de wikilink.",
+    "sha256_final": "3081722dae12632d5af2ec2681b4aa7db500cf45a5268419b58cbd0f16bbcabf"
+  }
+}

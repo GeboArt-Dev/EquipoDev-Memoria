@@ -1,0 +1,49 @@
+[
+  {
+    "archivo": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio.md",
+    "sha256_esperado": "bd48410db3e804073840f92997774a5b4caf5e77dc96ab9f88a80ce33bb18691",
+    "sha256_actual": "c7aeedcc5ecb2bbb458e19b53e3b2ddc0650bd8f6731bf3e93aa6ef49425bbf8",
+    "origen": "Edicion ajena al implementador; autoria externa no identificada",
+    "revision": "Navegacion anadida y estado de negocio cambiado; preservados sin certificar exactitud funcional",
+    "diff": [
+      "--- salida-migracion\n",
+      "+++ edicion-concurrente\n",
+      "@@ -85,6 +85,7 @@\n",
+      " - [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Fix - productcard-colors-sizes-ratings|Fix - productcard-colors-sizes-ratings.md]]\n",
+      " - [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Fix - registro-web-cliente-duplicado|Fix - registro-web-cliente-duplicado.md]]\n",
+      " - [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Fix - restablecer-clave-autenticado|Fix - restablecer-clave-autenticado.md]]\n",
+      "+- [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Fix - perfil-checkout-no-borrar-datos|Fix - perfil-checkout-no-borrar-datos.md]]\n",
+      " - [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Planes/2026-03-27_fix_menu_movil_sesion_backend|Planes/2026-03-27_fix_menu_movil_sesion_backend.md]]\n",
+      " - [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Planes/2026-03-27_fix_usuario_modificar_invalid_columns|Planes/2026-03-27_fix_usuario_modificar_invalid_columns.md]]\n",
+      " - [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Planes/2026-03-27_fix_usuario_sin_fallback_sp_real|Planes/2026-03-27_fix_usuario_sin_fallback_sp_real.md]]\n",
+      "@@ -215,6 +216,7 @@\n",
+      " - [[GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - fix-registro-cliente-duplicado|QA - fix-registro-cliente-duplicado.md]]\n",
+      " - [[GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - fix-rendering-memoization|QA - fix-rendering-memoization.md]]\n",
+      " - [[GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - fix-restablecer-clave-autenticado|QA - fix-restablecer-clave-autenticado.md]]\n",
+      "+- [[GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - fix-perfil-checkout-no-borrar-datos|QA - fix-perfil-checkout-no-borrar-datos.md]]\n",
+      " - [[GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - fix-tienda-productos-contract-n-mas-uno|QA - fix-tienda-productos-contract-n-mas-uno.md]]\n",
+      " - [[GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - formato-mensaje-carrito-whatsapp|QA - formato-mensaje-carrito-whatsapp.md]]\n",
+      " - [[GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - mejorar-mensaje-conexion-backend|QA - mejorar-mensaje-conexion-backend.md]]\n"
+    ]
+  },
+  {
+    "archivo": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Pendientes.md",
+    "sha256_esperado": "fe1b6c810d9cafe10c785fc8287d975899efd241e2fb5a4fdd9950bf584376eb",
+    "sha256_actual": "98ffd22e32983e7d01f724db1de92ff846afeb4f2a515d76bae3fd941dba60ba",
+    "origen": "Edicion ajena al implementador; autoria externa no identificada",
+    "revision": "Navegacion anadida y estado de negocio cambiado; preservados sin certificar exactitud funcional",
+    "diff": [
+      "--- salida-migracion\n",
+      "+++ edicion-concurrente\n",
+      "@@ -71,7 +71,7 @@\n",
+      " - Limpiar en dev el duplicado `18492019391` (15769 inactiva `-DUP` / 15771 activa): consolidar pedidos, carrito y nivel de precio.\r\n",
+      " \r\n",
+      " ## Calidad\r\n",
+      "-- **M-A (QA del fix restablecer, 2026-10-26; ya en `development`)**: el checkout del Next (`CartCheckoutView.tsx` ~L3382-3393, `modificarClienteTienda`) envía `FECHA_NACIMIENTO: \"\"`. Desde que `CLIENTE_MODIFICAR_TIENDA_WEB` funciona con sesión, **borra la fecha de nacimiento de la cuenta**. Corregir en el backend: no sobrescribir con vacío los campos opcionales. Además, si la sesión no trae el nombre, el checkout puede guardar el del destinatario.\r\n",
+      "+- **M-A CORREGIDO** (fix `perfil-checkout-no-borrar-datos`, 2026-10-26): el checkout ya no borra la fecha de nacimiento ni renombra la cuenta. Deuda: la llamada `modificarClienteTienda` del checkout ya no tiene efecto práctico (no envía fecha); valorar retirarla del frontend o crear un endpoint de perfil real con su pantalla. Hay 8 fechas de nacimiento legadas que no están en `dd/MM/yyyy`.\r\n",
+      " - Cambio de correo o celular de la cuenta: desde el fix de restablecer clave (2026-10-26), `CLIENTE_MODIFICAR_TIENDA_WEB` ya no los cambia (se fuerzan desde la cuenta). Cambiarlos requiere un flujo propio, con reautenticación y verificación del dato nuevo (`/feature`).\r\n",
+      " - `ResolveCodigoIdPorCodigo` usa `CLIENTE_BUSCAR_TIENDA_WEB` (filtra `PRECIO=3` y `RESTABLECER=1`): el perfil de las cuentas fuera de ese filtro no se sincroniza desde el checkout. Falla cerrado; valorar resolverlo con el criterio del login.\r\n",
+      " - `Views/Acceso/Restablecer.cshtml` quedó huérfana (sin GET con token): retirarla con la tienda MVC. Los mensajes de `CLIENTE_RECUPERAR_CLAVE_CON_TOKEN_WEB` distinguen token inválido, usado o expirado.\r\n"
+    ]
+  }
+]

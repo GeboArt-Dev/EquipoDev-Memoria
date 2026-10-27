@@ -1,0 +1,2504 @@
+[
+  {
+    "origen_actual_anterior": "Inicio.md",
+    "destino_actual": "Inicio.md",
+    "sha256_esperado": "4b327b837d2a47df486cc354e570486b999965c8964613aad8fe42bda7657d78",
+    "sha256_actual": "bb0ab2618f3e00c2f3253cf004712aa41d46b43663ab1c59c3c4eff3f75bb2a0",
+    "tipo": "enlace_o_formato_externo",
+    "diff": [
+      "--- Inicio.md\n",
+      "+++ Inicio.md\n",
+      "@@ -1,14 +1,14 @@\n",
+      "----\r\n",
+      "-tipo: indice\r\n",
+      "-ambito: compartido\r\n",
+      "-estado: vigente\r\n",
+      "-fecha: 2026-10-26\r\n",
+      "-tags: [geboart-dev, indice]\r\n",
+      "----\r\n",
+      "-\r\n",
+      "-# Memoria colectiva\r\n",
+      "-\r\n",
+      "-Notas personales y de proyectos en una sola bóveda. El área profesional tiene su propia estructura; las futuras áreas personales pueden crecer junto a ella.\r\n",
+      "-\r\n",
+      "-- [[GeboArt.Dev/Inicio|GeboArt.Dev — programación y desarrollo web]]\r\n",
+      "-- [[GeboArt.Dev/Guía de trabajo para agentes|Entrada para agentes de IA]]\r\n",
+      "+---\n",
+      "+tipo: indice\n",
+      "+ambito: compartido\n",
+      "+estado: vigente\n",
+      "+fecha: 2026-10-26\n",
+      "+tags: [geboart-dev, indice]\n",
+      "+---\n",
+      "+\n",
+      "+# Memoria colectiva\n",
+      "+\n",
+      "+Notas personales y de proyectos en una sola bóveda. El área profesional tiene su propia estructura; las futuras áreas personales pueden crecer junto a ella.\n",
+      "+\n",
+      "+- [[GeboArt.Dev/Inicio|GeboArt.Dev — programación y desarrollo web]]\n",
+      "+- [[GeboArt.Dev/Guía de trabajo para agentes|Entrada para agentes de IA]]\n"
+    ],
+    "transformaciones": [
+      {
+        "start": 0,
+        "before": "---\r\ntipo: indice\r\nambito: compartido\r\nestado: vigente\r\nfecha: 2026-10-26\r\ntags: [geboart-dev, indice]\r\n---\r\n\r\n# Memoria colectiva\r\n\r\nNotas personales y de proyectos en una sola bóveda. El área profesional tiene su propia estructura; las futuras áreas personales pueden crecer junto a ella.\r\n\r\n- [[GeboArt.Dev/Inicio|GeboArt.Dev — programación y desarrollo web]]\r\n- [[GeboArt.Dev/Guía de trabajo para agentes|Entrada para agentes de IA]]\r\n",
+        "after": "---\ntipo: indice\nambito: compartido\nestado: vigente\nfecha: 2026-10-26\ntags: [geboart-dev, indice]\n---\n\n# Memoria colectiva\n\nNotas personales y de proyectos en una sola bóveda. El área profesional tiene su propia estructura; las futuras áreas personales pueden crecer junto a ella.\n\n- [[GeboArt.Dev/Inicio|GeboArt.Dev — programación y desarrollo web]]\n- [[GeboArt.Dev/Guía de trabajo para agentes|Entrada para agentes de IA]]\n",
+        "kind": "edicion_concurrente_20261027"
+      }
+    ]
+  },
+  {
+    "origen_actual_anterior": "GeboArt.Dev/Inicio.md",
+    "destino_actual": "GeboArt.Dev/Inicio.md",
+    "sha256_esperado": "de66485dabd9928b245ae7400f9cf50549ab44641446e9644ddeeee09c013ac3",
+    "sha256_actual": "add9427a5e830cda93a9ec11a111e9ff4dfd5523ab382e090d77184a8b87a591",
+    "tipo": "enlace_o_formato_externo",
+    "diff": [
+      "--- GeboArt.Dev/Inicio.md\n",
+      "+++ GeboArt.Dev/Inicio.md\n",
+      "@@ -1,35 +1,35 @@\n",
+      "----\r\n",
+      "-tipo: indice\r\n",
+      "-ambito: compartido\r\n",
+      "-estado: vigente\r\n",
+      "-fecha: 2026-10-26\r\n",
+      "-tags: [geboart-dev, indice]\r\n",
+      "----\r\n",
+      "-\r\n",
+      "-# GeboArt.Dev\r\n",
+      "-\r\n",
+      "-Elegir un proyecto antes de consultar su estado o registrar decisiones.\r\n",
+      "-\r\n",
+      "-## Proyectos\r\n",
+      "-\r\n",
+      "-- [[GeboArt.Dev/Proyectos/AgendyDB/Inicio|AgendyDB]]\r\n",
+      "-- [[GeboArt.Dev/Proyectos/Equipo-Dev/Inicio|Equipo-Dev]]\r\n",
+      "-- [[GeboArt.Dev/Proyectos/EquipoDev-Memoria/Inicio|EquipoDev-Memoria]]\r\n",
+      "-- [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio|Kelor Original Clothing]]\r\n",
+      "-- [[GeboArt.Dev/Proyectos/Municipalidad En Tus Manos/Inicio|Municipalidad En Tus Manos]]\r\n",
+      "-\r\n",
+      "-## Organización\r\n",
+      "-\r\n",
+      "-- [[GeboArt.Dev/Guía de trabajo para agentes|Protocolo de IA]]\r\n",
+      "-- [[GeboArt.Dev/Estructura de proyectos|Estructura y mapa histórico]]\r\n",
+      "-- [[GeboArt.Dev/Plantillas/Inicio|Plantillas]]\r\n",
+      "-\r\n",
+      "-## Decisiones compartidas\r\n",
+      "-\r\n",
+      "-- [[GeboArt.Dev/Decisiones/Decisión - idioma español|Decisión - idioma español]]\r\n",
+      "-- [[GeboArt.Dev/Decisiones/Decisión - sin atribución a Claude en git|Decisión - sin atribución a Claude en git]]\r\n",
+      "-- [[GeboArt.Dev/Decisiones/Decisión - sin esperas largas ni sondeos|Decisión - sin esperas largas ni sondeos]]\r\n",
+      "-\r\n",
+      "-`Aprendizajes/` y `Personas/` se conservan para contenido transversal cuando exista. Las decisiones específicas pertenecen a cada proyecto.\r\n",
+      "-\r\n",
+      "-[[Inicio|Inicio de la bóveda]]\r\n",
+      "+---\n",
+      "+tipo: indice\n",
+      "+ambito: compartido\n",
+      "+estado: vigente\n",
+      "+fecha: 2026-10-26\n",
+      "+tags: [geboart-dev, indice]\n",
+      "+---\n",
+      "+\n",
+      "+# GeboArt.Dev\n",
+      "+\n",
+      "+Elegir un proyecto antes de consultar su estado o registrar decisiones.\n",
+      "+\n",
+      "+## Proyectos\n",
+      "+\n",
+      "+- [[GeboArt.Dev/Proyectos/AgendyDB/Inicio|AgendyDB]]\n",
+      "+- [[GeboArt.Dev/Proyectos/Equipo-Dev/Inicio|Equipo-Dev]]\n",
+      "+- [[GeboArt.Dev/Proyectos/EquipoDev-Memoria/Inicio|EquipoDev-Memoria]]\n",
+      "+- [[KOC|Kelor Original Clothing]]\n",
+      "+- [[GeboArt.Dev/Proyectos/Municipalidad En Tus Manos/Inicio|Municipalidad En Tus Manos]]\n",
+      "+\n",
+      "+## Organización\n",
+      "+\n",
+      "+- [[GeboArt.Dev/Guía de trabajo para agentes|Protocolo de IA]]\n",
+      "+- [[GeboArt.Dev/Estructura de proyectos|Estructura y mapa histórico]]\n",
+      "+- [[GeboArt.Dev/Plantillas/Inicio|Plantillas]]\n",
+      "+\n",
+      "+## Decisiones compartidas\n",
+      "+\n",
+      "+- [[GeboArt.Dev/Decisiones/Decisión - idioma español|Decisión - idioma español]]\n",
+      "+- [[GeboArt.Dev/Decisiones/Decisión - sin atribución a Claude en git|Decisión - sin atribución a Claude en git]]\n",
+      "+- [[GeboArt.Dev/Decisiones/Decisión - sin esperas largas ni sondeos|Decisión - sin esperas largas ni sondeos]]\n",
+      "+\n",
+      "+`Aprendizajes/` y `Personas/` se conservan para contenido transversal cuando exista. Las decisiones específicas pertenecen a cada proyecto.\n",
+      "+\n",
+      "+[[Inicio|Inicio de la bóveda]]\n"
+    ],
+    "transformaciones": [
+      {
+        "start": 0,
+        "before": "---\r\ntipo: indice\r\nambito: compartido\r\nestado: vigente\r\nfecha: 2026-10-26\r\ntags: [geboart-dev, indice]\r\n---\r\n\r\n# GeboArt.Dev\r\n\r\nElegir un proyecto antes de consultar su estado o registrar decisiones.\r\n\r\n## Proyectos\r\n\r\n- [[GeboArt.Dev/Proyectos/AgendyDB/Inicio|AgendyDB]]\r\n- [[GeboArt.Dev/Proyectos/Equipo-Dev/Inicio|Equipo-Dev]]\r\n- [[GeboArt.Dev/Proyectos/EquipoDev-Memoria/Inicio|EquipoDev-Memoria]]\r\n- [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio|Kelor Original Clothing]]\r\n- [[GeboArt.Dev/Proyectos/Municipalidad En Tus Manos/Inicio|Municipalidad En Tus Manos]]\r\n\r\n## Organización\r\n\r\n- [[GeboArt.Dev/Guía de trabajo para agentes|Protocolo de IA]]\r\n- [[GeboArt.Dev/Estructura de proyectos|Estructura y mapa histórico]]\r\n- [[GeboArt.Dev/Plantillas/Inicio|Plantillas]]\r\n\r\n## Decisiones compartidas\r\n\r\n- [[GeboArt.Dev/Decisiones/Decisión - idioma español|Decisión - idioma español]]\r\n- [[GeboArt.Dev/Decisiones/Decisión - sin atribución a Claude en git|Decisión - sin atribución a Claude en git]]\r\n- [[GeboArt.Dev/Decisiones/Decisión - sin esperas largas ni sondeos|Decisión - sin esperas largas ni sondeos]]\r\n\r\n`Aprendizajes/` y `Personas/` se conservan para contenido transversal cuando exista. Las decisiones específicas pertenecen a cada proyecto.\r\n\r\n[[Inicio|Inicio de la bóveda]]\r\n",
+        "after": "---\ntipo: indice\nambito: compartido\nestado: vigente\nfecha: 2026-10-26\ntags: [geboart-dev, indice]\n---\n\n# GeboArt.Dev\n\nElegir un proyecto antes de consultar su estado o registrar decisiones.\n\n## Proyectos\n\n- [[GeboArt.Dev/Proyectos/AgendyDB/Inicio|AgendyDB]]\n- [[GeboArt.Dev/Proyectos/Equipo-Dev/Inicio|Equipo-Dev]]\n- [[GeboArt.Dev/Proyectos/EquipoDev-Memoria/Inicio|EquipoDev-Memoria]]\n- [[KOC|Kelor Original Clothing]]\n- [[GeboArt.Dev/Proyectos/Municipalidad En Tus Manos/Inicio|Municipalidad En Tus Manos]]\n\n## Organización\n\n- [[GeboArt.Dev/Guía de trabajo para agentes|Protocolo de IA]]\n- [[GeboArt.Dev/Estructura de proyectos|Estructura y mapa histórico]]\n- [[GeboArt.Dev/Plantillas/Inicio|Plantillas]]\n\n## Decisiones compartidas\n\n- [[GeboArt.Dev/Decisiones/Decisión - idioma español|Decisión - idioma español]]\n- [[GeboArt.Dev/Decisiones/Decisión - sin atribución a Claude en git|Decisión - sin atribución a Claude en git]]\n- [[GeboArt.Dev/Decisiones/Decisión - sin esperas largas ni sondeos|Decisión - sin esperas largas ni sondeos]]\n\n`Aprendizajes/` y `Personas/` se conservan para contenido transversal cuando exista. Las decisiones específicas pertenecen a cada proyecto.\n\n[[Inicio|Inicio de la bóveda]]\n",
+        "kind": "edicion_concurrente_20261027"
+      }
+    ]
+  },
+  {
+    "origen_actual_anterior": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio.md",
+    "destino_actual": "GeboArt.Dev/Proyectos/Kelor Original Clothing/KOC.md",
+    "sha256_esperado": "c7aeedcc5ecb2bbb458e19b53e3b2ddc0650bd8f6731bf3e93aa6ef49425bbf8",
+    "sha256_actual": "1d8f22e0ce8a5a2589752a7d1c1c9d808dadf44a0fb315122c0a40505a3f2a84",
+    "tipo": "rename_y_navegacion_externa",
+    "diff": [
+      "--- GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio.md\n",
+      "+++ GeboArt.Dev/Proyectos/Kelor Original Clothing/KOC.md\n",
+      "@@ -329,6 +329,7 @@\n",
+      " - [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Specs/Spec - carrito-checkout-whatsapp|Spec - carrito-checkout-whatsapp.md]]\n",
+      " - [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Specs/Spec - checkout-registro-cliente-existente-estado|Spec - checkout-registro-cliente-existente-estado.md]]\n",
+      " - [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Specs/Spec - checkout-whatsapp-distribucion-equitativa|Spec - checkout-whatsapp-distribucion-equitativa.md]]\n",
+      "+- [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Specs/Spec - externalizar-secretos-backend|Spec - externalizar-secretos-backend.md]]\n",
+      " - [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Specs/Spec - formato-mensaje-carrito-whatsapp|Spec - formato-mensaje-carrito-whatsapp.md]]\n",
+      " - [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Specs/Spec - mejorar-mensaje-conexion-backend|Spec - mejorar-mensaje-conexion-backend.md]]\n",
+      " - [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Specs/Spec - onboarding-tour|Spec - onboarding-tour.md]]\n"
+    ],
+    "transformaciones": [
+      {
+        "start": 46224,
+        "before": "",
+        "after": "- [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Specs/Spec - externalizar-secretos-backend|Spec - externalizar-secretos-backend.md]]\n",
+        "kind": "edicion_concurrente_20261027"
+      }
+    ]
+  },
+  {
+    "origen_actual_anterior": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Pendientes.md",
+    "destino_actual": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Pendientes.md",
+    "sha256_esperado": "98ffd22e32983e7d01f724db1de92ff846afeb4f2a515d76bae3fd941dba60ba",
+    "sha256_actual": "ebf5dfa7ffff437f9bf4ba2ad34dd043f03ef28fa865d9d233c87aa381173bf5",
+    "tipo": "enlace_o_formato_externo",
+    "diff": [
+      "--- GeboArt.Dev/Proyectos/Kelor Original Clothing/Pendientes.md\n",
+      "+++ GeboArt.Dev/Proyectos/Kelor Original Clothing/Pendientes.md\n",
+      "@@ -92,4 +92,4 @@\n",
+      " - Regla en el CLAUDE.md del proyecto: no leer entero `frontend/components/cart/CartCheckoutView.tsx`.\r\n",
+      " - La convención `Inicio.md` por proyecto colisiona en el grafo (identifica notas por nombre) cuando haya más de un proyecto.\r\n",
+      " \r\n",
+      "-Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\r\n",
+      "+Proyecto: [[KOC]]\r\n"
+    ],
+    "transformaciones": [
+      {
+        "start": 14932,
+        "before": "Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\r\n",
+        "after": "Proyecto: [[KOC]]\r\n",
+        "kind": "edicion_concurrente_20261027"
+      }
+    ]
+  },
+  {
+    "origen_actual_anterior": "GeboArt.Dev/Proyectos/Kelor Original Clothing/ADR/ADR 001 - mejorar-mensaje-conexion-backend.md",
+    "destino_actual": "GeboArt.Dev/Proyectos/Kelor Original Clothing/ADR/ADR 001 - mejorar-mensaje-conexion-backend.md",
+    "sha256_esperado": "f8aea2cfac1324a21ec1cb974d2bd010e6271a3d2398526f926ba48c617c3262",
+    "sha256_actual": "99bb543e5d2f2bdbdd729238f90837c57b21a8d6407dcaa7f4e278ccd18f781c",
+    "tipo": "enlace_o_formato_externo",
+    "diff": [
+      "--- GeboArt.Dev/Proyectos/Kelor Original Clothing/ADR/ADR 001 - mejorar-mensaje-conexion-backend.md\n",
+      "+++ GeboArt.Dev/Proyectos/Kelor Original Clothing/ADR/ADR 001 - mejorar-mensaje-conexion-backend.md\n",
+      "@@ -306,4 +306,4 @@\n",
+      " ADR listo para aprobación del dueño.\n",
+      " \n",
+      " ---\n",
+      "-Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+      "+Proyecto: [[KOC]]\n"
+    ],
+    "transformaciones": [
+      {
+        "start": 19323,
+        "before": "Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+        "after": "Proyecto: [[KOC]]\n",
+        "kind": "edicion_concurrente_20261027"
+      }
+    ]
+  },
+  {
+    "origen_actual_anterior": "GeboArt.Dev/Proyectos/Kelor Original Clothing/ADR/ADR 002 - checkout-whatsapp-distribucion-equitativa.md",
+    "destino_actual": "GeboArt.Dev/Proyectos/Kelor Original Clothing/ADR/ADR 002 - checkout-whatsapp-distribucion-equitativa.md",
+    "sha256_esperado": "0280b805561dcb098fea8f8461481f1af5ca43ffa24794348a11be2da49e0afb",
+    "sha256_actual": "996df0b098329cf1ce66f4091816b1584c6b1467c3d24c62ec19b3c1c584c0dc",
+    "tipo": "enlace_o_formato_externo",
+    "diff": [
+      "--- GeboArt.Dev/Proyectos/Kelor Original Clothing/ADR/ADR 002 - checkout-whatsapp-distribucion-equitativa.md\n",
+      "+++ GeboArt.Dev/Proyectos/Kelor Original Clothing/ADR/ADR 002 - checkout-whatsapp-distribucion-equitativa.md\n",
+      "@@ -456,4 +456,4 @@\n",
+      " ADR listo para aprobación del dueño.\n",
+      " \n",
+      " ---\n",
+      "-Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+      "+Proyecto: [[KOC]]\n"
+    ],
+    "transformaciones": [
+      {
+        "start": 29135,
+        "before": "Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+        "after": "Proyecto: [[KOC]]\n",
+        "kind": "edicion_concurrente_20261027"
+      }
+    ]
+  },
+  {
+    "origen_actual_anterior": "GeboArt.Dev/Proyectos/Kelor Original Clothing/ADR/ADR 003 - optimizacion-rendimiento-carga-catalogo-producto.md",
+    "destino_actual": "GeboArt.Dev/Proyectos/Kelor Original Clothing/ADR/ADR 003 - optimizacion-rendimiento-carga-catalogo-producto.md",
+    "sha256_esperado": "a2c63ec5f5dd37f40c8f3a1442b4702bacfa5cb0fba59425f2cd320c8d247ccc",
+    "sha256_actual": "8703a69b55c829490682ca4e03f4de2c5304ff72b388bf516bfde90718b568d4",
+    "tipo": "enlace_o_formato_externo",
+    "diff": [
+      "--- GeboArt.Dev/Proyectos/Kelor Original Clothing/ADR/ADR 003 - optimizacion-rendimiento-carga-catalogo-producto.md\n",
+      "+++ GeboArt.Dev/Proyectos/Kelor Original Clothing/ADR/ADR 003 - optimizacion-rendimiento-carga-catalogo-producto.md\n",
+      "@@ -500,4 +500,4 @@\n",
+      " ADR listo para aprobación del dueño.\n",
+      " \n",
+      " ---\n",
+      "-Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+      "+Proyecto: [[KOC]]\n"
+    ],
+    "transformaciones": [
+      {
+        "start": 36519,
+        "before": "Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+        "after": "Proyecto: [[KOC]]\n",
+        "kind": "edicion_concurrente_20261027"
+      }
+    ]
+  },
+  {
+    "origen_actual_anterior": "GeboArt.Dev/Proyectos/Kelor Original Clothing/ADR/ADR 004 - optimizacion-cuellos-botella-lentitud-frontend.md",
+    "destino_actual": "GeboArt.Dev/Proyectos/Kelor Original Clothing/ADR/ADR 004 - optimizacion-cuellos-botella-lentitud-frontend.md",
+    "sha256_esperado": "aa6e91731e3a31e1dc69c70026f6900abd07661785e5c69f59a1380279feadc8",
+    "sha256_actual": "851ff99ce6a29f31f6079d1d24179094fc645d6819402d3d387cc3270af26515",
+    "tipo": "enlace_o_formato_externo",
+    "diff": [
+      "--- GeboArt.Dev/Proyectos/Kelor Original Clothing/ADR/ADR 004 - optimizacion-cuellos-botella-lentitud-frontend.md\n",
+      "+++ GeboArt.Dev/Proyectos/Kelor Original Clothing/ADR/ADR 004 - optimizacion-cuellos-botella-lentitud-frontend.md\n",
+      "@@ -544,4 +544,4 @@\n",
+      " ADR listo para aprobación del dueño.\n",
+      " \n",
+      " ---\n",
+      "-Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+      "+Proyecto: [[KOC]]\n"
+    ],
+    "transformaciones": [
+      {
+        "start": 35435,
+        "before": "Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+        "after": "Proyecto: [[KOC]]\n",
+        "kind": "edicion_concurrente_20261027"
+      }
+    ]
+  },
+  {
+    "origen_actual_anterior": "GeboArt.Dev/Proyectos/Kelor Original Clothing/ADR/ADR 005 - optimizacion-endpoints-frontend-backend.md",
+    "destino_actual": "GeboArt.Dev/Proyectos/Kelor Original Clothing/ADR/ADR 005 - optimizacion-endpoints-frontend-backend.md",
+    "sha256_esperado": "240d511126a749958fabe78b0eb297a5cafb3c3ea49385035b39791c320eb334",
+    "sha256_actual": "17c1deac6b6b8b1579f2dc33cab2d77caa3468ab12abd362e8a1a92b9a188962",
+    "tipo": "enlace_o_formato_externo",
+    "diff": [
+      "--- GeboArt.Dev/Proyectos/Kelor Original Clothing/ADR/ADR 005 - optimizacion-endpoints-frontend-backend.md\n",
+      "+++ GeboArt.Dev/Proyectos/Kelor Original Clothing/ADR/ADR 005 - optimizacion-endpoints-frontend-backend.md\n",
+      "@@ -577,4 +577,4 @@\n",
+      " ADR listo para aprobación del dueño.\n",
+      " \n",
+      " ---\n",
+      "-Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+      "+Proyecto: [[KOC]]\n"
+    ],
+    "transformaciones": [
+      {
+        "start": 37843,
+        "before": "Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+        "after": "Proyecto: [[KOC]]\n",
+        "kind": "edicion_concurrente_20261027"
+      }
+    ]
+  },
+  {
+    "origen_actual_anterior": "GeboArt.Dev/Proyectos/Kelor Original Clothing/ADR/ADR 006 - optimizacion-avanzada-rendimiento-web.md",
+    "destino_actual": "GeboArt.Dev/Proyectos/Kelor Original Clothing/ADR/ADR 006 - optimizacion-avanzada-rendimiento-web.md",
+    "sha256_esperado": "cfb97462aba21a598f9a60c0135573765643d64868785e364b242ed1fc723202",
+    "sha256_actual": "5ab7060171aaa55a36b292d9b9ba033769bea3bdfdb74cfa461f67715c791d46",
+    "tipo": "enlace_o_formato_externo",
+    "diff": [
+      "--- GeboArt.Dev/Proyectos/Kelor Original Clothing/ADR/ADR 006 - optimizacion-avanzada-rendimiento-web.md\n",
+      "+++ GeboArt.Dev/Proyectos/Kelor Original Clothing/ADR/ADR 006 - optimizacion-avanzada-rendimiento-web.md\n",
+      "@@ -420,4 +420,4 @@\n",
+      " ADR listo para aprobación del dueño.\n",
+      " \n",
+      " ---\n",
+      "-Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+      "+Proyecto: [[KOC]]\n"
+    ],
+    "transformaciones": [
+      {
+        "start": 27314,
+        "before": "Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+        "after": "Proyecto: [[KOC]]\n",
+        "kind": "edicion_concurrente_20261027"
+      }
+    ]
+  },
+  {
+    "origen_actual_anterior": "GeboArt.Dev/Proyectos/Kelor Original Clothing/ADR/ADR 007 - cache-servidor-backend-busqueda-optimizada.md",
+    "destino_actual": "GeboArt.Dev/Proyectos/Kelor Original Clothing/ADR/ADR 007 - cache-servidor-backend-busqueda-optimizada.md",
+    "sha256_esperado": "cbbf554639ac6e6ba9bf339729e020a191d83e04fa1c80618448224a373f1422",
+    "sha256_actual": "9115d3b9836d1f9d6ca9f36c005000d46cce919ab33cb5eaaad0329a9331e894",
+    "tipo": "enlace_o_formato_externo",
+    "diff": [
+      "--- GeboArt.Dev/Proyectos/Kelor Original Clothing/ADR/ADR 007 - cache-servidor-backend-busqueda-optimizada.md\n",
+      "+++ GeboArt.Dev/Proyectos/Kelor Original Clothing/ADR/ADR 007 - cache-servidor-backend-busqueda-optimizada.md\n",
+      "@@ -417,4 +417,4 @@\n",
+      " - **Desfase Temporal Eventual si se Edita Base de Datos Directamente**: Si un operador modifica registros en SQL Server mediante consultas directas manuales por fuera del panel de administración, los cambios tardarán hasta 15-30 minutos en verse reflejados de forma natural. *Mitigación*: Se provee el endpoint `/Tienda/CACHE_PURGAR_WEB` para purga instantánea forzada bajo demanda.\n",
+      " \n",
+      " ---\n",
+      "-Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+      "+Proyecto: [[KOC]]\n"
+    ],
+    "transformaciones": [
+      {
+        "start": 29801,
+        "before": "Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+        "after": "Proyecto: [[KOC]]\n",
+        "kind": "edicion_concurrente_20261027"
+      }
+    ]
+  },
+  {
+    "origen_actual_anterior": "GeboArt.Dev/Proyectos/Kelor Original Clothing/ADR/ADR 008 - formato-mensaje-carrito-whatsapp.md",
+    "destino_actual": "GeboArt.Dev/Proyectos/Kelor Original Clothing/ADR/ADR 008 - formato-mensaje-carrito-whatsapp.md",
+    "sha256_esperado": "0808cc5e5e5a444355a4497fd6c95589f54809d9465d38a82487c788e0d21554",
+    "sha256_actual": "a42e24f0d57df436c577903d2690cae52317c725cdff43fc650bb6204cd83837",
+    "tipo": "enlace_o_formato_externo",
+    "diff": [
+      "--- GeboArt.Dev/Proyectos/Kelor Original Clothing/ADR/ADR 008 - formato-mensaje-carrito-whatsapp.md\n",
+      "+++ GeboArt.Dev/Proyectos/Kelor Original Clothing/ADR/ADR 008 - formato-mensaje-carrito-whatsapp.md\n",
+      "@@ -271,4 +271,4 @@\n",
+      " ADR listo para aprobación del dueño.\n",
+      " \n",
+      " ---\n",
+      "-Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+      "+Proyecto: [[KOC]]\n"
+    ],
+    "transformaciones": [
+      {
+        "start": 15821,
+        "before": "Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+        "after": "Proyecto: [[KOC]]\n",
+        "kind": "edicion_concurrente_20261027"
+      }
+    ]
+  },
+  {
+    "origen_actual_anterior": "GeboArt.Dev/Proyectos/Kelor Original Clothing/ADR/ADR 009 - checkout-registro-cliente-existente-estado.md",
+    "destino_actual": "GeboArt.Dev/Proyectos/Kelor Original Clothing/ADR/ADR 009 - checkout-registro-cliente-existente-estado.md",
+    "sha256_esperado": "727c5033399f512145f9fa6c3dc95dcec19947171c41f9f6645207455d2abcf9",
+    "sha256_actual": "bfb7e373494a07fd7984afce1993ba883d88e3340f6e4123a6e30502d6379579",
+    "tipo": "enlace_o_formato_externo",
+    "diff": [
+      "--- GeboArt.Dev/Proyectos/Kelor Original Clothing/ADR/ADR 009 - checkout-registro-cliente-existente-estado.md\n",
+      "+++ GeboArt.Dev/Proyectos/Kelor Original Clothing/ADR/ADR 009 - checkout-registro-cliente-existente-estado.md\n",
+      "@@ -337,4 +337,4 @@\n",
+      " ADR aprobado por el dueño el 2026-10-22 (P-1 a P-3 tal como están; P-4 modificado: prellenar el formulario de WhatsApp).\n",
+      " \n",
+      " ---\n",
+      "-Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+      "+Proyecto: [[KOC]]\n"
+    ],
+    "transformaciones": [
+      {
+        "start": 38427,
+        "before": "Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+        "after": "Proyecto: [[KOC]]\n",
+        "kind": "edicion_concurrente_20261027"
+      }
+    ]
+  },
+  {
+    "origen_actual_anterior": "GeboArt.Dev/Proyectos/Kelor Original Clothing/ADR/ADR 010 - onboarding-tour.md",
+    "destino_actual": "GeboArt.Dev/Proyectos/Kelor Original Clothing/ADR/ADR 010 - onboarding-tour.md",
+    "sha256_esperado": "bae203fba9114a2e553a140320d445ceb37088bd0cfdc11d2738ad441498dc41",
+    "sha256_actual": "29aa0c5eb63684a5f566a903ee2cb26dc69584df5c698cf2eaa4bab5c3dbad05",
+    "tipo": "enlace_o_formato_externo",
+    "diff": [
+      "--- GeboArt.Dev/Proyectos/Kelor Original Clothing/ADR/ADR 010 - onboarding-tour.md\n",
+      "+++ GeboArt.Dev/Proyectos/Kelor Original Clothing/ADR/ADR 010 - onboarding-tour.md\n",
+      "@@ -402,4 +402,4 @@\n",
+      " ADR listo para aprobación del dueño\n",
+      " \n",
+      " ---\n",
+      "-Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+      "+Proyecto: [[KOC]]\n"
+    ],
+    "transformaciones": [
+      {
+        "start": 29997,
+        "before": "Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+        "after": "Proyecto: [[KOC]]\n",
+        "kind": "edicion_concurrente_20261027"
+      }
+    ]
+  },
+  {
+    "origen_actual_anterior": "GeboArt.Dev/Proyectos/Kelor Original Clothing/ADR/ADR 011 - carrito-checkout-whatsapp.md",
+    "destino_actual": "GeboArt.Dev/Proyectos/Kelor Original Clothing/ADR/ADR 011 - carrito-checkout-whatsapp.md",
+    "sha256_esperado": "32de20abf6f480e7f1a52d5b4887ca9393d192b13eb4abdd9c8f2ddceff743b8",
+    "sha256_actual": "7756d143efd773cb10e79d7975a5a9de12a7b5986078f7b1329d1f6c8b1d5a8d",
+    "tipo": "enlace_o_formato_externo",
+    "diff": [
+      "--- GeboArt.Dev/Proyectos/Kelor Original Clothing/ADR/ADR 011 - carrito-checkout-whatsapp.md\n",
+      "+++ GeboArt.Dev/Proyectos/Kelor Original Clothing/ADR/ADR 011 - carrito-checkout-whatsapp.md\n",
+      "@@ -587,4 +587,4 @@\n",
+      " ADR listo para aprobación del dueño\n",
+      " \n",
+      " ---\n",
+      "-Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+      "+Proyecto: [[KOC]]\n"
+    ],
+    "transformaciones": [
+      {
+        "start": 60434,
+        "before": "Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+        "after": "Proyecto: [[KOC]]\n",
+        "kind": "edicion_concurrente_20261027"
+      }
+    ]
+  },
+  {
+    "origen_actual_anterior": "GeboArt.Dev/Proyectos/Kelor Original Clothing/ADR/ADR 012 - carrito-compartido-flag-volumen-y-token.md",
+    "destino_actual": "GeboArt.Dev/Proyectos/Kelor Original Clothing/ADR/ADR 012 - carrito-compartido-flag-volumen-y-token.md",
+    "sha256_esperado": "45ea945df259b4e1c656b632a309ceb20f04a20bf52b6a811a37791c82e10868",
+    "sha256_actual": "f768b6abc9a0b2bc902e58e3bd5616db791e5c69c1c8b40f823d2b81fc7c137c",
+    "tipo": "enlace_o_formato_externo",
+    "diff": [
+      "--- GeboArt.Dev/Proyectos/Kelor Original Clothing/ADR/ADR 012 - carrito-compartido-flag-volumen-y-token.md\n",
+      "+++ GeboArt.Dev/Proyectos/Kelor Original Clothing/ADR/ADR 012 - carrito-compartido-flag-volumen-y-token.md\n",
+      "@@ -594,4 +594,4 @@\n",
+      " ADR listo para aprobación del dueño\n",
+      " \n",
+      " ---\n",
+      "-Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+      "+Proyecto: [[KOC]]\n"
+    ],
+    "transformaciones": [
+      {
+        "start": 55879,
+        "before": "Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+        "after": "Proyecto: [[KOC]]\n",
+        "kind": "edicion_concurrente_20261027"
+      }
+    ]
+  },
+  {
+    "origen_actual_anterior": "GeboArt.Dev/Proyectos/Kelor Original Clothing/ADR/ADR 013 - precio-nivel-cliente-carrito.md",
+    "destino_actual": "GeboArt.Dev/Proyectos/Kelor Original Clothing/ADR/ADR 013 - precio-nivel-cliente-carrito.md",
+    "sha256_esperado": "ad6a4bdf0b66d8610d0b307db1a62d16b7a1d5038540ec15a15cd2f229d60179",
+    "sha256_actual": "f91c32117e44a161f20139d3e611be1b5e01e0f96c1e2120fa4d7506d52076b0",
+    "tipo": "enlace_o_formato_externo",
+    "diff": [
+      "--- GeboArt.Dev/Proyectos/Kelor Original Clothing/ADR/ADR 013 - precio-nivel-cliente-carrito.md\n",
+      "+++ GeboArt.Dev/Proyectos/Kelor Original Clothing/ADR/ADR 013 - precio-nivel-cliente-carrito.md\n",
+      "@@ -522,4 +522,4 @@\n",
+      " ADR listo para aprobación del dueño\n",
+      " \n",
+      " ---\n",
+      "-Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+      "+Proyecto: [[KOC]]\n"
+    ],
+    "transformaciones": [
+      {
+        "start": 51222,
+        "before": "Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+        "after": "Proyecto: [[KOC]]\n",
+        "kind": "edicion_concurrente_20261027"
+      }
+    ]
+  },
+  {
+    "origen_actual_anterior": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Aprendizajes/Aprendizaje - control de acceso por cuenta en carrito.md",
+    "destino_actual": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Aprendizajes/Aprendizaje - control de acceso por cuenta en carrito.md",
+    "sha256_esperado": "128fdf56ef8de91fc411a7db9a4e39006a5a47441f5e143aa758c5502cf6353c",
+    "sha256_actual": "804bc6203a6e44a845327ffaeece29122dfad26533157d3ae54e8b7b229884ff",
+    "tipo": "enlace_o_formato_externo",
+    "diff": [
+      "--- GeboArt.Dev/Proyectos/Kelor Original Clothing/Aprendizajes/Aprendizaje - control de acceso por cuenta en carrito.md\n",
+      "+++ GeboArt.Dev/Proyectos/Kelor Original Clothing/Aprendizajes/Aprendizaje - control de acceso por cuenta en carrito.md\n",
+      "@@ -18,4 +18,4 @@\n",
+      " - **Revisar SQL concatenado al tocar un endpoint**: la inyección del contador del carrito llevaba años y apareció al revisar el guard.\n",
+      " - **Recursos de un solo uso (cupones)**: consumo atómico con índice único + idempotencia por pedido; no reservar en la preparación del pago.\n",
+      " \n",
+      "-Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+      "+Proyecto: [[KOC]]\n"
+    ],
+    "transformaciones": [
+      {
+        "start": 1334,
+        "before": "Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+        "after": "Proyecto: [[KOC]]\n",
+        "kind": "edicion_concurrente_20261027"
+      }
+    ]
+  },
+  {
+    "origen_actual_anterior": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Aprendizajes/Aprendizaje - deteccion de cliente existente.md",
+    "destino_actual": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Aprendizajes/Aprendizaje - deteccion de cliente existente.md",
+    "sha256_esperado": "3fa28be05dfb6be2a23af8ba7732555d111b4ae5bcf100683acbb697562c55b8",
+    "sha256_actual": "e32ece0328524ac14815f5ddf0617ce73c939a98aa410f7487867ac121b72a60",
+    "tipo": "enlace_o_formato_externo",
+    "diff": [
+      "--- GeboArt.Dev/Proyectos/Kelor Original Clothing/Aprendizajes/Aprendizaje - deteccion de cliente existente.md\n",
+      "+++ GeboArt.Dev/Proyectos/Kelor Original Clothing/Aprendizajes/Aprendizaje - deteccion de cliente existente.md\n",
+      "@@ -18,4 +18,4 @@\n",
+      " - **No devolver datos personales antes del OTP** (dirección, y a revisar nombre y código).\n",
+      " - **Las comparaciones de texto crudo no detectan formatos distintos de teléfono**; normalizar antes de comparar.\n",
+      " \n",
+      "-Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+      "+Proyecto: [[KOC]]\n"
+    ],
+    "transformaciones": [
+      {
+        "start": 1350,
+        "before": "Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+        "after": "Proyecto: [[KOC]]\n",
+        "kind": "edicion_concurrente_20261027"
+      }
+    ]
+  },
+  {
+    "origen_actual_anterior": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Aprendizajes/Aprendizaje - https local en next dev.md",
+    "destino_actual": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Aprendizajes/Aprendizaje - https local en next dev.md",
+    "sha256_esperado": "451f65f1f95df6b24d6bee66e12a4d2a6e45d4698668b4303378b2739bdb738f",
+    "sha256_actual": "f9c14e8fd372f90269d8e7207c9f5a53e20eb015db695222be9b0a5acf48f53b",
+    "tipo": "enlace_o_formato_externo",
+    "diff": [
+      "--- GeboArt.Dev/Proyectos/Kelor Original Clothing/Aprendizajes/Aprendizaje - https local en next dev.md\n",
+      "+++ GeboArt.Dev/Proyectos/Kelor Original Clothing/Aprendizajes/Aprendizaje - https local en next dev.md\n",
+      "@@ -27,4 +27,4 @@\n",
+      " - **curl de Git para Windows usa Schannel**, que exige comprobar la revocación. Los certificados de mkcert no tienen CRL, así que para probarlos hace falta `--ssl-no-revoke`. Los navegadores no tienen este problema.\n",
+      " - **Antes de lanzar un servidor de prueba**, mirar qué proceso ocupa el puerto. En esta sesión se detuvo por error el servidor del dueño al limpiar el puerto 3000. Solo hay que detener procesos propios, identificados por PID.\n",
+      " \n",
+      "-Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+      "+Proyecto: [[KOC]]\n"
+    ],
+    "transformaciones": [
+      {
+        "start": 1928,
+        "before": "Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+        "after": "Proyecto: [[KOC]]\n",
+        "kind": "edicion_concurrente_20261027"
+      }
+    ]
+  },
+  {
+    "origen_actual_anterior": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Aprendizajes/Aprendizaje - precio del carrito por sesion y cobro en servidor.md",
+    "destino_actual": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Aprendizajes/Aprendizaje - precio del carrito por sesion y cobro en servidor.md",
+    "sha256_esperado": "fdf30d90fb29a42bdb2aeddab59f77d5834bdc40ebc444b5d4b41fac27239637",
+    "sha256_actual": "b55232e703e2af9de052d465abfadf28bf77ee615fb131b4175f175719f80c73",
+    "tipo": "enlace_o_formato_externo",
+    "diff": [
+      "--- GeboArt.Dev/Proyectos/Kelor Original Clothing/Aprendizajes/Aprendizaje - precio del carrito por sesion y cobro en servidor.md\n",
+      "+++ GeboArt.Dev/Proyectos/Kelor Original Clothing/Aprendizajes/Aprendizaje - precio del carrito por sesion y cobro en servidor.md\n",
+      "@@ -29,4 +29,4 @@\n",
+      " - C-2: `SyncCheckoutCartToCliente` y contra entrega vacían el carrito del `CLIENTE_ID` del request sin verificar la sesión.\n",
+      " - Registro web de cliente existente duplica filas en `CLIENTE` (caso 18492019391).\n",
+      " \n",
+      "-Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+      "+Proyecto: [[KOC]]\n"
+    ],
+    "transformaciones": [
+      {
+        "start": 2414,
+        "before": "Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+        "after": "Proyecto: [[KOC]]\n",
+        "kind": "edicion_concurrente_20261027"
+      }
+    ]
+  },
+  {
+    "origen_actual_anterior": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Specs/Backend/Plan backend.md",
+    "destino_actual": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Specs/Backend/Plan backend.md",
+    "sha256_esperado": "39a2acfb9c08ff508ad16187f888f64d95033fdbab209e554817d825442b7c08",
+    "sha256_actual": "e622e9ffdfb3572750bae604ba5394e598dbc6b183d62be9cd006e42fd453ecd",
+    "tipo": "enlace_o_formato_externo",
+    "diff": [
+      "--- GeboArt.Dev/Proyectos/Kelor Original Clothing/Specs/Backend/Plan backend.md\n",
+      "+++ GeboArt.Dev/Proyectos/Kelor Original Clothing/Specs/Backend/Plan backend.md\n",
+      "@@ -233,4 +233,4 @@\n",
+      " - [ ] Revision en sesion real del vendedor.\n",
+      " \n",
+      " ---\n",
+      "-Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+      "+Proyecto: [[KOC]]\n"
+    ],
+    "transformaciones": [
+      {
+        "start": 25703,
+        "before": "Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+        "after": "Proyecto: [[KOC]]\n",
+        "kind": "edicion_concurrente_20261027"
+      }
+    ]
+  },
+  {
+    "origen_actual_anterior": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Decisiones/Decisión - checks locales antes de push.md",
+    "destino_actual": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Decisiones/Decisión - checks locales antes de push.md",
+    "sha256_esperado": "15e74f60189fa88081006ca5db1e51a34f1013d255a176eb8756b1f030696082",
+    "sha256_actual": "ca70f0e00ce32c1ac37b2423495009b3097c7a7729dac765a4e52c220e765a7b",
+    "tipo": "enlace_o_formato_externo",
+    "diff": [
+      "--- GeboArt.Dev/Proyectos/Kelor Original Clothing/Decisiones/Decisión - checks locales antes de push.md\n",
+      "+++ GeboArt.Dev/Proyectos/Kelor Original Clothing/Decisiones/Decisión - checks locales antes de push.md\n",
+      "@@ -28,4 +28,4 @@\n",
+      " \r\n",
+      " **Cómo aplicarla:** incluir estos comandos en el cierre de cada fix o feature y en las instrucciones a QA.\r\n",
+      " \r\n",
+      "-Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\r\n",
+      "+Proyecto: [[KOC]]\r\n"
+    ],
+    "transformaciones": [
+      {
+        "start": 2045,
+        "before": "Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\r\n",
+        "after": "Proyecto: [[KOC]]\r\n",
+        "kind": "edicion_concurrente_20261027"
+      }
+    ]
+  },
+  {
+    "origen_actual_anterior": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Decisiones/Decisión - deploy y checks de PR frontend.md",
+    "destino_actual": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Decisiones/Decisión - deploy y checks de PR frontend.md",
+    "sha256_esperado": "00998426fc8662249cfe372c7d8a28cc51c0e55e8680d193859408248373d162",
+    "sha256_actual": "93dcae12392b3c3654aa14b9af7429a233f7d1d226223c493200d5085f0995c3",
+    "tipo": "enlace_o_formato_externo",
+    "diff": [
+      "--- GeboArt.Dev/Proyectos/Kelor Original Clothing/Decisiones/Decisión - deploy y checks de PR frontend.md\n",
+      "+++ GeboArt.Dev/Proyectos/Kelor Original Clothing/Decisiones/Decisión - deploy y checks de PR frontend.md\n",
+      "@@ -24,4 +24,4 @@\n",
+      " ## Check obligatorio\r\n",
+      " El ruleset de GitHub que hacía obligatorio `PR checks frontend` (creado el 2026-10-26) lo **eliminó el dueño**. No hay check obligatorio: `pr-checks.yml` se ejecuta en cada PR como aviso. No volver a crear rulesets ni protecciones de rama sin que el dueño lo pida.\r\n",
+      " \r\n",
+      "-Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\r\n",
+      "+Proyecto: [[KOC]]\r\n"
+    ],
+    "transformaciones": [
+      {
+        "start": 1469,
+        "before": "Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\r\n",
+        "after": "Proyecto: [[KOC]]\r\n",
+        "kind": "edicion_concurrente_20261027"
+      }
+    ]
+  },
+  {
+    "origen_actual_anterior": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Decisiones/Decisión - regla de precios por cliente.md",
+    "destino_actual": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Decisiones/Decisión - regla de precios por cliente.md",
+    "sha256_esperado": "85103471dda6ac14a09c23735469c94e90e4814dde57c7d7e141fa51af47313a",
+    "sha256_actual": "14ea6f57fafc0212424bd81cce86ccd3eabeb9dfd833497606ed26dcb2621311",
+    "tipo": "enlace_o_formato_externo",
+    "diff": [
+      "--- GeboArt.Dev/Proyectos/Kelor Original Clothing/Decisiones/Decisión - regla de precios por cliente.md\n",
+      "+++ GeboArt.Dev/Proyectos/Kelor Original Clothing/Decisiones/Decisión - regla de precios por cliente.md\n",
+      "@@ -26,4 +26,4 @@\n",
+      " - Cualquier precio distinto de PRECIO1 sin una de esas dos causas es un bug.\n",
+      " - Al tocar los precios del carrito, comparar la función desplegada con `DataBaseMs/functions/`, porque la copia desplegada puede estar desactualizada.\n",
+      " \n",
+      "-Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+      "+Proyecto: [[KOC]]\n"
+    ],
+    "transformaciones": [
+      {
+        "start": 1804,
+        "before": "Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+        "after": "Proyecto: [[KOC]]\n",
+        "kind": "edicion_concurrente_20261027"
+      }
+    ]
+  },
+  {
+    "origen_actual_anterior": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Contexto/Kelor - Status handover.md",
+    "destino_actual": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Contexto/Kelor - Status handover.md",
+    "sha256_esperado": "712b3eb8932664144047aa8661f2915c0c5f115ae8447675f4aff05ef23292b5",
+    "sha256_actual": "95d2d22fffefe172281e6e171cad4eea418867e780eb1731ea1896e2748052c9",
+    "tipo": "enlace_o_formato_externo",
+    "diff": [
+      "--- GeboArt.Dev/Proyectos/Kelor Original Clothing/Contexto/Kelor - Status handover.md\n",
+      "+++ GeboArt.Dev/Proyectos/Kelor Original Clothing/Contexto/Kelor - Status handover.md\n",
+      "@@ -40,4 +40,4 @@\n",
+      " 3. **Establecer el entorno de Testing**, ya que la propuesta estipula una fase dedicada exclusivamente a esto (Fase 7 - Pruebas y QA).\n",
+      " \n",
+      " ---\n",
+      "-Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+      "+Proyecto: [[KOC]]\n"
+    ],
+    "transformaciones": [
+      {
+        "start": 2867,
+        "before": "Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+        "after": "Proyecto: [[KOC]]\n",
+        "kind": "edicion_concurrente_20261027"
+      }
+    ]
+  },
+  {
+    "origen_actual_anterior": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Fix - backend-first-product-metadata.md",
+    "destino_actual": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Fix - backend-first-product-metadata.md",
+    "sha256_esperado": "a4e4a2cecf01219c63e0456ee850f99df7abfe2fcfa70a5940280a9facc5913d",
+    "sha256_actual": "bb8766ed49ee771da3563d2dd8595ef7d12a3be315cb8923bdc94e4b8d81d5a9",
+    "tipo": "enlace_o_formato_externo",
+    "diff": [
+      "--- GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Fix - backend-first-product-metadata.md\n",
+      "+++ GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Fix - backend-first-product-metadata.md\n",
+      "@@ -40,4 +40,4 @@\n",
+      " - **Revisión de Seguridad**: Sin hallazgos Bloqueantes en Code Review (0 vulnerabilidades OWASP, sin secretos expuestos)\n",
+      " \n",
+      " ---\n",
+      "-Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+      "+Proyecto: [[KOC]]\n"
+    ],
+    "transformaciones": [
+      {
+        "start": 3085,
+        "before": "Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+        "after": "Proyecto: [[KOC]]\n",
+        "kind": "edicion_concurrente_20261027"
+      }
+    ]
+  },
+  {
+    "origen_actual_anterior": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Fix - checkout-whatsapp-direccion-referencia.md",
+    "destino_actual": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Fix - checkout-whatsapp-direccion-referencia.md",
+    "sha256_esperado": "013e958ca9d0c5fbed121d466011a242fe86697dcea4e43a9ae551867c944ff9",
+    "sha256_actual": "729dc9fe7c3a7d26fc637dfa0bf8660fa7154a18daa11e03a0c6e5ef592b02db",
+    "tipo": "enlace_o_formato_externo",
+    "diff": [
+      "--- GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Fix - checkout-whatsapp-direccion-referencia.md\n",
+      "+++ GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Fix - checkout-whatsapp-direccion-referencia.md\n",
+      "@@ -38,4 +38,4 @@\n",
+      " - **Revisión de Seguridad**: Sin hallazgos bloqueantes en Code Review (0 vulnerabilidades OWASP, sanitización de payloads y contratos de API preservados).\n",
+      " \n",
+      " ---\n",
+      "-Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+      "+Proyecto: [[KOC]]\n"
+    ],
+    "transformaciones": [
+      {
+        "start": 2459,
+        "before": "Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+        "after": "Proyecto: [[KOC]]\n",
+        "kind": "edicion_concurrente_20261027"
+      }
+    ]
+  },
+  {
+    "origen_actual_anterior": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Fix - comprobantes-monto-a-pagar.md",
+    "destino_actual": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Fix - comprobantes-monto-a-pagar.md",
+    "sha256_esperado": "6f9e87807c2572d04b6a097b3fb7f5169abaf3f2ea11e41f0dacb4b8184e9a6d",
+    "sha256_actual": "daa108d3ced26ebea57cd11d0f467c44ce56b57c1cedfc912956446223486473",
+    "tipo": "enlace_o_formato_externo",
+    "diff": [
+      "--- GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Fix - comprobantes-monto-a-pagar.md\n",
+      "+++ GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Fix - comprobantes-monto-a-pagar.md\n",
+      "@@ -32,4 +32,4 @@\n",
+      " - **Revisión de Seguridad**: Sin hallazgos Bloqueantes en Code Review\n",
+      " \n",
+      " ---\n",
+      "-Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+      "+Proyecto: [[KOC]]\n"
+    ],
+    "transformaciones": [
+      {
+        "start": 1964,
+        "before": "Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+        "after": "Proyecto: [[KOC]]\n",
+        "kind": "edicion_concurrente_20261027"
+      }
+    ]
+  },
+  {
+    "origen_actual_anterior": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Fix - cupon-sesion-y-acceso-carrito-cuenta.md",
+    "destino_actual": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Fix - cupon-sesion-y-acceso-carrito-cuenta.md",
+    "sha256_esperado": "cc92b3aebfc4039492daa8bdcfcff0db5e50930c8bd7427b74f2947eced123ff",
+    "sha256_actual": "ebc2166f13cdaf014b946565403b8febded9ab1c999d120ec52edb56d57a248b",
+    "tipo": "enlace_o_formato_externo",
+    "diff": [
+      "--- GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Fix - cupon-sesion-y-acceso-carrito-cuenta.md\n",
+      "+++ GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Fix - cupon-sesion-y-acceso-carrito-cuenta.md\n",
+      "@@ -38,4 +38,4 @@\n",
+      " - **Revisión de Seguridad**: sin hallazgos Bloqueantes (ronda 2). Informes: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - fix-cupon-sesion-consumo]], [[GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - fix-c2-acceso-carrito-cuenta]].\n",
+      " - **Decisiones del dueño**: un cliente existente que paga sin login debe iniciar sesión; la tienda MVC está en desuso.\n",
+      " \n",
+      "-Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+      "+Proyecto: [[KOC]]\n"
+    ],
+    "transformaciones": [
+      {
+        "start": 3730,
+        "before": "Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+        "after": "Proyecto: [[KOC]]\n",
+        "kind": "edicion_concurrente_20261027"
+      }
+    ]
+  },
+  {
+    "origen_actual_anterior": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Fix - enlace-carrito-compartido-whatsapp.md",
+    "destino_actual": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Fix - enlace-carrito-compartido-whatsapp.md",
+    "sha256_esperado": "89e4f87656f4aef92338b08e8c789fd3193cbb1c09f8b2a6479cd6eb5297d39b",
+    "sha256_actual": "5c315a43a479fa4e9ef20f30e6f48267509cbde14adc8918b87b3ee1fc3a4559",
+    "tipo": "enlace_o_formato_externo",
+    "diff": [
+      "--- GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Fix - enlace-carrito-compartido-whatsapp.md\n",
+      "+++ GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Fix - enlace-carrito-compartido-whatsapp.md\n",
+      "@@ -36,4 +36,4 @@\n",
+      " - **Revisión de Seguridad**: Sin hallazgos bloqueantes en Code Review (sanitización estricta de teléfono `replace(/\\D/g, \"\")`, codificación `encodeURIComponent`, esquemas canónicos y protección contra Open Redirect / XSS).\n",
+      " \n",
+      " ---\n",
+      "-Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+      "+Proyecto: [[KOC]]\n"
+    ],
+    "transformaciones": [
+      {
+        "start": 2531,
+        "before": "Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+        "after": "Proyecto: [[KOC]]\n",
+        "kind": "edicion_concurrente_20261027"
+      }
+    ]
+  },
+  {
+    "origen_actual_anterior": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Fix - fix-catalogo-deadlock-timeouts.md",
+    "destino_actual": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Fix - fix-catalogo-deadlock-timeouts.md",
+    "sha256_esperado": "cf3acc73726849817e6d2ee02421a64b2c538bef61d4219946917a3767ce5114",
+    "sha256_actual": "2b7f39dd84e801ba68cc15838fd6e46b33acb4c5a0f02d84c18bfffd9e4d8811",
+    "tipo": "enlace_o_formato_externo",
+    "diff": [
+      "--- GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Fix - fix-catalogo-deadlock-timeouts.md\n",
+      "+++ GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Fix - fix-catalogo-deadlock-timeouts.md\n",
+      "@@ -37,4 +37,4 @@\n",
+      " - **Revisión de Seguridad**: Sin hallazgos Bloqueantes en Code Review (OWASP mitigado contra DoS por agotamiento de hilos y bloqueos de SSR)\n",
+      " \n",
+      " ---\n",
+      "-Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+      "+Proyecto: [[KOC]]\n"
+    ],
+    "transformaciones": [
+      {
+        "start": 2783,
+        "before": "Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+        "after": "Proyecto: [[KOC]]\n",
+        "kind": "edicion_concurrente_20261027"
+      }
+    ]
+  },
+  {
+    "origen_actual_anterior": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Fix - fix-mojibake-mensaje-registro.md",
+    "destino_actual": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Fix - fix-mojibake-mensaje-registro.md",
+    "sha256_esperado": "5a0458c4a804daf715616648aa826464e1611be920835accb30a396d3973e072",
+    "sha256_actual": "8b211764add76599a21a3c3553f79e5342d4a81d6db4a20617cf1b7f76adebbc",
+    "tipo": "enlace_o_formato_externo",
+    "diff": [
+      "--- GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Fix - fix-mojibake-mensaje-registro.md\n",
+      "+++ GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Fix - fix-mojibake-mensaje-registro.md\n",
+      "@@ -35,4 +35,4 @@\n",
+      " - **Revisión de Seguridad**: Sin hallazgos Bloqueantes en Code Review (0 vulnerabilidades OWASP, cero secretos expuestos, veredicto LISTO PARA MERGE).\n",
+      " \n",
+      " ---\n",
+      "-Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+      "+Proyecto: [[KOC]]\n"
+    ],
+    "transformaciones": [
+      {
+        "start": 2270,
+        "before": "Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+        "after": "Proyecto: [[KOC]]\n",
+        "kind": "edicion_concurrente_20261027"
+      }
+    ]
+  },
+  {
+    "origen_actual_anterior": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Fix - fix-proyeccion-productos-backend.md",
+    "destino_actual": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Fix - fix-proyeccion-productos-backend.md",
+    "sha256_esperado": "53fffb2c766a4914e18f0b1064dfc2f1a43b23edd8bdf42e71be41033376a491",
+    "sha256_actual": "3e50837d7d35cb3e239adee9f01d0ff1af894e6023aacc84beef24c6777c20a4",
+    "tipo": "enlace_o_formato_externo",
+    "diff": [
+      "--- GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Fix - fix-proyeccion-productos-backend.md\n",
+      "+++ GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Fix - fix-proyeccion-productos-backend.md\n",
+      "@@ -38,4 +38,4 @@\n",
+      " - **Revisión de Seguridad**: Sin hallazgos Bloqueantes en Code Review (0 hallazgos, veredicto APROBADO / LISTO PARA MERGE)\n",
+      " \n",
+      " ---\n",
+      "-Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+      "+Proyecto: [[KOC]]\n"
+    ],
+    "transformaciones": [
+      {
+        "start": 2700,
+        "before": "Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+        "after": "Proyecto: [[KOC]]\n",
+        "kind": "edicion_concurrente_20261027"
+      }
+    ]
+  },
+  {
+    "origen_actual_anterior": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Fix - menu-recorte-opciones-izquierda.md",
+    "destino_actual": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Fix - menu-recorte-opciones-izquierda.md",
+    "sha256_esperado": "97095d0c5f90f0397a0eaf0ac1c6f6e515c9dfe2034d52fe9359948bfa1dbb48",
+    "sha256_actual": "f84bd3f1013f77004d7e9b9a8c915f0fffce5502673a388b7bc1154a7194b3c5",
+    "tipo": "enlace_o_formato_externo",
+    "diff": [
+      "--- GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Fix - menu-recorte-opciones-izquierda.md\n",
+      "+++ GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Fix - menu-recorte-opciones-izquierda.md\n",
+      "@@ -36,4 +36,4 @@\n",
+      " - **Revisión de Seguridad**: Sin hallazgos Bloqueantes en Code Review (0 vulnerabilidades OWASP, cero secretos expuestos, listo para merge).\n",
+      " \n",
+      " ---\n",
+      "-Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+      "+Proyecto: [[KOC]]\n"
+    ],
+    "transformaciones": [
+      {
+        "start": 2314,
+        "before": "Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+        "after": "Proyecto: [[KOC]]\n",
+        "kind": "edicion_concurrente_20261027"
+      }
+    ]
+  },
+  {
+    "origen_actual_anterior": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Fix - optimizacion-renderizado-frontend.md",
+    "destino_actual": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Fix - optimizacion-renderizado-frontend.md",
+    "sha256_esperado": "eaba5649fd01133b97dfb962483d2b76ba2ef70e92e190ee6b10e486547f0945",
+    "sha256_actual": "948773b45314eaecd45231cbf47293e230c87c4ec89b63c56cc64c03c6f56a6c",
+    "tipo": "enlace_o_formato_externo",
+    "diff": [
+      "--- GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Fix - optimizacion-renderizado-frontend.md\n",
+      "+++ GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Fix - optimizacion-renderizado-frontend.md\n",
+      "@@ -42,4 +42,4 @@\n",
+      " - **Revisión de Seguridad**: Sin hallazgos Bloqueantes en Code Review (0 vulnerabilidades OWASP, sin secretos expuestos)\n",
+      " \n",
+      " ---\n",
+      "-Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+      "+Proyecto: [[KOC]]\n"
+    ],
+    "transformaciones": [
+      {
+        "start": 3111,
+        "before": "Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+        "after": "Proyecto: [[KOC]]\n",
+        "kind": "edicion_concurrente_20261027"
+      }
+    ]
+  },
+  {
+    "origen_actual_anterior": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Fix - otp-login-servidor.md",
+    "destino_actual": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Fix - otp-login-servidor.md",
+    "sha256_esperado": "b39ee4b5955597577a523e12bed56b3e7a8d58d57be2dbe3d38f8069e2216b92",
+    "sha256_actual": "f72d24ed7688d8e840eb8f7d3957c22cc9df60a586ceb5fd689ea6803c3b70fc",
+    "tipo": "enlace_o_formato_externo",
+    "diff": [
+      "--- GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Fix - otp-login-servidor.md\n",
+      "+++ GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Fix - otp-login-servidor.md\n",
+      "@@ -41,4 +41,4 @@\n",
+      " - **Pendiente tras el PR**: comprobar en el análisis CodeQL del PR que la #27 se cierra (el dueño la había descartado como \"mitigated\"; conviene reabrirla). Si aparece una alerta nueva sobre la cookie `CLIENTE_OTP_TRUST`, es un falso positivo (va firmada con HMAC y ligada al cliente).\r\n",
+      " - Hallazgos fuera de alcance en [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Pendientes|Pendientes]] (sección Calidad): `Restablecer` sin autenticación, cookie `CLIENTE_ID` sin firmar, refresh tokens sin revocación y contraseña SMTP en el código.\r\n",
+      " \r\n",
+      "-Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\r\n",
+      "+Proyecto: [[KOC]]\r\n"
+    ],
+    "transformaciones": [
+      {
+        "start": 2994,
+        "before": "Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\r\n",
+        "after": "Proyecto: [[KOC]]\r\n",
+        "kind": "edicion_concurrente_20261027"
+      }
+    ]
+  },
+  {
+    "origen_actual_anterior": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Fix - productcard-colors-sizes-ratings.md",
+    "destino_actual": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Fix - productcard-colors-sizes-ratings.md",
+    "sha256_esperado": "9e4513cef4c9031d70a4e3dbfc166e39f26b2022906c557410f43bbf69732601",
+    "sha256_actual": "e3e1ac0f69d1e76de057482685166c846fe27f285a1674d7055d13472eaa6d77",
+    "tipo": "enlace_o_formato_externo",
+    "diff": [
+      "--- GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Fix - productcard-colors-sizes-ratings.md\n",
+      "+++ GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Fix - productcard-colors-sizes-ratings.md\n",
+      "@@ -35,4 +35,4 @@\n",
+      " - **Revisión de Seguridad**: Sin hallazgos Bloqueantes en Code Review (0 vulnerabilidades OWASP, sin secretos expuestos)\n",
+      " \n",
+      " ---\n",
+      "-Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+      "+Proyecto: [[KOC]]\n"
+    ],
+    "transformaciones": [
+      {
+        "start": 2421,
+        "before": "Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+        "after": "Proyecto: [[KOC]]\n",
+        "kind": "edicion_concurrente_20261027"
+      }
+    ]
+  },
+  {
+    "origen_actual_anterior": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Fix - registro-web-cliente-duplicado.md",
+    "destino_actual": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Fix - registro-web-cliente-duplicado.md",
+    "sha256_esperado": "ed81360b6f9337e2b087f579feabaa446ef56d904c373b38891ba6ef5d031a55",
+    "sha256_actual": "17dc6bc86b01a771c19a373d097a649d01b1c84e8a36e640b0bb4338448c7c45",
+    "tipo": "enlace_o_formato_externo",
+    "diff": [
+      "--- GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Fix - registro-web-cliente-duplicado.md\n",
+      "+++ GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Fix - registro-web-cliente-duplicado.md\n",
+      "@@ -41,4 +41,4 @@\n",
+      " - **Despliegue (H-1)**: aplicar la migración 2026-10-29 en cada entorno **antes** del backend; si no, el registro web falla cerrado para todos.\n",
+      " - Pendientes derivados en [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Pendientes|Pendientes]] (sección \"Registro de clientes\").\n",
+      " \n",
+      "-Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+      "+Proyecto: [[KOC]]\n"
+    ],
+    "transformaciones": [
+      {
+        "start": 3758,
+        "before": "Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+        "after": "Proyecto: [[KOC]]\n",
+        "kind": "edicion_concurrente_20261027"
+      }
+    ]
+  },
+  {
+    "origen_actual_anterior": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Fix - restablecer-clave-autenticado.md",
+    "destino_actual": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Fix - restablecer-clave-autenticado.md",
+    "sha256_esperado": "6834431cd1979314d3a11ce3fa0668c47015920ac7a528bab51cad40e399c3e6",
+    "sha256_actual": "1c39f5d6812091a6fbc4955af55bc0ffed6372aba25ffe697e143ebbfee0b67f",
+    "tipo": "enlace_o_formato_externo",
+    "diff": [
+      "--- GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Fix - restablecer-clave-autenticado.md\n",
+      "+++ GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Fix - restablecer-clave-autenticado.md\n",
+      "@@ -56,4 +56,4 @@\n",
+      "   - vista `Restablecer` huérfana;\r\n",
+      "   - cookie `CLIENTE_ID`.\r\n",
+      " \r\n",
+      "-Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\r\n",
+      "+Proyecto: [[KOC]]\r\n"
+    ],
+    "transformaciones": [
+      {
+        "start": 4365,
+        "before": "Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\r\n",
+        "after": "Proyecto: [[KOC]]\r\n",
+        "kind": "edicion_concurrente_20261027"
+      }
+    ]
+  },
+  {
+    "origen_actual_anterior": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Specs/Frontend/Plan frontend - 2026-03-27_mejoras_ui_pedidos_cliente.md",
+    "destino_actual": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Specs/Frontend/Plan frontend - 2026-03-27_mejoras_ui_pedidos_cliente.md",
+    "sha256_esperado": "f4c8cdaa38e222bb0e6c5aa90ded36fbe0df15bde50547d906a0d289fef3b393",
+    "sha256_actual": "c731d80b59dd9f1961e7f57b025263266488a62edcfbdb7c71dd82807a6841d4",
+    "tipo": "enlace_o_formato_externo",
+    "diff": [
+      "--- GeboArt.Dev/Proyectos/Kelor Original Clothing/Specs/Frontend/Plan frontend - 2026-03-27_mejoras_ui_pedidos_cliente.md\n",
+      "+++ GeboArt.Dev/Proyectos/Kelor Original Clothing/Specs/Frontend/Plan frontend - 2026-03-27_mejoras_ui_pedidos_cliente.md\n",
+      "@@ -37,4 +37,4 @@\n",
+      " - El detalle de un pedido se abre sin salir de la pagina.\n",
+      " \n",
+      " ---\n",
+      "-Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+      "+Proyecto: [[KOC]]\n"
+    ],
+    "transformaciones": [
+      {
+        "start": 1051,
+        "before": "Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+        "after": "Proyecto: [[KOC]]\n",
+        "kind": "edicion_concurrente_20261027"
+      }
+    ]
+  },
+  {
+    "origen_actual_anterior": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Specs/Frontend/Plan frontend - 2026-03-27_pedidos_todos_estados.md",
+    "destino_actual": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Specs/Frontend/Plan frontend - 2026-03-27_pedidos_todos_estados.md",
+    "sha256_esperado": "402bee2a8be2bb409ce406cd3714f9e22b33430b9fae16526e773c595f2ddc75",
+    "sha256_actual": "71106b5ddc9a53c1feb1df71ef826788160e85b1c24d98abc6f24bca3693dc4c",
+    "tipo": "enlace_o_formato_externo",
+    "diff": [
+      "--- GeboArt.Dev/Proyectos/Kelor Original Clothing/Specs/Frontend/Plan frontend - 2026-03-27_pedidos_todos_estados.md\n",
+      "+++ GeboArt.Dev/Proyectos/Kelor Original Clothing/Specs/Frontend/Plan frontend - 2026-03-27_pedidos_todos_estados.md\n",
+      "@@ -50,4 +50,4 @@\n",
+      " - Si backend agrega estados nuevos no mapeados, se mostraran en modo legible (fallback), evitando etiquetas incorrectas.\n",
+      " \n",
+      " ---\n",
+      "-Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+      "+Proyecto: [[KOC]]\n"
+    ],
+    "transformaciones": [
+      {
+        "start": 2317,
+        "before": "Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+        "after": "Proyecto: [[KOC]]\n",
+        "kind": "edicion_concurrente_20261027"
+      }
+    ]
+  },
+  {
+    "origen_actual_anterior": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Specs/Frontend/Plan frontend.md",
+    "destino_actual": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Specs/Frontend/Plan frontend.md",
+    "sha256_esperado": "5526926f044a14b2952dd71411cf47317cdf5bd3950078fc432fa9e0f7fbcacc",
+    "sha256_actual": "c449a368814749bcae9eef25d3a61dce5b84b58544779ec6fbcfb81e8d670cd6",
+    "tipo": "enlace_o_formato_externo",
+    "diff": [
+      "--- GeboArt.Dev/Proyectos/Kelor Original Clothing/Specs/Frontend/Plan frontend.md\n",
+      "+++ GeboArt.Dev/Proyectos/Kelor Original Clothing/Specs/Frontend/Plan frontend.md\n",
+      "@@ -177,4 +177,4 @@\n",
+      " - [ ] Confirmar el resultado con el usuario antes del commit.\n",
+      " \n",
+      " ---\n",
+      "-Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+      "+Proyecto: [[KOC]]\n"
+    ],
+    "transformaciones": [
+      {
+        "start": 9672,
+        "before": "Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+        "after": "Proyecto: [[KOC]]\n",
+        "kind": "edicion_concurrente_20261027"
+      }
+    ]
+  },
+  {
+    "origen_actual_anterior": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Arquitectura/Frontend/Wiki frontend - Desarrollo.md",
+    "destino_actual": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Arquitectura/Frontend/Wiki frontend - Desarrollo.md",
+    "sha256_esperado": "511bd280f2321fc9ae0c2c0099c32c632f0a1c16da327ff832185c4225181a97",
+    "sha256_actual": "46b30b3775d1d591a4ae1a9213586d96085fa6732eb5581b5463fa6d23e8845f",
+    "tipo": "enlace_o_formato_externo",
+    "diff": [
+      "--- GeboArt.Dev/Proyectos/Kelor Original Clothing/Arquitectura/Frontend/Wiki frontend - Desarrollo.md\n",
+      "+++ GeboArt.Dev/Proyectos/Kelor Original Clothing/Arquitectura/Frontend/Wiki frontend - Desarrollo.md\n",
+      "@@ -2696,4 +2696,4 @@\n",
+      "   - Al frontend le sigue llegando la lista whatsappAgents, pero como ahora el backend la devuelve estratégicamente ordenada, whatsappAgentCatalog[0] siempre apuntará al agente con menor carga de trabajo, logrando un balanceo de leads *Round-Robin* inteligente sin modificar el código de TypeScript de la interfaz.\n",
+      " \n",
+      " ---\n",
+      "-Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+      "+Proyecto: [[KOC]]\n"
+    ],
+    "transformaciones": [
+      {
+        "start": 174589,
+        "before": "Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+        "after": "Proyecto: [[KOC]]\n",
+        "kind": "edicion_concurrente_20261027"
+      }
+    ]
+  },
+  {
+    "origen_actual_anterior": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Operaciones/Frontend/Wiki frontend - Despliegue.md",
+    "destino_actual": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Operaciones/Frontend/Wiki frontend - Despliegue.md",
+    "sha256_esperado": "f41b29631567a4ff8cc76caad52401b0906e3f1f2ac9e4c9ee5acba99999b868",
+    "sha256_actual": "aac03372e332496ab787ad77f869fb0eefb51164aee22f1ef3a8e139e498ce1f",
+    "tipo": "enlace_o_formato_externo",
+    "diff": [
+      "--- GeboArt.Dev/Proyectos/Kelor Original Clothing/Operaciones/Frontend/Wiki frontend - Despliegue.md\n",
+      "+++ GeboArt.Dev/Proyectos/Kelor Original Clothing/Operaciones/Frontend/Wiki frontend - Despliegue.md\n",
+      "@@ -74,4 +74,4 @@\n",
+      " - **Errores de variables de entorno**: Verifica que el archivo `.env.production` tenga la inyección del helper de Next (`require(\"@next/env\").loadEnvConfig`) correctamente implementada en la cabecera del `server.js`, lo cual es realizado automáticamente por nuestro CI.\n",
+      " \n",
+      " ---\n",
+      "-Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+      "+Proyecto: [[KOC]]\n"
+    ],
+    "transformaciones": [
+      {
+        "start": 5430,
+        "before": "Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+        "after": "Proyecto: [[KOC]]\n",
+        "kind": "edicion_concurrente_20261027"
+      }
+    ]
+  },
+  {
+    "origen_actual_anterior": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Contexto/Frontend/Wiki frontend - Home.md",
+    "destino_actual": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Contexto/Frontend/Wiki frontend - Home.md",
+    "sha256_esperado": "6efee62cf70cd70c74a0bf840ee36826e8e8365ecd4823612358ec5b04dc8363",
+    "sha256_actual": "f46e61c7ddab7b234ce67c28865f7847004c5aa95fc2e8c9cfd4842dbc968c32",
+    "tipo": "enlace_o_formato_externo",
+    "diff": [
+      "--- GeboArt.Dev/Proyectos/Kelor Original Clothing/Contexto/Frontend/Wiki frontend - Home.md\n",
+      "+++ GeboArt.Dev/Proyectos/Kelor Original Clothing/Contexto/Frontend/Wiki frontend - Home.md\n",
+      "@@ -25,4 +25,4 @@\n",
+      " *Nota: Esta Wiki debe mantenerse actualizada con cada release y cambio arquitectónico importante, dividiendo adecuadamente la información para evitar un único documento saturado.*\n",
+      " \n",
+      " ---\n",
+      "-Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+      "+Proyecto: [[KOC]]\n"
+    ],
+    "transformaciones": [
+      {
+        "start": 1347,
+        "before": "Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+        "after": "Proyecto: [[KOC]]\n",
+        "kind": "edicion_concurrente_20261027"
+      }
+    ]
+  },
+  {
+    "origen_actual_anterior": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Operaciones/Frontend/Wiki frontend - Instalacion.md",
+    "destino_actual": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Operaciones/Frontend/Wiki frontend - Instalacion.md",
+    "sha256_esperado": "1a886b981b3bab36655c7604db49b390f8dde40e94f9bd51995139acf74de40e",
+    "sha256_actual": "320b903f58b131299f813b9bbfae5f1719bc9d57b8e4ae2be2c09747f67e8800",
+    "tipo": "enlace_o_formato_externo",
+    "diff": [
+      "--- GeboArt.Dev/Proyectos/Kelor Original Clothing/Operaciones/Frontend/Wiki frontend - Instalacion.md\n",
+      "+++ GeboArt.Dev/Proyectos/Kelor Original Clothing/Operaciones/Frontend/Wiki frontend - Instalacion.md\n",
+      "@@ -41,4 +41,4 @@\n",
+      " > **Nota sobre HTTPS local**: Next.js generará un certificado autofirmado local de forma automática. Si tu navegador muestra una advertencia, debes permitir la conexión a localhost de todas formas. Para Server-Side Rendering (Node.js), el frontend ya incluye internamente la regla `NODE_TLS_REJECT_UNAUTHORIZED=0` en desarrollo.\n",
+      " \n",
+      " ---\n",
+      "-Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+      "+Proyecto: [[KOC]]\n"
+    ],
+    "transformaciones": [
+      {
+        "start": 1474,
+        "before": "Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+        "after": "Proyecto: [[KOC]]\n",
+        "kind": "edicion_concurrente_20261027"
+      }
+    ]
+  },
+  {
+    "origen_actual_anterior": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Operaciones/Frontend/Wiki frontend - Mantenimiento.md",
+    "destino_actual": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Operaciones/Frontend/Wiki frontend - Mantenimiento.md",
+    "sha256_esperado": "6ff841f9e1c7361a92e6327c379c064a4fa16f570b6af076141d291c836703b5",
+    "sha256_actual": "16b48c683a3d731df7a0e695b2635f98ac5c9626b00bf55dda3b05113a7353a1",
+    "tipo": "enlace_o_formato_externo",
+    "diff": [
+      "--- GeboArt.Dev/Proyectos/Kelor Original Clothing/Operaciones/Frontend/Wiki frontend - Mantenimiento.md\n",
+      "+++ GeboArt.Dev/Proyectos/Kelor Original Clothing/Operaciones/Frontend/Wiki frontend - Mantenimiento.md\n",
+      "@@ -45,4 +45,4 @@\n",
+      " 3. **No duplicar contenido** entre las secciones.\n",
+      " \n",
+      " ---\n",
+      "-Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+      "+Proyecto: [[KOC]]\n"
+    ],
+    "transformaciones": [
+      {
+        "start": 2372,
+        "before": "Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+        "after": "Proyecto: [[KOC]]\n",
+        "kind": "edicion_concurrente_20261027"
+      }
+    ]
+  },
+  {
+    "origen_actual_anterior": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Operaciones/Frontend/Wiki frontend - Uso.md",
+    "destino_actual": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Operaciones/Frontend/Wiki frontend - Uso.md",
+    "sha256_esperado": "0e077a68c514db599edf683bf0935b902126158ccd59dc2f1de2a556dbda047d",
+    "sha256_actual": "d5b494b98c7ebed338289cb266c18e2798d682d2991c6a8ea48abe8b46bd676e",
+    "tipo": "enlace_o_formato_externo",
+    "diff": [
+      "--- GeboArt.Dev/Proyectos/Kelor Original Clothing/Operaciones/Frontend/Wiki frontend - Uso.md\n",
+      "+++ GeboArt.Dev/Proyectos/Kelor Original Clothing/Operaciones/Frontend/Wiki frontend - Uso.md\n",
+      "@@ -43,4 +43,4 @@\n",
+      " - Cuando un cambio dependa del backend, confirmar el contrato antes de dar la tarea por cerrada.\n",
+      " \n",
+      " ---\n",
+      "-Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+      "+Proyecto: [[KOC]]\n"
+    ],
+    "transformaciones": [
+      {
+        "start": 1963,
+        "before": "Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+        "after": "Proyecto: [[KOC]]\n",
+        "kind": "edicion_concurrente_20261027"
+      }
+    ]
+  },
+  {
+    "origen_actual_anterior": "GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - 012-carrito-compartido-flag-volumen-y-token.md",
+    "destino_actual": "GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - 012-carrito-compartido-flag-volumen-y-token.md",
+    "sha256_esperado": "0232a93866dfc5200bb398d52c84f24e07f6e3a728cf210f2b47dee9d5abda4f",
+    "sha256_actual": "180a815fb74a5d2f6a1593a583997963dd27a090b04016350f33b28868b6c085",
+    "tipo": "enlace_o_formato_externo",
+    "diff": [
+      "--- GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - 012-carrito-compartido-flag-volumen-y-token.md\n",
+      "+++ GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - 012-carrito-compartido-flag-volumen-y-token.md\n",
+      "@@ -102,4 +102,4 @@\n",
+      " - **Sigue pendiente (bloqueante 3):** la evidencia integrada de Q-03/Q-04/Q-06 (admin, doble clic contra el backend real, logs sin token, GET de ESTADO con 404) y los resultados de los scripts SQL de QA.\n",
+      " \n",
+      " ---\n",
+      "-Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+      "+Proyecto: [[KOC]]\n"
+    ],
+    "transformaciones": [
+      {
+        "start": 12781,
+        "before": "Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+        "after": "Proyecto: [[KOC]]\n",
+        "kind": "edicion_concurrente_20261027"
+      }
+    ]
+  },
+  {
+    "origen_actual_anterior": "GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - cache-servidor-backend-busqueda-optimizada.md",
+    "destino_actual": "GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - cache-servidor-backend-busqueda-optimizada.md",
+    "sha256_esperado": "4c87edfc47c000f13ecd63edc9313db4c7c463b1734f38c602bfba5611baa9cf",
+    "sha256_actual": "0d2dce06f9add1fc5312f1c2c5e946f112de45d50031ee2f0607475fec540b9d",
+    "tipo": "enlace_o_formato_externo",
+    "diff": [
+      "--- GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - cache-servidor-backend-busqueda-optimizada.md\n",
+      "+++ GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - cache-servidor-backend-busqueda-optimizada.md\n",
+      "@@ -130,4 +130,4 @@\n",
+      " La feature cumple con rigurosidad matemática y funcional todos los criterios de aceptación Gherkin estipulados en la especificación [`docs/specs/cache-servidor-backend-busqueda-optimizada.md`](file:///d:/GeboArt.Dev/kelororiginalclothing.com/docs/specs/cache-servidor-backend-busqueda-optimizada.md) y el diseño técnico del ADR [`docs/adr/007-cache-servidor-backend-busqueda-optimizada.md`](file:///d:/GeboArt.Dev/kelororiginalclothing.com/docs/adr/007-cache-servidor-backend-busqueda-optimizada.md). Se validan la erradicación del 100% de las peticiones ansiosas en frío, la respuesta en submilisegundos en backend gracias a `TiendaCacheHelper`, la protección estricta contra timing attacks en el endpoint de purga, la deduplicación de promesas en vuelo y la eliminación del patrón N+1 en el BFF.\n",
+      " \n",
+      " ---\n",
+      "-Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+      "+Proyecto: [[KOC]]\n"
+    ],
+    "transformaciones": [
+      {
+        "start": 11625,
+        "before": "Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+        "after": "Proyecto: [[KOC]]\n",
+        "kind": "edicion_concurrente_20261027"
+      }
+    ]
+  },
+  {
+    "origen_actual_anterior": "GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - carrito-checkout-whatsapp.md",
+    "destino_actual": "GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - carrito-checkout-whatsapp.md",
+    "sha256_esperado": "670bbca54b9c6afae82bd5faeb8f2af7aee796a756fa555ab1547e5974dd15fa",
+    "sha256_actual": "91bd3d1fe0b54bc6843817d1d12b6d318a5c05daf809fa93d5f26c9dfd555d5c",
+    "tipo": "enlace_o_formato_externo",
+    "diff": [
+      "--- GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - carrito-checkout-whatsapp.md\n",
+      "+++ GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - carrito-checkout-whatsapp.md\n",
+      "@@ -298,4 +298,4 @@\n",
+      " `README.md` actualizado: sección \"Nuevas Capacidades y Cambios (carrito-checkout-whatsapp)\" y 15 filas nuevas en la \"Referencia Técnica de Funciones y Hooks\".\n",
+      " \n",
+      " ---\n",
+      "-Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+      "+Proyecto: [[KOC]]\n"
+    ],
+    "transformaciones": [
+      {
+        "start": 32617,
+        "before": "Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+        "after": "Proyecto: [[KOC]]\n",
+        "kind": "edicion_concurrente_20261027"
+      }
+    ]
+  },
+  {
+    "origen_actual_anterior": "GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - checkout-registro-cliente-existente-estado.md",
+    "destino_actual": "GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - checkout-registro-cliente-existente-estado.md",
+    "sha256_esperado": "61971073ac871d403a1cac3260c080d464ed9a50c556933308ac6894d5f55e98",
+    "sha256_actual": "992a7adcb61c3d949d93ac42788a7c31601d098a72ee50c539be47c47b064b11",
+    "tipo": "enlace_o_formato_externo",
+    "diff": [
+      "--- GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - checkout-registro-cliente-existente-estado.md\n",
+      "+++ GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - checkout-registro-cliente-existente-estado.md\n",
+      "@@ -138,4 +138,4 @@\n",
+      " **APROBADO.** Todos los criterios Gherkin de HU-01 a HU-08 y la decisión P-4 tienen test y están en verde (306/306, `tsc` sin errores). La única pendiente es la prueba manual visual Q-03.\n",
+      " \n",
+      " ---\n",
+      "-Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+      "+Proyecto: [[KOC]]\n"
+    ],
+    "transformaciones": [
+      {
+        "start": 9803,
+        "before": "Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+        "after": "Proyecto: [[KOC]]\n",
+        "kind": "edicion_concurrente_20261027"
+      }
+    ]
+  },
+  {
+    "origen_actual_anterior": "GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - checkout-whatsapp-distribucion-equitativa.md",
+    "destino_actual": "GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - checkout-whatsapp-distribucion-equitativa.md",
+    "sha256_esperado": "2acc38137c76f4e2177fe221d3e7ba8e00e78d841de6e58f403b5ab4a143d3d6",
+    "sha256_actual": "7df451df6ded8d2e910234180345c8334569e251608a6f84aa7d7985ad08d5a7",
+    "tipo": "enlace_o_formato_externo",
+    "diff": [
+      "--- GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - checkout-whatsapp-distribucion-equitativa.md\n",
+      "+++ GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - checkout-whatsapp-distribucion-equitativa.md\n",
+      "@@ -124,4 +124,4 @@\n",
+      " # **APROBADO**\n",
+      " \n",
+      " ---\n",
+      "-Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+      "+Proyecto: [[KOC]]\n"
+    ],
+    "transformaciones": [
+      {
+        "start": 9144,
+        "before": "Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+        "after": "Proyecto: [[KOC]]\n",
+        "kind": "edicion_concurrente_20261027"
+      }
+    ]
+  },
+  {
+    "origen_actual_anterior": "GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - fix-c2-acceso-carrito-cuenta.md",
+    "destino_actual": "GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - fix-c2-acceso-carrito-cuenta.md",
+    "sha256_esperado": "0cd7b1b0ad0607cd36c8c1cb59f066b50110223e327fbda0d78380321a5230b1",
+    "sha256_actual": "8fedece087a1b3f936c9db133783de0d825dfb8a3ed212b9240d31a971905a1e",
+    "tipo": "enlace_o_formato_externo",
+    "diff": [
+      "--- GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - fix-c2-acceso-carrito-cuenta.md\n",
+      "+++ GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - fix-c2-acceso-carrito-cuenta.md\n",
+      "@@ -93,4 +93,4 @@\n",
+      " \n",
+      " Condiciones no bloqueantes: registrar B-4 en Pendientes con prioridad alta y que el dueño confirme B-5.\n",
+      " \n",
+      "-Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+      "+Proyecto: [[KOC]]\n"
+    ],
+    "transformaciones": [
+      {
+        "start": 9965,
+        "before": "Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+        "after": "Proyecto: [[KOC]]\n",
+        "kind": "edicion_concurrente_20261027"
+      }
+    ]
+  },
+  {
+    "origen_actual_anterior": "GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - fix-catalogo-latencia-deadlock-timeouts.md",
+    "destino_actual": "GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - fix-catalogo-latencia-deadlock-timeouts.md",
+    "sha256_esperado": "629f3d67b465d2024d3492bef50d424fb282a38f3777de6bef4a881c01400452",
+    "sha256_actual": "205e8937379b8e863a73675f620ed508e4da1a9f336427ccf1e82ab277dd105f",
+    "tipo": "enlace_o_formato_externo",
+    "diff": [
+      "--- GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - fix-catalogo-latencia-deadlock-timeouts.md\n",
+      "+++ GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - fix-catalogo-latencia-deadlock-timeouts.md\n",
+      "@@ -75,4 +75,4 @@\n",
+      " # **APROBADO**\n",
+      " \n",
+      " ---\n",
+      "-Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+      "+Proyecto: [[KOC]]\n"
+    ],
+    "transformaciones": [
+      {
+        "start": 5540,
+        "before": "Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+        "after": "Proyecto: [[KOC]]\n",
+        "kind": "edicion_concurrente_20261027"
+      }
+    ]
+  },
+  {
+    "origen_actual_anterior": "GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - fix-checkout-whatsapp-direccion-referencia.md",
+    "destino_actual": "GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - fix-checkout-whatsapp-direccion-referencia.md",
+    "sha256_esperado": "e3f0f2e8f7f92f1236f49128b4d47d0187d6e52ff25a41c21d1d761f5dbfb924",
+    "sha256_actual": "8ba95de82df285ecbd713efe81815915d4aba26ae97217a6e06b418178fa9ec1",
+    "tipo": "enlace_o_formato_externo",
+    "diff": [
+      "--- GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - fix-checkout-whatsapp-direccion-referencia.md\n",
+      "+++ GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - fix-checkout-whatsapp-direccion-referencia.md\n",
+      "@@ -73,4 +73,4 @@\n",
+      " # **APROBADO**\n",
+      " \n",
+      " ---\n",
+      "-Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+      "+Proyecto: [[KOC]]\n"
+    ],
+    "transformaciones": [
+      {
+        "start": 6804,
+        "before": "Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+        "after": "Proyecto: [[KOC]]\n",
+        "kind": "edicion_concurrente_20261027"
+      }
+    ]
+  },
+  {
+    "origen_actual_anterior": "GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - fix-comprobantes-monto-a-pagar.md",
+    "destino_actual": "GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - fix-comprobantes-monto-a-pagar.md",
+    "sha256_esperado": "1c3f3dd1f421429e137961253a7817f1a970fb50a7ca68e71b16ed1d9148e5c7",
+    "sha256_actual": "8f2e068ecc8acee7ad403134a7439130750ddacb6aec6e4c83b82f18397c7e1c",
+    "tipo": "enlace_o_formato_externo",
+    "diff": [
+      "--- GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - fix-comprobantes-monto-a-pagar.md\n",
+      "+++ GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - fix-comprobantes-monto-a-pagar.md\n",
+      "@@ -80,4 +80,4 @@\n",
+      " El cambio cumple estrictamente con el objetivo de negocio y la fidelidad técnica requerida: discrimina de manera determinista los flujos donde media un cobro en línea frente a aquellos pendientes de cobro (WhatsApp y COD), manteniendo una cobertura de pruebas automatizadas del 100% y 0 regresiones.\n",
+      " \n",
+      " ---\n",
+      "-Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+      "+Proyecto: [[KOC]]\n"
+    ],
+    "transformaciones": [
+      {
+        "start": 8004,
+        "before": "Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+        "after": "Proyecto: [[KOC]]\n",
+        "kind": "edicion_concurrente_20261027"
+      }
+    ]
+  },
+  {
+    "origen_actual_anterior": "GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - fix-cupon-sesion-consumo.md",
+    "destino_actual": "GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - fix-cupon-sesion-consumo.md",
+    "sha256_esperado": "56c8ba5415945df77eee5fd7286257b0c9ad75c326ee8d60a65bf9bbb6147d2d",
+    "sha256_actual": "d6a45026a6a560f13751b2e9310509ebf9fb499acd573f7c928f864ce197b383",
+    "tipo": "enlace_o_formato_externo",
+    "diff": [
+      "--- GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - fix-cupon-sesion-consumo.md\n",
+      "+++ GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - fix-cupon-sesion-consumo.md\n",
+      "@@ -58,4 +58,4 @@\n",
+      " \n",
+      " **APROBADO**\n",
+      " \n",
+      "-Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+      "+Proyecto: [[KOC]]\n"
+    ],
+    "transformaciones": [
+      {
+        "start": 5072,
+        "before": "Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+        "after": "Proyecto: [[KOC]]\n",
+        "kind": "edicion_concurrente_20261027"
+      }
+    ]
+  },
+  {
+    "origen_actual_anterior": "GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - fix-enlace-carrito-compartido-whatsapp.md",
+    "destino_actual": "GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - fix-enlace-carrito-compartido-whatsapp.md",
+    "sha256_esperado": "561335cf2e2e556ea365347cf4adf3d713c05eed1539957c4f1b58adf405f019",
+    "sha256_actual": "ca61b98198ba666084da04681b26537d412c771cb4fce1f1c35042ba22705a23",
+    "tipo": "enlace_o_formato_externo",
+    "diff": [
+      "--- GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - fix-enlace-carrito-compartido-whatsapp.md\n",
+      "+++ GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - fix-enlace-carrito-compartido-whatsapp.md\n",
+      "@@ -72,4 +72,4 @@\n",
+      " **APROBADO**\n",
+      " \n",
+      " ---\n",
+      "-Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+      "+Proyecto: [[KOC]]\n"
+    ],
+    "transformaciones": [
+      {
+        "start": 7303,
+        "before": "Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+        "after": "Proyecto: [[KOC]]\n",
+        "kind": "edicion_concurrente_20261027"
+      }
+    ]
+  },
+  {
+    "origen_actual_anterior": "GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - fix-menu-items-nav-overflow-clipping.md",
+    "destino_actual": "GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - fix-menu-items-nav-overflow-clipping.md",
+    "sha256_esperado": "973afdeae58491ed3475257afb47f5d9c500cc9eecd49db31a1582198e3ffe76",
+    "sha256_actual": "9a7c3f3f365e1a4b170c84bffc688cb39cad5c59774d71a925118de66c76a542",
+    "tipo": "enlace_o_formato_externo",
+    "diff": [
+      "--- GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - fix-menu-items-nav-overflow-clipping.md\n",
+      "+++ GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - fix-menu-items-nav-overflow-clipping.md\n",
+      "@@ -62,4 +62,4 @@\n",
+      " **APROBADO**\n",
+      " \n",
+      " ---\n",
+      "-Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+      "+Proyecto: [[KOC]]\n"
+    ],
+    "transformaciones": [
+      {
+        "start": 4521,
+        "before": "Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+        "after": "Proyecto: [[KOC]]\n",
+        "kind": "edicion_concurrente_20261027"
+      }
+    ]
+  },
+  {
+    "origen_actual_anterior": "GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - fix-mojibake-mensaje-registro-cliente.md",
+    "destino_actual": "GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - fix-mojibake-mensaje-registro-cliente.md",
+    "sha256_esperado": "88774df48e25da8721f3ff2abb2d2dd44c7953923af088dd6ea9ec5760a228ec",
+    "sha256_actual": "c7eb49b99460d7218e52c775af73c87cb969e5e6f4ffd598944af665572c6469",
+    "tipo": "enlace_o_formato_externo",
+    "diff": [
+      "--- GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - fix-mojibake-mensaje-registro-cliente.md\n",
+      "+++ GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - fix-mojibake-mensaje-registro-cliente.md\n",
+      "@@ -66,4 +66,4 @@\n",
+      " # **APROBADO**\n",
+      " \n",
+      " ---\n",
+      "-Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+      "+Proyecto: [[KOC]]\n"
+    ],
+    "transformaciones": [
+      {
+        "start": 6653,
+        "before": "Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+        "after": "Proyecto: [[KOC]]\n",
+        "kind": "edicion_concurrente_20261027"
+      }
+    ]
+  },
+  {
+    "origen_actual_anterior": "GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - fix-otp-login-servidor.md",
+    "destino_actual": "GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - fix-otp-login-servidor.md",
+    "sha256_esperado": "8a22e7a2d36f27eb374458c6d1c785c6a7a517f47656e4881b9050a9c2595883",
+    "sha256_actual": "88939565afd890d4a5b828a5439022ac7dc2163f11de63cf1f68459094a13b3b",
+    "tipo": "enlace_o_formato_externo",
+    "diff": [
+      "--- GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - fix-otp-login-servidor.md\n",
+      "+++ GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - fix-otp-login-servidor.md\n",
+      "@@ -9,7 +9,7 @@\n",
+      " \n",
+      " # QA - fix-otp-login-servidor\n",
+      " \n",
+      "-Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+      "+Proyecto: [[KOC]]\n",
+      " \n",
+      " Fix: alerta CodeQL #27, bypass del OTP en `AccesoController.LoginJwt`. Repo `backend`, rama `fix/otp-login-servidor`, sin commit.\n",
+      " \n"
+    ],
+    "transformaciones": [
+      {
+        "start": 165,
+        "before": "Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+        "after": "Proyecto: [[KOC]]\n",
+        "kind": "edicion_concurrente_20261027"
+      }
+    ]
+  },
+  {
+    "origen_actual_anterior": "GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - fix-product-card-meta-ratings.md",
+    "destino_actual": "GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - fix-product-card-meta-ratings.md",
+    "sha256_esperado": "a34a303b8da4a2e9690e387f9c14b06f36ba6115800042d9b16e8302fdc41e5e",
+    "sha256_actual": "30259c5786d862b4a0e278b461460640bd1f86e091f2ee82b627e99648a26a56",
+    "tipo": "enlace_o_formato_externo",
+    "diff": [
+      "--- GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - fix-product-card-meta-ratings.md\n",
+      "+++ GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - fix-product-card-meta-ratings.md\n",
+      "@@ -81,4 +81,4 @@\n",
+      " # **APROBADO**\n",
+      " \n",
+      " ---\n",
+      "-Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+      "+Proyecto: [[KOC]]\n"
+    ],
+    "transformaciones": [
+      {
+        "start": 9604,
+        "before": "Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+        "after": "Proyecto: [[KOC]]\n",
+        "kind": "edicion_concurrente_20261027"
+      }
+    ]
+  },
+  {
+    "origen_actual_anterior": "GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - fix-registro-cliente-duplicado.md",
+    "destino_actual": "GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - fix-registro-cliente-duplicado.md",
+    "sha256_esperado": "ec9b597d2c801a16f80f24cb1c118503405612de9d7b65a2217376e7bb19ee70",
+    "sha256_actual": "39e4551fb4726e659ebef9d84afd23dd6d7fd70c602d927cf8ca8601335ad014",
+    "tipo": "enlace_o_formato_externo",
+    "diff": [
+      "--- GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - fix-registro-cliente-duplicado.md\n",
+      "+++ GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - fix-registro-cliente-duplicado.md\n",
+      "@@ -9,7 +9,7 @@\n",
+      " \n",
+      " # QA - fix-registro-cliente-duplicado\n",
+      " \n",
+      "-Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+      "+Proyecto: [[KOC]]\n",
+      " \n",
+      " Alcance: validacion de no-regresion del fix \"el registro web de un cliente existente creaba una segunda fila\" (caso dev CODIGO 18492019391, CODIGO_ID 15769 inactiva y 15771 creada por el registro web). Contrato de referencia: ADR 009 y Spec `checkout-registro-cliente-existente-estado`. Repos `backend` y `DataBaseMs`, rama `fix/riesgos-precio-carrito`, cambios sin commit.\n",
+      " \n"
+    ],
+    "transformaciones": [
+      {
+        "start": 167,
+        "before": "Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+        "after": "Proyecto: [[KOC]]\n",
+        "kind": "edicion_concurrente_20261027"
+      }
+    ]
+  },
+  {
+    "origen_actual_anterior": "GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - fix-rendering-memoization.md",
+    "destino_actual": "GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - fix-rendering-memoization.md",
+    "sha256_esperado": "fdb8e27c430ef51013e8e03bc2e4a406881e2a1de51a99a6dfe1094ec1789ecb",
+    "sha256_actual": "219e09cab881955d6ad8ad4f3faaafe5f176e86845ff0379642ebd72636540bd",
+    "tipo": "enlace_o_formato_externo",
+    "diff": [
+      "--- GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - fix-rendering-memoization.md\n",
+      "+++ GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - fix-rendering-memoization.md\n",
+      "@@ -66,4 +66,4 @@\n",
+      " # **APROBADO**\n",
+      " \n",
+      " ---\n",
+      "-Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+      "+Proyecto: [[KOC]]\n"
+    ],
+    "transformaciones": [
+      {
+        "start": 5782,
+        "before": "Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+        "after": "Proyecto: [[KOC]]\n",
+        "kind": "edicion_concurrente_20261027"
+      }
+    ]
+  },
+  {
+    "origen_actual_anterior": "GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - fix-restablecer-clave-autenticado.md",
+    "destino_actual": "GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - fix-restablecer-clave-autenticado.md",
+    "sha256_esperado": "12af7fc0974f969861a517c85f902ff3900c27d39f1a47a7ff61d5c552497d46",
+    "sha256_actual": "3c072aeaa00e2640ddb33ec019bedc88b6969a1c4e016934a4fcd320a11ffb1c",
+    "tipo": "enlace_o_formato_externo",
+    "diff": [
+      "--- GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - fix-restablecer-clave-autenticado.md\n",
+      "+++ GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - fix-restablecer-clave-autenticado.md\n",
+      "@@ -10,7 +10,7 @@\n",
+      " \n",
+      " # QA - fix-restablecer-clave-autenticado\n",
+      " \n",
+      "-Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+      "+Proyecto: [[KOC]]\n",
+      " \n",
+      " ## Veredicto: APROBADO (versión final del árbol)\n",
+      " \n"
+    ],
+    "transformaciones": [
+      {
+        "start": 216,
+        "before": "Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+        "after": "Proyecto: [[KOC]]\n",
+        "kind": "edicion_concurrente_20261027"
+      }
+    ]
+  },
+  {
+    "origen_actual_anterior": "GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - fix-tienda-productos-contract-n-mas-uno.md",
+    "destino_actual": "GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - fix-tienda-productos-contract-n-mas-uno.md",
+    "sha256_esperado": "0e38ce2de66764dbbdc558ae84ab9622e0767d888ccfd41b818ece5c9a98000c",
+    "sha256_actual": "a4c1a777b2b94dd0586b43500e08a7b4006fd52b992316e48fd68e2d448eb5e7",
+    "tipo": "enlace_o_formato_externo",
+    "diff": [
+      "--- GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - fix-tienda-productos-contract-n-mas-uno.md\n",
+      "+++ GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - fix-tienda-productos-contract-n-mas-uno.md\n",
+      "@@ -77,4 +77,4 @@\n",
+      " Las modificaciones resuelven la causa raíz de omisión de metadatos en los controladores backend, eliminan la redundancia N+1 hacia los endpoints de resumen, preservan la integridad de contratos y pasan al 100% las suites de pruebas backend (13/13) y frontend (137/137) junto a un build de producción limpio.\n",
+      " \n",
+      " ---\n",
+      "-Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+      "+Proyecto: [[KOC]]\n"
+    ],
+    "transformaciones": [
+      {
+        "start": 8248,
+        "before": "Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+        "after": "Proyecto: [[KOC]]\n",
+        "kind": "edicion_concurrente_20261027"
+      }
+    ]
+  },
+  {
+    "origen_actual_anterior": "GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - formato-mensaje-carrito-whatsapp.md",
+    "destino_actual": "GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - formato-mensaje-carrito-whatsapp.md",
+    "sha256_esperado": "8aff746a2929811514edb19b6e7c03b4612bb58496cd16d022430c5ecf85505a",
+    "sha256_actual": "51b3055ef1c42579145ada9eb6f9a7fd28db5b264cb193f2cb550677bbed0bf2",
+    "tipo": "enlace_o_formato_externo",
+    "diff": [
+      "--- GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - formato-mensaje-carrito-whatsapp.md\n",
+      "+++ GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - formato-mensaje-carrito-whatsapp.md\n",
+      "@@ -88,4 +88,4 @@\n",
+      " **APROBADO**\n",
+      " \n",
+      " ---\n",
+      "-Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+      "+Proyecto: [[KOC]]\n"
+    ],
+    "transformaciones": [
+      {
+        "start": 9433,
+        "before": "Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+        "after": "Proyecto: [[KOC]]\n",
+        "kind": "edicion_concurrente_20261027"
+      }
+    ]
+  },
+  {
+    "origen_actual_anterior": "GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - mejorar-mensaje-conexion-backend.md",
+    "destino_actual": "GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - mejorar-mensaje-conexion-backend.md",
+    "sha256_esperado": "aded93dae90152013911ad92a2b6d0b1b3abcd15f2ea962832b2b05fe2af0507",
+    "sha256_actual": "82504de9729e72d30b4632d85a4d44a642d3b51fea7bbdfc150b85da218d5cea",
+    "tipo": "enlace_o_formato_externo",
+    "diff": [
+      "--- GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - mejorar-mensaje-conexion-backend.md\n",
+      "+++ GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - mejorar-mensaje-conexion-backend.md\n",
+      "@@ -89,4 +89,4 @@\n",
+      " # **APROBADO**\n",
+      " \n",
+      " ---\n",
+      "-Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+      "+Proyecto: [[KOC]]\n"
+    ],
+    "transformaciones": [
+      {
+        "start": 7570,
+        "before": "Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+        "after": "Proyecto: [[KOC]]\n",
+        "kind": "edicion_concurrente_20261027"
+      }
+    ]
+  },
+  {
+    "origen_actual_anterior": "GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - notas-backend-011.md",
+    "destino_actual": "GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - notas-backend-011.md",
+    "sha256_esperado": "9b289d887564303776008789c3ab446de3432d39eca642365d8856d85155708b",
+    "sha256_actual": "a29581c175448e523550c65fe71d44595dd906dae3f0fec8a62ac8f2027dc12c",
+    "tipo": "enlace_o_formato_externo",
+    "diff": [
+      "--- GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - notas-backend-011.md\n",
+      "+++ GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - notas-backend-011.md\n",
+      "@@ -36,4 +36,4 @@\n",
+      " - Efecto menor: el balanceador se ejecuta con el codigo recibido (el de la cuenta). La afinidad \"PREVIO_SESION\" solo encontrara contactos antiguos registrados bajo el codigo de cuenta; los nuevos quedan bajo el codigo separado, asi que un segundo envio de la misma cuenta no hereda el asesor del primero (sale por referido o balanceo organico).\n",
+      " \n",
+      " ---\n",
+      "-Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+      "+Proyecto: [[KOC]]\n"
+    ],
+    "transformaciones": [
+      {
+        "start": 2761,
+        "before": "Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+        "after": "Proyecto: [[KOC]]\n",
+        "kind": "edicion_concurrente_20261027"
+      }
+    ]
+  },
+  {
+    "origen_actual_anterior": "GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - onboarding-tour.md",
+    "destino_actual": "GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - onboarding-tour.md",
+    "sha256_esperado": "35b9fb31a8140848597274e40ddde4b041d88054d405e367245c016e4819d871",
+    "sha256_actual": "3ee0527129da5336bdd8bf43c95b63770e39c3d9e8359cadeb3a7d515b5c75bb",
+    "tipo": "enlace_o_formato_externo",
+    "diff": [
+      "--- GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - onboarding-tour.md\n",
+      "+++ GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - onboarding-tour.md\n",
+      "@@ -100,4 +100,4 @@\n",
+      " Los 3 bugs quedaron corregidos y verificados. Salvedad: `/en` solo está cubierto por Jest, porque el entorno no tiene ese idioma activo; conviene una pasada manual en un entorno con `en`.\n",
+      " \n",
+      " ---\n",
+      "-Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+      "+Proyecto: [[KOC]]\n"
+    ],
+    "transformaciones": [
+      {
+        "start": 10252,
+        "before": "Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+        "after": "Proyecto: [[KOC]]\n",
+        "kind": "edicion_concurrente_20261027"
+      }
+    ]
+  },
+  {
+    "origen_actual_anterior": "GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - optimizacion-avanzada-rendimiento-web.md",
+    "destino_actual": "GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - optimizacion-avanzada-rendimiento-web.md",
+    "sha256_esperado": "82abf18abf5f2fa0ccf262e13cad07151e01ff38521fc37065f06308deb443bc",
+    "sha256_actual": "5e4802aaa3d18911917454e5024317614687e5d8544cc6904541314a2979f53c",
+    "tipo": "enlace_o_formato_externo",
+    "diff": [
+      "--- GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - optimizacion-avanzada-rendimiento-web.md\n",
+      "+++ GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - optimizacion-avanzada-rendimiento-web.md\n",
+      "@@ -106,4 +106,4 @@\n",
+      " La implementación satisface con rigor la totalidad de los criterios de aceptación Gherkin estipulados en la especificación (`docs/specs/optimizacion-avanzada-rendimiento-web.md`) y el diseño técnico del ADR 006 (`docs/adr/006-optimizacion-avanzada-rendimiento-web.md`). Se valida la supresión de llamadas redundantes en tarjetas de catálogo, el desacoplamiento no bloqueante en la ficha de producto, la deduplicación estricta de la sesión de cliente y la revalidación perimetral ISR a 60 segundos en portada.\n",
+      " \n",
+      " ---\n",
+      "-Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+      "+Proyecto: [[KOC]]\n"
+    ],
+    "transformaciones": [
+      {
+        "start": 9104,
+        "before": "Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+        "after": "Proyecto: [[KOC]]\n",
+        "kind": "edicion_concurrente_20261027"
+      }
+    ]
+  },
+  {
+    "origen_actual_anterior": "GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - optimizacion-cuellos-botella-lentitud-frontend.md",
+    "destino_actual": "GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - optimizacion-cuellos-botella-lentitud-frontend.md",
+    "sha256_esperado": "879321e001484911f80da59d816922b9b75b7055a356b1160033a78ca0d8feac",
+    "sha256_actual": "21f32126ce1b52a6a748e341c3f71d51253bf4676b1d18659faa063e71d5f524",
+    "tipo": "enlace_o_formato_externo",
+    "diff": [
+      "--- GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - optimizacion-cuellos-botella-lentitud-frontend.md\n",
+      "+++ GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - optimizacion-cuellos-botella-lentitud-frontend.md\n",
+      "@@ -117,4 +117,4 @@\n",
+      " La feature cumple satisfactoriamente con la totalidad de los criterios de aceptación Gherkin definidos en las historias HU-01 a HU-05, respeta los contratos de arquitectura del ADR 004, satisface los lineamientos de diseño y accesibilidad WCAG 2.1 AA del documento de UX, y supera todas las pruebas automatizadas del proyecto.\n",
+      " \n",
+      " ---\n",
+      "-Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+      "+Proyecto: [[KOC]]\n"
+    ],
+    "transformaciones": [
+      {
+        "start": 10613,
+        "before": "Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+        "after": "Proyecto: [[KOC]]\n",
+        "kind": "edicion_concurrente_20261027"
+      }
+    ]
+  },
+  {
+    "origen_actual_anterior": "GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - optimizacion-endpoints-frontend-backend.md",
+    "destino_actual": "GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - optimizacion-endpoints-frontend-backend.md",
+    "sha256_esperado": "a819253812169dc690c458329ea28794aab4208e79df2aec65f4923ab874f627",
+    "sha256_actual": "a0d471cdf6511af444be1501bb90b22fc9c61e29d817a7dda9e177ffa019ca93",
+    "tipo": "enlace_o_formato_externo",
+    "diff": [
+      "--- GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - optimizacion-endpoints-frontend-backend.md\n",
+      "+++ GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - optimizacion-endpoints-frontend-backend.md\n",
+      "@@ -111,4 +111,4 @@\n",
+      " La feature cumple con la totalidad de los criterios funcionales de aceptación, resuelve la erradicación del patrón N+1, habilita el cacheo perimetral vía HTTP GET y el bootstrap atómico de sesión, y compila limpiamente en backend y frontend sin errores bloqueantes.\n",
+      " \n",
+      " ---\n",
+      "-Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+      "+Proyecto: [[KOC]]\n"
+    ],
+    "transformaciones": [
+      {
+        "start": 7961,
+        "before": "Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+        "after": "Proyecto: [[KOC]]\n",
+        "kind": "edicion_concurrente_20261027"
+      }
+    ]
+  },
+  {
+    "origen_actual_anterior": "GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - optimizacion-rendimiento-carga-catalogo-producto.md",
+    "destino_actual": "GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - optimizacion-rendimiento-carga-catalogo-producto.md",
+    "sha256_esperado": "552ba65d2e1da59f264211ec30e02f8806d8fbd9d1b634a278fd2a702efbcfb8",
+    "sha256_actual": "3e7eeb76301846a3ddd57044d09bc32e58c5496a4da9bc6c0985a185dd43d157",
+    "tipo": "enlace_o_formato_externo",
+    "diff": [
+      "--- GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - optimizacion-rendimiento-carga-catalogo-producto.md\n",
+      "+++ GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - optimizacion-rendimiento-carga-catalogo-producto.md\n",
+      "@@ -112,4 +112,4 @@\n",
+      " # **APROBADO**\n",
+      " \n",
+      " ---\n",
+      "-Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+      "+Proyecto: [[KOC]]\n"
+    ],
+    "transformaciones": [
+      {
+        "start": 11565,
+        "before": "Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+        "after": "Proyecto: [[KOC]]\n",
+        "kind": "edicion_concurrente_20261027"
+      }
+    ]
+  },
+  {
+    "origen_actual_anterior": "GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - precio-nivel-cliente-carrito.md",
+    "destino_actual": "GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - precio-nivel-cliente-carrito.md",
+    "sha256_esperado": "5f4b548bf69a1ae29bed6282c79786798b5b20271fcbd74f75ffbff3c3c29d1e",
+    "sha256_actual": "a50b13d91d933169654575f913f10d7820838fbca7f5b2c436e21367edea816d",
+    "tipo": "enlace_o_formato_externo",
+    "diff": [
+      "--- GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - precio-nivel-cliente-carrito.md\n",
+      "+++ GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - precio-nivel-cliente-carrito.md\n",
+      "@@ -180,4 +180,4 @@\n",
+      " \n",
+      " Documentación: README raíz, del frontend y del backend actualizados con el ADR 013 y el fix C-5; versión 1.1.0 en el README raíz, `frontend/package.json` y `package-lock.json`.\n",
+      " \n",
+      "-Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+      "+Proyecto: [[KOC]]\n"
+    ],
+    "transformaciones": [
+      {
+        "start": 27983,
+        "before": "Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+        "after": "Proyecto: [[KOC]]\n",
+        "kind": "edicion_concurrente_20261027"
+      }
+    ]
+  },
+  {
+    "origen_actual_anterior": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Specs/Spec - cache-servidor-backend-busqueda-optimizada.md",
+    "destino_actual": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Specs/Spec - cache-servidor-backend-busqueda-optimizada.md",
+    "sha256_esperado": "37a9360392641a79e4253168970c7b90036610446645b7fe7a45c69ac832aa09",
+    "sha256_actual": "caa630ef54872dd5beba6262356706ad7a1bcb4122fbf27a63cb1dc12e46d18d",
+    "tipo": "enlace_o_formato_externo",
+    "diff": [
+      "--- GeboArt.Dev/Proyectos/Kelor Original Clothing/Specs/Spec - cache-servidor-backend-busqueda-optimizada.md\n",
+      "+++ GeboArt.Dev/Proyectos/Kelor Original Clothing/Specs/Spec - cache-servidor-backend-busqueda-optimizada.md\n",
+      "@@ -190,4 +190,4 @@\n",
+      " *Spec lista para aprobación del dueño.*\n",
+      " \n",
+      " ---\n",
+      "-Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+      "+Proyecto: [[KOC]]\n"
+    ],
+    "transformaciones": [
+      {
+        "start": 14278,
+        "before": "Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+        "after": "Proyecto: [[KOC]]\n",
+        "kind": "edicion_concurrente_20261027"
+      }
+    ]
+  },
+  {
+    "origen_actual_anterior": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Specs/Spec - carrito-checkout-whatsapp.md",
+    "destino_actual": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Specs/Spec - carrito-checkout-whatsapp.md",
+    "sha256_esperado": "4d135a509583923ded6448e7109a89b22b44e4d149802807f332be51fd558386",
+    "sha256_actual": "e74c491aa8e721b5b2eaaa890f43af4fef7608c8e688882e10b5883cdbe5ed54",
+    "tipo": "enlace_o_formato_externo",
+    "diff": [
+      "--- GeboArt.Dev/Proyectos/Kelor Original Clothing/Specs/Spec - carrito-checkout-whatsapp.md\n",
+      "+++ GeboArt.Dev/Proyectos/Kelor Original Clothing/Specs/Spec - carrito-checkout-whatsapp.md\n",
+      "@@ -249,4 +249,4 @@\n",
+      " Spec lista para aprobación del dueño\n",
+      " \n",
+      " ---\n",
+      "-Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+      "+Proyecto: [[KOC]]\n"
+    ],
+    "transformaciones": [
+      {
+        "start": 19306,
+        "before": "Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+        "after": "Proyecto: [[KOC]]\n",
+        "kind": "edicion_concurrente_20261027"
+      }
+    ]
+  },
+  {
+    "origen_actual_anterior": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Specs/Spec - checkout-registro-cliente-existente-estado.md",
+    "destino_actual": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Specs/Spec - checkout-registro-cliente-existente-estado.md",
+    "sha256_esperado": "6963e475df115446ce2b397a7d9b09de5f09ab21ad1c1504c213f4f67adade94",
+    "sha256_actual": "58299b10dfbca274a82ca77f4fc2a19b8a4e162d63869160ea469469e6b0e57c",
+    "tipo": "enlace_o_formato_externo",
+    "diff": [
+      "--- GeboArt.Dev/Proyectos/Kelor Original Clothing/Specs/Spec - checkout-registro-cliente-existente-estado.md\n",
+      "+++ GeboArt.Dev/Proyectos/Kelor Original Clothing/Specs/Spec - checkout-registro-cliente-existente-estado.md\n",
+      "@@ -296,4 +296,4 @@\n",
+      " *Spec aprobada por el dueño.*\n",
+      " \n",
+      " ---\n",
+      "-Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+      "+Proyecto: [[KOC]]\n"
+    ],
+    "transformaciones": [
+      {
+        "start": 17126,
+        "before": "Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+        "after": "Proyecto: [[KOC]]\n",
+        "kind": "edicion_concurrente_20261027"
+      }
+    ]
+  },
+  {
+    "origen_actual_anterior": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Specs/Spec - checkout-whatsapp-distribucion-equitativa.md",
+    "destino_actual": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Specs/Spec - checkout-whatsapp-distribucion-equitativa.md",
+    "sha256_esperado": "3f6ddd83f00cfdee6d684d917b2aa4e21f39179e378aa93050d194c8678eb47f",
+    "sha256_actual": "a377f8fa87a7328f79f432a3ebaccd2dfda372312a44e68c50693576cafafe79",
+    "tipo": "enlace_o_formato_externo",
+    "diff": [
+      "--- GeboArt.Dev/Proyectos/Kelor Original Clothing/Specs/Spec - checkout-whatsapp-distribucion-equitativa.md\n",
+      "+++ GeboArt.Dev/Proyectos/Kelor Original Clothing/Specs/Spec - checkout-whatsapp-distribucion-equitativa.md\n",
+      "@@ -315,4 +315,4 @@\n",
+      " *Spec lista para aprobación del dueño.*\n",
+      " \n",
+      " ---\n",
+      "-Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+      "+Proyecto: [[KOC]]\n"
+    ],
+    "transformaciones": [
+      {
+        "start": 22666,
+        "before": "Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+        "after": "Proyecto: [[KOC]]\n",
+        "kind": "edicion_concurrente_20261027"
+      }
+    ]
+  },
+  {
+    "origen_actual_anterior": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Specs/Spec - formato-mensaje-carrito-whatsapp.md",
+    "destino_actual": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Specs/Spec - formato-mensaje-carrito-whatsapp.md",
+    "sha256_esperado": "d01ad65979e5d70bfb313eeac86a0978e091264b233b56886d7de1de1de5976c",
+    "sha256_actual": "8574fd474e895087340001b2f93130580296912daa0bbd28f7b2fbeb216a089f",
+    "tipo": "enlace_o_formato_externo",
+    "diff": [
+      "--- GeboArt.Dev/Proyectos/Kelor Original Clothing/Specs/Spec - formato-mensaje-carrito-whatsapp.md\n",
+      "+++ GeboArt.Dev/Proyectos/Kelor Original Clothing/Specs/Spec - formato-mensaje-carrito-whatsapp.md\n",
+      "@@ -199,4 +199,4 @@\n",
+      " Spec lista para aprobación del dueño.\n",
+      " \n",
+      " ---\n",
+      "-Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+      "+Proyecto: [[KOC]]\n"
+    ],
+    "transformaciones": [
+      {
+        "start": 12381,
+        "before": "Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+        "after": "Proyecto: [[KOC]]\n",
+        "kind": "edicion_concurrente_20261027"
+      }
+    ]
+  },
+  {
+    "origen_actual_anterior": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Specs/Spec - mejorar-mensaje-conexion-backend.md",
+    "destino_actual": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Specs/Spec - mejorar-mensaje-conexion-backend.md",
+    "sha256_esperado": "d63c8151f31a2719699a4fe641b7a58c4749499633fd80f8d5eeaf1ba46d9baf",
+    "sha256_actual": "38b1d01c5cf4da568f79bf082446d02ff6227fb75e61211c4a588aec665f41bc",
+    "tipo": "enlace_o_formato_externo",
+    "diff": [
+      "--- GeboArt.Dev/Proyectos/Kelor Original Clothing/Specs/Spec - mejorar-mensaje-conexion-backend.md\n",
+      "+++ GeboArt.Dev/Proyectos/Kelor Original Clothing/Specs/Spec - mejorar-mensaje-conexion-backend.md\n",
+      "@@ -161,4 +161,4 @@\n",
+      " *Spec lista para aprobación del dueño.*\n",
+      " \n",
+      " ---\n",
+      "-Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+      "+Proyecto: [[KOC]]\n"
+    ],
+    "transformaciones": [
+      {
+        "start": 10264,
+        "before": "Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+        "after": "Proyecto: [[KOC]]\n",
+        "kind": "edicion_concurrente_20261027"
+      }
+    ]
+  },
+  {
+    "origen_actual_anterior": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Specs/Spec - onboarding-tour.md",
+    "destino_actual": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Specs/Spec - onboarding-tour.md",
+    "sha256_esperado": "03cb8c5d14158cd7ce6d4122d0e93992247b5e1bffe836341fb8dfdd27b36026",
+    "sha256_actual": "85e964c3d4f7349dbcfa3effaa72353669e452c8a97a92ab3c156169ae58429e",
+    "tipo": "enlace_o_formato_externo",
+    "diff": [
+      "--- GeboArt.Dev/Proyectos/Kelor Original Clothing/Specs/Spec - onboarding-tour.md\n",
+      "+++ GeboArt.Dev/Proyectos/Kelor Original Clothing/Specs/Spec - onboarding-tour.md\n",
+      "@@ -285,4 +285,4 @@\n",
+      " Spec lista para aprobación del dueño\n",
+      " \n",
+      " ---\n",
+      "-Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+      "+Proyecto: [[KOC]]\n"
+    ],
+    "transformaciones": [
+      {
+        "start": 17629,
+        "before": "Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+        "after": "Proyecto: [[KOC]]\n",
+        "kind": "edicion_concurrente_20261027"
+      }
+    ]
+  },
+  {
+    "origen_actual_anterior": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Specs/Spec - optimizacion-avanzada-rendimiento-web.md",
+    "destino_actual": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Specs/Spec - optimizacion-avanzada-rendimiento-web.md",
+    "sha256_esperado": "786338643ba8afc23388488a1724028424bbe20efa889952f9c4c22b4770191b",
+    "sha256_actual": "d47269ca2723e7499a669e8c0038be113c636a036f67aaa4279d7a0ecaf4c3cd",
+    "tipo": "enlace_o_formato_externo",
+    "diff": [
+      "--- GeboArt.Dev/Proyectos/Kelor Original Clothing/Specs/Spec - optimizacion-avanzada-rendimiento-web.md\n",
+      "+++ GeboArt.Dev/Proyectos/Kelor Original Clothing/Specs/Spec - optimizacion-avanzada-rendimiento-web.md\n",
+      "@@ -186,4 +186,4 @@\n",
+      " 3. ¿El estado consolidado de sesión en cliente debe descartarse tras un periodo fijo de inactividad en la pestaña o debe persistir mientras la cookie de sesión permanezca válida en el navegador?\n",
+      " \n",
+      " ---\n",
+      "-Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+      "+Proyecto: [[KOC]]\n"
+    ],
+    "transformaciones": [
+      {
+        "start": 14272,
+        "before": "Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+        "after": "Proyecto: [[KOC]]\n",
+        "kind": "edicion_concurrente_20261027"
+      }
+    ]
+  },
+  {
+    "origen_actual_anterior": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Specs/Spec - optimizacion-cuellos-botella-lentitud-frontend.md",
+    "destino_actual": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Specs/Spec - optimizacion-cuellos-botella-lentitud-frontend.md",
+    "sha256_esperado": "a0aa2edc159460a3da9e889e55e20ea1c6c54995099029551006a4ea71c04ea9",
+    "sha256_actual": "c6463b9479e8205cb89f7449cb3813a63bca9e1c0d29168d36d27147b223a6bf",
+    "tipo": "enlace_o_formato_externo",
+    "diff": [
+      "--- GeboArt.Dev/Proyectos/Kelor Original Clothing/Specs/Spec - optimizacion-cuellos-botella-lentitud-frontend.md\n",
+      "+++ GeboArt.Dev/Proyectos/Kelor Original Clothing/Specs/Spec - optimizacion-cuellos-botella-lentitud-frontend.md\n",
+      "@@ -172,4 +172,4 @@\n",
+      " *Spec lista para aprobación del dueño.*\n",
+      " \n",
+      " ---\n",
+      "-Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+      "+Proyecto: [[KOC]]\n"
+    ],
+    "transformaciones": [
+      {
+        "start": 12157,
+        "before": "Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+        "after": "Proyecto: [[KOC]]\n",
+        "kind": "edicion_concurrente_20261027"
+      }
+    ]
+  },
+  {
+    "origen_actual_anterior": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Specs/Spec - optimizacion-endpoints-frontend-backend.md",
+    "destino_actual": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Specs/Spec - optimizacion-endpoints-frontend-backend.md",
+    "sha256_esperado": "e7e1e7a1128bb7c6bdf9089b6e662a66ac4487f462b99a19acf0d58fc8c4f92d",
+    "sha256_actual": "57d683aefe95b770f38ace41c9134aa02ef2295e3b8d8e56b0d679e7be1f9b15",
+    "tipo": "enlace_o_formato_externo",
+    "diff": [
+      "--- GeboArt.Dev/Proyectos/Kelor Original Clothing/Specs/Spec - optimizacion-endpoints-frontend-backend.md\n",
+      "+++ GeboArt.Dev/Proyectos/Kelor Original Clothing/Specs/Spec - optimizacion-endpoints-frontend-backend.md\n",
+      "@@ -231,4 +231,4 @@\n",
+      " - **Supuesto adoptado para modo continuo**: Para esta iteración se adoptará la expiración automática por tiempo de vida corto (120 s). La implementación de webhooks o mecanismos de purga manual inmediata en Cloudflare se contempla como una optimización posterior si el volumen de cambios de inventario lo amerita.\n",
+      " \n",
+      " ---\n",
+      "-Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+      "+Proyecto: [[KOC]]\n"
+    ],
+    "transformaciones": [
+      {
+        "start": 20530,
+        "before": "Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+        "after": "Proyecto: [[KOC]]\n",
+        "kind": "edicion_concurrente_20261027"
+      }
+    ]
+  },
+  {
+    "origen_actual_anterior": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Specs/Spec - optimizacion-rendimiento-carga-catalogo-producto.md",
+    "destino_actual": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Specs/Spec - optimizacion-rendimiento-carga-catalogo-producto.md",
+    "sha256_esperado": "a9c32f11296986c234d681b0009d90b624c63bc170e15d5cf7ba270045e51d64",
+    "sha256_actual": "0d7e7b4dd86fc8561b40e86a6b85532168c8db16a4b30eb2833bc775134eb14c",
+    "tipo": "enlace_o_formato_externo",
+    "diff": [
+      "--- GeboArt.Dev/Proyectos/Kelor Original Clothing/Specs/Spec - optimizacion-rendimiento-carga-catalogo-producto.md\n",
+      "+++ GeboArt.Dev/Proyectos/Kelor Original Clothing/Specs/Spec - optimizacion-rendimiento-carga-catalogo-producto.md\n",
+      "@@ -192,4 +192,4 @@\n",
+      " - **Supuesto adoptado para avance continuo**: Sí. Para navegación de catálogo y ficha de producto, los datos de lectura pueden servirse con frescura balanceada mediante cacheo corto, garantizando consistencia estricta en el momento del checkout.\n",
+      " \n",
+      " ---\n",
+      "-Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+      "+Proyecto: [[KOC]]\n"
+    ],
+    "transformaciones": [
+      {
+        "start": 13507,
+        "before": "Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+        "after": "Proyecto: [[KOC]]\n",
+        "kind": "edicion_concurrente_20261027"
+      }
+    ]
+  },
+  {
+    "origen_actual_anterior": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Specs/Spec - precio-nivel-cliente-carrito.md",
+    "destino_actual": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Specs/Spec - precio-nivel-cliente-carrito.md",
+    "sha256_esperado": "afd6eb9d96da1f558b65520bae5572f294075f9ce6fc57830fb56f5ad0a1d37c",
+    "sha256_actual": "aef692b2d65f106155aad9a9a24bcb686883afb1ab276dc3e1626c675dfae8e8",
+    "tipo": "enlace_o_formato_externo",
+    "diff": [
+      "--- GeboArt.Dev/Proyectos/Kelor Original Clothing/Specs/Spec - precio-nivel-cliente-carrito.md\n",
+      "+++ GeboArt.Dev/Proyectos/Kelor Original Clothing/Specs/Spec - precio-nivel-cliente-carrito.md\n",
+      "@@ -473,4 +473,4 @@\n",
+      " \n",
+      " Spec lista para aprobación del dueño.\n",
+      " \n",
+      "-Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+      "+Proyecto: [[KOC]]\n"
+    ],
+    "transformaciones": [
+      {
+        "start": 27469,
+        "before": "Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+        "after": "Proyecto: [[KOC]]\n",
+        "kind": "edicion_concurrente_20261027"
+      }
+    ]
+  },
+  {
+    "origen_actual_anterior": "GeboArt.Dev/Proyectos/Kelor Original Clothing/UX/UX - checkout-whatsapp-distribucion-equitativa.md",
+    "destino_actual": "GeboArt.Dev/Proyectos/Kelor Original Clothing/UX/UX - checkout-whatsapp-distribucion-equitativa.md",
+    "sha256_esperado": "2ef315eef2c8d9d17d14b9b9b29439deef0a00ec2d95b4b22d70b03689f9bfd6",
+    "sha256_actual": "7fd014386a64941421ebc6f585688f890c5b639d6d982ca25a73bec958c68a65",
+    "tipo": "enlace_o_formato_externo",
+    "diff": [
+      "--- GeboArt.Dev/Proyectos/Kelor Original Clothing/UX/UX - checkout-whatsapp-distribucion-equitativa.md\n",
+      "+++ GeboArt.Dev/Proyectos/Kelor Original Clothing/UX/UX - checkout-whatsapp-distribucion-equitativa.md\n",
+      "@@ -464,4 +464,4 @@\n",
+      " Diseño UX listo para el arquitecto.\n",
+      " \n",
+      " ---\n",
+      "-Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+      "+Proyecto: [[KOC]]\n"
+    ],
+    "transformaciones": [
+      {
+        "start": 33866,
+        "before": "Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+        "after": "Proyecto: [[KOC]]\n",
+        "kind": "edicion_concurrente_20261027"
+      }
+    ]
+  },
+  {
+    "origen_actual_anterior": "GeboArt.Dev/Proyectos/Kelor Original Clothing/UX/UX - formato-mensaje-carrito-whatsapp.md",
+    "destino_actual": "GeboArt.Dev/Proyectos/Kelor Original Clothing/UX/UX - formato-mensaje-carrito-whatsapp.md",
+    "sha256_esperado": "9ad7e9185bbb41b678c573a217cc69d5475b4a8a9da10712be83e14998fb5104",
+    "sha256_actual": "71dfa6a597fec0394615793277702341571c67a6eecd57be80497a09c41b5229",
+    "tipo": "enlace_o_formato_externo",
+    "diff": [
+      "--- GeboArt.Dev/Proyectos/Kelor Original Clothing/UX/UX - formato-mensaje-carrito-whatsapp.md\n",
+      "+++ GeboArt.Dev/Proyectos/Kelor Original Clothing/UX/UX - formato-mensaje-carrito-whatsapp.md\n",
+      "@@ -311,4 +311,4 @@\n",
+      " Diseño UX listo para el arquitecto.\n",
+      " \n",
+      " ---\n",
+      "-Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+      "+Proyecto: [[KOC]]\n"
+    ],
+    "transformaciones": [
+      {
+        "start": 20127,
+        "before": "Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+        "after": "Proyecto: [[KOC]]\n",
+        "kind": "edicion_concurrente_20261027"
+      }
+    ]
+  },
+  {
+    "origen_actual_anterior": "GeboArt.Dev/Proyectos/Kelor Original Clothing/UX/UX - mejorar-mensaje-conexion-backend.md",
+    "destino_actual": "GeboArt.Dev/Proyectos/Kelor Original Clothing/UX/UX - mejorar-mensaje-conexion-backend.md",
+    "sha256_esperado": "d4b565aa7f3261dbd88d4cf6bff99a66bd9beb0fcd452abf8875c31551ebc300",
+    "sha256_actual": "7641004ac7de738c041eefc159251deda7c7bda518a17de6dbc0ac26d557473a",
+    "tipo": "enlace_o_formato_externo",
+    "diff": [
+      "--- GeboArt.Dev/Proyectos/Kelor Original Clothing/UX/UX - mejorar-mensaje-conexion-backend.md\n",
+      "+++ GeboArt.Dev/Proyectos/Kelor Original Clothing/UX/UX - mejorar-mensaje-conexion-backend.md\n",
+      "@@ -306,4 +306,4 @@\n",
+      " Diseño UX listo para el arquitecto.\n",
+      " \n",
+      " ---\n",
+      "-Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+      "+Proyecto: [[KOC]]\n"
+    ],
+    "transformaciones": [
+      {
+        "start": 25533,
+        "before": "Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+        "after": "Proyecto: [[KOC]]\n",
+        "kind": "edicion_concurrente_20261027"
+      }
+    ]
+  },
+  {
+    "origen_actual_anterior": "GeboArt.Dev/Proyectos/Kelor Original Clothing/UX/UX - optimizacion-cuellos-botella-lentitud-frontend.md",
+    "destino_actual": "GeboArt.Dev/Proyectos/Kelor Original Clothing/UX/UX - optimizacion-cuellos-botella-lentitud-frontend.md",
+    "sha256_esperado": "acc53bccadf4e4b8afac12218deef611fa92b4b83bf2c14c49313427c83bd209",
+    "sha256_actual": "a90292691586698aa2df464029f19ab17c48a225ce16bb97afc5a462139955d5",
+    "tipo": "enlace_o_formato_externo",
+    "diff": [
+      "--- GeboArt.Dev/Proyectos/Kelor Original Clothing/UX/UX - optimizacion-cuellos-botella-lentitud-frontend.md\n",
+      "+++ GeboArt.Dev/Proyectos/Kelor Original Clothing/UX/UX - optimizacion-cuellos-botella-lentitud-frontend.md\n",
+      "@@ -325,4 +325,4 @@\n",
+      " *Diseño UX listo para el arquitecto.*\n",
+      " \n",
+      " ---\n",
+      "-Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+      "+Proyecto: [[KOC]]\n"
+    ],
+    "transformaciones": [
+      {
+        "start": 32045,
+        "before": "Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+        "after": "Proyecto: [[KOC]]\n",
+        "kind": "edicion_concurrente_20261027"
+      }
+    ]
+  },
+  {
+    "origen_actual_anterior": "GeboArt.Dev/Proyectos/Kelor Original Clothing/UX/UX - optimizacion-rendimiento-carga-catalogo-producto.md",
+    "destino_actual": "GeboArt.Dev/Proyectos/Kelor Original Clothing/UX/UX - optimizacion-rendimiento-carga-catalogo-producto.md",
+    "sha256_esperado": "50377d184a75f81a755bf261a1983c8aedc56df612aa7f2280098c1851792d4d",
+    "sha256_actual": "81b3451b321fc0e4e2044ff19d4458511b7e47b01598cf694458f66ef2b1a3a3",
+    "tipo": "enlace_o_formato_externo",
+    "diff": [
+      "--- GeboArt.Dev/Proyectos/Kelor Original Clothing/UX/UX - optimizacion-rendimiento-carga-catalogo-producto.md\n",
+      "+++ GeboArt.Dev/Proyectos/Kelor Original Clothing/UX/UX - optimizacion-rendimiento-carga-catalogo-producto.md\n",
+      "@@ -394,4 +394,4 @@\n",
+      " *Documento de Diseño UI/UX generado y validado con ui-ux-pro-max para el equipo de desarrollo de kelororiginalclothing.com.*\n",
+      " \n",
+      " ---\n",
+      "-Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+      "+Proyecto: [[KOC]]\n"
+    ],
+    "transformaciones": [
+      {
+        "start": 35363,
+        "before": "Proyecto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio]]\n",
+        "after": "Proyecto: [[KOC]]\n",
+        "kind": "edicion_concurrente_20261027"
+      }
+    ]
+  },
+  {
+    "origen_actual_anterior": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Planes/2026-03-29_fix_pedido_registros_modalidad_obligatoria_agregar.md",
+    "destino_actual": "GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Planes/2026-03-29_fix_pedido_registros_modalidad_obligatoria_agregar.md",
+    "sha256_esperado": "d5332977c0d8b871495361a2bda9dbb8854a0bc4ced3da2d93186b767bc37791",
+    "sha256_actual": "834e8920e4d7fd389551cfd585f2ed736ca144177c2137dc936c84859df65fd8",
+    "tipo": "enlace_o_formato_externo",
+    "diff": [
+      "--- GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Planes/2026-03-29_fix_pedido_registros_modalidad_obligatoria_agregar.md\n",
+      "+++ GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Planes/2026-03-29_fix_pedido_registros_modalidad_obligatoria_agregar.md\n",
+      "@@ -1,12 +1,12 @@\n",
+      "----\r\n",
+      "-tipo: fix\r\n",
+      "-proyecto: \"Kelor Original Clothing\"\r\n",
+      "-estado: no determinado\r\n",
+      "-fecha: null\r\n",
+      "-tags: [kelor-original-clothing, fix]\r\n",
+      "-adaptado: 2026-10-26\r\n",
+      "----\r\n",
+      "-\r\n",
+      "+---\n",
+      "+tipo: fix\n",
+      "+proyecto: \"Kelor Original Clothing\"\n",
+      "+estado: no determinado\n",
+      "+fecha: null\n",
+      "+tags: [kelor-original-clothing, fix]\n",
+      "+adaptado: 2026-10-26\n",
+      "+---\n",
+      "+\n",
+      " # Workplan: Modalidad obligatoria al agregar productos en Pedido_Registros\n",
+      " \n",
+      " ## Contexto\n",
+      "@@ -42,4 +42,4 @@\n",
+      " - Sin modalidad seleccionada, no se puede agregar producto ni combo.\n",
+      " - Sin modalidad seleccionada, no se procesa carga de carrito al pedido.\n",
+      " - Con modalidad seleccionada, el flujo actual sigue funcionando.\n",
+      "-- Mensaje de error claro: \"Debes seleccionar una modalidad antes de agregar productos.\"\r\n",
+      "+- Mensaje de error claro: \"Debes seleccionar una modalidad antes de agregar productos.\"\n"
+    ],
+    "transformaciones": [
+      {
+        "start": 1526,
+        "before": "- Mensaje de error claro: \"Debes seleccionar una modalidad antes de agregar productos.\"\r\n",
+        "after": "- Mensaje de error claro: \"Debes seleccionar una modalidad antes de agregar productos.\"\n",
+        "kind": "edicion_concurrente_20261027"
+      },
+      {
+        "start": 0,
+        "before": "---\r\ntipo: fix\r\nproyecto: \"Kelor Original Clothing\"\r\nestado: no determinado\r\nfecha: null\r\ntags: [kelor-original-clothing, fix]\r\nadaptado: 2026-10-26\r\n---\r\n\r\n",
+        "after": "---\ntipo: fix\nproyecto: \"Kelor Original Clothing\"\nestado: no determinado\nfecha: null\ntags: [kelor-original-clothing, fix]\nadaptado: 2026-10-26\n---\n\n",
+        "kind": "edicion_concurrente_20261027"
+      }
+    ]
+  }
+]
