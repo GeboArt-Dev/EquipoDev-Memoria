@@ -98,4 +98,4 @@ El cuerpo conserva hechos, títulos, tablas y estados. Solo se permiten cambios 
 
 QA usa nueva baseline y mapa de fase 2, prueba conservación, ausencia de colisiones, metadatos, enlaces entrantes/salientes y recorrido desde cada Inicio. El validador de fase 2 debe ser un archivo nuevo para no alterar la evidencia de fase 1. Registrar comandos reproducibles, conteos de movimientos, transformaciones, defectos previos corregidos/pendientes y cualquier concurrencia. Reviewer comprueba clasificación representativa de cada proyecto y los grupos heterogéneos de workplans. Sin comprobación visual de Obsidian ni integración real por cliente, declararlas pendientes.
 
-Proyecto: [[GeboArt.Dev/Proyectos/EquipoDev-Memoria/Inicio|EquipoDev-Memoria]]
+Proyecto: [[EDM|EquipoDev-Memoria]]

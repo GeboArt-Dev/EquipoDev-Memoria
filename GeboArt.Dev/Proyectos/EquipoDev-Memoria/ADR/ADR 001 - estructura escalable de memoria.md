@@ -100,4 +100,4 @@ Verificar manualmente la navegación raíz → área → cada uno de cinco proye
 
 Se obtiene un punto de entrada consistente con bajo riesgo de migración. Persisten carpetas históricas distintas, expresamente documentadas, a cambio de conservar referencias y estructura útil. Quedan fuera la configuración real de clientes, MCP y comprobación visual de Obsidian; no bloquean la validación documental local, pero tampoco se consideran realizadas.
 
-Proyecto: [[GeboArt.Dev/Proyectos/EquipoDev-Memoria/Inicio|EquipoDev-Memoria]]
+Proyecto: [[EDM|EquipoDev-Memoria]]

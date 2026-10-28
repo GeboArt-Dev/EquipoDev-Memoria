@@ -73,4 +73,4 @@ Una reconstrucción independiente recorrió los parches en orden inverso y verif
 
 Comando final ejecutado: `python -B GeboArt.Dev/Proyectos/EquipoDev-Memoria/Herramientas/adaptar_documentacion.py validate --root .`. Resultado: salida 0; 443 originales, 324 movimientos (323 propios y un renombre externo), 404 transformaciones, 677 enlaces resueltos, 12 referencias previas sin destino y cero errores, ambigüedades o regresiones. Los 12 tests de la suite completa ya ejecutada siguen aplicando: el suplemento y la corrección UTF-8 no modificaron el código ni las pruebas.
 
-[[GeboArt.Dev/Proyectos/EquipoDev-Memoria/Inicio|Proyecto]]
+[[EDM|Proyecto]]

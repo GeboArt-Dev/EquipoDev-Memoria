@@ -37,6 +37,8 @@ Rutas adaptadas el 2026-10-26. Los estados de entrega siguen siendo los indicado
 - [[GeboArt.Dev/Proyectos/Kelor Original Clothing/ADR/ADR 011 - carrito-checkout-whatsapp|ADR 011 - carrito-checkout-whatsapp.md]]
 - [[GeboArt.Dev/Proyectos/Kelor Original Clothing/ADR/ADR 012 - carrito-compartido-flag-volumen-y-token|ADR 012 - carrito-compartido-flag-volumen-y-token.md]]
 - [[GeboArt.Dev/Proyectos/Kelor Original Clothing/ADR/ADR 013 - precio-nivel-cliente-carrito|ADR 013 - precio-nivel-cliente-carrito.md]]
+- [[GeboArt.Dev/Proyectos/Kelor Original Clothing/ADR/ADR 014 - externalizar-secretos-backend|ADR 014 - externalizar-secretos-backend.md]]
+- [[GeboArt.Dev/Proyectos/Kelor Original Clothing/ADR/ADR 015 - rendimiento-imagenes-catalogo-portada|ADR 015 - rendimiento-imagenes-catalogo-portada.md]]
 
 ### Aprendizajes
 
@@ -192,6 +194,7 @@ Rutas adaptadas el 2026-10-26. Los estados de entrega siguen siendo los indicado
 - [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Operaciones/Frontend/Wiki frontend - Instalacion|Frontend/Wiki frontend - Instalacion.md]]
 - [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Operaciones/Frontend/Wiki frontend - Mantenimiento|Frontend/Wiki frontend - Mantenimiento.md]]
 - [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Operaciones/Frontend/Wiki frontend - Uso|Frontend/Wiki frontend - Uso.md]]
+- [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Operaciones/Guía - secretos backend|Guía - secretos backend.md]]
 
 ### QA
 
@@ -203,6 +206,7 @@ Rutas adaptadas el 2026-10-26. Los estados de entrega siguen siendo los indicado
 - [[GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - carrito-checkout-whatsapp|QA - carrito-checkout-whatsapp.md]]
 - [[GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - checkout-registro-cliente-existente-estado|QA - checkout-registro-cliente-existente-estado.md]]
 - [[GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - checkout-whatsapp-distribucion-equitativa|QA - checkout-whatsapp-distribucion-equitativa.md]]
+- [[GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - externalizar-secretos-backend|QA - externalizar-secretos-backend.md]]
 - [[GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - fix-c2-acceso-carrito-cuenta|QA - fix-c2-acceso-carrito-cuenta.md]]
 - [[GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - fix-catalogo-latencia-deadlock-timeouts|QA - fix-catalogo-latencia-deadlock-timeouts.md]]
 - [[GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - fix-checkout-whatsapp-direccion-referencia|QA - fix-checkout-whatsapp-direccion-referencia.md]]
@@ -337,6 +341,7 @@ Rutas adaptadas el 2026-10-26. Los estados de entrega siguen siendo los indicado
 - [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Specs/Spec - optimizacion-cuellos-botella-lentitud-frontend|Spec - optimizacion-cuellos-botella-lentitud-frontend.md]]
 - [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Specs/Spec - optimizacion-endpoints-frontend-backend|Spec - optimizacion-endpoints-frontend-backend.md]]
 - [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Specs/Spec - optimizacion-rendimiento-carga-catalogo-producto|Spec - optimizacion-rendimiento-carga-catalogo-producto.md]]
+- [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Specs/Spec - rendimiento-imagenes-catalogo-portada|Spec - rendimiento-imagenes-catalogo-portada.md]]
 - [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Specs/Spec - precio-nivel-cliente-carrito|Spec - precio-nivel-cliente-carrito.md]]
 
 ### UX

@@ -20,4 +20,4 @@ Se actualizaron únicamente los nuevos documentos Inicio y Pendientes del proyec
 
 Tras agregar los enlaces de cierre se ejecutó el mismo comando de QA con salida en `Validacion/resultado-revision.json`: 408 enlaces resueltos, los mismos 28 rotos y tres ambiguos históricos, ninguna regresión ni ausencia. Permanecen exactamente los dos errores de hashes ajenos al manifiesto y el código de salida 1.
 
-[[GeboArt.Dev/Proyectos/EquipoDev-Memoria/QA/QA - estructura escalable de memoria|QA y evidencia]] · [[GeboArt.Dev/Proyectos/EquipoDev-Memoria/Inicio|Proyecto]]
+[[GeboArt.Dev/Proyectos/EquipoDev-Memoria/QA/QA - estructura escalable de memoria|QA y evidencia]] · [[EDM|Proyecto]]

@@ -91,4 +91,4 @@ El dueño solicitó: «Excelente. Ahora adapta la documentación existente a la 
 
 El ADR debe concretar el mapa y el algoritmo de conservación antes de implementar. Se mantiene fuera de alcance la configuración de clientes externos, la edición de repositorios de código y la modificación de `.obsidian`.
 
-Proyecto: [[GeboArt.Dev/Proyectos/EquipoDev-Memoria/Inicio|EquipoDev-Memoria]]
+Proyecto: [[EDM|EquipoDev-Memoria]]

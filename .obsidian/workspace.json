@@ -4,37 +4,24 @@
     "type": "split",
     "children": [
       {
-        "id": "1bbdf264866739ec",
+        "id": "5bf1c868ac2efe6c",
         "type": "tabs",
         "children": [
           {
-            "id": "af785f098ef1214b",
-            "type": "leaf",
-            "pinned": true,
-            "state": {
-              "type": "graph",
-              "state": {},
-              "pinned": true,
-              "icon": "lucide-git-fork",
-              "title": "Vista gráfica"
-            }
-          },
-          {
-            "id": "199ab6d4da0c41ee",
+            "id": "19e943f1e26def4e",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Proyectos/Municipalidad En Tus Manos/Versión 2/12-Integraciones/JCE.md",
+                "file": "GeboArt.Dev/Guía de trabajo para agentes.md",
                 "mode": "source",
-                "source": true
+                "source": false
               },
               "icon": "lucide-file",
-              "title": "JCE"
+              "title": "Guía de trabajo para agentes"
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "vertical"
@@ -55,7 +42,7 @@
               "state": {
                 "sortOrder": "alphabetical",
                 "autoReveal": true,
-                "showSearch": false,
+                "showSearch": true,
                 "searchQuery": ""
               },
               "icon": "lucide-folder-closed",
@@ -96,7 +83,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 463.1000061035156
+    "width": 261.5
   },
   "right": {
     "id": "8b1df03a502de142",
@@ -198,46 +185,51 @@
       "bases:Crear nueva base": false
     }
   },
-  "active": "199ab6d4da0c41ee",
+  "active": "19e943f1e26def4e",
   "lastOpenFiles": [
-    "README.md",
-    "Proyectos/Municipalidad En Tus Manos/Versión 2/14-Engineering/Definition-of-Done.md",
-    "Proyectos/Municipalidad En Tus Manos/Versión 2/15-AI-Development/Prompt-Standards.md",
-    "Proyectos/Municipalidad En Tus Manos/Versión 2/15-AI-Development/AI-Workforce.md",
-    "Proyectos/Municipalidad En Tus Manos/Versión 2/04-Datos/Modelo-Relacional.md",
-    "Proyectos/Municipalidad En Tus Manos/Versión 2/13-Modulos/Observatorio-Municipal.md",
-    "Proyectos/Municipalidad En Tus Manos/Versión 2/13-Modulos/Directorio-Municipal.md",
-    "Proyectos/Municipalidad En Tus Manos/Versión 2/13-Modulos/Copiloto-Municipal.md",
-    "Proyectos/Municipalidad En Tus Manos/Versión 2/13-Modulos",
-    "Proyectos/Municipalidad En Tus Manos/Versión 2/15-AI-Development",
-    "Proyectos/Municipalidad En Tus Manos/Versión 2/14-Engineering/Testing-Strategy.md",
-    "Proyectos/Municipalidad En Tus Manos/Versión 2/14-Engineering",
-    "Proyectos/Municipalidad En Tus Manos/Versión 2/04-Datos/Convenciones-BD.md",
-    "Proyectos/Municipalidad En Tus Manos/Versión 2/Sin título.base",
-    "Proyectos/Municipalidad En Tus Manos/Versión 2/12-Integraciones/DIGEIG.md",
-    "Proyectos/Municipalidad En Tus Manos/Versión 2/12-Integraciones/Hacienda.md",
-    "Proyectos/Municipalidad En Tus Manos/Versión 2/12-Integraciones/JCE.md",
-    "Proyectos/Municipalidad En Tus Manos/Versión 2/12-Integraciones/ONE.md",
-    "Proyectos/Municipalidad En Tus Manos/Versión 2/08-DevOps/Backups.md",
-    "Proyectos/Municipalidad En Tus Manos/Versión 2/08-DevOps/Observabilidad.md",
-    "Proyectos/Municipalidad En Tus Manos/Versión 2/08-DevOps/GitHub-Actions.md",
-    "Proyectos/Municipalidad En Tus Manos/Versión 2/07-Seguridad/Auditoria.md",
-    "Proyectos/Municipalidad En Tus Manos/Versión 2/07-Seguridad/Roles-Permisos.md",
-    "Proyectos/Municipalidad En Tus Manos/Versión 2/06-IA/Prompts.md",
-    "Proyectos/Municipalidad En Tus Manos/Versión 2/06-IA/Qdrant.md",
-    "Proyectos/Municipalidad En Tus Manos/Versión 2/06-IA/Embeddings.md",
-    "Proyectos/Municipalidad En Tus Manos/Versión 2/06-IA/RAG.md",
-    "Proyectos/Municipalidad En Tus Manos/Versión 2/04-Datos/Modelo-Geoespacial.md",
-    "EquipoDev-Memoria/README.md",
-    "EquipoDev-Memoria",
-    "Proyectos/Municipalidad En Tus Manos/Versión 2/Dashboard.md",
-    "Proyectos/Municipalidad En Tus Manos/Versión 2/12-Integraciones",
-    "Proyectos/Municipalidad En Tus Manos/Versión 2/11-Modelado-DDD",
-    "Proyectos/Municipalidad En Tus Manos/Versión 2/10-API",
-    "Proyectos/Municipalidad En Tus Manos/Versión 2/08-DevOps",
-    "Proyectos/Municipalidad En Tus Manos/Versión 2/MunicipalidadManifest.txt",
+    "GeboArt.Dev/Estructura de proyectos.md",
+    "AGENTS.md",
+    "Inicio.md",
+    "CLAUDE.md",
+    "GeboArt.Dev/Proyectos/Kelor Original Clothing/Pendientes.md",
+    "GeboArt.Dev/Proyectos/Kelor Original Clothing/Pasted image 20261028083138.png",
+    "GeboArt.Dev/Proyectos/Kelor Original Clothing/Pasted image 20261028083120.png",
+    "GeboArt.Dev/Proyectos/Kelor Original Clothing/KOC.md",
+    "Pasted image 20261027215854.png",
+    "Pasted image 20261027220204.png",
+    "Pasted image 20261027215849.png",
+    "GeboArt.Dev/Proyectos/Kelor Original Clothing/sedRxvrEo",
+    "GeboArt.Dev/Proyectos/EquipoDev-Memoria/Pendientes.md",
+    "GeboArt.Dev/Proyectos/Kelor Original Clothing/ADR/ADR 015 - rendimiento-imagenes-catalogo-portada.md",
+    "GeboArt.Dev/Proyectos/Kelor Original Clothing/ADR/ADR 015 - rendimiento-imagenes-catalogo-portada.md.tmp.30144.9ca3b479bd8b",
+    "GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/sedGjAztT",
+    "GeboArt.Dev/Proyectos/Kelor Original Clothing/sednVtJ2I",
+    "GeboArt.Dev/Proyectos/Kelor Original Clothing/Specs/Spec - rendimiento-imagenes-catalogo-portada.md",
+    "GeboArt.Dev/Proyectos/Kelor Original Clothing/Specs/Spec - rendimiento-imagenes-catalogo-portada.md.tmp.30144.9a14acd9cb0e",
+    "GeboArt.Dev/Proyectos/Kelor Original Clothing/sedYHxiVH",
+    "GeboArt.Dev/Proyectos/Kelor Original Clothing/sedNB9bRV",
+    "GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/sediwU61R",
+    "GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - externalizar-secretos-backend.md",
+    "GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - externalizar-secretos-backend.md.tmp.25700.77bdcd817320",
+    "GeboArt.Dev/Proyectos/Kelor Original Clothing/Operaciones/Guía - secretos backend.md",
+    "GeboArt.Dev/Proyectos/Kelor Original Clothing/Operaciones/Guía - secretos backend.md.tmp.25700.73356967d696",
+    "GeboArt.Dev/Proyectos/Municipalidad En Tus Manos/Contexto/Versión 2/00-Home/METM-V2.md",
+    "GeboArt.Dev/Proyectos/Municipalidad En Tus Manos/METM.md",
+    "GeboArt.Dev/Proyectos/AgendyDB/AsDB.md",
+    "GeboArt.Dev/Proyectos/Equipo-Dev/ED.md",
+    "GeboArt.Dev/Proyectos/EquipoDev-Memoria/EDM.md",
+    "GeboArt.Dev/Proyectos/EquipoDev-Memoria/Validacion/Adaptacion/Concurrencia - ediciones posteriores.md",
+    "GeboArt.Dev/Proyectos/Kelor Original Clothing/ADR/ADR 014 - externalizar-secretos-backend.md",
+    "GeboArt.Dev/Proyectos/Kelor Original Clothing/ADR/ADR 013 - precio-nivel-cliente-carrito.md",
+    "Sin título.canvas",
+    "2026-10-27.md",
+    "GeboArt.Dev/Plantillas/Plantilla - spec.md",
+    "GeboArt.Dev/Plantillas/Plantilla - QA.md",
+    "GeboArt.Dev/Plantillas/Plantilla - proyecto.md",
+    "GeboArt.Dev/Plantillas/Plantilla - decisión.md",
+    "GeboArt.Dev/Plantillas/Plantilla - contexto.md",
+    "GeboArt.Dev/Plantillas/Plantilla - aprendizaje.md",
     "Proyectos/Municipalidad En Tus Manos/Versión 2/Sin título.canvas",
-    "Proyectos/Municipalidad En Tus Manos/Sin título.canvas",
-    "Sin título.canvas"
+    "Proyectos/Municipalidad En Tus Manos/Sin título.canvas"
   ]
 }

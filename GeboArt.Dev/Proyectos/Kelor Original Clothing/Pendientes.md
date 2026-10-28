@@ -92,4 +92,11 @@ Trabajo identificado y aplazado por el dueño (2026-10-23). En curso aparte: C-2
 - Regla en el CLAUDE.md del proyecto: no leer entero `frontend/components/cart/CartCheckoutView.tsx`.
 - La convención `Inicio.md` por proyecto colisiona en el grafo (identifica notas por nombre) cuando haya más de un proyecto.
 
+# Bloqueo en el flujo CONTINUAR POR WHATSAPP con cliente existen
+
+ - Existe una logica de negocio en Kelor en donde el número de teléfono del cliente es el CODIGO_ID en el sistema aparte de que se guarda el mismo dato como Teléfono o nó. de contacto. Si el cliente existe más de una ves, aunque su código solo existe una vez como CODIGO_ID pero varias veces como CELULAR
+   ![[Pasted image 20261028083120.png]]
+
+	Al momento de utilizar el FLUJO DE CONTINUAR POR WHATSAPP se da este caso.
+		![[Pasted image 20261028083138.png]]
 Proyecto: [[KOC]]

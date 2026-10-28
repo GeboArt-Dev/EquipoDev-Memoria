@@ -11,4 +11,4 @@ adaptado: 2026-10-26
 
 Estado actual no evaluado. Consultar las fuentes del índice y confirmar con el dueño antes de asumir entregas o pendientes técnicos.
 
-[[GeboArt.Dev/Proyectos/Municipalidad En Tus Manos/Inicio|Inicio del proyecto]]
+[[METM|Inicio del proyecto]]

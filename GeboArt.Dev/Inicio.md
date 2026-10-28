@@ -12,11 +12,11 @@ Elegir un proyecto antes de consultar su estado o registrar decisiones.
 
 ## Proyectos
 
-- [[GeboArt.Dev/Proyectos/AgendyDB/Inicio|AgendyDB]]
-- [[GeboArt.Dev/Proyectos/Equipo-Dev/Inicio|Equipo-Dev]]
-- [[GeboArt.Dev/Proyectos/EquipoDev-Memoria/Inicio|EquipoDev-Memoria]]
+- [[AsDB|AgendyDB]]
+- [[ED|Equipo-Dev]]
+- [[EDM|EquipoDev-Memoria]]
 - [[KOC|Kelor Original Clothing]]
-- [[GeboArt.Dev/Proyectos/Municipalidad En Tus Manos/Inicio|Municipalidad En Tus Manos]]
+- [[METM|Municipalidad En Tus Manos]]
 
 ## Organización
 

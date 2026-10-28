@@ -71,7 +71,7 @@ Rutas adaptadas el 2026-10-26. Los estados de entrega siguen siendo los indicado
 ### Contexto
 
 - [[GeboArt.Dev/Proyectos/Municipalidad En Tus Manos/Contexto/Versión 2/00-Home/Dashboard|Versión 2/00-Home/Dashboard.md]]
-- [[GeboArt.Dev/Proyectos/Municipalidad En Tus Manos/Contexto/Versión 2/00-Home/Inicio|Versión 2/00-Home/Inicio.md]]
+- [[METM-V2|Versión 2/00-Home/Inicio.md]]
 - [[GeboArt.Dev/Proyectos/Municipalidad En Tus Manos/Contexto/Versión 2/Dashboard|Versión 2/Dashboard.md]]
 
 ### Operaciones

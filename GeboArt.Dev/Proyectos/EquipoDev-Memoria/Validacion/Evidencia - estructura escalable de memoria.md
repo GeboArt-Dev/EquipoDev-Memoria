@@ -29,4 +29,4 @@ Comandos exactos en el README raíz. La línea base fue capturada antes de modif
 
 No se probó la interfaz Obsidian, un MCP de grafo ni la consulta real por clientes IA externos. El resolver estático cubre wikilinks y Markdown inline; no comprueba anclas, enlaces de referencia ni HTML. Las notas históricas se leen en UTF-8 o CP1252 sin normalizarlas masivamente.
 
-[[GeboArt.Dev/Proyectos/EquipoDev-Memoria/Inicio|Inicio del proyecto]]
+[[EDM|Inicio del proyecto]]

@@ -14,4 +14,4 @@ tags: [equipodev-memoria, revision]
 
 Dictamen del reviewer independiente, registrado por el orquestador: revisados código, pruebas, clasificación y evidencia; 443 destinos únicos con hashes correctos, 323 traslados propios y renombre externo preservado. QA aprobado, 12 pruebas y cero regresiones. Permanecen 12 referencias históricas pendientes. Obsidian y clientes externos no validados.
 
-[[GeboArt.Dev/Proyectos/EquipoDev-Memoria/QA/QA - adaptación de documentación|Informe QA]] · [[GeboArt.Dev/Proyectos/EquipoDev-Memoria/Inicio|Proyecto]]
+[[GeboArt.Dev/Proyectos/EquipoDev-Memoria/QA/QA - adaptación de documentación|Informe QA]] · [[EDM|Proyecto]]

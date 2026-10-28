@@ -15,4 +15,10 @@ tags: [geboart-dev, pendientes]
 
 QA APROBADO y revisión sin bloqueantes. La reserva de fase 1 permanece como registro histórico y no describe el estado actual: la nueva línea base incorporó las notas existentes, y los suplementos posteriores registran de forma reversible los cambios externos y el renombre del índice a KOC. La conservación documental actual está verificada; la exactitud funcional de las decisiones de otros proyectos no se certifica aquí.
 
-[[GeboArt.Dev/Proyectos/EquipoDev-Memoria/Inicio|Inicio del proyecto]]
+## Herramientas del equipo (uso de tokens)
+- Asignar un modelo más barato a los subagentes `equipo-dev:frontend-dev` (21 % del uso).
+- Revisar qué carga el plugin `equipo-dev` (73 % del uso) y desactivarlo en proyectos que no lo usen.
+- La convención `Inicio.md` por proyecto colisiona en el grafo (identifica notas por nombre) cuando haya más de un proyecto.
+
+
+[[EDM|Inicio del proyecto]]

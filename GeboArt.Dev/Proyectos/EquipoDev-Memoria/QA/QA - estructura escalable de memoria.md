@@ -46,4 +46,4 @@ Evidencia temporal del sistema de archivos, tomada durante QA: resultado de desa
 
 La comprobación es estática. No se validaron interfaz Obsidian, grafo MCP, clientes externos ni consulta efectiva por cada IA. Los defectos históricos se identifican en JSON y no se presentan como reparados. El resolver no verifica anclas ni enlaces Markdown de referencia/HTML. La aprobación estructural no sustituye estas verificaciones ni autoriza commits.
 
-[[GeboArt.Dev/Proyectos/EquipoDev-Memoria/Inicio|Proyecto]]
+[[EDM|Proyecto]]

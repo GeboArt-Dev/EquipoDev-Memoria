@@ -14,4 +14,4 @@ Capturar rutas, hashes y bytes antes de mover; resolver enlaces desde su ubicaci
 
 Los estados y fechas históricos se preservan; los desconocidos no se inventan. Los destinos ausentes quedan como pendientes, sin crear evidencia ficticia.
 
-[[GeboArt.Dev/Proyectos/EquipoDev-Memoria/Fixes/Fix - adaptar-documentacion-existente|Corrección y evidencia]] · [[GeboArt.Dev/Proyectos/EquipoDev-Memoria/Inicio|Proyecto]]
+[[GeboArt.Dev/Proyectos/EquipoDev-Memoria/Fixes/Fix - adaptar-documentacion-existente|Corrección y evidencia]] · [[EDM|Proyecto]]

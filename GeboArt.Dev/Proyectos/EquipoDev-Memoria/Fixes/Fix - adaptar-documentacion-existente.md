@@ -34,4 +34,4 @@ El parser anterior también interpretaba una expresión regular y una ruta Windo
 - **Revisión de Seguridad**: Sin hallazgos Bloqueantes en Code Review.
 - Persisten 12 referencias históricas sin destino. No se certificaron Obsidian visual, MCP, clientes externos ni el contenido funcional de cambios ajenos. Sin commit ni push.
 
-[[GeboArt.Dev/Proyectos/EquipoDev-Memoria/QA/QA - adaptación de documentación|QA]] · [[GeboArt.Dev/Proyectos/EquipoDev-Memoria/QA/Revision - adaptación de documentación|Revisión]] · [[GeboArt.Dev/Proyectos/EquipoDev-Memoria/Inicio|Proyecto]]
+[[GeboArt.Dev/Proyectos/EquipoDev-Memoria/QA/QA - adaptación de documentación|QA]] · [[GeboArt.Dev/Proyectos/EquipoDev-Memoria/QA/Revision - adaptación de documentación|Revisión]] · [[EDM|Proyecto]]
