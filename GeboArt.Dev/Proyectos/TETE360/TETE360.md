@@ -25,16 +25,19 @@ Agencia integral de marketing digital, branding y performance gobernada bajo la 
 
 - [[Spec - Adaptar Skills a Etapas RESPIRA|Spec: Adaptar Skills a Etapas RESPIRA]]
 - [[Spec - Habilidad Cazador de Tendencias y Sistemas de Contenido para Copywriter|Spec: Habilidad Cazador de Tendencias y Sistemas de Contenido para Copywriter]]
+- [[Spec - Script Memoria Global para TETE360|Spec: Script Memoria Global para TETE360]]
 
 ## Decisiones de Arquitectura (ADR)
 
 - [[ADR 001 - Modularizacion de Skills por Etapas RESPIRA|ADR 001: Modularización de Skills por Etapas RESPIRA]]
 - [[ADR 002 - Skill Modular Trend Hunter y Sistemas de Contenido|ADR 002: Skill Modular Trend Hunter y Sistemas de Contenido]]
+- [[ADR 003 - Elevacion Canonica y Gestion Global de Memoria|ADR 003: Elevación Canónica y Gestión Global de Memoria]]
 
 ## Aseguramiento de Calidad (QA)
 
 - [[QA - Adaptar Skills a Etapas RESPIRA|QA: Adaptar Skills a Etapas RESPIRA (APROBADO)]]
 - [[QA - Skill Modular Trend Hunter y Sistemas de Contenido|QA: Skill Modular Trend Hunter y Sistemas de Contenido (APROBADO)]]
+- [[QA - Elevacion Canonica y Gestion Global de Memoria|QA: Elevación Canónica y Gestión Global de Memoria (APROBADO)]]
 
 ---
 [[Proyectos|Todos los proyectos]] · [[GeboArt.Dev/Guía de trabajo para agentes|Guía común]]
