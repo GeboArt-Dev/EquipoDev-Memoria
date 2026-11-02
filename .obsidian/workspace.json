@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "GeboArt.Dev/Aprendizajes/Aprendizajes.md",
+                "file": "README.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Aprendizajes"
+              "title": "README"
             }
           }
         ]
@@ -187,9 +187,9 @@
   },
   "active": "19e943f1e26def4e",
   "lastOpenFiles": [
+    "GeboArt.Dev/Aprendizajes/Aprendizajes.md",
     "GeboArt.Dev/Aprendizajes/Windows/PowerShell.md",
     "GeboArt.Dev/Aprendizajes/Windows",
-    "GeboArt.Dev/Aprendizajes/Aprendizajes.md",
     "GeboArt.Dev/Proyectos/TETE360/Aprendizajes/hipotesis-validadas.md",
     "GeboArt.Dev/Proyectos/Kelor Original Clothing/seddFjGQw",
     "GeboArt.Dev/Proyectos/Kelor Original Clothing/sedkxOP08",
