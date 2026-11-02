@@ -57,7 +57,7 @@ El humano es el **dueño**: aprueba la spec y el ADR, y autoriza commits, push y
 - Criterios cubiertos por tests en verde.
 - QA APROBADO y reviewer sin bloqueantes.
 - Documentación en el vault.
-- README actualizado. Versionar software según convenciones existentes; esta bóveda documental no requiere `package.json` ni una versión de software inventada.
+- README actualizado. Todos los proyectos, incluido este, aplican [[GeboArt.Dev/Decisiones/Decisión - versionado semántico global|SemVer documentado en el README]]: versión del proyecto, política, contrato público, fuente canónica e historial o enlace al historial. Verificar el incremento según el impacto del cambio y la coherencia con los manifiestos existentes.
 
 ## 3. Reglas generales (ver `Decisiones/`)
 - **Idioma:** todo en español. Ver [[GeboArt.Dev/Decisiones/Decisión - idioma español|Decisión - idioma español]].
@@ -77,6 +77,6 @@ El humano es el **dueño**: aprueba la spec y el ADR, y autoriza commits, push y
 
 ## 4. Navegación
 
-- [[GeboArt.Dev/Inicio|Proyectos y reglas compartidas]]
+- [[Proyectos|Proyectos y reglas compartidas]]
 - [[GeboArt.Dev/Estructura de proyectos|Estructura y mapa histórico]]
-- [[GeboArt.Dev/Plantillas/Inicio|Plantillas]]
+- [[Palantillas|Plantillas]]

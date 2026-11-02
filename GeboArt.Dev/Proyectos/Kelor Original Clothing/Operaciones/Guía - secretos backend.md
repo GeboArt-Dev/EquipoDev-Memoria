@@ -48,16 +48,24 @@ Claves comunes a Tienda y Admin: `DB_CONEXION`, `SMTP_FROM_EMAIL`, `SMTP_FROM_PA
 
 ## 4. Staging (fase 1): qué subir por FTP y qué configurar en GitHub
 
-1. **Antes del merge a `development`**, subir por FTP, fuera de `wwwroot`, `<raíz FTP>\_secretos\tienda-staging.config` y `admin-staging.config` con las mismas claves y las credenciales **actuales**.
-2. Crear en GitHub, en el environment `staging` (no son secretos, son variables): `SECRETOS_ARCHIVO_TIENDA` y `SECRETOS_ARCHIVO_ADMIN`, con la ruta absoluta de cada archivo en el servidor (la da T-01). Si están vacías, el workflow falla a propósito.
-3. Reciclar el pool de cada sitio cada vez que se cambie un archivo.
-4. Comprobar que la ruta del archivo y `/deploy/_staging/` responden 404 o 403 por HTTP y HTTPS.
-5. Actualizar los `.pubxml` locales (§9).
-6. Subir también `machineKey.secrets.config` a la raíz del sitio Admin (§11).
+> **Cambio 2026-10-29 (fix 1.2.1, ver [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Fix - secretos-dentro-del-sitio|Fix - secretos-dentro-del-sitio]]):** site4now no da a la app permiso de lectura fuera de la carpeta del sitio y el panel no permite cambiar permisos. Los archivos de secretos van **dentro de la carpeta de cada sitio**, no en `_secretos\`.
 
-El workflow solo cambia en la parte de `development` y staging (escaneo de secretos y `-setParam SecretosArchivo` en el sync y en el rollback). El job `deploy_production` no se tocó. **Pendiente del dueño: verificar el workflow en GitHub** (no se ejecutó nunca).
+1. Subir por FTP con **Upload** (no con Copy desde otra carpeta del File Manager: la copia conserva los permisos de origen y la app recibe "Access to the path ... is denied"):
+   - `tienda-staging.config` → `tiendabackendtest\` (junto al `Web.config`).
+   - `admin-staging.config` → `adminbackendtest\` (junto al `Web.config`).
+   Mismas claves y las credenciales **actuales**. IIS no sirve archivos `.config`, y el despliegue tiene un `-skip` para no borrarlos.
+2. Variables de GitHub del environment `staging` (no son secretos): `SECRETOS_ARCHIVO_TIENDA` = `tienda-staging.config` y `SECRETOS_ARCHIVO_ADMIN` = `admin-staging.config` (solo el nombre: la ruta se resuelve desde la carpeta del `Web.config`). Si están vacías, el workflow falla a propósito. Ruta física de los sitios (sale en los errores de ASP.NET): `h:\root\home\kelor2023-001\www\<sitio>\`.
+3. **Tras cada despliegue, comprobar a mano el login de Admin.** El smoke test da por buena la pantalla de Cloudflare Access, y si la app no puede leer el archivo, `appSettings file=` lo ignora sin error: el login dice "usuario incorrecto" aunque la clave sea correcta.
+4. Reciclar el pool de cada sitio cada vez que se cambie un archivo.
+5. Comprobar que la ruta del archivo y `/deploy/_staging/` responden 404 o 403 por HTTP y HTTPS.
+6. Actualizar los `.pubxml` locales (§9).
+7. Subir también `machineKey.secrets.config` a la raíz del sitio Admin (§11).
+
+El workflow solo cambia en la parte de `development` y staging (escaneo de secretos, `-setParam SecretosArchivo` y el `-skip` del archivo de secretos en el sync y en el rollback). El job `deploy_production` no se tocó. **Pendiente del dueño: verificar el workflow en GitHub** (no se ejecutó nunca).
 
 ## 5. T-01: spike en staging (lo hace el dueño con el dev)
+
+> **Resultado (2026-10-29): NO.** El dueño omitió el spike y desplegó directo. `file=` con `..\_secretos\...` resolvía bien la ruta, pero la app no tiene permiso de lectura fuera de su carpeta (error "Access to the path ... is denied" al probar una copia). Se aplicó una variante del plan B: archivo junto al `Web.config` en lugar de `App_Data` (el sync de msdeploy borra `App_Data` entero). Lo que sigue en esta sección queda como histórico.
 
 Objetivo: comprobar que site4now permite que `appSettings file=` lea un archivo fuera de `wwwroot` y obtener la ruta absoluta definitiva para `SECRETOS_ARCHIVO_*`. Solo nombres; el archivo de prueba lleva una clave inocua.
 
@@ -80,6 +88,7 @@ Nota de QA: el mecanismo `file=` y la sustitución del parámetro `SecretosArchi
 Orden:
 
 1. **Fase 1 (solo desarrollo y staging), después de QA:**
+   0. Antes de rotar `JWT_SECRET`: definir `WHATSAPP_SHARED_CART_TOKEN_SECRET` (ver Avisos).
    1. Contraseña del usuario de BD de desarrollo (y la del `db_owner` de desarrollo) en el Database Manager; actualizar `DB_CONEXION` en los dos archivos locales y en los dos de staging.
    2. `CACHE_PURGE_TOKEN` de staging: valor nuevo propio de staging, el mismo en Admin y Tienda.
    3. `JWT_SECRET` de staging.
@@ -92,6 +101,7 @@ Orden:
 Avisos:
 
 - **Rotar `JWT_SECRET` cierra la sesión de todos los clientes del entorno: tendrán que iniciar sesión otra vez.** Hacerlo en horario de poco tráfico.
+- **Rotar `JWT_SECRET` también invalida los enlaces de carrito compartido ya enviados** cuando no existe `WHATSAPP_SHARED_CART_TOKEN_SECRET` (esos tokens se firman con `JWT_SECRET`). Antes de rotar, define la clave dedicada `WHATSAPP_SHARED_CART_TOKEN_SECRET` en el archivo de secretos de Tienda (con el mismo valor en el parámetro de BD, si lo usas), para que los enlaces sigan válidos.
 - Rotar el token de purga solo en un lado deja la purga rechazada: cambiar siempre Admin y Tienda a la vez.
 - No se rota la credencial Gmail de prueba del método borrado `CN_Recursos.EnvarCorreo` (DA-02).
 - Reciclar el pool de cada sitio tras cambiar cualquier archivo de secretos.

@@ -352,3 +352,7 @@ No hay tareas de `backend-dev` (fuera de alcance). La validación final correspo
 - **Umbral de 3,0 s en frío del catálogo**: depende de cuánto cueste WebP en frío en el servidor de test (unos 0,3 s por imagen, `[Probable]`). Sin calentamiento puede quedar al límite. La mitigación operativa es O2 + O3.
 
 ADR listo para aprobación del dueño (aprobado de antemano por modo urgente --no-pause).
+
+## Nota de implementación (2026-10-28)
+
+Desviación de D1: los `sizes` de las baldosas de `BannerGallery` sí cambiaron. Las baldosas móviles ocultas en escritorio usan `(min-width: 769px) 20vw, (min-width: 640px) 45vw, 50vw`, de modo que a partir de 769 px piden la misma URL que las de escritorio (una sola descarga, sin w=828). Motivo: observación O1 de QA ronda 1; QA ronda 2 confirmó solo w=384 en escritorio. Por debajo de 640 px no hay cambio.

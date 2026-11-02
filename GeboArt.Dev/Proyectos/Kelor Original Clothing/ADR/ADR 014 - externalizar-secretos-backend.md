@@ -569,3 +569,12 @@ Las preguntas P-01 a P-08 están resueltas (DA-01 a DA-08). Quedan abiertas, sin
 ADR aprobado por el dueño el 2026-10-27.
 
 Proyecto: [[KOC]]
+
+## Decisión posterior del dueño (2026-10-27)
+
+- DA-09: no se crea una segunda contraseña de aplicación de Gmail para staging. Staging y producción siguen con la misma credencial; su revocación y rotación van en la fase 2 (R-GMAIL).
+- DA-10 (H-11): la `machineKey` de Admin se incluye en la feature. Implementada con `configSource="machineKey.secrets.config"` (archivo ignorado dentro de la app) y `-skip` de Delete en msdeploy solo para staging.
+
+## Corrección tras el primer despliegue (2026-10-29)
+
+- DA-11: T-01 dio **NO** en la práctica. site4now no da a la app lectura fuera de la carpeta del sitio, así que la ubicación de staging pasa de `<raíz FTP>\_secretos\` a **la carpeta de cada sitio**, junto al `Web.config` (`tienda-staging.config` y `admin-staging.config`). Las variables `SECRETOS_ARCHIVO_*` llevan solo el nombre del archivo y el sync y el rollback de staging agregan un `-skip` de Delete para ese archivo (mismo patrón que DA-10). Se descarta `App_Data` porque el sync lo borra entero. Detalle: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Fix - secretos-dentro-del-sitio|Fix - secretos-dentro-del-sitio]].

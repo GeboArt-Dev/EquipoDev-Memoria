@@ -13,7 +13,7 @@ Documentación conservada. Estado de implementación y despliegue: no verificado
 
 - [[GeboArt.Dev/Proyectos/AgendyDB/Pendientes|Pendientes]]
 - [[GeboArt.Dev/Guía de trabajo para agentes|Guía común]]
-- [[GeboArt.Dev/Inicio|Todos los proyectos]]
+- [[Proyectos|Todos los proyectos]]
 
 ## Documentación por categoría
 
@@ -33,4 +33,4 @@ Rutas adaptadas el 2026-10-26. Los estados de entrega siguen siendo los indicado
 
 - [[GeboArt.Dev/Proyectos/AgendyDB/Specs/roadmap|roadmap.md]]
 
-[[GeboArt.Dev/Inicio|Todos los proyectos]] · [[GeboArt.Dev/Estructura de proyectos|Estructura común]]
+[[Proyectos|Todos los proyectos]] · [[GeboArt.Dev/Estructura de proyectos|Estructura común]]

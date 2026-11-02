@@ -158,3 +158,14 @@ Notas de la segunda vuelta:
 - Versión 1.2.0 (menor): README raíz, `frontend/package.json` y `frontend/package-lock.json`. Los `AssemblyInfo` están todos en 1.0.0.0 mientras el README ya iba por 1.1.4: el repo no los mantiene y no se tocaron.
 
 Proyecto: [[KOC]]
+
+## Revisión de código (2026-10-28)
+
+- Veredicto final del code-reviewer: **APROBADO**. Hubo 4 vueltas.
+  - **Vuelta 1:** `-setParam` incompatible con paquetes anteriores y hueco en la regla S03 del escáner (bloqueantes); S01 con espacios, escáner tolerante a fallos de git y aviso JWT/carrito compartido (importantes).
+  - **Vuelta 2:** el modo push solo comparaba el árbol final; se cambió a `git log -p` por commit.
+  - **Vuelta 3:** los merge commits no se analizaban; se añadió `--diff-merges=first-parent`.
+  - **Vuelta 4:** sin hallazgos.
+- Verificación final del orquestador: 456/456 tests en verde, escáner `-Modo arbol` con 0 hallazgos, `core.hooksPath` sin fijar en el repo real y cambios sin commit en `feature/externalizar-secretos-backend`.
+- Requisito nuevo: git 2.31 o superior para el modo push del escáner (documentado en `tools/secretos/README.md`).
+- Estado de la feature: **fase 1 lista, pendiente de commit/push autorizado por el dueño, de los pasos del dueño en staging y de la rotación (fase 2)**.

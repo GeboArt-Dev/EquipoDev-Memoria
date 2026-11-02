@@ -12,9 +12,11 @@ Bóveda Obsidian de memoria colectiva. Repositorio local: `D:\EquipoDev-Memoria`
 
 - [[GeboArt.Dev/Proyectos/EquipoDev-Memoria/Pendientes|Pendientes]]
 - [[GeboArt.Dev/Guía de trabajo para agentes|Guía común]]
-- [[GeboArt.Dev/Inicio|Todos los proyectos]]
+- [[Proyectos|Todos los proyectos]]
 
 ## Documentación
+
+- [[GeboArt.Dev/Decisiones/Decisión - versionado semántico global|Versionado del proyecto documentado en el README]]
 
 - [[GeboArt.Dev/Proyectos/EquipoDev-Memoria/ADR/ADR 001 - estructura escalable de memoria|ADR/ADR 001 - estructura escalable de memoria]]
 - [[GeboArt.Dev/Proyectos/EquipoDev-Memoria/Specs/Spec - estructura escalable de memoria|Specs/Spec - estructura escalable de memoria]]

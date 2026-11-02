@@ -8,6 +8,8 @@ tags: [geboart-dev, pendientes]
 
 # Pendientes — EquipoDev-Memoria
 
+- Verificar la adopción de [[GeboArt.Dev/Decisiones/Decisión - versionado semántico global|SemVer documentado en el README]] en los repositorios de AgendyDB, Equipo-Dev, Kelor y Municipalidad: versión del proyecto coherente con su fuente canónica, política, contrato e historial o enlace al historial. La norma ya está vigente; su aplicación externa no está comprobada.
+
 - Configurar punteros de repositorios externos y comprobar una consulta real por cada cliente IA. No se validaron Obsidian visual ni el grafo MCP.
 - Resolver las 12 referencias históricas sin destino que permanecen en `Validacion/Adaptacion/resultado.json`: diez ocurrencias en Municipalidad y dos logs de QA de Kelor. No quedan enlaces ambiguos ni regresiones; no crear documentos o pruebas ficticias para completar esas referencias.
 

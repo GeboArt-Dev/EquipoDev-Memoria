@@ -39,12 +39,18 @@ Rutas adaptadas el 2026-10-26. Los estados de entrega siguen siendo los indicado
 - [[GeboArt.Dev/Proyectos/Kelor Original Clothing/ADR/ADR 013 - precio-nivel-cliente-carrito|ADR 013 - precio-nivel-cliente-carrito.md]]
 - [[GeboArt.Dev/Proyectos/Kelor Original Clothing/ADR/ADR 014 - externalizar-secretos-backend|ADR 014 - externalizar-secretos-backend.md]]
 - [[GeboArt.Dev/Proyectos/Kelor Original Clothing/ADR/ADR 015 - rendimiento-imagenes-catalogo-portada|ADR 015 - rendimiento-imagenes-catalogo-portada.md]]
+- [[GeboArt.Dev/Proyectos/Kelor Original Clothing/ADR/ADR 016 - identidad-cliente-por-codigo-telefono|ADR 016 - identidad-cliente-por-codigo-telefono.md]]
 
 ### Aprendizajes
+- [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Aprendizajes/Aprendizaje - react doctor local|Aprendizaje - react doctor local]] (2026-11-02): ejecutar React Doctor en local antes de subir.
+- [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Aprendizajes/Aprendizaje - tls desactivado en env versionado|Aprendizaje - tls desactivado en env versionado]] (2026-10-30): no desactivar TLS en un .env desplegable; usar NODE_EXTRA_CA_CERTS.
+- [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Aprendizajes/Aprendizaje - pool iis compartido se duerme|Aprendizaje - pool iis compartido se duerme]] (2026-10-30): primera carga de 12 s por pool dormido; AlwaysRunning no disponible; 64 bits revisado.
+- [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Aprendizajes/Aprendizaje - cdn ignora vary accept en next image|Aprendizaje - cdn ignora vary accept en next image]] (2026-10-30): Cloudflare ignora Vary Accept en /_next/image; fijar Accept en proxy.ts.
 
 - [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Aprendizajes/Aprendizaje - control de acceso por cuenta en carrito|Aprendizaje - control de acceso por cuenta en carrito.md]]
 - [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Aprendizajes/Aprendizaje - deteccion de cliente existente|Aprendizaje - deteccion de cliente existente.md]]
 - [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Aprendizajes/Aprendizaje - https local en next dev|Aprendizaje - https local en next dev.md]]
+- [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Aprendizajes/Aprendizaje - site4now permisos y smoke tras Cloudflare|Aprendizaje - site4now permisos y smoke tras Cloudflare.md]]
 - [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Aprendizajes/Aprendizaje - precio del carrito por sesion y cobro en servidor|Aprendizaje - precio del carrito por sesion y cobro en servidor.md]]
 
 ### Arquitectura
@@ -73,6 +79,11 @@ Rutas adaptadas el 2026-10-26. Los estados de entrega siguen siendo los indicado
 
 ### Fixes
 
+- [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Fix - primera-carga-portada|Fix - primera-carga-portada]] (2026-11-01, v1.3.5): portada por streaming, consultas en paralelo, sin llamadas 404 y node.log elegido por fecha del FTP.
+- [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Fix - automatizar-post-despliegue|Fix - automatizar-post-despliegue]] (2026-10-30, v1.3.4): deploy.yml conserva la caché de imágenes, limpia y purga Cloudflare solo si cambia la configuración, y calienta y comprueba tras cada despliegue.
+- [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Fix - tls-verificacion-produccion|Fix - tls-verificacion-produccion]] (2026-10-30, v1.3.3): quita NODE_TLS_REJECT_UNAUTHORIZED=0 de .env.production (MITM en llamadas del servidor).
+- [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Fix - keepalive-pool-iis|Fix - keepalive-pool-iis]] (2026-10-30, v1.3.2): ping interno a /api/keepalive para que IIS no apague el pool compartido (primera carga de 12 s).
+- [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Fix - cache-formato-imagen-lcp-movil|Fix - cache-formato-imagen-lcp-movil]] (2026-10-30, v1.3.1): formato único WebP en /_next/image vía proxy, README ADR 015 a v1.2.1, logos del pie lazy.
 - [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Fix - backend-first-product-metadata|Fix - backend-first-product-metadata.md]]
 - [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Fix - checkout-whatsapp-direccion-referencia|Fix - checkout-whatsapp-direccion-referencia.md]]
 - [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Fix - comprobantes-monto-a-pagar|Fix - comprobantes-monto-a-pagar.md]]
@@ -88,6 +99,7 @@ Rutas adaptadas el 2026-10-26. Los estados de entrega siguen siendo los indicado
 - [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Fix - registro-web-cliente-duplicado|Fix - registro-web-cliente-duplicado.md]]
 - [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Fix - restablecer-clave-autenticado|Fix - restablecer-clave-autenticado.md]]
 - [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Fix - perfil-checkout-no-borrar-datos|Fix - perfil-checkout-no-borrar-datos.md]]
+- [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Fix - secretos-dentro-del-sitio|Fix - secretos-dentro-del-sitio.md]]
 - [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Planes/2026-03-27_fix_menu_movil_sesion_backend|Planes/2026-03-27_fix_menu_movil_sesion_backend.md]]
 - [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Planes/2026-03-27_fix_usuario_modificar_invalid_columns|Planes/2026-03-27_fix_usuario_modificar_invalid_columns.md]]
 - [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Planes/2026-03-27_fix_usuario_sin_fallback_sp_real|Planes/2026-03-27_fix_usuario_sin_fallback_sp_real.md]]
@@ -231,6 +243,14 @@ Rutas adaptadas el 2026-10-26. Los estados de entrega siguen siendo los indicado
 - [[GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - optimizacion-endpoints-frontend-backend|QA - optimizacion-endpoints-frontend-backend.md]]
 - [[GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - optimizacion-rendimiento-carga-catalogo-producto|QA - optimizacion-rendimiento-carga-catalogo-producto.md]]
 - [[GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - precio-nivel-cliente-carrito|QA - precio-nivel-cliente-carrito.md]]
+- [[GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - rendimiento-imagenes-catalogo-portada|QA - rendimiento-imagenes-catalogo-portada]] (2026-10-28): APROBADO en ronda 2 (0 precargas automáticas en portada, CLS 0, 96/96 suites y 671/671 tests). Lighthouse, medición en frío y calentamiento completo PENDIENTE DE DESPLIEGUE.
+- [[GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - fix-cache-formato-imagen-lcp-movil|QA - fix-cache-formato-imagen-lcp-movil]] (2026-10-30, v1.3.1): APROBADO. Los 5 Accept dan image/webp, w=1920 y host externo dan 400, el proxy no cambia redirecciones ni rutas protegidas, logos del pie lazy, test:ci 732 tests en verde.
+- [[GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - fix-keepalive-pool-iis|QA - fix-keepalive-pool-iis]] (2026-10-30, v1.3.2): APROBADO. 749 tests en verde; pings repetidos y throttle de 30 s verificados; pendiente medir el efecto real en development-test.
+- [[GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - fix-tls-verificacion-produccion|QA - fix-tls-verificacion-produccion]] (2026-10-30, v1.3.3): APROBADO. Sin NODE_TLS_REJECT_UNAUTHORIZED=0 en .env.production; 6 hosts con TLS válido; test:ci 105/756; datos reales del backend sin verificar en local (faltan credenciales de CF Access).
+- [[GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - fix-automatizar-post-despliegue|QA - fix-automatizar-post-despliegue]] (2026-10-30, v1.3.4): APROBADO. Post-despliegue automatizado en deploy.yml; 805 tests en verde, actionlint OK, smoke y warm:images sin fallos en test.
+- [[GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - fix-primera-carga-portada|QA - fix-primera-carga-portada]] (2026-11-01, v1.3.5): APROBADO en ronda 3 (caché y keepalive); 813 tests en verde; efecto real pendiente de medir en test.
+- [[GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - secretos-dentro-del-sitio|QA - secretos-dentro-del-sitio.md]]
+- [[GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - identidad-cliente-por-codigo-telefono|QA - identidad-cliente-por-codigo-telefono]] (2026-10-29, ADR 016): APROBADO (0 bloqueantes; QA-B1 media en corrección). Backend 575 tests con BD dev, frontend 719/719, test SQL OK ejecutado por el dueño.
 - [[GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/Requisitos/audit|Requisitos/audit.md]]
 - [[GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/Seguridad/github-issues-2026-02-18-auth-security|Seguridad/github-issues-2026-02-18-auth-security.md]]
 
@@ -247,6 +267,16 @@ Rutas adaptadas el 2026-10-26. Los estados de entrega siguen siendo los indicado
 - [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Recursos/Requisitos/Documento técnico - Página de Pago AZUL.pdf|Requisitos/Documento técnico - Página de Pago AZUL.pdf]]
 - [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Recursos/Requisitos/PDMW2600000003 - KELOR ORIGINAL CLOTHING.pdf|Requisitos/PDMW2600000003 - KELOR ORIGINAL CLOTHING.pdf]]
 - [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Recursos/Requisitos/requirements.legacy.txt|Requisitos/requirements.legacy.txt]]
+
+### Revisiones
+- [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Revisiones/Revisión - secretos-dentro-del-sitio|Revisión - secretos-dentro-del-sitio]] (2026-10-29, fix 1.2.1): APROBADO (0 bloqueantes; I-1, I-2, S-1 y S-2 aplicados; S-3 y S-4 pendientes del dueño)
+- [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Revisiones/Revisión - rendimiento-imagenes-catalogo-portada|Revisión - rendimiento-imagenes-catalogo-portada]] (2026-10-28, ADR 015 v1.2.0): APROBADO en ronda 2 (0 bloqueantes; resueltos el nombre accesible de la tarjeta diferida, las redirecciones y el tope de bytes del script de calentamiento; abiertos 2 menores: `sizes` del banner frente a D1 y `prefetch={false}` sin IntentLink)
+- [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Revisiones/Revisión - fix-cache-formato-imagen-lcp-movil|Revisión - fix-cache-formato-imagen-lcp-movil]] (2026-10-30, frontend 1.3.1): APROBADO, 0 bloqueantes, 3 menores (tests con internals de Next).
+- [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Revisiones/Revisión - fix-keepalive-pool-iis|Revisión - fix-keepalive-pool-iis]] (2026-10-30, frontend 1.3.2): APROBADO en ronda 2, 0 bloqueantes; resueltos el mayor (log activo/inactivo en node.log), el 3xx y la documentación de IIS; siguen 2 menores.
+- [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Revisiones/Revisión - fix-tls-verificacion-produccion|Revisión - fix-tls-verificacion-produccion]] (2026-10-30, frontend 1.3.3): APROBADO, 0 bloqueantes, 2 menores en el test de regresión.
+- [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Revisiones/Revisión - fix-automatizar-post-despliegue|Revisión - fix-automatizar-post-despliegue]] (2026-10-30, frontend 1.3.4): APROBADO en ronda 2, 0 bloqueantes; resueltos los mayores (regex de exclusión de .next/cache y fetch superficial). Pendiente confirmarlo con lftp real en el primer despliegue.
+- [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Revisiones/Revisión - fix-primera-carga-portada|Revisión - fix-primera-carga-portada]] (2026-11-01, frontend 1.3.5): APROBADO en ronda 3, 0 hallazgos.
+- [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Revisiones/Revisión - identidad-cliente-por-codigo-telefono|Revisión - identidad-cliente-por-codigo-telefono]] (2026-10-29, ADR 016 v1.3.0): LISTO PARA MERGE (0 bloqueantes; pendientes de seguridad: acción pública de activación sin token y límite de frecuencia del correo de activación)
 
 ### Specs
 
@@ -343,6 +373,7 @@ Rutas adaptadas el 2026-10-26. Los estados de entrega siguen siendo los indicado
 - [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Specs/Spec - optimizacion-rendimiento-carga-catalogo-producto|Spec - optimizacion-rendimiento-carga-catalogo-producto.md]]
 - [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Specs/Spec - rendimiento-imagenes-catalogo-portada|Spec - rendimiento-imagenes-catalogo-portada.md]]
 - [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Specs/Spec - precio-nivel-cliente-carrito|Spec - precio-nivel-cliente-carrito.md]]
+- [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Specs/Spec - whatsapp-cliente-existente-filas-anuladas|Spec - whatsapp-cliente-existente-filas-anuladas.md]]
 
 ### UX
 
@@ -367,4 +398,4 @@ Rutas adaptadas el 2026-10-26. Los estados de entrega siguen siendo los indicado
 - [[GeboArt.Dev/Proyectos/Kelor Original Clothing/UX/UX - optimizacion-cuellos-botella-lentitud-frontend|UX - optimizacion-cuellos-botella-lentitud-frontend.md]]
 - [[GeboArt.Dev/Proyectos/Kelor Original Clothing/UX/UX - optimizacion-rendimiento-carga-catalogo-producto|UX - optimizacion-rendimiento-carga-catalogo-producto.md]]
 
-[[GeboArt.Dev/Inicio|Todos los proyectos]] · [[GeboArt.Dev/Estructura de proyectos|Estructura común]]
+[[Proyectos|Todos los proyectos]] · [[GeboArt.Dev/Estructura de proyectos|Estructura común]]

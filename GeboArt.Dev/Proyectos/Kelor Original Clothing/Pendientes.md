@@ -16,10 +16,13 @@ Trabajo identificado y aplazado por el dueño (2026-10-23). En curso aparte: C-2
 - La tienda MVC (`CapaPresentacionTienda` vistas/JS jQuery, `CapaClienteTienda`) está **en desuso**: la sustituye el repo `frontend` (Next). Tras el C-2, un cliente con cuenta ya no puede usar su carrito ahí (sin JWT); como invitado sí. Planificar su retirada o redirección a la tienda Next y eliminar sus endpoints/JS muertos (incluye C-8).
 
 ## Infraestructura y despliegue
+- **Secretos backend (ADR 014), pendiente del dueño:** ~~commit/push y PR a `development`~~ (PR #232 fusionado, 2026-10-28); ~~T-01~~ (dio NO: [[Fix - secretos-dentro-del-sitio]]); ~~archivos dentro de cada sitio y variables con solo el nombre~~ (1.2.1, PR #233, desplegado y verificado por el dueño, 2026-10-29); smoke test de staging que no dé por buena la pantalla de Cloudflare Access (service token); borrar `_secretos\` del servidor cuando el fix esté desplegado; script T-SQL de desarrollo; limpiar `.pubxml` locales; rotación. **Fase 2 (producción) sin autorizar: no desplegar `development` en producción hasta entonces (R-PROD).** Pasos en [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Operaciones/Guía - secretos backend|Guía - secretos backend]].
+- **Logs de trazas de Admin borrados en cada despliegue**: el sync de msdeploy elimina `App_Data` (incluido `admin-trace-*.log`, que registra correos no enviados). Opción: `-skip` para `App_Data` en staging o mover el log. Hallado en [[Fix - secretos-dentro-del-sitio]] (2026-10-29).
+- **Deuda técnica frontend (prioridad baja): complejidad de componentes de imagen.** React Doctor (`no-high-complexity-react-function`, PR frontend #232, commit `6831a08`) avisa en `components/home/ProductCardImage.tsx:28` y `components/BannerGallery.tsx:261` (`GalleryTileInner`). No es un bug: demasiados caminos condicionales en un solo componente. Propuesta, en un PR propio con `/fix` y sin cambiar lo que se ve: 1) tipar las 22 props `any` de `ProductCardImage` (lo más valioso); 2) extraer `ProductCardBadges` (stock bajo, etiqueta) y el bloque de imagen; 3) separar `GalleryTileProductCaption` y `GalleryTileCategoryCaption`. Verificar con `npx react-doctor@latest --scope changed --base development` y jest. Relacionado: [[Revisión - rendimiento-imagenes-catalogo-portada]] (2026-10-29).
 - **Automatizar la ejecución de migraciones SQL** (DbUp o PowerShell + sqlcmd) con histórico `dbo.SCRIPTS_EJECUTADOS` (nombre, checksum SHA-256, fecha, entorno, commit) para no ejecutar dos veces; `rollback_*` solo manual; scripts marcados `-- @manual` (recálculos masivos) con aprobación; baseline de lo ya aplicado; dev automático y prod con aprobación (GitHub Environments). Decidir: workflow en DataBaseMs vs backend, rama por entorno (DataBaseMs solo tiene `master`) y si site4now admite IPs de GitHub Actions (si no, runner self-hosted).
-- **Token de purga de caché escrito en código** (`TiendaCacheNotificador.cs:32`) y versionado en `Web.config` / `Web.Staging.config`: quitar el valor por defecto, sacarlo de los `.config` versionados y rotarlo.
-- **Contraseña SMTP en el código**: `backend/CapaPresentacionTienda/Controllers/AccesoController.cs` ~L37-38 (`DefaultOtpFromPassword`, remitente del OTP) y `ClienteController.cs` ~L3036 (`fromPassword`), versionada en el historial de git. Rotarla y moverla a variable de entorno o `appSettings` no versionado (hallado en el fix #27, 2026-10-26).
-- **Cadena de conexión con usuario y contraseña en texto plano** en `CapaPresentacionTienda/Web.config` (versionado): sacarla del repo (transformaciones/variables del servidor o secretos del pipeline) y rotar la contraseña. Hallado durante el fix de registro duplicado (2026-10-25).
+- ~~**Token de purga de caché escrito en código** (`TiendaCacheNotificador.cs:32`) y versionado en `Web.config` / `Web.Staging.config`: quitar el valor por defecto, sacarlo de los `.config` versionados y rotarlo.~~ → resuelto en fase 1 de [[GeboArt.Dev/Proyectos/Kelor Original Clothing/ADR/ADR 014 - externalizar-secretos-backend|ADR 014]] (2026-10-28, sin commit aún).
+- ~~**Contraseña SMTP en el código**: `backend/CapaPresentacionTienda/Controllers/AccesoController.cs` ~L37-38 (`DefaultOtpFromPassword`, remitente del OTP) y `ClienteController.cs` ~L3036 (`fromPassword`), versionada en el historial de git. Rotarla y moverla a variable de entorno o `appSettings` no versionado (hallado en el fix #27, 2026-10-26).~~ → resuelto en fase 1 de [[GeboArt.Dev/Proyectos/Kelor Original Clothing/ADR/ADR 014 - externalizar-secretos-backend|ADR 014]] (2026-10-28, sin commit aún).
+- ~~**Cadena de conexión con usuario y contraseña en texto plano** en `CapaPresentacionTienda/Web.config` (versionado): sacarla del repo (transformaciones/variables del servidor o secretos del pipeline) y rotar la contraseña. Hallado durante el fix de registro duplicado (2026-10-25).~~ → resuelto en fase 1 de [[GeboArt.Dev/Proyectos/Kelor Original Clothing/ADR/ADR 014 - externalizar-secretos-backend|ADR 014]] (2026-10-28, sin commit aún).
 - **ISR**: inicio (`revalidate=60`) y ficha (`30`) pueden tardar ~2 min en reflejar un cambio de política de ofertas; opción: `revalidatePath` desde el admin al guardar.
 - Despliegue del lote ADR 012/013/C-5: aplicar en prod la migración 2026-10-25 (función de precio de invitado) y comprobar `SELECT CODIGO, PRECIO FROM CLIENTE WHERE RTRIM(LTRIM(CODIGO))='0'` (el invitado usa `'0'`).
 - **Lote fusionado (2026-10-26)**: migraciones 2026-10-22…29 aplicadas y verificadas en la BD dev; DataBaseMs #12 y #13 (`master`); backend #227 (hotfix), #226 y #228; frontend #227, #229 (deploy y checks de PR separados) y #228 en `development` (deploy automático). Antes del merge se verificó en local el código combinado: lint 0 errores, typecheck, jest 634/634 y build. Alerta CodeQL `cs/user-controlled-bypass` de `ClienteController` descartada por el dueño como falso positivo. Pendiente: comprobar el resultado de los deploys y llevar a producción (migraciones en la BD de producción antes del backend).
@@ -92,11 +95,75 @@ Trabajo identificado y aplazado por el dueño (2026-10-23). En curso aparte: C-2
 - Regla en el CLAUDE.md del proyecto: no leer entero `frontend/components/cart/CartCheckoutView.tsx`.
 - La convención `Inicio.md` por proyecto colisiona en el grafo (identifica notas por nombre) cuando haya más de un proyecto.
 
-# Bloqueo en el flujo CONTINUAR POR WHATSAPP con cliente existen
+## Identidad del cliente por CODIGO = teléfono (ADR 016, tras la feature del 2026-10-29)
+- **Despliegue (dueño):**
+  - ~~Commit~~ hecho el 2026-10-29 en la rama `feature/identidad-cliente-por-codigo-telefono` de cada repo:
+    - DataBaseMs `cb5160d` (desde `master`);
+    - backend `c93753c` y frontend `c907359` (desde `origin/development`).
+  - Push y PR hechos el 2026-10-29: DataBaseMs #14 (a `master`), backend #234 y frontend #233 (a `development`). Falta revisar los checks de CI y el merge, que autoriza el dueño.
+  - Orden: BD → backend → frontend.
+- **SP sin migración:** `CLIENTE_TIENE_CLAVE_WEB` y `CLIENTE_VINCULACION_SOLICITUD_INSERTAR/CONSULTA/RESOLVER_WEB` solo existen en `DataBaseMs/store procedure/`; ninguna migración los crea.
+  - En dev los aplicó el dueño a mano el 2026-10-29.
+  - Hay que aplicarlos en producción antes de la migración 2026-10-30, o añadirlos a una migración.
+- **Checklist manual en staging:** 10 puntos en [[GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - identidad-cliente-por-codigo-telefono|QA - identidad-cliente-por-codigo-telefono]]:
+  - flujo completo de WhatsApp;
+  - correo de activación;
+  - desactivar y reactivar desde el admin;
+  - `UPDLOCK` con peticiones simultáneas.
+- **R-10:** antes de producción, ejecutar la consulta A-6 del ADR 016 (solo lectura). Lista las fichas que parecen pendientes de activar pero pueden ser bajas antiguas (35 DO en dev). El asesor vuelve a desactivar las que sean bajas, y así quedan marcadas.
+- **Seguridad:**
+  - La acción pública `ClienteController.CLIENTE_ACTIVAR_TIENDA_WEB` (sin token) activa una ficha pendiente con solo CODIGO + CORREO. Cerrarla o exigir token.
+  - Limitar la frecuencia de `SendEmail_ACTIVACION_CLIENTE` (revisión del ADR 016).
+- **Normalizar CODIGO no telefónico:** 129 clientes activos en dev no tienen un CODIGO DO de 10 dígitos (11 dígitos, `+1…`, `+44…`, otros prefijos, `OFERTA`…). Funcionan como antes (D-11), pero no pueden usar registro ni OTP con la regla nueva.
+- **Consolidar CODIGO duplicados:** 40 teléfonos DO con 2 fichas activas en dev (81 filas). Hoy decide P-11 y el asesor ve un aviso.
+- **Perfil (P-4):** `CLIENTE_MODIFICAR_TIENDA_WEB` sigue bloqueando por filas ANULADO y valida el teléfono con 10 a 15 dígitos. `AuthCard.tsx` (sin uso) conserva la validación antigua.
+- **Etiquetas del admin:** validar con el negocio los textos "Validar identidad" y "Cliente existente sin correo válido".
+- **Copia local de secretos:** `_secretos\` en la carpeta raíz local del proyecto contiene la cadena de conexión de dev en texto plano. Borrarla o protegerla, y rotar esa contraseña.
 
- - Existe una logica de negocio en Kelor en donde el número de teléfono del cliente es el CODIGO_ID en el sistema aparte de que se guarda el mismo dato como Teléfono o nó. de contacto. Si el cliente existe más de una ves, aunque su código solo existe una vez como CODIGO_ID pero varias veces como CELULAR
-   ![[Pasted image 20261028083120.png]]
+## Rendimiento de imágenes (ADR 015 y fix 1.3.1, 2026-10-30)
+Contexto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/ADR/ADR 015 - rendimiento-imagenes-catalogo-portada|ADR 015]] y [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Fix - cache-formato-imagen-lcp-movil|Fix - cache-formato-imagen-lcp-movil]]. Patrón en [[Aprendizaje - cdn ignora vary accept en next image]].
+- ~~**Merge y despliegue (dueño):** frontend PR #234 (v1.3.1)~~ fusionado el 2026-10-30.
+- ~~**Purga única al desplegar #234:**~~ hecho: el 2026-10-30 `BLTOMALANE-M.jpg` w=384 y el resto del catálogo salen en WebP desde Cloudflare (HIT), pidan JPEG o WebP. purgar `/_next/image*` en Cloudflare (o "Purge everything") para quitar los JPEG ya cacheados, entre ellos `BLTOMALANE-M.jpg` en `w=384` (prueba con curl del 2026-10-29). Después, seguir los pasos de [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Operaciones/Frontend/Wiki frontend - Despliegue|Wiki frontend - Despliegue §7]].
+- ~~**Caché de imágenes borrada en cada despliegue**~~ y ~~**automatizar los pasos posteriores**~~: resueltos en la rama `fix/automatizar-post-despliegue` (v1.3.4, QA y revisión APROBADO, 2026-10-30). Ver [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Fix - automatizar-post-despliegue|Fix - automatizar-post-despliegue]].
+  - PR #237 (commit `53a7ba2`) abierto el 2026-10-30. Falta merge y despliegue. Configurar en GitHub `CF_API_TOKEN` (secreto de repo; token creado el 2026-10-30), `CF_ZONE_ID` (variable de repo) y `SITE_URL` (variable en `development` y `production`). En el primer despliegue real, confirmar que `.next/cache/images` sigue en el servidor (la exclusión por regex de lftp no se probó con lftp real) y revisar los avisos de los pasos nuevos en el log de Actions.
+- **Medir:** repetir Lighthouse en la portada de test (mediana de 3) después de purgar y calentar. Referencia del 2026-10-30, antes de #234: móvil Perf 73, FCP 1,6 s, LCP 5,0 s, TBT 300 ms, CLS 0,017; escritorio Perf 99, LCP 0,8 s, CLS 0. Antes del ADR 015: móvil 47 / LCP 7,7 s; escritorio 82 / LCP 2,0 s / CLS 0,15.
+- **Validación del dueño:** HU-05 y HU-08 de [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Specs/Spec - rendimiento-imagenes-catalogo-portada|la spec]] siguen pendientes.
+- **LCP móvil (mejoras no implementadas):** el LCP de 5,0 s es simulado; el observado es 1,1 s.
+  - Evitar el redirect `/` → `/es` (~300 ms reales por entrada) con una regla en Cloudflare, revisando antes la negociación de idioma del proxy.
+  - Optimizar los SVG del logo (~87 KB cada uno; svgo o PNG/WebP).
+  - Añadir un ancho de ~320 px en `imageSizes`: con DPR 1,75 el tile necesita 318 px y se descargan 384. Contradice ADR 015 D1 y obliga a recalentar, así que pasa por el arquitecto.
+  - Diferir las imágenes de los carruseles de la portada: 20 lazy arrancan a 836 ms y compiten con el LCP. Contradice ADR 015 D4 y cambia lo que se ve, así que pasa por el arquitecto.
+- **Menores de revisión** ([[Revisión - fix-cache-formato-imagen-lcp-movil]] y [[Revisión - rendimiento-imagenes-catalogo-portada]]):
+  - `__tests__/lib/next-image-accept.test.ts` usa la API privada `ImageOptimizerCache.validateParams` y las cabeceras `x-middleware-request-*`. Revisarlo al actualizar Next antes de tomar un fallo por regresión.
+  - Reforzar la aserción de rutas que no son imagen (líneas 100-106): `x-middleware-override-headers` no debe contener `accept`.
+  - Sacar "Versión actual del frontend" (README:236) de la sección de ADR 016 a un bloque común.
+  - `AccountMenu.tsx:308`, `Breadcrumbs.tsx:54,77`, `LanguageToggle.tsx:96` y `ui/ContentState.tsx:64` usan `prefetch={false}` sin `IntentLink` y pierden la precarga por hover.
+  - Las alturas `min-h` previas a la hidratación en `SiteHeader.tsx:984` deben volver a medirse si cambia el contenido del encabezado (filas, promo, buscador).
+  - `scripts/warm-image-cache.mjs` no se ha probado aún contra un servidor real con redirecciones o cuerpos grandes; solo con tests del core.
 
-	Al momento de utilizar el FLUJO DE CONTINUAR POR WHATSAPP se da este caso.
-		![[Pasted image 20261028083138.png]]
-Proyecto: [[KOC]]
+## Primera carga y pool IIS (fix keepalive 1.3.2, 2026-10-30)
+- **Diagnóstico 2026-11-01:** el ping funciona (IIS registra `/api/public/config` cada ~2 min y Node no se reinicia), pero la primera visita sigue en ~11 s por las llamadas de categorías de la portada (`TIENDA_PRODUCTO_BUSCAR_WEB` ×4 y dos más), que terminan 5-8 s después del resto. Pendiente: corregir la cadena de llamadas y la caché de la portada, los 404 de `/api/public/menu` y `/api/public/i18n/es`, y la elección del `node.log` en `deploy.yml` (los nombres no tienen 14 dígitos). Ver [[Aprendizaje - pool iis compartido se duerme]].
+  - Fix preparado el 2026-11-01 y ampliado el 2026-11-02: rama `fix/primera-carga-portada` (v1.3.5), QA y revisión APROBADO; incluye la caché servida mientras se refresca y el calentamiento desde el keepalive. PR #238 (commit `6e30080`) abierto el 2026-11-02; React Doctor resuelto (commit `6c594ac`, 100/100 en local); falta merge y despliegue; después medir en test la primera visita tras más de 20 min sin tráfico. Ver [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Fix - primera-carga-portada|Fix - primera-carga-portada]].
+Contexto: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Fix - keepalive-pool-iis|Fix - keepalive-pool-iis]] y [[Aprendizaje - pool iis compartido se duerme]].
+- **Merge y despliegue (dueño):** frontend PR #235 (`fix/keepalive-pool-iis`, commit `b733aac`, v1.3.2) abierto hacia `development` el 2026-10-30. Falta revisar CI, fusionar y desplegar.
+- ~~**Configurar el pool `development-test`:**~~ añadir `KEEPALIVE_URL` y `KEEPALIVE_ALLOWED_HOSTS` en sus variables de entorno, reciclar y confirmar `[keepalive] activo` en `node.log`. Pasos en [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Operaciones/Frontend/Wiki frontend - Despliegue|Wiki frontend - Despliegue §7]]. **Hecho 2026-10-30:** `node.log` muestra `[keepalive] activo (intervalo ~120 s).`, sin aviso TLS ni errores de build.
+- **Medir el efecto real:** dejar test más de 20 min sin visitas y medir `/es`. Debe responder en ~0,4 s, no en ~12 s.
+- **Cloudflare:** comprobar que Access, el WAF o las reglas de redirección no bloquean `/api/keepalive`.
+- **Soporte del hosting:** preguntar por `idleTimeoutAction = Suspend` y `preloadEnabled = true` en `TiendaFrontendTest` y `tiendabackendtest`.
+- **64 bits:** probar la generación de PDF del admin (IronPdf) en el pool ya pasado a 64 bits.
+- **Pool compartido:** los 4 sitios comparten proceso y 3 GB de memoria. Valorar separarlos en producción si el hosting lo permite.
+- **Seguridad: `NODE_TLS_REJECT_UNAUTHORIZED=0` en el frontend de test.** El `node.log` del 2026-10-30 11:54 (TiendaFrontendTest) muestra el aviso de Node. En el código solo se fija en desarrollo (`next.config.js:13-14`), así que viene de la configuración del servidor: variables del pool, `.env.production` o variables del sistema. Desactiva la verificación TLS de todas las llamadas del servidor Node (por ejemplo, al backend): riesgo de MITM. Localizar el origen, quitarlo y confirmar que el aviso desaparece de `node.log`.
+  - Verificado el 2026-10-30 tras desplegar el PR #236: el `node.log` de TiendaFrontendTest ya no muestra el aviso de `NODE_TLS_REJECT_UNAUTHORIZED`. Queda confirmar que no aparecen errores de certificado en las próximas horas.
+  - Origen localizado (2026-10-30): `.env.production` línea 2 (versionado, se copia en cada despliegue), introducido en el commit `d640a8a` (2026-06-18, Zero Trust y CORS). Los hosts a los que llama el servidor (`tiendabackendtest`, `www`, `tiendafrontendtest`) tienen certificado Let's Encrypt válido hasta 2027-01-11, y Node con verificación activa conecta sin error. Quitarlo es seguro. Tras desplegar, vigilar errores TLS en `node.log`.
+  - Fix preparado (2026-10-30): PR #236 (`fix/tls-verificacion-produccion`, commit `1968194`, v1.3.3), QA y revisión APROBADO. Falta merge y despliegue. Tras desplegar: el aviso desaparece de `node.log`, sin errores TLS y la tienda muestra productos. Menores del test: regex tolerante a espacios en `KEY = 0` y exigir el archivo en CI. Ver [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Fix - tls-verificacion-produccion|Fix - tls-verificacion-produccion]].
+- **Menores de revisión (no bloquean):**
+  - Tests del filtro de runtime de `register()`, del timeout de 5 s y de la llamada tras 30 s.
+  - El test de `unref` depende de una sola llamada a `setTimeout`.
+  - `README.md:236`: la versión actual está dentro de la sección de ADR 016 (también anotado en el bloque de ADR 015).
+
+## Primer despliegue con post-despliegue automatizado (PR #238, 2026-11-02)
+- **Verificado en el log de "Deploy frontend" #141:** el mirror no borró nada de `.next/cache` (0 de ~2.070 sustituciones); "Revisar node.log" encontró el log por fecha ("sin alertas y con keepalive activo"); smoke OK (`/es` 200, `/api/keepalive` `{"ok":true}`, WebP con `Accept: image/jpeg`); calentamiento 213/213. La purga se saltó porque no cambió la configuración de imágenes (correcto).
+- **Confirmar en el siguiente despliegue** que el calentamiento da mayoría de `x-nextjs-cache: HIT`. En #141 salieron 199 MISS de 213, probablemente por la caché vacía desde el borrado manual de `.next` del 30/10.
+- **Logs ilegibles por enmascarado:** GitHub sustituye cada `/` por `***` porque un secreto (casi seguro `FTP_SERVER_DIR`) vale `/`. Propuesta: pasar `FTP_SERVER_DIR` a variable de repositorio (no es sensible).
+- **Seguridad: `iis_express.pem` versionado y desplegado** en la raíz del sitio (aparece en el mirror). Desde fuera responde 307 (no se sirve), pero un `.pem` no debe estar en el repo ni en el servidor. `/fix` propuesto: sacarlo del repo y del paquete de despliegue y, si contiene clave privada, regenerarlo. No se ha abierto el archivo.
+- **Pendiente de medir:** primera visita a `/es` tras más de 20 min sin tráfico (objetivo ~1 s).

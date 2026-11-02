@@ -4,7 +4,7 @@ proyecto: Equipo-Dev
 estado: vigente
 fecha: 2026-10-26
 tags: [geboart-dev, indice]
-adaptado: 2026-10-26
+adaptado: 2026-10-29
 ---
 
 # Equipo-Dev
@@ -13,7 +13,7 @@ Documentación conservada. Estado de implementación y despliegue: no verificado
 
 - [[GeboArt.Dev/Proyectos/Equipo-Dev/Pendientes|Pendientes]]
 - [[GeboArt.Dev/Guía de trabajo para agentes|Guía común]]
-- [[GeboArt.Dev/Inicio|Todos los proyectos]]
+- [[Proyectos|Todos los proyectos]]
 
 ## Documentación por categoría
 
@@ -28,26 +28,32 @@ Rutas adaptadas el 2026-10-26. Los estados de entrega siguen siendo los indicado
 - [[GeboArt.Dev/Proyectos/Equipo-Dev/ADR/005-control-aprobaciones-equipo|005-control-aprobaciones-equipo.md]]
 - [[GeboArt.Dev/Proyectos/Equipo-Dev/ADR/006-skill-fix-resolucion-problemas|006-skill-fix-resolucion-problemas.md]]
 - [[GeboArt.Dev/Proyectos/Equipo-Dev/ADR/007-integracion-vscode-claude|007-integracion-vscode-claude.md]]
+- [[GeboArt.Dev/Proyectos/Equipo-Dev/ADR/008-tete-team|008-tete-team.md]]
+- [[GeboArt.Dev/Proyectos/Equipo-Dev/ADR/009-integracion-marketing-desarrollo-respira|009-integracion-marketing-desarrollo-respira.md]]
 
 ### QA
 
 - [[GeboArt.Dev/Proyectos/Equipo-Dev/QA/control-aprobaciones-equipo|control-aprobaciones-equipo.md]]
 - [[GeboArt.Dev/Proyectos/Equipo-Dev/QA/instalacion-codex|instalacion-codex.md]]
 - [[GeboArt.Dev/Proyectos/Equipo-Dev/QA/integracion-vscode-claude|integracion-vscode-claude.md]]
+- [[GeboArt.Dev/Proyectos/Equipo-Dev/QA/integracion-marketing-desarrollo-respira|integracion-marketing-desarrollo-respira.md]]
 - [[GeboArt.Dev/Proyectos/Equipo-Dev/QA/optimizacion-agentes|optimizacion-agentes.md]]
 - [[GeboArt.Dev/Proyectos/Equipo-Dev/QA/reestructuracion-multi-ai|reestructuracion-multi-ai.md]]
 - [[GeboArt.Dev/Proyectos/Equipo-Dev/QA/renombrar-equipo-panel-a-team-report|renombrar-equipo-panel-a-team-report.md]]
 - [[GeboArt.Dev/Proyectos/Equipo-Dev/QA/skill-fix-resolucion-problemas|skill-fix-resolucion-problemas.md]]
+- [[GeboArt.Dev/Proyectos/Equipo-Dev/QA/tete-team|tete-team.md]]
 
 ### Specs
 
 - [[GeboArt.Dev/Proyectos/Equipo-Dev/Specs/control-aprobaciones-equipo|control-aprobaciones-equipo.md]]
 - [[GeboArt.Dev/Proyectos/Equipo-Dev/Specs/instalacion-codex|instalacion-codex.md]]
 - [[GeboArt.Dev/Proyectos/Equipo-Dev/Specs/integracion-vscode-claude|integracion-vscode-claude.md]]
+- [[GeboArt.Dev/Proyectos/Equipo-Dev/Specs/integracion-marketing-desarrollo-respira|integracion-marketing-desarrollo-respira.md]]
 - [[GeboArt.Dev/Proyectos/Equipo-Dev/Specs/optimizacion-agentes|optimizacion-agentes.md]]
 - [[GeboArt.Dev/Proyectos/Equipo-Dev/Specs/prueba-flujo-codex|prueba-flujo-codex.md]]
 - [[GeboArt.Dev/Proyectos/Equipo-Dev/Specs/reestructuracion-multi-ai|reestructuracion-multi-ai.md]]
 - [[GeboArt.Dev/Proyectos/Equipo-Dev/Specs/renombrar-equipo-panel-a-team-report|renombrar-equipo-panel-a-team-report.md]]
 - [[GeboArt.Dev/Proyectos/Equipo-Dev/Specs/skill-fix-resolucion-problemas|skill-fix-resolucion-problemas.md]]
+- [[GeboArt.Dev/Proyectos/Equipo-Dev/Specs/tete-team|tete-team.md]]
 
-[[GeboArt.Dev/Inicio|Todos los proyectos]] · [[GeboArt.Dev/Estructura de proyectos|Estructura común]]
+[[Proyectos|Todos los proyectos]] · [[GeboArt.Dev/Estructura de proyectos|Estructura común]]

@@ -71,4 +71,4 @@ Los enlaces operativos incluyen la ruta completa desde la bóveda, por ejemplo `
 
 Una regla compartida pertenece al área global; una decisión de negocio particular pertenece a su proyecto. Los índices enlazan la fuente, no copian su contenido.
 
-[[GeboArt.Dev/Inicio|GeboArt.Dev]]
+[[Proyectos|GeboArt.Dev]]

@@ -67,7 +67,60 @@ El despliegue ya se encuentra automatizado mediante el archivo `.github/workflow
 > [!WARNING]
 > En `.github/workflows/deploy.yml`, el paso de **Health check** está deshabilitado intencionalmente (`exit 0`). Esto se configuró de tal manera para evitar falsos positivos que causen Rollback automatizados innecesarios mientras se estabiliza la infraestructura de Cloudflare y los accesos Zero Trust.
 
-## 7. Solución de Problemas Comunes
+## 7. Pasos obligatorios después de cada despliegue
+
+Origen: [[GeboArt.Dev/Proyectos/Kelor Original Clothing/ADR/ADR 015 - rendimiento-imagenes-catalogo-portada|ADR 015]] y [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Fix - cache-formato-imagen-lcp-movil|Fix - cache-formato-imagen-lcp-movil]].
+
+> [!NOTE]
+> **Desde frontend v1.3.4 el workflow `deploy.yml` hace solo estos pasos** ([[GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Fix - automatizar-post-despliegue|Fix - automatizar-post-despliegue]]):
+> - Conserva `.next/cache` en el servidor (`--exclude '^\.next/cache/'`).
+> - Si el commit cambia `next.config.js`, `proxy.ts` o `src/lib/image-accept.ts`, o si se lanza a mano con `limpiar_cache_imagenes`, borra `.next/cache/images` y purga Cloudflare (`<host>/_next/image`; nunca "Purge everything").
+> - Siempre calienta las imágenes, comprueba `/es`, `/api/keepalive` y el formato WebP, y revisa el `node.log` más reciente.
+>
+> Requiere en GitHub (repo frontend): el secreto `CF_API_TOKEN`, la variable `CF_ZONE_ID` y la variable `SITE_URL` en cada entorno. Si falta alguno, el paso correspondiente se salta con un aviso.
+>
+> **Lo que queda manual:** revisar los avisos (`::warning::`) del log de Actions. Los pasos de abajo siguen siendo válidos para hacerlos a mano si el workflow avisa o si se despliega por otra vía.
+
+**Por qué:**
+- Hasta v1.3.3 el despliegue sincronizaba borrando archivos obsoletos y vaciaba `.next\cache\images` en el servidor.
+- El optimizador de imágenes genera cada imagen nueva de una en una. Por eso, la primera visita de un catálogo grande o de la portada tarda varios segundos.
+
+**Pasos (manuales, si el workflow avisa):**
+1. **Calentar la caché de imágenes** desde el repo `frontend`, justo después de desplegar y antes de avisar al cliente:
+   - Test: `npm run warm:images -- --base https://tiendafrontendtest.kelororiginalclothing.com`
+   - Producción: lo mismo con su URL.
+   - Debe terminar con `Fallidas: 0`. Si hay fallos, se puede repetir; `--strict` hace que salga con 1.
+2. **Comprobar el formato en Cloudflare.** Pide dos veces la misma URL de `/_next/image` copiada de la página, una con `Accept: image/jpeg` y otra con `Accept: image/webp`:
+   ```bash
+   curl -s -o /dev/null -D - -H "Accept: image/webp" "<URL de /_next/image>" | grep -i "content-type\|cf-cache-status"
+   ```
+   Las dos deben devolver `content-type: image/webp`, y la segunda `cf-cache-status: HIT`.
+
+**Purgar `/_next/image*` en Cloudflare** solo cuando:
+- cambie la configuración de imágenes (`formats`, `deviceSizes`, `imageSizes` o calidad en `next.config.js`);
+- o cambie la normalización del `Accept` en `proxy.ts`.
+
+Después de purgar, repite los pasos 1 y 2.
+
+> [!CAUTION]
+> No borres la carpeta `.next` entera en el servidor: contiene el build que ejecuta Node. Windows lo permite con la tienda en marcha porque Node no mantiene abiertos esos archivos, pero las páginas aún no cargadas dan 500 y, al siguiente reinicio (reciclaje o apagado por inactividad), la tienda da 502 hasta redesplegar. Para limpiar la caché de imágenes, borra solo `.nextcacheimages` y repite los pasos 1 y 2.
+
+**Ping interno contra el apagado por inactividad** (desde v1.3.2; ver [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Fix - keepalive-pool-iis|Fix - keepalive-pool-iis]]):
+- Configúralo una vez por pool, no en cada despliegue. Las variables van en la configuración de variables de entorno del pool IIS, no en el repo ni en `deploy.yml`. Las variables del pool sobreviven a los despliegues, pero hay que volver a crearlas si se recrea el pool.
+  - Test (`development-test`):
+    - `KEEPALIVE_URL=https://tiendafrontendtest.kelororiginalclothing.com/api/keepalive`
+    - `KEEPALIVE_ALLOWED_HOSTS=tiendafrontendtest.kelororiginalclothing.com` (obligatoria: si falta, el ping se rechaza).
+  - Producción: las mismas dos variables, con su dominio.
+- Después de añadirlas o cambiarlas, recicla el pool.
+- **En cada despliegue**, comprueba que `logs/node.log` contiene `[keepalive] activo (intervalo ~120 s).`.
+  - Si aparece `[keepalive] inactivo: KEEPALIVE_URL no definida.`, Node no recibió las variables del pool.
+  - Si aparece `[keepalive] URL rechazada` o avisos de ping con código HTTP (por ejemplo 3xx o 403), revisa la allowlist y que Cloudflare (Access, WAF o reglas de redirección) no bloquee `/api/keepalive`.
+- El ping no evita el arranque en frío tras un reciclaje periódico del pool ni tras un despliegue: para eso está el paso 1.
+
+> [!WARNING]
+> Cloudflare guarda una sola versión de cada URL e ignora `Vary: Accept`. En cualquier prueba manual contra el CDN, envía siempre `Accept: image/webp`. Hasta la versión 1.3.1, una petición sin WebP podía dejar un JPEG cacheado para todos. Detalle en [[Aprendizaje - cdn ignora vary accept en next image]].
+
+## 8. Solución de Problemas Comunes
 
 - **Error 502.3 Bad Gateway**: Generalmente ocurre porque `node.exe` no está en el PATH del servidor, o porque la aplicación crasheó al iniciar. Revisa el archivo de log en la carpeta `./logs/node.log`.
 - **Archivos CSS o estáticos devolviendo error 404**: Asegúrate de que las carpetas `.next/static` y `public/` estén transferidas correctamente al mismo nivel que `server.js`.

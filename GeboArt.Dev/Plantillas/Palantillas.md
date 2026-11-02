@@ -18,4 +18,4 @@ Copiar, completar y enlazar; crear carpetas cuando exista contenido. Los marcado
 - [[GeboArt.Dev/Plantillas/Plantilla - aprendizaje|aprendizaje]]
 - [[GeboArt.Dev/Plantillas/Plantilla - contexto|contexto]]
 
-[[GeboArt.Dev/Estructura de proyectos|Convenciones]] · [[GeboArt.Dev/Inicio|GeboArt.Dev]]
+[[GeboArt.Dev/Estructura de proyectos|Convenciones]] · [[Proyectos|GeboArt.Dev]]

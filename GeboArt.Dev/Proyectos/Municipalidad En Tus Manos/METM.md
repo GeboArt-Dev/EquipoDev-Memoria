@@ -13,7 +13,7 @@ Documentación conservada. Estado de implementación y despliegue: no verificado
 
 - [[GeboArt.Dev/Proyectos/Municipalidad En Tus Manos/Pendientes|Pendientes]]
 - [[GeboArt.Dev/Guía de trabajo para agentes|Guía común]]
-- [[GeboArt.Dev/Inicio|Todos los proyectos]]
+- [[Proyectos|Todos los proyectos]]
 
 ## Documentación por categoría
 
@@ -110,4 +110,4 @@ Rutas adaptadas el 2026-10-26. Los estados de entrega siguen siendo los indicado
 
 - [[GeboArt.Dev/Proyectos/Municipalidad En Tus Manos/UX/Versión 2/19-Frontend/UX-Principles|Versión 2/19-Frontend/UX-Principles.md]]
 
-[[GeboArt.Dev/Inicio|Todos los proyectos]] · [[GeboArt.Dev/Estructura de proyectos|Estructura común]]
+[[Proyectos|Todos los proyectos]] · [[GeboArt.Dev/Estructura de proyectos|Estructura común]]
