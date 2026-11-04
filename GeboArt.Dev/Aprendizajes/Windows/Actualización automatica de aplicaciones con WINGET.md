@@ -1,8 +1,6 @@
-# PowerShell
+# Actualización automatica de aplicaciones con WINGET
 
-## Actualización automatica de aplicaciones con WINGET
-
-### 1. Crea un archivo "Automatic-App-Updates.ps1" con la siguiente instrucción
+#### 1. Crea un archivo "Automatic-App-Updates.ps1" con la siguiente instrucción
 ```
 winget source update
 winget upgrade --all `
@@ -14,7 +12,7 @@ Add-Content `
     -Path "C:\Scripts\Actualizaciones.log" `
     -Value "$(Get-Date) - Actualización completada"
 ```
-### 2. Crea la tarea de ejecución automatíca
+#### 2. Crea la tarea de ejecución automatíca
 ```
 $action = New-ScheduledTaskAction `
     -Execute "powershell.exe" `
@@ -32,7 +30,7 @@ Register-ScheduledTask `
     -RunLevel Highest `
     -Force
 ```
-### 3. Ver tareas programadas
+#### 3. Ver tareas programadas
 ```
 schtasks /query | findstr Winget
 ```

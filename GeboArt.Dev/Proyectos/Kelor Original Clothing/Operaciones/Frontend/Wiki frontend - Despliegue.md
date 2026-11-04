@@ -112,6 +112,12 @@ Después de purgar, repite los pasos 1 y 2.
     - `KEEPALIVE_ALLOWED_HOSTS=tiendafrontendtest.kelororiginalclothing.com` (obligatoria: si falta, el ping se rechaza).
   - Producción: las mismas dos variables, con su dominio.
 - Después de añadirlas o cambiarlas, recicla el pool.
+- **Secreto de confianza con el backend** (desde v1.4.0, ADR 017). En el mismo sitio, las variables de entorno del pool, añade `LEGACY_BFF_TRUST_SECRET`.
+  - **Valor:** el mismo que `BFF_CONFIANZA_SECRET` del archivo de secretos del backend de ese entorno, con 32 caracteres o más.
+  - **Cómo generarlo y dónde va el del backend:** [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Operaciones/Guía - secretos backend|Guía - secretos backend]].
+  - **Dónde no va:** en `.env.production`, en el repo ni en `deploy.yml`.
+  - **Si falta:** el BFF no envía la IP real del cliente al backend.
+  - Recicla el pool después de añadirlo.
 - **En cada despliegue**, comprueba que `logs/node.log` contiene `[keepalive] activo (intervalo ~120 s).`.
   - Si aparece `[keepalive] inactivo: KEEPALIVE_URL no definida.`, Node no recibió las variables del pool.
   - Si aparece `[keepalive] URL rechazada` o avisos de ping con código HTTP (por ejemplo 3xx o 403), revisa la allowlist y que Cloudflare (Access, WAF o reglas de redirección) no bloquee `/api/keepalive`.

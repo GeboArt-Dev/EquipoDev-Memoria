@@ -62,6 +62,7 @@ El humano es el **dueño**: aprueba la spec y el ADR, y autoriza commits, push y
 ## 3. Reglas generales (ver `Decisiones/`)
 - **Idioma:** todo en español. Ver [[GeboArt.Dev/Decisiones/Decisión - idioma español|Decisión - idioma español]].
 - **Git:** sin atribución a Claude ni a otra IA en commits y PR; el autor es GeboArt. Ver [[GeboArt.Dev/Decisiones/Decisión - sin atribución a Claude en git|Decisión - sin atribución a Claude en git]].
+- **Subagentes siempre:** cada rol del flujo se delega en su subagente, también en extensiones de IDE. Ver [[GeboArt.Dev/Decisiones/Decisión - usar siempre subagentes|Decisión - usar siempre subagentes]].
 - **Sin esperas largas:** no usar `--watch` ni sondeos; comprobar una vez e informar. Ver [[GeboArt.Dev/Decisiones/Decisión - sin esperas largas ni sondeos|Decisión - sin esperas largas ni sondeos]].
 - **Commits, push y merge:** solo con autorización explícita del dueño. Una autorización vale para esa ocasión, no para siempre.
 - **Checks locales antes de push:** ejecutar en local lo mismo que los pipelines (lint, tipos, tests, build y gates de CI). Que no estalle en el deploy.

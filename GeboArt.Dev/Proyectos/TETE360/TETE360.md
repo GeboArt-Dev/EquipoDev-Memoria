@@ -29,6 +29,12 @@ Agencia boutique integral de **Marketing Estratégico, Branding, Automatización
 
 ---
 
+## 🔍 Metodología Oficial RESPIRA® (Diagnósticos Canónicos)
+
+- [[Perfil-Cliente|Etapa R — Revelación: Diagnóstico 360° Multi-Harness y Estabilización de Subagentes (2026-11-02)]]
+
+---
+
 ## 📐 Especificaciones y Features (Specs)
 
 - [[Spec - Adaptar Skills a Etapas RESPIRA|Spec: Adaptar Skills a Etapas RESPIRA]]
@@ -37,6 +43,7 @@ Agencia boutique integral de **Marketing Estratégico, Branding, Automatización
 - [[Spec - Especialista SEO e Integraciones SEM-SEO|Spec: Especialista SEO e Integraciones SEM-SEO]]
 - [[Spec - TETE360 Web Platform y Consolidacion Core|Spec: TETE360 Web Platform y Consolidación del Core Headless]]
 - [[Spec - Version de Estabilizacion y Consistencia Operativa|Spec: Versión de Estabilización y Consistencia Operativa]]
+- [[Spec - Integracion GitHub Copilot|Spec: Integración Oficial de GitHub Copilot en TÊTE 360]]
 
 ---
 
@@ -48,6 +55,7 @@ Agencia boutique integral de **Marketing Estratégico, Branding, Automatización
 - [[ADR 004 - Especialista SEO y Conectores de Plataformas SEM-SEO|ADR 004: Especialista SEO y Conectores de Plataformas SEM-SEO]]
 - [[ADR 005 - Arquitectura de Transicion Harness CLI a Web Platform Multi-Tenant|ADR 005: Arquitectura de Transición de Harness CLI a Plataforma Web Multi-Tenant]]
 - [[ADR 006 - Estabilizacion Operativa, Delegacion Adaptativa, Memoria Dual y Wizard Start|ADR 006: Estabilización Operativa, Delegación Adaptativa, Gobernanza Proporcional, Memoria Dual y Wizard Start]]
+- [[ADR 024 - Soporte Oficial GitHub Copilot|ADR 024: Soporte Oficial e Integración de GitHub Copilot en TÊTE 360]]
 
 ---
 
@@ -64,7 +72,10 @@ Agencia boutique integral de **Marketing Estratégico, Branding, Automatización
 
 ## 🔧 Remediaciones Técnicas (Fixes)
 
+- [[Fix - sincronizacion-reglas-globales-harnesses|Fix: Sincronización Automática de Reglas Globales Multi-Harness y Erradicación del Modo "Solo-Skills"]]
+- [[Fix - anti-root-drift-delegacion-subagentes|Fix: Protocolo Anti Root-Drift, Despacho Inmediato Paso 0 y Prohibición de Simulación Textual de Subagentes]]
 - [[Fix - origen-respira-default|Fix: Invocación Inviolable de RESPIRA por Defecto en /origen y Soporte de Flag --no-respira]]
 
 ---
+
 [[Proyectos|Todos los proyectos]] · [[GeboArt.Dev/Guía de trabajo para agentes|Guía común de agentes]]

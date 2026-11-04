@@ -17,6 +17,7 @@ Elegir un proyecto antes de consultar su estado o registrar decisiones.
 - [[EDM|EquipoDev-Memoria]]
 - [[KOC|Kelor Original Clothing]]
 - [[METM|Municipalidad En Tus Manos]]
+- [[GeboArt.Dev/Proyectos/SLS/SLS|Smart Logic Solutions (SLS)]]
 - [[TETE360|Tête Creative Agency]]
 
 ## Organización
@@ -32,6 +33,7 @@ Elegir un proyecto antes de consultar su estado o registrar decisiones.
 - [[GeboArt.Dev/Decisiones/Decisión - idioma español|Decisión - idioma español]]
 - [[GeboArt.Dev/Decisiones/Decisión - sin atribución a Claude en git|Decisión - sin atribución a Claude en git]]
 - [[GeboArt.Dev/Decisiones/Decisión - sin esperas largas ni sondeos|Decisión - sin esperas largas ni sondeos]]
+- [[GeboArt.Dev/Decisiones/Decisión - usar siempre subagentes|Decisión - usar siempre subagentes]]
 
 `Aprendizajes/` y `Personas/` se conservan para contenido transversal cuando exista. Las decisiones específicas pertenecen a cada proyecto.
 

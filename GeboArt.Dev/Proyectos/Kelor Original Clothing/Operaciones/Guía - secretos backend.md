@@ -31,6 +31,18 @@ Claves comunes a Tienda y Admin: `DB_CONEXION`, `SMTP_FROM_EMAIL`, `SMTP_FROM_PA
 | Token de purga de caché | `CACHE_PURGE_TOKEN` | ambos archivos locales (mismo valor) | ambos de staging (mismo valor) | ambos de producción (mismo valor) |
 | JWT | `JWT_SECRET` | `backend-tienda.config` | `tienda-staging.config` | `tienda-produccion.config` |
 | Clave Azul | `AZUL_AUTH_KEY_TEST` (pruebas), `AZUL_AUTH_KEY_PROD` y `AZUL_AUTH_KEY` (producción) | `backend-tienda.config` | `tienda-staging.config` | `tienda-produccion.config` |
+| Confianza BFF → backend (ADR 017) | `BFF_CONFIANZA_SECRET` (mismo valor que `LEGACY_BFF_TRUST_SECRET` del frontend en ese entorno) | `backend-tienda.config` | `tienda-staging.config` | `tienda-produccion.config` |
+| Credencial de estado de pago Azul (ADR 017) | `PAGO_ESTADO_TOKEN_SECRET` (valor propio, distinto de los demás) | `backend-tienda.config` | `tienda-staging.config` | `tienda-produccion.config` |
+
+**Secretos del ADR 017** (backend 2.0.0, añadido 2026-11-03):
+- **Longitud y formato:** 32 caracteres o más; un valor `__X__` de la plantilla se rechaza como si faltara.
+- **Valores por entorno:** cada entorno tiene sus propios valores (staging ≠ producción). Hay que crearlos **antes** de desplegar el backend 2.0.0.
+- **Generarlos** en PowerShell (64 caracteres base64url, sin `&`, `<` ni `+`/`/`, seguros dentro del XML):
+  `$b = New-Object byte[] 48; [Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($b); [Convert]::ToBase64String($b).TrimEnd('=').Replace('+','-').Replace('/','_')`
+  Se ejecuta una vez para el par BFF/frontend y otra para `PAGO_ESTADO_TOKEN_SECRET`. Guardarlos en el gestor de contraseñas; no pegarlos en chats, notas ni commits.
+- **Si falta `BFF_CONFIANZA_SECRET`** o no coincide con el del frontend, el backend ve todas las llamadas con la IP del servidor Next. Con eso, el límite de intentos de un cliente bloquearía a todos.
+- **Si falta `PAGO_ESTADO_TOKEN_SECRET`**, se deriva de `JWT_SECRET` y se registra un aviso.
+- En el frontend, `LEGACY_BFF_TRUST_SECRET` va en las variables de entorno del pool IIS: ver [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Operaciones/Frontend/Wiki frontend - Despliegue|Wiki frontend - Despliegue]].
 
 - Local: `D:\GeboArt.Dev\kelororiginalclothing.com\_secretos\` (carpeta padre del clon de `backend`; no es un repo git).
 - **Frontend (T-17): el token de purga no existe en el frontend.** No aparece en su código, en sus `.env*` (`.env.example`, `.env.local`, `.env.production`) ni en sus workflows de `.github`. El emisor es el Admin y el receptor la Tienda (backend). Al rotar el token solo se cambia en el backend: los dos archivos de cada entorno con el mismo valor nuevo. No se verificaron los nombres de secretos del repo frontend en GitHub (`gh secret list`), porque no se pidió esa autorización; si existiera allí, no lo lee ningún código.

@@ -6,6 +6,15 @@ fecha: 2026-10-26
 tags: [geboart-dev, indice]
 adaptado: 2026-10-29
 ---
+# 🏢 Proyecto: EquipoDev (Capacidades Internas de Desarrollo)
+
+**Hub de Conocimiento, Estándares de Arquitectura y Guías de Implementación**
+
+## Documentación Activa:
+- 🚀 [[Plan-Maestro-Frontend-Inmersivo]] — Plan unificado de capacidades y adopción de Motion & Escenografía Digital.
+- 📐 [[Arquitectura-Frontend-Inmersivo 1]] — Especificación técnica del stack inmersivo (Astro/Next, GSAP, Lenis, Motion, Three.js, Aceternity/Magic UI).
+- 🎨 [[Guia-Diseno-Inmersivo]] — Dirección de arte, microinteracciones, scrollytelling y DoD Creativa de 7 compuertas.
+
 
 # Equipo-Dev
 
