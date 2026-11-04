@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<!-- Componente base SDD v1.0.1   -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Banners</title>
+    <link rel="stylesheet" href="./main.css" />
+    <link rel="stylesheet" href="./styles.css" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@2.5.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/gh/opticrd/official-header/main.js" defer></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.4.0/styles/vs.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-iYQeCzEYFbKjA/T2uDLTpkwGzCiq6soy8tYaI1GyVh/UjpbCx/TYkiZhlZB6+fzT" crossorigin="anonymous">
+    <script src="./main.js" defer></script>
+  </head>
+  <body style="background-color: rgb(241, 241, 241)">
+    <header>
+      <div class="topbar">
+        <div class="container">
+          <div class="topbar-cont">
+            <a href="./index.html" class="logo"
+              ><div class="logo-icon">
+                <img src="/images/gob-icon.svg" alt="" />
+              </div>
+              <span class="logo-text"
+                >Sistema de<br /><span>Diseño Dominicano</span></span
+              ></a
+            >
+            <div class="topbar-right">
+              <div class="lang-select dropdown-simple">
+                <a href="#"
+                  ><img src="https://flagcdn.com/do.svg" alt="" /><span>ES</span
+                  ><i class="ri-arrow-down-s-line"></i
+                ></a>
+                <div class="dropdown-list">
+                  <a href="#"
+                    ><img src="https://flagcdn.com/do.svg" alt="" /><span
+                      >ES</span
+                    ></a
+                  >
+                  <a href="./en/"
+                    ><img src="https://flagcdn.com/us.svg" alt="" /><span
+                      >EN</span
+                    ></a
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="main-menu">
+        <div class="container">
+          <div class="main-menu-cont">
+            <span class="menu-toggle"><i class="ri-menu-line"></i></span>
+            <div class="menu">
+              <a href="./index.html" class="menu-item">INICIO</a>
+              <a href="./banners.html" class="menu-item">BANNERS</a>
+              <a href="./headers.html" class="menu-item">HEADERS</a>
+              <a href="./footers.html" class="menu-item">FOOTERS</a>
+              <a href="./cards.html" class="menu-item">CARDS(HOVER)</a>
+              <a href="./gallery-components.html" class="menu-item">GALLERY COMPONENTS(ANIMATIONS)</a>
+            </div>
+            <form class="search-bar">
+              <label class="search-bar-toggle" for="searchMain"
+                ><i class="ri-search-line"></i
+              ></label>
+              <input
+                id="searchMain"
+                type="search"
+                placeholder="¿Qué quieres buscar?"
+              />
+              <button type="submit">
+                <i class="ri-search-line"></i><span>Buscar</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </header>
+      
+      <!--
+
+    [[[[[[[[[[[[[[[      ]]]]]]]]]]]]]]]
+    [::::::::::::::      ::::::::::::::]
+    [::::::::::::::      ::::::::::::::]
+    [:::::[                      ]:::::]
+    [:::::[       BANNER 1       ]:::::]
+    [:::::[                      ]:::::]
+    [::::::::::::::      ::::::::::::::]
+    [::::::::::::::      ::::::::::::::]
+    [[[[[[[[[[[[[[[      ]]]]]]]]]]]]]]]
+
+-->
+<!--
+            AQUI INICIA   -->
+
+    <div class="banner">
+      <div class="banner_content bg-blue-ligth">
+        <h2>Lorem ipsum dolor sit amet, consectetur adipiscing elit</h2>
+        <p>
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
+          eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad
+          minim veniam, quis nostrud exercitation ullamco laboris nisi ut
+          aliquip.
+        </p>
+        <button class="btn btn-blue">COMENZAR A UTILIZARLO</button>
+      </div>
+      <img
+        class="banner_image"
+        src="https://www.lonestarpark.com/wp-content/uploads/2019/04/image-placeholder-500x500.jpg"
+        alt="Placeholder image"
+      />
+    </div>
+      
+      <!--
+            AQUI TERMINA   -->
+      
+    <br />
+    <br />
+    <br />
+    <br />
+      
+<!--
+
+    [[[[[[[[[[[[[[[      ]]]]]]]]]]]]]]]
+    [::::::::::::::      ::::::::::::::]
+    [::::::::::::::      ::::::::::::::]
+    [:::::[                      ]:::::]
+    [:::::[       BANNER 2       ]:::::]
+    [:::::[     CON BUSCADOR     ]:::::]
+    [::::::::::::::      ::::::::::::::]
+    [::::::::::::::      ::::::::::::::]
+    [[[[[[[[[[[[[[[      ]]]]]]]]]]]]]]]
+
+-->
+<!--
+            AQUI INICIA   -->
+    <div class="banner">
+      <div class="banner_content">
+        <h2>Lorem ipsum dolor sit amet, consectetur adipiscing elit</h2>
+        <p>
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
+          eiusmod tempor incididunt ut labore et dolore
+        </p>
+        <span class="separator-horizontal border-ligth-blue"></span>
+        <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit.</p>
+        <form class="search-bar">
+          <label class="search-bar-toggle" for="searchMain"
+            ><i class="ri-search-line"></i
+          ></label>
+          <input
+            id="searchMain"
+            type="search"
+            placeholder="¿Qué quieres buscar?"
+          />
+          <button type="submit">
+            <i class="ri-search-line"></i><span>Buscar</span>
+          </button>
+        </form>
+      </div>
+      <img
+        class="banner_image"
+        src="https://www.lonestarpark.com/wp-content/uploads/2019/04/image-placeholder-500x500.jpg"
+        alt="Placeholder image"
+      />
+    </div>
+      
+    <!--
+            AQUI TERMINA   -->
+    <br />
+    <br />
+    <br />
+    <br />
+      
+      <!--
+
+    [[[[[[[[[[[[[[[      ]]]]]]]]]]]]]]]
+    [::::::::::::::      ::::::::::::::]
+    [::::::::::::::      ::::::::::::::]
+    [:::::[                      ]:::::]
+    [:::::[   BANNER NUMERICO    ]:::::]
+    [:::::[     CON BUSCADOR     ]:::::]
+    [::::::::::::::      ::::::::::::::]
+    [::::::::::::::      ::::::::::::::]
+    [[[[[[[[[[[[[[[      ]]]]]]]]]]]]]]]
+
+-->
+<!--
+            AQUI INICIA   -->
+    <div class="banner banner_info">
+      <img
+        class="banner_image"
+        src="https://www.lonestarpark.com/wp-content/uploads/2019/04/image-placeholder-500x500.jpg"
+        alt="Placeholder image"
+      />
+      <div class="banner_content text-black">
+        <h2 class="font-medium">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit
+        </h2>
+        <p>
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
+          eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad
+          minim veniam, quis nostrud exercitation ullamco laboris nisi ut
+          aliquip.
+        </p>
+        <div class="counter">
+          <div>
+            <h3 class="animated-counter">844</h3>
+            <p>Lorem ipsum</p>
+          </div>
+          <span class="separator-vertical"></span>
+          <div>
+            <h3 class="animated-counter">232</h3>
+            <p>Lorem ipsum</p>
+          </div>
+          <span class="separator-vertical"></span>
+          <div>
+            <h3 class="animated-counter">103</h3>
+            <p>Lorem ipsum</p>
+          </div>
+        </div>
+      </div>
+    </div>
+      
+     <!--
+            AQUI TERMINA   -->
+      
+    <br /><br />
+      
+<!--
+
+    [[[[[[[[[[[[[[[      ]]]]]]]]]]]]]]]
+    [::::::::::::::      ::::::::::::::]
+    [::::::::::::::      ::::::::::::::]
+    [:::::[                      ]:::::]
+    [:::::[   BANNER SERVICIOS   ]:::::]
+    [:::::[     CON BUSCADOR     ]:::::]
+    [::::::::::::::      ::::::::::::::]
+    [::::::::::::::      ::::::::::::::]
+    [[[[[[[[[[[[[[[      ]]]]]]]]]]]]]]]
+
+-->
+<!--
+            AQUI INICIA   -->      
+      
+    <div class="banner banner_search" style="background-image: url(./banner-img.png)">
+      <h2>Lorem Ipsum dolor sit amet</h2>
+      <h3>consectetur adipiscing elit</h3>
+      <form class="search-bar">
+        <label class="search-bar-toggle" for="searchMain"
+          ><i class="ri-search-line"></i
+        ></label>
+        <input
+          id="searchMain"
+          type="search"
+          placeholder="¿Qué quieres buscar?"
+        />
+        <button type="submit">
+          <i class="ri-search-line"></i><span>Buscar</span>
+        </button>
+      </form>
+      <div class="banner_search_action">
+        <a href="#">Lorem Ipsum</a>
+      </div>
+    </div>
+    <div class="banner_menu">
+      <a href="#">
+        <i class="ri-bank-fill"></i>
+        Categoría
+      </a>
+      <a href="#">
+        <i class="ri-bank-fill"></i>
+        Categoría
+      </a>
+      <a href="#">
+        <i class="ri-bank-fill"></i>
+        Categoría
+      </a>
+      <a href="#">
+        <i class="ri-bank-fill"></i>
+        Categoría
+      </a>
+      <a href="#">
+        <i class="ri-bank-fill"></i>
+        Categoría
+      </a>
+      <a href="#">
+        <i class="ri-bank-fill"></i>
+        Categoría
+      </a>
+      <a href="#">
+        <i class="ri-bank-fill"></i>
+        Categoría
+      </a>
+      <a href="#">
+        <i class="ri-bank-fill"></i>
+        Categoría
+      </a>
+      <a href="#">
+        <i class="ri-bank-fill"></i>
+        Categoría
+      </a>
+      <a href="#">
+        <i class="ri-bank-fill"></i>
+        Categoría
+      </a>
+      <a href="#">
+        <i class="ri-bank-fill"></i>
+        Categoría
+      </a>
+    </div>
+    <!--
+            AQUI TERMINA   -->  
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.1/dist/js/bootstrap.bundle.min.js" integrity="sha384-u1OknCvxWvY5kfmNBILK2hRnQC3Pr17a+RTT6rIHI7NnikvbZlHgTPOOmMi466C8" crossorigin="anonymous"></script>
+  </body>
+</html>

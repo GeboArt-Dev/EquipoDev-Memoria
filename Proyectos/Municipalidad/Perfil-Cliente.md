@@ -1,4 +1,4 @@
-﻿---
+---
 tipo: perfil-cliente
 proyecto: "Municipalidad"
 etapa_respira: "Revelacion"
@@ -78,3 +78,15 @@ Propuesta de trabajo: [[Propuestas/Apoyo-Gobiernos-Locales/Propuesta]]. La Revel
 
 Hallazgo que condiciona el alcance: los insumos incluyen apoyos no limitados a obra física y distintos niveles de detalle territorial. El contenido del bloque conservará el concepto financiero de cada fuente y no derivará avance físico de desembolsos. Los registros sin correspondencia territorial suficiente requieren aclaración antes de su carga; no justifican nuevas vistas fuera del alcance. El diseño visual permanece pendiente. La propuesta y sus anexos documentan las decisiones que deberán cerrarse antes de estimar o implementar.
 
+
+## Mejora de rendimiento - 2026-11-04
+
+Continuaci?n autorizada por el usuario con commits locales de código y memoria. Se corrigi? duplicación de style.css y Bootstrap; Google Charts se carga según el contexto de sus consumidores. Versión del proyecto 4.3.30. Bundle propio: 78935 a 401 bytes sin comprimir; no equivale a reducción del tiempo de página.
+
+Línea base pública: tres GET HTTP 200; TTFB 10.039, 15.101 y 9.096 s (mediana 10.039 s), HTML 281416 bytes. No es p95 ni tiempo exclusivo PHP. La siguiente prioridad es aislar servidor, caché y consultas. No se midieron Core Web Vitals ni mejora real posterior.
+
+QA y review aprobaron el alcance estático y aislado: regresión PHP falla en baseline y pasa con parche, lint, build y ejecución del bundle en VM. El sitio local no responde, por lo que el smoke de WordPress/navegador queda pendiente. No hubo despliegue ni cambios de datos.
+
+Interacción real: architect, data-analyst, strategy-consultant (incluyó perspectiva account-lead), frontend-dev, qa-engineer y code-reviewer; el orquestador consolidó. No prueba motor nativo automático ni ejecución del ciclo RESPIRA completo.
+
+Evidencia enlazada en [[Municipalidad#Rendimiento de recursos - 2026-11-04]], [[Fixes/Fix - recursos-frontend-rendimiento]], [[QA/QA - Rendimiento de recursos frontend]] y [[Review/Review - Rendimiento de recursos frontend]].

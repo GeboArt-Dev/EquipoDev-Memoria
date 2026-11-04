@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.4.1/dist/css/bootstrap.min.css"
+        integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/opticrd/ssd-lib/styles.min.css" />
+    <link rel="stylesheet" href="style.css" />
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@2.5.0/fonts/remixicon.css" rel="stylesheet" />
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@700&family=Poppins:wght@400;500;700&family=Roboto:wght@500;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.4.0/styles/vs.min.css">
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SDD Index</title>
+    <script src="https://cdn.jsdelivr.net/gh/opticrd/ssd-lib/main.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/gh/opticrd/official-header@latest/main.js" defer theme="dark"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-w76AqPfDkMBDXo30jS1Sgez6pr3x5MlQ1ZAGC+nuZB+EYdgRZgiwxhTBTkF7CXvN" crossorigin="anonymous"
+        defer></script>
+    <script src="main.js" defer></script>
+</head>
+
+<body>
+    <official-header></official-header>
+    <header class="header-light">
+        <div class="topbar">
+            <div class="container">
+                <div class="topbar-cont">
+                    <a href="./index.html" class="logo">
+                        <div class="logo-icon">
+                            <img src="./img/page-logo.svg" alt="" />
+                        </div>
+                    </a>
+                    <div class="topbar-right">
+                        <form class="search-bar">
+                            <label class="search-bar-toggle" for="searchMain"><i class="ri-search-line"></i></label>
+                            <input id="searchMain" type="search" placeholder="¿Qué quieres buscar?" />
+                            <button type="submit">
+                                <i class="ri-search-line"></i><span>Buscar</span>
+                            </button>
+                        </form>
+                        <div class="menu-grid dropdown">
+                            <a class="dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                                aria-expanded="false">
+                                <img src="img/grid-menu-icon.svg" alt="">
+                            </a>
+                            <ul class="dropdown-menu">
+                                <div class="menu-grid-title">
+                                    <h3>Enlaces de interés<i class="ri-arrow-right-s-line"></i></h3>
+                                    <i class="ri-close-circle-line"></i>
+                                </div>
+                                <div class="menu-grid-content">
+                                    <a data-bs-toggle="collapse" href="#collapseVentanilla" role="button" aria-expanded="true" aria-controls="collapse1">
+                                        <h4>Ventanillas</h4>
+                                        <i class="ri-arrow-down-s-line"></i>
+                                    </a>
+                                    <hr>
+                                    <div class="dropdown-items collapse show" id="collapseVentanilla">
+                                        <div class="row">
+                                            <div class="menu-item col text-center">
+                                                <a href="#">
+                                                    <img src="https://picsum.photos/60/60" class="rounded-circle" alt="">
+                                                    <h5>Formalización</h5>
+                                                </a>
+                                            </div>
+                                            <div class="menu-item col text-center">
+                                                <a href="#">
+                                                    <img src="https://picsum.photos/60/60" class="rounded-circle" alt="">
+                                                    <h5>Educación</h5>
+                                                </a>
+                                            </div>
+                                            <div class="menu-item col text-center">
+                                                <a href="#">
+                                                    <img src="https://picsum.photos/60/60" class="rounded-circle" alt="">
+                                                    <h5>Salud Pública</h5>
+                                                </a>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="menu-item col text-center">
+                                                <a href="#">
+                                                    <img src="https://picsum.photos/60/60" class="rounded-circle" alt="">
+                                                    <h5>Construcción</h5>
+                                            </a>
+                                            </div>
+                                            <div class="menu-item col text-center">
+                                                <a href="#">
+                                                    <img src="https://picsum.photos/60/60" class="rounded-circle" alt="">
+                                                    <h5>Comercio Exterior</h5>
+                                                </a>
+                                            </div>
+                                            <div class="menu-item col text-center">
+                                                <a href="`#">
+                                                    <img src="https://picsum.photos/60/60" class="rounded-circle" alt="">
+                                                    <h5>Inversión</h5>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <a data-bs-toggle="collapse" href="#collapsePortales" role="button" aria-expanded="true" aria-controls="collapse1">
+                                        <h4>Portales</h4>
+                                        <i class="ri-arrow-down-s-line"></i>
+                                    </a>
+                                    <hr>
+                                    <div class="dropdown-items collapse show" id="collapsePortales">
+                                        <div class="row">
+                                            <div class="menu-item col text-center">
+                                                <a href="#">
+                                                    <img src="https://picsum.photos/60/60" class="rounded-circle" alt="">
+                                                    <h5>Servicios Gob</h5>
+                                                </a>
+                                            </div>
+                                            <div class="menu-item col text-center">
+                                                <a href="#">
+                                                    <img src="https://picsum.photos/60/60" class="rounded-circle" alt="">
+                                                    <h5>311</h5>
+                                                </a>
+                                            </div>
+                                            <div class="menu-item col text-center">
+                                                <a href="#">
+                                                    <img src="https://picsum.photos/60/60" class="rounded-circle" alt="">
+                                                    <h5>911</h5>
+                                                </a>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="menu-item col text-center">
+                                                <a href="#">
+                                                    <img src="https://picsum.photos/60/60" class="rounded-circle" alt="">
+                                                    <h5>Becas</h5>
+                                                </a>
+                                            </div>
+                                            <div class="menu-item col text-center">
+                                                <a href="#">
+                                                    <img src="https://picsum.photos/60/60" class="rounded-circle" alt="">
+                                                    <h5>E-Tiket</h5>
+                                                </a>
+                                            </div>
+                                            <div class="menu-item col text-center">
+                                                <a href="#">
+                                                    <img src="https://picsum.photos/60/60" class="rounded-circle" alt="">
+                                                    <h5>Observatorio MAP</h5>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <a data-bs-toggle="collapse" href="#collapseInstituciones" role="button" aria-expanded="true" aria-controls="collapse1">
+                                        <h4>Instituciones</h4>
+                                        <i class="ri-arrow-down-s-line"></i>
+                                    </a>
+                                    <hr>
+                                    <div class="dropdown-items collapse show" id="collapseInstituciones">
+                                        <div class="row">
+                                            <div class="menu-item col text-center">
+                                                <a href="#">
+                                                    <img src="https://picsum.photos/60/60" class="rounded-circle" alt="">
+                                                    <h5>Servicios Gob</h5>
+                                                </a>
+                                            </div>
+                                            <div class="menu-item col text-center">
+                                                <a href="#"></a>
+                                                    <img src="https://picsum.photos/60/60" class="rounded-circle" alt="">
+                                                    <h5>311</h5>
+                                                </a>
+                                            </div>
+                                            <div class="menu-item col text-center">
+                                                <a href="#">
+                                                    <img src="https://picsum.photos/60/60" class="rounded-circle" alt="">
+                                                    <h5>911</h5>
+                                                </a>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="menu-item col text-center">
+                                                <a href="#">
+                                                    <img src="https://picsum.photos/60/60" class="rounded-circle" alt="">
+                                                    <h5>Becas</h5>
+                                                </a>
+                                            </div>
+                                            <div class="menu-item col text-center">
+                                                <a href="#">
+                                                    <img src="https://picsum.photos/60/60" class="rounded-circle" alt="">
+                                                    <h5>E-Tiket</h5>
+                                                </a>
+                                            </div>
+                                            <div class="menu-item col text-center">
+                                                <a href="#">
+                                                    <img src="https://picsum.photos/60/60" class="rounded-circle" alt="">
+                                                    <h5>Observatorio MAP</h5>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </ul>
+                        </div>
+                        <div class="lang-select dropdown-simple">
+                            <a href="#">
+                                <img src="https://flagcdn.com/do.svg" alt="" />
+                                <i class="ri-arrow-down-s-line"></i>
+                            </a>
+                            <div class="dropdown-list" style="display: none;">
+                                <a href="#">
+                                    <img src="https://flagcdn.com/do.svg" alt="" /><span>ES</span>
+                                </a>
+                                <a href="#">
+                                    <img src="https://flagcdn.com/us.svg" alt="" /><span>EN</span>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="hamburger-menu">
+                            <a href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <img src="img/menu hamburguesa.svg" alt="">
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="main-menu">
+            <div class="container">
+                <div class="main-menu-cont">
+                    <div class="menu">
+                        <a href="#" class="menu-item">Inicio</a>
+                        <div class="dropdown menu-dropdown">
+                            <a class="dropdown-toggle menu-item d-flex" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                              Sobre nosotros <i class="ri-arrow-down-s-line"></i>
+                            </a>
+                            <div class="dropdown-menu">
+                              <a class="dropdown-item" href="#">Misión</a>
+                              <a class="dropdown-item" href="#">Visión</a>
+                              <a class="dropdown-item" href="#">Políticas de Privacidad</a>
+                            </div>
+                        </div>
+                        <a href="#" class="menu-item">Depacho del ministro</a>
+                        <a href="#" class="menu-item">Servicios</a>
+                        <a href="#" class="menu-item">Marco Legal</a>
+                        <a href="transparencia.html" class="menu-item">Transparencia</a>
+                        <a href="#" class="menu-item">Noticias</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+  <div class="breadcrumbs">
+    <div class="container">
+      <div class="breadcrumbs-cont">
+        <div class="path">
+          <a href="/">INICIO</a> / TÍTULO PÁGINA
+        </div>
+      </div>
+      <h1>Transparencia</h1>
+    </div>
+  </div>
+  <div class="container">
+    <div class="row">
+      <div class="col-md-3">
+        <div class="list-submenu">
+          <div class="group-submenu">
+            <ul class="">
+              <li class="active">
+                <a>Transparencia <i class="ri-arrow-down-s-line"></i></a>
+              </li>
+            </ul>
+          </div>
+          <div class="group-submenu second" style="padding-right: 10px;">
+            <div class="group-submenu-title">Generales</div>
+            <ul>
+              <li class="">
+                <a data-bs-toggle="collapse" href="#collapse1" role="button" aria-expanded="false"
+                  aria-controls="collapse1">
+                  Base Legal de la Institución <i class="ri-arrow-down-s-line"></i>
+                </a>
+                <div class="collapse" id="collapse1">
+                  <ul>
+                    <li class=""><a href="#">Constitución de la República</a></li>
+                    <li class=""><a href="#">Leyes</a></li>
+                    <li class=""><a href="#">Decretos</a></li>
+                    <li class=""><a href="#">Resoluciones Base Legal</a></li>
+                    <li class=""><a href="#">Otras Normativas</a></li>
+                  </ul>
+                </div>
+              </li>
+
+              <li class="">
+                <a data-bs-toggle="collapse" href="#collapse2" role="button" aria-expanded="false"
+                  aria-controls="collapse2">
+                  Marco Legal del Sistema de Transparencia<i class="ri-arrow-down-s-line"></i>
+                </a>
+                <div class="collapse" id="collapse2">
+                  <ul>
+                    <li class=""><a href="#">Leyes</a></li>
+                    <li class=""><a href="#">Decretos - Marco Legal</a></li>
+                    <li class=""><a href="#">Resoluciones y Reglamentos</a></li>
+                    <li class=""><a href="#">Normativas</a></li>
+                  </ul>
+                </div>
+              </li>
+
+              <li class=""><a href="#">Estructura Orgánica de la Institución</a></li>
+              <li class=""><a href="#">Portal Único de Transparencia</a></li>
+
+              <li class="">
+                <a data-bs-toggle="collapse" href="#collapse3" role="button" aria-expanded="false"
+                  aria-controls="collapse3">
+                  Oficina de Libre Acceso a la Información (OAI)<i class="ri-arrow-down-s-line"></i>
+                </a>
+                <div class="collapse" id="collapse3">
+                  <ul>
+                    <li class=""><a href="#">Derechos de los Ciudadanos de Acceder a la Información Pública</a></li>
+                    <li class=""><a href="#">Estructura organizacional de la OAI</a></li>
+                    <li class=""><a href="#">Manual de organización de la OAI</a></li>
+                    <li class=""><a href="#">Manual de procedimientos de la OAI</a></li>
+                    <li class=""><a href="#">Estadísticas y balances de la gestión OAI</a></li>
+                    <li class=""><a href="#">Responsable de Libre Acceso a la Información</a></li>
+                    <li class=""><a href="#">Resolución de Información clasificada</a></li>
+                    <li class=""><a href="#">Indice de documentos disponibles para la entrega</a></li>
+                    <li class=""><a href="#">Portal Único de Solicitud de Información Pública (SAIP)</a></li>
+                    <li class=""><a href="#">Indice de Transparencia Estandarizado</a></li>
+                  </ul>
+                </div>
+              </li>
+
+
+              <li class="">
+                <a data-bs-toggle="collapse" href="#collapse4" role="button" aria-expanded="false"
+                  aria-controls="collapse4">
+                  Plan Estratégico Institucional<i class="ri-arrow-down-s-line"></i>
+                </a>
+                <div class="collapse" id="collapse4">
+                  <ul>
+                    <li class=""><a href="#">Planeación estratégica</a></li>
+                    <li class=""><a href="#">Plan Operativo Anual (POA)</a></li>
+                    <li class=""><a href="#">Memorias Institucional</a></li>
+                  </ul>
+                </div>
+              </li>
+
+
+              <li class=""><a href="#">Publicaciones Oficiales</a></li>
+              <li class=""><a href="#">Estadisticas Institucionales</a></li>
+
+              <li class="">
+                <a data-bs-toggle="collapse" href="#collapse5" role="button" aria-expanded="false"
+                  aria-controls="collapse5">
+                  Información basica sobre Servicios Públicos <i class="ri-arrow-down-s-line"></i>
+                </a>
+                <div class="collapse" id="collapse5">
+                  <ul>
+                    <li class=""><a href="#">Servicios</a></li>
+                    <li class=""><a href="#">Carta Compromiso al Ciudadano</a></li>>
+                  </ul>
+                </div>
+              </li>
+
+              <li class="">
+                <a data-bs-toggle="collapse" href="#collapse6" role="button" aria-expanded="false"
+                  aria-controls="collapse6">
+                  Acceso y Registro al Portal 311 sobre quejas, Reclamaciones, Sugerencias y Denuncias<i
+                    class="ri-arrow-down-s-line"></i>
+                </a>
+                <div class="collapse" id="collapse6">
+                  <ul>
+                    <li class=""><a href="#">Estadísticas Trimestrales de las Quejas, Reclamaciones y Sugerencias
+                        recibidas a través de 311</a></li>
+                    <li class=""><a href="#">Estadísticas Trimestrales de las Quejas, Reclamaciones y Sugerencias
+                        recibidas a través de 311</a></li>>
+                  </ul>
+                </div>
+              </li>
+
+              <li class="">
+                <a data-bs-toggle="collapse" href="#collapse7" role="button" aria-expanded="false"
+                  aria-controls="collapse7">
+                  Declaraciones Juradas de Patrimonio (DJP)<i class="ri-arrow-down-s-line"></i>
+                </a>
+                <div class="collapse" id="collapse7">
+                  <ul>
+                    <li class=""><a href="#">Histórico Declaración Jurada de Patrimonio</a></li>
+                    <li class=""><a href="#">Bartolomé Pujals Suárez – Director General OGTIC</a></li>
+                    <li class=""><a href="#">Juan Pardilla-Director Administrativo y Financiero</a></li>
+                    <li class=""><a href="#">Aberto Ascención – Encargado Departamento de Compras y Contrataciones</a>
+                    </li>
+                  </ul>
+                </div>
+              </li>
+
+              <li class="">
+                <a data-bs-toggle="collapse" href="#collapse8" role="button" aria-expanded="false"
+                  aria-controls="collapse8">
+                  Presupuesto<i class="ri-arrow-down-s-line"></i>
+                </a>
+                <div class="collapse" id="collapse8">
+                  <ul>
+                    <li class=""><a href="#">Presupuesto Aprobado</a></li>
+                    <li class=""><a href="#">Aprobación del presupuesto</a></li>
+                  </ul>
+                </div>
+              </li>
+
+
+              <li class="">
+                <a data-bs-toggle="collapse" href="#collapse9" role="button" aria-expanded="false"
+                  aria-controls="collapse9">
+                  Recursos Humanos<i class="ri-arrow-down-s-line"></i>
+                </a>
+                <div class="collapse" id="collapse9">
+                  <ul>
+                    <li class=""><a href="#">Link al Portal Concursa Administrado por el Ministerio de Administración
+                        Pública (MAP)</a></li>
+                    <li class=""><a href="#">Nomina</a></li>
+                    <li class=""><a href="#">Jubilaciones, Pensiones y Retiros</a></li>
+                    <li class=""><a href="#">Aberto Ascención – Encargado Departamento de Compras y Contrataciones</a>
+                    </li>
+                  </ul>
+                </div>
+              </li>
+
+
+              <li class=""><a href="#">Programas Asistenciales</a></li>
+
+              <li class="">
+                <a data-bs-toggle="collapse" href="#collapse10" role="button" aria-expanded="false"
+                  aria-controls="collapse10">
+                  Compras y contrataciones públicas<i class="ri-arrow-down-s-line"></i>
+                </a>
+                <div class="collapse" id="collapse10">
+                  <ul>
+                    <li class=""><a href="#">Cómo registrarse como proveedor del Estado</a></li>
+                    <li class=""><a href="#">Plan anual de compras y contrataciones</a></li>
+                    <li class=""><a href="#">Licitaciones públicas nacional e internacional</a></li>
+                    <li class=""><a href="#">Licitaciones restringidas</a></li>
+                    <li class=""><a href="#">Sorteo de obras</a></li>
+                    <li class=""><a href="#">Comparación de precios</a></li>
+                    <li class=""><a href="#">Compras menores</a></li>
+                    <li class=""><a href="#">Relación de compras por debajo del umbral</a></li>
+                    <li class=""><a href="#">Micro pequeñas y medianas empresas</a></li>
+                    <li class=""><a href="#">Casos de seguridad y emergencia nacional</a></li>
+                    <li class=""><a href="#">Procesos de excepción indicados en el reglamento 543-12</a></li>
+                    <li class=""><a href="#">Relación de estado de cuentas de suplidores</a></li>
+                    <li class=""><a href="#">Histórico lista de compras y contrataciones realizadas y aprobadas</a></li>
+                    <li class=""><a href="#">Portal Transaciones</a></li>
+                  </ul>
+                </div>
+              </li>
+
+              <li class="">
+                <a data-bs-toggle="collapse" href="#collapse11" role="button" aria-expanded="false"
+                  aria-controls="collapse11">
+                  Proyectos y programas<i class="ri-arrow-down-s-line"></i>
+                </a>
+                <div class="collapse" id="collapse11">
+                  <ul>
+                    <li class=""><a href="#">Descripción de los Programas y Proyectos</a></li>
+                    <li class=""><a href="#">Informes de seguimiento a los Programas y Proyectos</a></li>
+                    <li class=""><a href="#">Calendario de ejecución a los Programas y Proyectos</a></li>
+                    <li class=""><a href="#">Informes de Presupuesto sobre Programas y Proyectos</a></li>
+                  </ul>
+                </div>
+              </li>
+
+              <li class="">
+                <a data-bs-toggle="collapse" href="#collapse12" role="button" aria-expanded="false"
+                  aria-controls="collapse12">
+                  Finanzas<i class="ri-arrow-down-s-line"></i>
+                </a>
+                <div class="collapse" id="collapse12">
+                  <ul>
+                    <li class=""><a href="#">Estados Financieros</a></li>
+                    <li class=""><a href="#">Informe Financiero</a></li>
+                    <li class=""><a href="#">Relación de ingresos y egresos</a></li>
+                    <li class=""><a href="#">Informes de auditorias</a></li>
+                    <li class=""><a href="#">Relación de activos fijos</a></li>
+                    <li class=""><a href="#">Relación de inventario de almacén</a></li>
+                  </ul>
+                </div>
+              </li>
+
+
+              <li class="">
+                <a data-bs-toggle="collapse" href="#collapse13" role="button" aria-expanded="false"
+                  aria-controls="collapse13">
+                  Datos Abiertos<i class="ri-arrow-down-s-line"></i>
+                </a>
+                <div class="collapse" id="collapse13">
+                  <ul>
+                    <li class=""><a href="#">Datos Abiertos</a></li>
+                    <li class=""><a href="#">Nómina – Datos Abiertos 2018 a 2023</a></li>
+                    <li class=""><a href="#">Estadísticas Oficina Acceso a la Información (OAI) 2018-2022</a></li>
+                    <li class=""><a href="#">Estadísticas Centro de Contacto Gubernamental (CCG) 2017-2022</a></li>
+                    <li class=""><a href="#">Histórico índice de uso de TIC e implementación de e-Gob en el Estado
+                        Dominicano (ITICge) 2015-2022</a></li>
+                  </ul>
+                </div>
+              </li>
+
+              <li class="">
+                <a data-bs-toggle="collapse" href="#collapse14" role="button" aria-expanded="false"
+                  aria-controls="collapse14">
+                  Comisión de Integridad Gubernamental y Cumplimiento Normativo (CIGCN)<i
+                    class="ri-arrow-down-s-line"></i>
+                </a>
+                <div class="collapse" id="collapse14">
+                  <ul>
+                    <li class=""><a href="#">Comunicado Importante</a></li>
+                    <li class=""><a href="#">Compromiso Ético</a></li>
+                    <li class=""><a href="#">Plan de trabajo de la CIGCN</a></li>
+                  </ul>
+                </div>
+              </li>
+
+              <li class="">
+                <a data-bs-toggle="collapse" href="#collapse15" role="button" aria-expanded="false"
+                  aria-controls="collapse15">
+                  Consulta Pública<i class="ri-arrow-down-s-line"></i>
+                </a>
+                <div class="collapse" id="collapse15">
+                  <ul>
+                    <li class=""><a href="#">Proceso de consultas abiertas</a></li>
+                    <li class=""><a href="#">Relación de consultas públicas</a></li>
+                  </ul>
+                </div>
+              </li>
+
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-9">
+        <div class="entry-content">
+          <h1 class="entry-title">
+            Titulo [H1]
+          </h1>
+          <p>
+            Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the
+            industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and
+            scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into
+            electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of
+            Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like
+            Aldus PageMaker including versions of Lorem Ipsum.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <br />
+  <br />
+  <footer class="footer-light">
+    <div class="footer-top">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 col-md-4">
+                    <div class="logo-cont">
+                        <img src="./img/gob-text.svg" alt="">
+                    </div>
+                </div>
+                <div class="col-6 col-md-2">
+                    <div class="footer-title">CONÓCENOS</div>
+                    <ul class="footer-menu-list">
+                        <li><a href="#">Oficina Gubernamental de Tecnologías de la Información y Comunicación</a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-md-2 col-6">
+                    <div class="footer-title">CONTÁCTANOS</div>
+                    <ul class="footer-menu-list">
+                        <li><a href="#">Tel: (809)-286-1009</a></li>
+                        <li><a href="#">Fax: (809)-732-5465</a></li>
+                        <li><a href="#">info@ogtic.gob.do</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-2 col-6">
+                    <div class="footer-title">BÚSCANOS</div>
+                    <ul class="footer-menu-list">
+                        <li><span href="#">Av. 27 de Febrero #419 casi esquina Núñez de Cáceres, Santo Domingo,
+                                R.D.</span></li>
+                    </ul>
+                </div>
+                <div class="col-md-2 col-6">
+                    <div class="footer-title">INFÓRMATE</div>
+                    <ul class="footer-menu-list">
+                        <li><a href="#">Terminos de Uso</a></li>
+                        <li><a href="#">Política de Privacidad</a></li>
+                        <li><a href="#">Preguntas Frecuentes</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="footer-nortic">
+        <div class="container">
+            <a class="" data-bs-toggle="collapse" href="#collapseSeals" role="button" aria-expanded="true" aria-controls="collapseSeals">
+                Certificaciones obtenidas <i class="ri-arrow-right-s-line"></i>
+            </a>
+            <div class="certifications collapse show" id="collapseSeals">
+                <div class="nortic-seals">
+                    <img src="./img/A1.svg" alt="">
+                    <img src="./img/A2.svg" alt="">
+                    <img src="./img/A3.svg" alt="">
+                    <img src="./img/A4.svg" alt="">
+                    <img src="./img/A5.svg" alt="">
+                    <img src="./img/A6.svg" alt="">
+                    <img src="./img/A7.svg" alt="">
+                    <img src="./img/B1.svg" alt="">
+                    <img src="./img/E1.svg" alt="">
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <div class="container">
+            <div class="footer-bottom-cont">
+                <div class="footer-bottom-left">
+                    <span class="date">© 2023 Todos los Derechos Reservados.</span>
+                    <span class="logo"> Desarrollado por<img src="./img/ogtic-logo-white.svg" alt=""></span>
+                </div>
+                <div class="footer-bottom-right">
+                    <span class="follow-text">SÍGUENOS</span>
+                    <ul class="follow-icons">
+                        <li><a href="https://www.facebook.com/Ogticrd" target="_blank"><i
+                                    class="ri-facebook-fill"></i></a></li>
+                        <li><a href="https://www.youtube.com/OGTICRD" target="_blank"><i
+                                    class="ri-youtube-fill"></i></a></li>
+                        <li><a href="https://twitter.com/OGTICRDO" target="_blank"><i
+                                    class="ri-twitter-fill"></i></a></li>
+                        <li><a href="https://www.instagram.com/ogticrd/" target="_blank"><i
+                                    class="ri-instagram-fill"></i></a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+</body>
+
+</html>

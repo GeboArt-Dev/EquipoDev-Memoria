@@ -1,0 +1,24 @@
+﻿ M .gitignore
+ M liga-municipal-dominicana-child/page.php
+ M liga-municipal-dominicana-child/single.php
+ M liga-municipal-dominicana/README.md
+ M liga-municipal-dominicana/archive.php
+ M liga-municipal-dominicana/assets/css/footer.css
+ M liga-municipal-dominicana/assets/js/organigrama.js
+ M liga-municipal-dominicana/home.php
+ M liga-municipal-dominicana/inc/hooks/shortcode-certificaciones.php
+ M liga-municipal-dominicana/inc/shortcodes.php
+ M liga-municipal-dominicana/index.php
+ M liga-municipal-dominicana/page-quienes-somos.php
+ M liga-municipal-dominicana/page.php
+ M liga-municipal-dominicana/template-parts/banners/banner-carrusel.php
+ M liga-municipal-dominicana/template-parts/certifications/stamps.php
+ M liga-municipal-dominicana/template-parts/footer/footer-dark.php
+ M liga-municipal-dominicana/template-parts/footer/footer-light.php
+ M liga-municipal-dominicana/template-parts/home/section-news.php
+ M liga-municipal-dominicana/template-parts/home/section-services.php
+ M liga-municipal-dominicana/template-parts/home/section-testimonial.php
+?? .github/
+?? CLAUDE.md
+?? design-system/
+?? docs/
