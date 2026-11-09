@@ -1,4 +1,4 @@
----
+﻿---
 tipo: inicio
 proyecto: CheckIn
 estado: activo
@@ -61,6 +61,7 @@ Sistema web especializado en el registro de entradas y salidas, cálculo de hora
 
 ## Correcciones y Revisiones de Código (Fixes)
 
+- [[GeboArt.Dev/Proyectos/CheckIn/Code-Review/CR - portal-marcar-modern-ui|Code Review - Rediseño del Portal de Marcaje del Colaborador (/marcar - ADR 018)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Code-Review/CR - auth-split-screen-payoneer|Code Review - Autenticación Split-Screen Estilo Payoneer y Registro Autónomo (ADR 017)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Code-Review/CR - rediseno-visual-flyonui|Code Review - Rediseño Integral de UI y Dashboard Estilo FlyonUI (ADR 016)]]
 

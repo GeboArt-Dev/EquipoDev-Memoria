@@ -56,6 +56,7 @@ Agencia boutique integral de **Marketing Estratégico, Branding, Automatización
 - [[ADR 004 - Especialista SEO y Conectores de Plataformas SEM-SEO|ADR 004: Especialista SEO y Conectores de Plataformas SEM-SEO]]
 - [[ADR 005 - Arquitectura de Transicion Harness CLI a Web Platform Multi-Tenant|ADR 005: Arquitectura de Transición de Harness CLI a Plataforma Web Multi-Tenant]]
 - [[ADR 006 - Estabilizacion Operativa, Delegacion Adaptativa, Memoria Dual y Wizard Start|ADR 006: Estabilización Operativa, Delegación Adaptativa, Gobernanza Proporcional, Memoria Dual y Wizard Start]]
+- [[ADR 008 - Especializacion Canonica y Playbooks de Oro de Agentes TETE360|ADR 008: Especialización Canónica, Playbooks de Oro y Elevación de Maestría de Agentes TÊTE 360]]
 - [[ADR 024 - Soporte Oficial GitHub Copilot|ADR 024: Soporte Oficial e Integración de GitHub Copilot en TÊTE 360]]
 
 ---
