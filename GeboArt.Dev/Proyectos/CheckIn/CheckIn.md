@@ -16,6 +16,7 @@ Sistema web especializado en el registro de entradas y salidas, cálculo de hora
 
 ## Especificaciones Funcionales (Specs)
 
+- [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - Modernizacion Interfaz Grafica|Spec - Modernización Integral de Interfaz Gráfica, Bento Layouts y Calidad Visual]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - Gestion-Turnos-y-Asistencia|Spec - Gestión de Personal por Turnos y Asistencia (Workforce Management)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - Unificacion Vinculacion Dispositivo QR-OTP|Spec - Unificación de Vinculación de Dispositivos (QR + OTP de Doble Factor)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - marcaje-con-selfie-y-validacion-facial|Spec - Marcaje con Selfie y Validación Facial Antisuplantación]]
@@ -25,6 +26,7 @@ Sistema web especializado en el registro de entradas y salidas, cálculo de hora
 
 ## Diseños de Experiencia de Usuario (UX) y Dirección de Arte
 
+- [[GeboArt.Dev/Proyectos/CheckIn/UX/UX - Modernizacion Interfaz Grafica|UX - Modernización Integral de Interfaz Gráfica, Bento Layouts y Calidad Visual]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Documentacion/Design-System-FlyonUI-CheckIn|Design System y Guía de Dirección de Arte FlyonUI (CheckIn)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Documentacion/Design-System-Auth-SplitScreen|Design System y Dirección de Arte - Auth Split-Screen (Login & Register)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/UX/UX - Gestion-Turnos-y-Asistencia|UX - Gestión de Personal por Turnos y Asistencia (Workforce Management)]]
@@ -42,6 +44,7 @@ Sistema web especializado en el registro de entradas y salidas, cálculo de hora
 - [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 016 - Rediseño Integral de UI y Dashboard Estilo FlyonUI|ADR 016 - Rediseño Integral de Interfaz Gráfica y Dashboard Operativo Estilo FlyonUI]]
 - [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 017 - Autenticacion Split-Screen Estilo Payoneer|ADR 017 - Autenticación Split-Screen Estilo Payoneer y Registro Autónomo]]
 - [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 018 - Rediseño del Portal de Marcaje del Colaborador|ADR 018 - Rediseño del Portal de Marcaje del Colaborador (/marcar)]]
+- [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 019 - Modernizacion Integral de Interfaz Grafica y Experiencia de Usuario|ADR 019 - Modernización Integral de Interfaz Gráfica, Bento Layouts y Experiencia de Usuario]]
 
 ## Certificaciones de Calidad (QA)
 
