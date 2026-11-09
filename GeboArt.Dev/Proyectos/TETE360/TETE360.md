@@ -31,7 +31,7 @@ Agencia boutique integral de **Marketing Estratégico, Branding, Automatización
 
 ## 🔍 Metodología Oficial RESPIRA® (Diagnósticos Canónicos)
 
-- [[Perfil-Cliente|Etapa R — Revelación: Diagnóstico 360° Multi-Harness y Estabilización de Subagentes (2026-11-02)]]
+- [[GeboArt.Dev/Proyectos/TETE360/Perfil-Cliente|Etapa R — Revelación: Diagnóstico 360° Multi-Harness y Estabilización de Subagentes (2026-11-02)]]
 
 ---
 
@@ -44,6 +44,7 @@ Agencia boutique integral de **Marketing Estratégico, Branding, Automatización
 - [[Spec - TETE360 Web Platform y Consolidacion Core|Spec: TETE360 Web Platform y Consolidación del Core Headless]]
 - [[Spec - Version de Estabilizacion y Consistencia Operativa|Spec: Versión de Estabilización y Consistencia Operativa]]
 - [[Spec - Integracion GitHub Copilot|Spec: Integración Oficial de GitHub Copilot en TÊTE 360]]
+- [[Spec - Especializacion-Agentes-Playbooks|Spec: Especialización y Playbooks Canónicos de Agentes TÊTE 360]]
 
 ---
 
@@ -64,7 +65,7 @@ Agencia boutique integral de **Marketing Estratégico, Branding, Automatización
 - [[QA - Adaptar Skills a Etapas RESPIRA|QA: Adaptar Skills a Etapas RESPIRA (APROBADO)]]
 - [[QA - Skill Modular Trend Hunter y Sistemas de Contenido|QA: Skill Modular Trend Hunter y Sistemas de Contenido (APROBADO)]]
 - [[QA - Elevacion Canonica y Gestion Global de Memoria|QA: Elevación Canónica y Gestion Global de Memoria (APROBADO)]]
-- [[QA - Especialista SEO y Conectores de Plataformas SEM-SEO|QA: Especialista SEO y Conectores de Plataformas SEM-SEO (APROBADO)]]
+- [[QA - Especialista SEO e Integraciones SEM-SEO|QA: Especialista SEO e Integraciones SEM-SEO (APROBADO)]]
 - [[QA - Invocacion Inviolable RESPIRA en Origen|QA: Invocación Inviolable RESPIRA en Origen (APROBADO)]]
 - [[QA - Version de Estabilizacion y Consistencia Operativa|QA: Versión de Estabilización y Consistencia Operativa (APROBADO)]]
 

@@ -17,6 +17,7 @@ tags: [geboart-dev, sls, backlog, triage, pendientes]
 | ID | Issue GitHub | Área | Tipo | Esfuerzo | Impacto | Prioridad | Estado |
 |:---|:---|:---|:---|:---:|:---:|:---:|:---|
 | **#16** | Mostrar automáticamente vista previa de etiqueta al procesar factura | Frontend | Quick-Win | 1.5 h | Alto | **P0 (Inmediato)** | **COMPLETADO ✅** (Implementado por `frontend-dev`, auditado por `code-reviewer`) |
+| **#23** | [F0-08] Arquitectura: Trasladar Backend/Webhooks a subdominio (admin.slsrd.com) | Arquitectura / DNS | Setup Infra | 1.5 h | Crítico | **P0 (Inmediato)** | **ABIERTO 🛑** (Desacoplamiento para Frontend) |
 | **#21** | [F0-07] Configurar y verificar URL de Webhook y Token en Meta | Backend / Meta | Config / Setup | 1.0 h | Crítico | **P0 (Inmediato)** | **CERTIFICADO ✅** (Listo para registro en consola de Meta) |
 | **#19** | [F0-06] Verificación Meta: Sustituir correos @gmail.com por corporativos y enviar revisión App | Meta / Seguridad | Blocker #11 | 2.0 h | Crítico | **P0 (Inmediato)** | **ABIERTO 🛑** (Bloquea Issue #11) |
 | ↳ **#20** | [F0-06.1] Solicitar al administrador del dominio correos @slsrd.com | Infra / Correo | Subtarea #19 | 1.0 h | Alto | **P0 (Inmediato)** | **ABIERTO 🛑** (Subtarea de #19) |

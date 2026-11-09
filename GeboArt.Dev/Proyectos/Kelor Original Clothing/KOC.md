@@ -108,6 +108,7 @@ Rutas adaptadas el 2026-10-26. Los estados de entrega siguen siendo los indicado
 - [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Fix - notificaciones-acceso-por-cuenta|Fix - notificaciones-acceso-por-cuenta.md]] (2026-11-03, M-4 del ADR 017, integrado en backend 2.0.0; QA y revisión APROBADO)
 - [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Fix - vigencia-enlace-whatsapp|Fix - vigencia-enlace-whatsapp.md]] (2026-11-03, sobre #236: el enlace de WhatsApp usa CART_LIFETIME_DAYS del admin)
 - [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Fix - eliminar-cliente-sin-sesion|Fix - eliminar-cliente-sin-sesion.md]] (2026-11-03, `CLIENTE_ELIMINAR_TIENDA_WEB` a `[NonAction]`, integrado en 2.0.0; QA y revisión APROBADO; PR #239)
+- [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Fix - PROVINCIA_ID retorno Azul|Fix - PROVINCIA_ID retorno Azul]] (2026-11-07, frontend 1.4.3, backend 2.0.2, DataBaseMs 1.2.0): pago Azul de envío nacional cobrado sin pedido. El prepare ahora guarda el destino en el intent y este es canónico en el confirm. Regresión del PR #183 en el frontend. QA y revisión APROBADO; pendiente de commit y despliegue.
 - [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Fix - perfil-checkout-no-borrar-datos|Fix - perfil-checkout-no-borrar-datos.md]]
 - [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Fix - secretos-dentro-del-sitio|Fix - secretos-dentro-del-sitio.md]]
 - [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Planes/2026-03-27_fix_menu_movil_sesion_backend|Planes/2026-03-27_fix_menu_movil_sesion_backend.md]]
@@ -429,3 +430,5 @@ Rutas adaptadas el 2026-10-26. Los estados de entrega siguen siendo los indicado
 - [[GeboArt.Dev/Proyectos/Kelor Original Clothing/UX/UX - optimizacion-rendimiento-carga-catalogo-producto|UX - optimizacion-rendimiento-carga-catalogo-producto.md]]
 
 [[Proyectos|Todos los proyectos]] · [[GeboArt.Dev/Estructura de proyectos|Estructura común]]
+
+- [[GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Diagnostico - domicilio tras retorno Azul 2026-11-08|Diagnóstico domicilio tras retorno AZUL (2026-11-08)]] — contraste con fix nacional; causa runtime pendiente.

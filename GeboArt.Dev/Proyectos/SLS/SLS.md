@@ -12,6 +12,8 @@ tags: [geboart-dev, sls, logistica, csharp, dotnet, dapper, mvc5]
 Sistema integral de facturación, logística y distribución para entregas de paquetería local y nacional bajo modelo B2B2C con SLA de 3 horas.
 
 - [[GeboArt.Dev/Proyectos/SLS/Perfil-Cliente|Perfil del Cliente y Diagnóstico 360° (Revelación)]]
+- [[GeboArt.Dev/Proyectos/SLS/Diagnostico-WhatsApp-Business-MCP|Diagnóstico: WhatsApp Business Tools MCP (Meta)]]
+- [[GeboArt.Dev/Proyectos/SLS/Auditoria-Tecnica-WhatsApp-Cloud-API|Auditoría Técnica: WhatsApp Cloud API en Backend]]
 - [[GeboArt.Dev/Proyectos/SLS/Pendientes|Pendientes y Backlog Priorizado]]
 - [[GeboArt.Dev/Proyectos/SLS/Specs/Hoja-de-Ruta-SLS-2026|Hoja de Ruta y Plan de Modernización]]
 - [[GeboArt.Dev/Guía de trabajo para agentes|Guía de trabajo común]]

@@ -1,0 +1,310 @@
+﻿[
+    {
+        "Origen":  "README.md",
+        "Destino":  "Documentacion/README.md",
+        "SHA256":  "33D46109BAC676496523604A070BC9B743F07F4ADDEAC4E3286A77EBFDC848BF",
+        "Bytes":  29871,
+        "Accion":  "Original preservado en vault; entrada operativa local"
+    },
+    {
+        "Origen":  "CLAUDE.md",
+        "Destino":  "Documentacion/CLAUDE.md",
+        "SHA256":  "898DEFE43BA7A9C33A1616A5473B7E2C189E1CAF93B7DAA558375C217A34C980",
+        "Bytes":  4824,
+        "Accion":  "Original preservado en vault; entrada operativa local"
+    },
+    {
+        "Origen":  "AGENTS.md",
+        "Destino":  "Documentacion/AGENTS.md",
+        "SHA256":  "D273860CB120CDC0C127D565B196D6846274AD3933D5848932659C2A0B193898",
+        "Bytes":  688,
+        "Accion":  "Original preservado en vault; entrada operativa local"
+    },
+    {
+        "Origen":  "design-system\\checkin\\pages\\turnos.md",
+        "Destino":  "Documentacion/design-system/checkin/pages/turnos.md",
+        "SHA256":  "8B7920BBC1C55D790A734B029ECA50CD8F0F75A81A506F3D0BE6DC3A2179A335",
+        "Bytes":  11340,
+        "Accion":  "Trasladado"
+    },
+    {
+        "Origen":  "design-system\\checkin\\pages\\reportes.md",
+        "Destino":  "Documentacion/design-system/checkin/pages/reportes.md",
+        "SHA256":  "F138F15683D7592DED60EBBAFD6061D66E1C5CA77B66FE4429FC1BA3EF28633F",
+        "Bytes":  11288,
+        "Accion":  "Trasladado"
+    },
+    {
+        "Origen":  "design-system\\checkin\\pages\\nomina.md",
+        "Destino":  "Documentacion/design-system/checkin/pages/nomina.md",
+        "SHA256":  "C0B1F769DED81E62967F50BDF0AAE561F61F5C8ADFCEDCDD1406CCA79349B15C",
+        "Bytes":  8381,
+        "Accion":  "Trasladado"
+    },
+    {
+        "Origen":  "design-system\\checkin\\pages\\configuracion.md",
+        "Destino":  "Documentacion/design-system/checkin/pages/configuracion.md",
+        "SHA256":  "5819B5C24574D8252574E22588381F4C2E451C484BCFB63F95B84E9DDA04ECCF",
+        "Bytes":  10074,
+        "Accion":  "Trasladado"
+    },
+    {
+        "Origen":  "design-system\\checkin\\pages\\aprobacion-marcajes.md",
+        "Destino":  "Documentacion/design-system/checkin/pages/aprobacion-marcajes.md",
+        "SHA256":  "7DAF65E07828DB5E4D4B87346BE696127414FEFBC97A8EB312F98E5827332036",
+        "Bytes":  3434,
+        "Accion":  "Trasladado"
+    },
+    {
+        "Origen":  "design-system\\checkin\\MASTER.md",
+        "Destino":  "Documentacion/design-system/checkin/MASTER.md",
+        "SHA256":  "C6D7A55669C97103A3CE00A4820D32371A106BBF44B8F27756E8F5C313A66B25",
+        "Bytes":  10904,
+        "Accion":  "Trasladado"
+    },
+    {
+        "Origen":  "docs\\ux\\turnos.md",
+        "Destino":  "Documentacion/docs/ux/turnos.md",
+        "SHA256":  "44A003E0C92F06BACD08569E58A07051AF9B65C9032E77E1215B3887D7E7075A",
+        "Bytes":  44691,
+        "Accion":  "Trasladado"
+    },
+    {
+        "Origen":  "docs\\ux\\turnos-recurrencia.md",
+        "Destino":  "Documentacion/docs/ux/turnos-recurrencia.md",
+        "SHA256":  "4954FFC22BDEBA48F847E952E07330869897638FD8753D6A9C40F823077D9143",
+        "Bytes":  33878,
+        "Accion":  "Trasladado"
+    },
+    {
+        "Origen":  "docs\\ux\\turnos-fase-2.md",
+        "Destino":  "Documentacion/docs/ux/turnos-fase-2.md",
+        "SHA256":  "532E998B0647119C96B00AC151683DD83FCDB63A015DF87050BB9A7888B1E9E3",
+        "Bytes":  45994,
+        "Accion":  "Trasladado"
+    },
+    {
+        "Origen":  "docs\\ux\\reportes.md",
+        "Destino":  "Documentacion/docs/ux/reportes.md",
+        "SHA256":  "E073502A1CEF5416D6EF51109E994BC5DE917EB1D63FAC15949DBCC048FD2E48",
+        "Bytes":  38740,
+        "Accion":  "Trasladado"
+    },
+    {
+        "Origen":  "docs\\ux\\nomina.md",
+        "Destino":  "Documentacion/docs/ux/nomina.md",
+        "SHA256":  "CE90AE6754BFB2EB9C3DAB0AEDF9C7FF00791D186CB33638BE4FC2585FB50C16",
+        "Bytes":  46326,
+        "Accion":  "Trasladado"
+    },
+    {
+        "Origen":  "docs\\ux\\configuracion.md",
+        "Destino":  "Documentacion/docs/ux/configuracion.md",
+        "SHA256":  "30F0C96A386012F3273B162F051FB9B1F91931692DD68CF8D1E16D4B2BA3542E",
+        "Bytes":  41626,
+        "Accion":  "Trasladado"
+    },
+    {
+        "Origen":  "docs\\ux\\aprobacion-marcajes.md",
+        "Destino":  "Documentacion/docs/ux/aprobacion-marcajes.md",
+        "SHA256":  "542DAAC4A4EDCC55B20AF13F89AD25EBB89D62B28FB59F0EE2DDA2C231736C75",
+        "Bytes":  40364,
+        "Accion":  "Trasladado"
+    },
+    {
+        "Origen":  "docs\\qa\\turnos.md",
+        "Destino":  "Documentacion/docs/qa/turnos.md",
+        "SHA256":  "E2F99FE5AEDCB17CC02253DE5F670109C9B1FB6FDF13316AA9E6D54D2C37687A",
+        "Bytes":  19543,
+        "Accion":  "Trasladado"
+    },
+    {
+        "Origen":  "docs\\qa\\turnos-recurrencia.md",
+        "Destino":  "Documentacion/docs/qa/turnos-recurrencia.md",
+        "SHA256":  "0D8CA6B82F89E2E1F583B7FC32DB85F1EF4BDB412F4A7973864820B7E4CB0CE9",
+        "Bytes":  7631,
+        "Accion":  "Trasladado"
+    },
+    {
+        "Origen":  "docs\\qa\\turnos-fase-2.md",
+        "Destino":  "Documentacion/docs/qa/turnos-fase-2.md",
+        "SHA256":  "B78CD622BBCB938D776FD549FB7B0BE8C4B59F14AFD92A2A85CF333E502251F7",
+        "Bytes":  30406,
+        "Accion":  "Trasladado"
+    },
+    {
+        "Origen":  "docs\\qa\\reportes.md",
+        "Destino":  "Documentacion/docs/qa/reportes.md",
+        "SHA256":  "23BDF08CB30619A77D0CEE53664D338DD9C059CAAE7672D964B3F4DEAC3BCDC9",
+        "Bytes":  10087,
+        "Accion":  "Trasladado"
+    },
+    {
+        "Origen":  "docs\\qa\\rediseno-visual-agendrix.md",
+        "Destino":  "Documentacion/docs/qa/rediseno-visual-agendrix.md",
+        "SHA256":  "0DC5FE2DB07686DFD729877CFC9C6BF387040459766BDD1626AA5FA896785EEA",
+        "Bytes":  8509,
+        "Accion":  "Trasladado"
+    },
+    {
+        "Origen":  "docs\\qa\\panel-modular.md",
+        "Destino":  "Documentacion/docs/qa/panel-modular.md",
+        "SHA256":  "853796FE540FB10ED140EC81A78AE9944F12B38DEFE7D2819184D585C992B30C",
+        "Bytes":  3508,
+        "Accion":  "Trasladado"
+    },
+    {
+        "Origen":  "docs\\qa\\nomina.md",
+        "Destino":  "Documentacion/docs/qa/nomina.md",
+        "SHA256":  "44F72E8DD503E6EB6A0BF13FF5D63CCE9F22AC47A3F1934C5FF200A914412343",
+        "Bytes":  10740,
+        "Accion":  "Trasladado"
+    },
+    {
+        "Origen":  "docs\\qa\\configuracion.md",
+        "Destino":  "Documentacion/docs/qa/configuracion.md",
+        "SHA256":  "F0231DC534272695044FB58D54302EECA83384318FFECAA1F72423527DA948EF",
+        "Bytes":  12438,
+        "Accion":  "Trasladado"
+    },
+    {
+        "Origen":  "docs\\qa\\aprobacion-marcajes.md",
+        "Destino":  "Documentacion/docs/qa/aprobacion-marcajes.md",
+        "SHA256":  "1228233881C5A88C0FBE73DAC881B34F95A8D00D4740CD0FC15E72D196ED2D9C",
+        "Bytes":  19216,
+        "Accion":  "Trasladado"
+    },
+    {
+        "Origen":  "docs\\DESPLIEGUE.md",
+        "Destino":  "Documentacion/docs/DESPLIEGUE.md",
+        "SHA256":  "F2CA6D751F68E4786D2BB0BD4D2269F01BFD87D455EFE85FC8D87A79B3E35521",
+        "Bytes":  7612,
+        "Accion":  "Trasladado"
+    },
+    {
+        "Origen":  "docs\\specs\\turnos.md",
+        "Destino":  "Documentacion/docs/specs/turnos.md",
+        "SHA256":  "9556BBE802F1B071253CF960DF1B2856CF07FF60C49FFAD91C1BF5E0571887A9",
+        "Bytes":  26695,
+        "Accion":  "Trasladado"
+    },
+    {
+        "Origen":  "docs\\specs\\turnos-recurrencia.md",
+        "Destino":  "Documentacion/docs/specs/turnos-recurrencia.md",
+        "SHA256":  "6F6C4850F04082254834525B407FE5D1CDED252A446FBBF2486CE761F6F3FC6D",
+        "Bytes":  14949,
+        "Accion":  "Trasladado"
+    },
+    {
+        "Origen":  "docs\\specs\\turnos-fase-2.md",
+        "Destino":  "Documentacion/docs/specs/turnos-fase-2.md",
+        "SHA256":  "58990D23A770F6BEBC7E54AB9AFBD66868ED72ED7A3849EB38670E847E30544F",
+        "Bytes":  31364,
+        "Accion":  "Trasladado"
+    },
+    {
+        "Origen":  "docs\\specs\\reportes.md",
+        "Destino":  "Documentacion/docs/specs/reportes.md",
+        "SHA256":  "4A6DF8A82F4F5434EB2845605C00FF97A55650590B8FEBC7D72177EAF61E4547",
+        "Bytes":  25475,
+        "Accion":  "Trasladado"
+    },
+    {
+        "Origen":  "docs\\specs\\rediseno-visual-agendrix.md",
+        "Destino":  "Documentacion/docs/specs/rediseno-visual-agendrix.md",
+        "SHA256":  "D6779292A128BE7DAD637022A153F71ACC0190EC7F1CB524356DA4867B406556",
+        "Bytes":  22747,
+        "Accion":  "Trasladado"
+    },
+    {
+        "Origen":  "docs\\specs\\panel-modular.md",
+        "Destino":  "Documentacion/docs/specs/panel-modular.md",
+        "SHA256":  "A374769E4F010897CC4A928B3C2B9C9F4E4AEF290C0F9A3F593BBD0B7D346BB1",
+        "Bytes":  4618,
+        "Accion":  "Trasladado"
+    },
+    {
+        "Origen":  "docs\\specs\\nomina.md",
+        "Destino":  "Documentacion/docs/specs/nomina.md",
+        "SHA256":  "F4496FE7748A701284B46D8D6B8716746452B9492BC74B62950CB5AE67967BC2",
+        "Bytes":  23421,
+        "Accion":  "Trasladado"
+    },
+    {
+        "Origen":  "docs\\specs\\configuracion.md",
+        "Destino":  "Documentacion/docs/specs/configuracion.md",
+        "SHA256":  "A61133927C603CEA1A267194FFD9A5B680799BF854B2F4912A6C927EA12DD0C1",
+        "Bytes":  26300,
+        "Accion":  "Trasladado"
+    },
+    {
+        "Origen":  "docs\\specs\\aprobacion-marcajes.md",
+        "Destino":  "Documentacion/docs/specs/aprobacion-marcajes.md",
+        "SHA256":  "20413A1CD1C4F2B3D7133A2E20119F51036D47D79B81CBEF945E0F707DE8B4E3",
+        "Bytes":  16420,
+        "Accion":  "Trasladado"
+    },
+    {
+        "Origen":  "docs\\adr\\009-configuracion.md",
+        "Destino":  "Documentacion/docs/adr/009-configuracion.md",
+        "SHA256":  "EDB4BF21591934FA29D868F9774B166E50B521CE3056158794D545ADB78BE6D0",
+        "Bytes":  35983,
+        "Accion":  "Trasladado"
+    },
+    {
+        "Origen":  "docs\\adr\\008-reportes.md",
+        "Destino":  "Documentacion/docs/adr/008-reportes.md",
+        "SHA256":  "DC124100833053EF27B55B859081B09245F1FF184AF50B4045D5089B16BB415B",
+        "Bytes":  32344,
+        "Accion":  "Trasladado"
+    },
+    {
+        "Origen":  "docs\\adr\\007-turnos-recurrencia.md",
+        "Destino":  "Documentacion/docs/adr/007-turnos-recurrencia.md",
+        "SHA256":  "DE85A64997F59E86449F434F0BE627FAB680FC3F57D359658A28C33950E632C6",
+        "Bytes":  23701,
+        "Accion":  "Trasladado"
+    },
+    {
+        "Origen":  "docs\\adr\\006-nomina.md",
+        "Destino":  "Documentacion/docs/adr/006-nomina.md",
+        "SHA256":  "F7E0D5C6DF4DF5F83F626D1B1848A3BCDCA6B1DACECA7227938830E91E2511F2",
+        "Bytes":  41352,
+        "Accion":  "Trasladado"
+    },
+    {
+        "Origen":  "docs\\adr\\005-turnos-fase-2.md",
+        "Destino":  "Documentacion/docs/adr/005-turnos-fase-2.md",
+        "SHA256":  "9A42C32CB3B94A1E8C403D8808071D0F945A022CAD405036243FE090A7D444F9",
+        "Bytes":  53790,
+        "Accion":  "Trasladado"
+    },
+    {
+        "Origen":  "docs\\adr\\004-aprobacion-marcajes.md",
+        "Destino":  "Documentacion/docs/adr/004-aprobacion-marcajes.md",
+        "SHA256":  "1428BC60CA6E0E4D20394D2FF2FB9BC1342C148CFD63813E1BDBAF6F4EE3FC80",
+        "Bytes":  45779,
+        "Accion":  "Trasladado"
+    },
+    {
+        "Origen":  "docs\\adr\\003-turnos.md",
+        "Destino":  "Documentacion/docs/adr/003-turnos.md",
+        "SHA256":  "4E02FEDE75B1F9619E1B1B8F392F227792C3C81CC5E915D35251D12A77C23AD6",
+        "Bytes":  51200,
+        "Accion":  "Trasladado"
+    },
+    {
+        "Origen":  "docs\\adr\\002-panel-modular.md",
+        "Destino":  "Documentacion/docs/adr/002-panel-modular.md",
+        "SHA256":  "D3E24D2A3B22A4F9EB2AE07C41C745710EFB97357444DE9B10A9E91652ED98C8",
+        "Bytes":  4875,
+        "Accion":  "Trasladado"
+    },
+    {
+        "Origen":  "docs\\adr\\001-rediseno-visual.md",
+        "Destino":  "Documentacion/docs/adr/001-rediseno-visual.md",
+        "SHA256":  "0AF1FA151B188E9952706244B56330827ADF6A1C3A71F2572F8C4158DB55D91C",
+        "Bytes":  29230,
+        "Accion":  "Trasladado"
+    }
+]

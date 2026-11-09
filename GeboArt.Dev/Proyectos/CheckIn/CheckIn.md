@@ -1,0 +1,153 @@
+---
+tipo: inicio
+proyecto: CheckIn
+estado: activo
+fecha: 2026-11-09
+tags: [checkin, control-asistencia, republica-dominicana, rrhh]
+---
+# CheckIn — Control de asistencia y turnos para empresas en República Dominicana
+
+Sistema web especializado en el registro de entradas y salidas, cálculo de horas regulares y extras según el Código de Trabajo dominicano, gestión de turnos rotativos y fijos, reporte de nómina preliminar, auditoría de asistencia con aprobaciones y rechazos, y modo quiosco físico para tablet o pantalla compartida en sucursal.
+
+## Puntero al repositorio
+
+- Ruta local: `D:\GeboArt.Dev\CheckIn`
+- Rama de trabajo: `development`
+
+## Especificaciones Funcionales (Specs)
+
+- [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - Gestion-Turnos-y-Asistencia|Spec - Gestión de Personal por Turnos y Asistencia (Workforce Management)]]
+- [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - Unificacion Vinculacion Dispositivo QR-OTP|Spec - Unificación de Vinculación de Dispositivos (QR + OTP de Doble Factor)]]
+- [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - marcaje-con-selfie-y-validacion-facial|Spec - Marcaje con Selfie y Validación Facial Antisuplantación]]
+- [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - modo-quiosco-dispositivo-empresa|Spec - Modo Quiosco Físico y Terminal de Sucursal]]
+- [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - gestion-dispositivos-y-onboarding-qr|Spec - Gestión de Dispositivos y Onboarding QR de Fricción Cero]]
+- [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - auto-onboarding-biometria-kiosco-colaboradores|Spec - Auto-Onboarding, Biometría Facial, Enrolamiento Kiosco OTP y Módulo Colaboradores]]
+
+## Diseños de Experiencia de Usuario (UX) y Dirección de Arte
+
+- [[GeboArt.Dev/Proyectos/CheckIn/Documentacion/Design-System-FlyonUI-CheckIn|Design System y Guía de Dirección de Arte FlyonUI (CheckIn)]]
+- [[GeboArt.Dev/Proyectos/CheckIn/Documentacion/Design-System-Auth-SplitScreen|Design System y Dirección de Arte - Auth Split-Screen (Login & Register)]]
+- [[GeboArt.Dev/Proyectos/CheckIn/UX/UX - Gestion-Turnos-y-Asistencia|UX - Gestión de Personal por Turnos y Asistencia (Workforce Management)]]
+- [[GeboArt.Dev/Proyectos/CheckIn/UX/UX - Unificacion Vinculacion Dispositivo QR-OTP|UX - Unificación de Vinculación de Dispositivos (QR + OTP de Doble Factor)]]
+
+## Decisiones de Arquitectura (ADR)
+
+- [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 002 - Gestion-Turnos-y-Asistencia|ADR 002 - Gestión de Personal por Turnos y Asistencia (Workforce Management)]]
+- [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 010 - Fortalecimiento Arquitectonico, Aislamiento Multi-Tenant y Resiliencia|ADR 010 - Fortalecimiento Arquitectónico, Aislamiento Multi-Tenant y Resiliencia]]
+- [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 011 - Marcaje con Selfie y Validacion Facial Antisuplantacion|ADR 011 - Marcaje con Selfie y Validación Facial Antisuplantación]]
+- [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 012 - Modo Quiosco Fisico y Terminal de Sucursal|ADR 012 - Modo Quiosco Físico y Terminal de Sucursal]]
+- [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 013 - Gestion de Dispositivos Onboarding por QR e Invitacion Magica|ADR 013 - Gestión de Dispositivos, Onboarding por QR e Invitación Mágica]]
+- [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 014 - Sistema de Colaboradores Onboarding con OCR Biometria Facial y Enrolamiento OTP|ADR 014 - Sistema de Colaboradores, Onboarding con OCR Cédula, Biometría Facial y Enrolamiento OTP]]
+- [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 015 - Unificacion Vinculacion Dispositivo QR-OTP|ADR 015 - Unificación de Vinculación de Dispositivos (QR + OTP de Doble Factor)]]
+- [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 016 - Rediseño Integral de UI y Dashboard Estilo FlyonUI|ADR 016 - Rediseño Integral de Interfaz Gráfica y Dashboard Operativo Estilo FlyonUI]]
+- [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 017 - Autenticacion Split-Screen Estilo Payoneer|ADR 017 - Autenticación Split-Screen Estilo Payoneer y Registro Autónomo]]
+- [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 018 - Rediseño del Portal de Marcaje del Colaborador|ADR 018 - Rediseño del Portal de Marcaje del Colaborador (/marcar)]]
+
+## Certificaciones de Calidad (QA)
+
+- [[GeboArt.Dev/Proyectos/CheckIn/QA/QA - devfix-auth-viewport-adaptive-scaling|QA - Escalado Adaptativo Vertical en Autenticación (devfix)]]
+- [[GeboArt.Dev/Proyectos/CheckIn/QA/QA - devfix-auth-fullwidth-layout|QA - Layout Full-Width y Eliminación de Scrollbars en Autenticación (devfix)]]
+- [[GeboArt.Dev/Proyectos/CheckIn/QA/QA - auth-split-screen-payoneer|QA - Autenticación Split-Screen Estilo Payoneer y Registro Autónomo (ADR 017)]]
+- [[GeboArt.Dev/Proyectos/CheckIn/QA/QA - rediseno-visual-flyonui|QA - Rediseño Integral de UI y Dashboard Estilo FlyonUI (ADR 016)]]
+- [[GeboArt.Dev/Proyectos/CheckIn/QA/QA - devfix-device-pairing-session|QA - Validación No-Regresión /devfix (DevicePairingSession y Generación QR)]]
+- [[GeboArt.Dev/Proyectos/CheckIn/QA/QA - Unificacion Vinculacion Dispositivo QR-OTP|QA - Unificación de Vinculación de Dispositivos (QR + OTP de Doble Factor)]]
+- [[GeboArt.Dev/Proyectos/CheckIn/Implementacion/Certificado-Doble-QA|Certificado de Doble QA e Implementación (Etapa I RESPIRA®)]]
+- [[GeboArt.Dev/Proyectos/CheckIn/Implementacion/Auditoria-QA-Politicas-y-Compliance|Auditoría Vinculante de QA: Políticas, Cumplimiento Normativo y Brand Safety (Etapa I)]]
+- [[GeboArt.Dev/Proyectos/CheckIn/QA/QA - marcaje-con-selfie-y-validacion-facial|QA - Marcaje con Selfie y Validación Facial Antisuplantación]]
+- [[GeboArt.Dev/Proyectos/CheckIn/QA/QA - modo-quiosco-dispositivo-empresa|QA - Modo Quiosco Físico y Terminal de Sucursal]]
+- [[GeboArt.Dev/Proyectos/CheckIn/QA/QA - gestion-dispositivos-y-onboarding-qr|QA - Gestión de Dispositivos y Onboarding QR de Fricción Cero]]
+- [[GeboArt.Dev/Proyectos/CheckIn/QA/QA - devfix-emparejar-dispositivo|QA - Validación No-Regresión /devfix (/pair)]]
+
+## Correcciones y Revisiones de Código (Fixes)
+
+- [[GeboArt.Dev/Proyectos/CheckIn/Code-Review/CR - auth-split-screen-payoneer|Code Review - Autenticación Split-Screen Estilo Payoneer y Registro Autónomo (ADR 017)]]
+- [[GeboArt.Dev/Proyectos/CheckIn/Code-Review/CR - rediseno-visual-flyonui|Code Review - Rediseño Integral de UI y Dashboard Estilo FlyonUI (ADR 016)]]
+
+- [[GeboArt.Dev/Proyectos/CheckIn/Fixes/Fix - auth-viewport-adaptive-scaling|Fix - Remediación y Auditoría: Escalado Adaptativo Vertical en Autenticación (/login y /registro)]]
+- [[GeboArt.Dev/Proyectos/CheckIn/Fixes/Fix - auth-fullwidth-no-scroll|Fix - Remediación y Auditoría: Layout Full-Width y Eliminación de Scrollbars en Autenticación (/login y /registro)]]
+- [[GeboArt.Dev/Proyectos/CheckIn/Fixes/Fix - pairing-session-error|Fix - Remediación y Auditoría: Generación de Sesión de Emparejamiento (DevicePairingSession)]]
+- [[GeboArt.Dev/Proyectos/CheckIn/Fixes/Fix - emparejar-dispositivo|Fix - Remediación y Auditoría: Pantalla "Emparejar Dispositivo" (/pair)]]
+
+## Documentación trasladada
+
+- [[GeboArt.Dev/Proyectos/CheckIn/Documentacion/ADR-Rediseño-UI-FlyonUI|ADR-Rediseño-UI-FlyonUI.md]]
+- [[GeboArt.Dev/Proyectos/CheckIn/Documentacion/Design-System-FlyonUI-CheckIn|Design-System-FlyonUI-CheckIn.md]]
+- [[GeboArt.Dev/Proyectos/CheckIn/Documentacion/Design-System-Auth-SplitScreen|Design-System-Auth-SplitScreen.md]]
+- [[GeboArt.Dev/Proyectos/CheckIn/Documentacion/README|README.md]]
+- [[GeboArt.Dev/Proyectos/CheckIn/Documentacion/CLAUDE|CLAUDE.md]]
+- [[GeboArt.Dev/Proyectos/CheckIn/Documentacion/AGENTS|AGENTS.md]]
+- [[GeboArt.Dev/Proyectos/CheckIn/Documentacion/design-system/checkin/pages/turnos|design-system\checkin\pages\turnos.md]]
+- [[GeboArt.Dev/Proyectos/CheckIn/Documentacion/design-system/checkin/pages/reportes|design-system\checkin\pages\reportes.md]]
+- [[GeboArt.Dev/Proyectos/CheckIn/Documentacion/design-system/checkin/pages/nomina|design-system\checkin\pages\nomina.md]]
+- [[GeboArt.Dev/Proyectos/CheckIn/Documentacion/design-system/checkin/pages/configuracion|design-system\checkin\pages\configuracion.md]]
+- [[GeboArt.Dev/Proyectos/CheckIn/Documentacion/design-system/checkin/pages/aprobacion-marcajes|design-system\checkin\pages\aprobacion-marcajes.md]]
+- [[GeboArt.Dev/Proyectos/CheckIn/Documentacion/design-system/checkin/MASTER|design-system\checkin\MASTER.md]]
+- [[GeboArt.Dev/Proyectos/CheckIn/Documentacion/docs/ux/turnos|docs\ux\turnos.md]]
+- [[GeboArt.Dev/Proyectos/CheckIn/Documentacion/docs/ux/turnos-recurrencia|docs\ux\turnos-recurrencia.md]]
+- [[GeboArt.Dev/Proyectos/CheckIn/Documentacion/docs/ux/turnos-fase-2|docs\ux\turnos-fase-2.md]]
+- [[GeboArt.Dev/Proyectos/CheckIn/Documentacion/docs/ux/reportes|docs\ux\reportes.md]]
+- [[GeboArt.Dev/Proyectos/CheckIn/Documentacion/docs/ux/nomina|docs\ux\nomina.md]]
+- [[GeboArt.Dev/Proyectos/CheckIn/Documentacion/docs/ux/configuracion|docs\ux\configuracion.md]]
+- [[GeboArt.Dev/Proyectos/CheckIn/Documentacion/docs/ux/aprobacion-marcajes|docs\ux\aprobacion-marcajes.md]]
+- [[GeboArt.Dev/Proyectos/CheckIn/Documentacion/docs/qa/turnos|docs\qa\turnos.md]]
+- [[GeboArt.Dev/Proyectos/CheckIn/Documentacion/docs/qa/turnos-recurrencia|docs\qa\turnos-recurrencia.md]]
+- [[GeboArt.Dev/Proyectos/CheckIn/Documentacion/docs/qa/turnos-fase-2|docs\qa\turnos-fase-2.md]]
+- [[GeboArt.Dev/Proyectos/CheckIn/Documentacion/docs/qa/reportes|docs\qa\reportes.md]]
+- [[GeboArt.Dev/Proyectos/CheckIn/Documentacion/docs/qa/rediseno-visual-agendrix|docs\qa\rediseno-visual-agendrix.md]]
+- [[GeboArt.Dev/Proyectos/CheckIn/Documentacion/docs/qa/panel-modular|docs\qa\panel-modular.md]]
+- [[GeboArt.Dev/Proyectos/CheckIn/Documentacion/docs/qa/nomina|docs\qa\nomina.md]]
+- [[GeboArt.Dev/Proyectos/CheckIn/Documentacion/docs/qa/configuracion|docs\qa\configuracion.md]]
+- [[GeboArt.Dev/Proyectos/CheckIn/Documentacion/docs/qa/aprobacion-marcajes|docs\qa\aprobacion-marcajes.md]]
+- [[GeboArt.Dev/Proyectos/CheckIn/Documentacion/docs/DESPLIEGUE|docs\DESPLIEGUE.md]]
+- [[GeboArt.Dev/Proyectos/CheckIn/Documentacion/docs/specs/turnos|docs\specs\turnos.md]]
+- [[GeboArt.Dev/Proyectos/CheckIn/Documentacion/docs/specs/turnos-recurrencia|docs\specs\turnos-recurrencia.md]]
+- [[GeboArt.Dev/Proyectos/CheckIn/Documentacion/docs/specs/turnos-fase-2|docs\specs\turnos-fase-2.md]]
+- [[GeboArt.Dev/Proyectos/CheckIn/Documentacion/docs/specs/reportes|docs\specs\reportes.md]]
+- [[GeboArt.Dev/Proyectos/CheckIn/Documentacion/docs/specs/rediseno-visual-agendrix|docs\specs\rediseno-visual-agendrix.md]]
+- [[GeboArt.Dev/Proyectos/CheckIn/Documentacion/docs/specs/panel-modular|docs\specs\panel-modular.md]]
+- [[GeboArt.Dev/Proyectos/CheckIn/Documentacion/docs/specs/nomina|docs\specs\nomina.md]]
+- [[GeboArt.Dev/Proyectos/CheckIn/Documentacion/docs/specs/configuracion|docs\specs\configuracion.md]]
+- [[GeboArt.Dev/Proyectos/CheckIn/Documentacion/docs/specs/aprobacion-marcajes|docs\specs\aprobacion-marcajes.md]]
+- [[GeboArt.Dev/Proyectos/CheckIn/Documentacion/docs/adr/009-configuracion|docs\adr\009-configuracion.md]]
+- [[GeboArt.Dev/Proyectos/CheckIn/Documentacion/docs/adr/008-reportes|docs\adr\008-reportes.md]]
+- [[GeboArt.Dev/Proyectos/CheckIn/Documentacion/docs/adr/007-turnos-recurrencia|docs\adr\007-turnos-recurrencia.md]]
+- [[GeboArt.Dev/Proyectos/CheckIn/Documentacion/docs/adr/006-nomina|docs\adr\006-nomina.md]]
+- [[GeboArt.Dev/Proyectos/CheckIn/Documentacion/docs/adr/005-turnos-fase-2|docs\adr\005-turnos-fase-2.md]]
+- [[GeboArt.Dev/Proyectos/CheckIn/Documentacion/docs/adr/004-aprobacion-marcajes|docs\adr\004-aprobacion-marcajes.md]]
+- [[GeboArt.Dev/Proyectos/CheckIn/Documentacion/docs/adr/003-turnos|docs\adr\003-turnos.md]]
+- [[GeboArt.Dev/Proyectos/CheckIn/Documentacion/docs/adr/002-panel-modular|docs\adr\002-panel-modular.md]]
+- [[GeboArt.Dev/Proyectos/CheckIn/Documentacion/docs/adr/001-rediseno-visual|docs\adr\001-rediseno-visual.md]]
+
+## Evidencia actual
+
+- [[GeboArt.Dev/Proyectos/CheckIn/Migracion/Evidencia-2026-11-07|Migración y hashes]]
+- [[GeboArt.Dev/Proyectos/CheckIn/Revelacion/Diagnostico-Tecnico|Diagnóstico técnico preliminar]]
+- [[GeboArt.Dev/Proyectos/CheckIn/Revelacion/Auditoria-Tecnica-Arquitectura|Auditoría Técnica e Infraestructura (Etapa R)]]
+- **Consolidación Autenticación Split-Screen (ADR 017, Commit `59420ee`)**: Rediseño integral de login y registro estilo Payoneer con chasis de smartphone interactivo en SVG/CSS, aros orbitales, badge legal Ley 16-92, selector de rol con tabs accesibles, medidor de robustez de contraseña, consentimiento Ley 172-13 y mitigación de timing attacks con DUMMY_HASH. Suite completa de 1,540 tests verdes (0 fallos) y compilación limpia de 36 rutas en Next.js Turbopack.
+- **Consolidación Rediseño FlyonUI (ADR 016, Commit `2b2d58b`)**: Shell con sidebar 260px categorizado en mayúsculas, topbar con ?K e indicador en vivo, 6 tarjetas squircle pastel, gráfico bicolor Recharts, radial gauge y tabla en vivo con avatares. Suite con 1,512 tests verdes (0 fallos) y compilación limpia en Turbopack.
+- **Consolidación ADR 013 (Commit `05d6a63`) y Parche `/pair`**: Gestión de dispositivos (`/admin/dispositivos`), onboarding por QR efímero (120s), detección dinámica de IPs LAN en `allowedDevOrigins`, invitación mágica e interfaz `/pair` con soporte accesible por teclado Enter y reactividad diferida en cliente. Suite con 1,507 tests verdes al 100%, 0 errores de linter y compilación limpia en Turbopack.
+
+## Diagnóstico y seguimiento vigente
+
+- [[GeboArt.Dev/Proyectos/CheckIn/Documentacion/Design-System-FlyonUI-CheckIn|Design System Oficial FlyonUI Adaptado para CheckIn]]
+- [[GeboArt.Dev/Proyectos/CheckIn/Documentacion/Design-System-Auth-SplitScreen|Design System Auth Split-Screen Adaptado (Login & Sign Up)]]
+- [[GeboArt.Dev/Proyectos/CheckIn/Perfil-Cliente|Perfil-Cliente (Etapa R - Revelación)]]
+- [[GeboArt.Dev/Proyectos/CheckIn/Estructura/Narrativa-y-UX|Estructura Estratégica y UX: Narrativa y UX (Etapa E)]]
+- [[GeboArt.Dev/Proyectos/CheckIn/Estructura/UX-Flujos-y-Wireframes|UX-Flujos-y-Wireframes (Etapa E - Estructura)]]
+- [[GeboArt.Dev/Proyectos/CheckIn/Estructura/Narrativa-y-Microcopy|Narrativa y Microcopy (Etapa E)]]
+- [[GeboArt.Dev/Proyectos/CheckIn/Estructura/Direccion-Arte-Tokens|Dirección de Arte, Big Idea y Design Tokens (Tailwind v4)]]
+- [[GeboArt.Dev/Proyectos/CheckIn/Estructura/Direccion-Arte-Corporativa-Premium|Dirección de Arte y Sistema Visual Corporativo Elevado (Benchmark Linear / Stripe / Ramp / Agendrix)]]
+- [[GeboArt.Dev/Proyectos/CheckIn/Estructura/UX-Refinamiento-Corporativo-y-Comercial|UX-Refinamiento-Corporativo-y-Comercial (Especificación de Componentes Interactivos y Ergonómicos)]]
+- [[GeboArt.Dev/Proyectos/CheckIn/Sistema/ADR-Hibrido|ADR Híbrido Oficial (Etapa S - Sistema)]]
+- [[GeboArt.Dev/Proyectos/CheckIn/Sistema/Workflows-y-Automatizacion-CRM|Workflows Automatizados de Comunicación, CRM y Matriz MarTech (Etapa S)]]
+- [[GeboArt.Dev/Proyectos/CheckIn/Planificacion/Backlog-y-Presupuesto|Planificación Estratégica, Backlog y Presupuesto Oficial (Etapa P)]]
+- [[GeboArt.Dev/Proyectos/CheckIn/Planificacion/Presupuesto-y-Viabilidad|Presupuesto Operativo y Viabilidad Comercial (Etapa P - Planificación)]]
+- [[GeboArt.Dev/Proyectos/CheckIn/Planificacion/Historias-de-Usuario-y-Sprints|Historias de Usuario Técnicas y Secuenciación de Sprints (Etapa P - Planificación)]]
+- [[GeboArt.Dev/Proyectos/CheckIn/Implementacion/Certificado-Doble-QA|Certificado de Doble QA e Implementación (Etapa I)]]
+- [[GeboArt.Dev/Proyectos/CheckIn/Resultados/Reporte-Telemetria-Dual|Reporte de Telemetría Dual (Etapa R - Resultados)]]
+- [[GeboArt.Dev/Proyectos/CheckIn/Aprendizajes/Hipotesis-Validadas|Aprendizajes e Hipótesis Validadas (Etapa A - Alineación)]]
+- [[GeboArt.Dev/Proyectos/CheckIn/Pendientes|Pendientes]]
+- [[GeboArt.Dev/Proyectos/CheckIn/Revelacion/Diagnostico-Estrategia|Diagnostico-Estrategia]]
+- [[GeboArt.Dev/Proyectos/CheckIn/Revelacion/Diagnostico-Analitica|Diagnostico-Analitica]]
+- [[GeboArt.Dev/Proyectos/CheckIn/Revelacion/Diagnostico-Cuenta|Diagnostico-Cuenta]]
+- [[GeboArt.Dev/Proyectos/CheckIn/Revelacion/Auditoria-Tecnica-Arquitectura|Auditoria-Tecnica-Arquitectura]]
