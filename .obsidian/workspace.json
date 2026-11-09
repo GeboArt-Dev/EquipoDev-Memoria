@@ -11,10 +11,14 @@
             "id": "cf644eb780569ede",
             "type": "leaf",
             "state": {
-              "type": "graph",
-              "state": {},
-              "icon": "lucide-git-fork",
-              "title": "Vista gráfica"
+              "type": "markdown",
+              "state": {
+                "file": "GeboArt.Dev/Proyectos/Municipalidad/Consolidado-Integracion-M2M-LMD.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Consolidado-Integracion-M2M-LMD"
             }
           }
         ]
@@ -79,7 +83,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 261.5
+    "width": 403.8999938964844
   },
   "right": {
     "id": "8b1df03a502de142",
@@ -181,8 +185,20 @@
       "bases:Crear nueva base": false
     }
   },
-  "active": "cf644eb780569ede",
+  "active": "a6a512fda6fb9abe",
   "lastOpenFiles": [
+    "GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Fix-Bloqueo-Modificacion-Datos-Checkout-Loading.md",
+    "GeboArt.Dev/Proyectos/Kelor Original Clothing/KOC.md",
+    "GeboArt.Dev/Proyectos/Kelor Original Clothing/kelororiginalclothing.com.md",
+    "GeboArt.Dev/Proyectos/Kelor Original Clothing/Pasted image 20261028083120.png",
+    "GeboArt.Dev/Proyectos/Kelor Original Clothing/Specs/CheckoutLoadingOverlayDesign.md",
+    "GeboArt.Dev/Proyectos/Kelor Original Clothing/src/pages/Checkout.tsx",
+    "GeboArt.Dev/Proyectos/Kelor Original Clothing/src/pages",
+    "GeboArt.Dev/Proyectos/Kelor Original Clothing/src/components/LoadingOverlay.css",
+    "GeboArt.Dev/Proyectos/Kelor Original Clothing/src/components/LoadingOverlay.tsx",
+    "GeboArt.Dev/Proyectos/Kelor Original Clothing/src/components",
+    "GeboArt.Dev/Proyectos/Kelor Original Clothing/src",
+    "GeboArt.Dev/Proyectos/Kelor Original Clothing/Specs/Spec - checkout-registro-cliente-existente-estado.md",
     "GeboArt.Dev/Proyectos.md",
     "GeboArt.Dev/Proyectos/TETE360/ADR/ADR 008 - Especializacion Canonica y Playbooks de Oro de Agentes TETE360.md",
     "GeboArt.Dev/Proyectos/CheckIn/Code-Review/CR - portal-marcar-modern-ui.md",
@@ -208,19 +224,7 @@
     "GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - fix-checkout-validacion-costo-envio.md",
     "GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - fix-checkout-falsa-alerta-precio-privacidad.md",
     "GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - devfix-desbloqueo-checkout-contra-entrega.md",
-    "GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/PRs-Despliegue-Checkout-Envio-y-Precios.md",
-    "GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Fix - privacidad-y-alerta-total.md",
-    "GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Fix - desbloqueo-checkout-contra-entrega.md",
-    "GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Fix - checkout-validacion-costo-envio.md",
-    "GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Despliegue-Final-Exitoso-Checkout-y-Backend.md",
-    "GeboArt.Dev/Proyectos/ejemplo-producto/Ventas/Ordenes",
-    "GeboArt.Dev/Proyectos/ejemplo-producto/Ventas/Leads",
-    "GeboArt.Dev/Proyectos/ejemplo-producto/Ventas",
-    "GeboArt.Dev/Proyectos/ejemplo-producto",
-    "GeboArt.Dev/Proyectos/tete360-edge-node/Sistema",
-    "GeboArt.Dev/Proyectos/tete360-edge-node/QA",
     "GeboArt.Dev/Proyectos/Kelor Original Clothing/Pasted image 20261028083138.png",
-    "GeboArt.Dev/Proyectos/Kelor Original Clothing/Pasted image 20261028083120.png",
     "Pasted image 20261027215854.png",
     "Pasted image 20261027220204.png",
     "Pasted image 20261027215849.png",
