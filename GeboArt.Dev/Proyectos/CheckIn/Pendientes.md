@@ -1,4 +1,4 @@
-﻿---
+---
 tipo: pendientes
 proyecto: CheckIn
 estado: vigente
@@ -49,3 +49,28 @@ Referencia canónica: [[GeboArt.Dev/Proyectos/CheckIn/Inicio|Inicio]] · Especif
 |---|---|---|---|---|---|
 | **P0** | ✅ **Cerrado** | **Remediación Pantalla Emparejar Dispositivo (`/pair`)** | Bloqueo cross-origin en red local por Next.js 16, soporte de teclado con tecla Enter y cumplimiento de hooks React 19. | Certificado por QA ([[GeboArt.Dev/Proyectos/CheckIn/QA/QA - devfix-emparejar-dispositivo\|QA]]) y auditado por Code Reviewer ([[GeboArt.Dev/Proyectos/CheckIn/Fixes/Fix - emparejar-dispositivo\|Fix]]). 1,507 tests OK, lint 0 errores. | frontend-dev + qa + code-reviewer |
 | **P0** | ✅ **Cerrado** | **Estabilización de Reloj Virtual en Vitest** | Fragilidad temporal en `actions.test.ts`, `qa-turnos-recurrencia.test.ts` y `reportes/actions.test.ts` resuelta con `vi.setSystemTime` determinista. | 100% de tests unitarios aprobados (1,409/1,409). Commit `902c532`. | backend-dev + qa |
+
+
+# IDEAS DEL DUEÑO
+[origen](slashCommand;origen) Quiero calidad mas que rapidez por lo que te pido que analices cada detalle de los siguientes requerimientos pensando en escalabilidad del proyecto y facilidad de uso. Dividelo en varias etapas segun convenga para el desarrollo.:  
+  
+1. En el modulo de /admin/turnos al entrar la primera vista debe ser una tabla con la lista de colaboradores. Entiendo que debe tener Una barra de busqueda con filtros, las columnas Colaborador | Horario o Turno | Surcursal | Estado; - En la misma misma tabla, al hacer mouse over sobre cualquier fila, esa fila se sombrea sutilmente para mejorar el enfoque, y habilita visualmente botones o CTA's para ver y editar detalles de ese colaborador y poder editarlo (En un Modal). Una vez tengamos la tabla, debemos tambien permitir el procesamiento por lote (Asignar a los colaboradores seleccionados un turno o día libre o cualquier otras acción que pueda ser de caracter colectivo)  
+  
+2. Tanto el modulo de Empleados (De llamarse Colaboradores) como el de Sucursales debe iniciar con la vista en tabla y un CTA's para agregar. Por registros CTA's para editar, eliminar.  
+
+3. Las aprobaciones o rechazos de marcajes debe exigir una nota obligatoria y debe queda registrado en el reporte de auditoria.
+   
+4. Para el inicio de sesion de los colaboradores solo solicita el código del empleado y el pin de seguridad. Una vez el empleado coloque su código, le aparece la sucursal a la que pertenece si necedidad de poner el Empresa (Identificador)  
+    
+5. Ahora mismo el código del empleado es asignado por el sistema, pero me parece buena idea que para fines de iniciar sesión el numero de la cedula tambien funcione.
+   
+6. Cuando un colaborador se da de alta (Que se registra por primeravez), para sus próximos marcajes no tenemos que pedirle introducción de datos ya que como tenemos un registro visual (La selfie) validamos si la persona existe y registramos automaticamente el marcaje en pantalla, con una bienvenido por voz "Bienvenido o Bienvenida [PRIMER NOMBRE DEL COLABORADOR]".
+   
+7. En el registro de un colaborador se debe contemplar, correo electrónico (Como campo opcional) la fecha de nacimiento, sexo. Tipo de salario segun las periodicidades definidas por la empresa.
+   
+8. El numero de la cedula debe ser realmente validado para determinar si es un numero real de cédula de la republica dominicana o no. Hay un algoritmo publico creado por instituciones gubernamentales dominicanas. Cuando vayas a trabajar este punto avisame para pasarte el código o su fuente.
+   
+9. Se puede dar el caso que una persona tenga varias empresas por la que debemos analizar de que forma podemos asociarle a una cuenta de usuario. Entiendo que luego que esta registrado podemos agregar la opción de crear Empresas y poder intercambiar entre una y otra Desde donde esta el icono o componente store en la esquina superior izquierda.
+   
+10. En el centro de notificaciones, agrega la opcion de marcar como leidas una, varias o todas las notificaciones.
+11. Para la lectura de la cedula, verifica si esto es mejor que lo que ta tenemos implementado https://tesseractocr.org/install/

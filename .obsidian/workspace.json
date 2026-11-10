@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "GeboArt.Dev/Proyectos/Municipalidad/Consolidado-Integracion-M2M-LMD.md",
-                "mode": "source",
+                "file": "GeboArt.Dev/Aprendizajes/Github/Trucos.md",
+                "mode": "preview",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Consolidado-Integracion-M2M-LMD"
+              "title": "Trucos"
             }
           }
         ]
@@ -185,8 +185,28 @@
       "bases:Crear nueva base": false
     }
   },
-  "active": "a6a512fda6fb9abe",
+  "active": "cf644eb780569ede",
   "lastOpenFiles": [
+    "GeboArt.Dev/Aprendizajes/Windows/Actualización automatica de aplicaciones con WINGET.md",
+    "GeboArt.Dev/Aprendizajes/Windows/Crear clave de 32 Caracteres.md",
+    "GeboArt.Dev/Decisiones/Decisión - versionado semántico global.md",
+    "GeboArt.Dev/Decisiones/Decisión - usar siempre subagentes.md",
+    "GeboArt.Dev/Decisiones/Decisión - sin esperas largas ni sondeos.md",
+    "GeboArt.Dev/Decisiones/Decisión - sin atribución a Claude en git.md",
+    "GeboArt.Dev/Decisiones/Decisión - idioma español.md",
+    "GeboArt.Dev/Personas/Personas.md",
+    "GeboArt.Dev/Proyectos.md",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "Inicio.md",
+    "README.md",
+    "GeboArt.Dev/Guía de trabajo para agentes.md",
+    "Sin título.canvas",
+    "GeboArt.Dev/Estructura de proyectos.md",
+    "GeboArt.Dev/Proyectos/CheckIn/Perfil-Cliente.md",
+    "GeboArt.Dev/Proyectos/CheckIn/Pendientes.md",
+    "GeboArt.Dev/Proyectos/CheckIn/Aprendizajes/Hipotesis-Validadas.md",
+    "GeboArt.Dev/Proyectos/Municipalidad/Consolidado-Integracion-M2M-LMD.md",
     "GeboArt.Dev/Proyectos/CheckIn/QA/QA - Modernizacion Interfaz Grafica.md",
     "GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 019 - Modernizacion Integral de Interfaz Grafica y Experiencia de Usuario.md",
     "GeboArt.Dev/Proyectos/CheckIn/UX/UX - Modernizacion Interfaz Grafica.md",
@@ -195,32 +215,13 @@
     "GeboArt.Dev/Proyectos/Kelor Original Clothing/KOC.md",
     "GeboArt.Dev/Proyectos/Kelor Original Clothing/kelororiginalclothing.com.md",
     "GeboArt.Dev/Proyectos/Kelor Original Clothing/Pasted image 20261028083120.png",
-    "GeboArt.Dev/Proyectos/Kelor Original Clothing/Specs/CheckoutLoadingOverlayDesign.md",
     "GeboArt.Dev/Proyectos/Kelor Original Clothing/src/pages/Checkout.tsx",
     "GeboArt.Dev/Proyectos/Kelor Original Clothing/src/pages",
     "GeboArt.Dev/Proyectos/Kelor Original Clothing/src/components/LoadingOverlay.css",
     "GeboArt.Dev/Proyectos/Kelor Original Clothing/src/components/LoadingOverlay.tsx",
     "GeboArt.Dev/Proyectos/Kelor Original Clothing/src/components",
     "GeboArt.Dev/Proyectos/Kelor Original Clothing/src",
-    "GeboArt.Dev/Proyectos/Kelor Original Clothing/Specs/Spec - checkout-registro-cliente-existente-estado.md",
-    "GeboArt.Dev/Proyectos.md",
-    "GeboArt.Dev/Proyectos/TETE360/ADR/ADR 008 - Especializacion Canonica y Playbooks de Oro de Agentes TETE360.md",
-    "GeboArt.Dev/Proyectos/CheckIn/Code-Review/CR - portal-marcar-modern-ui.md",
-    "GeboArt.Dev/Proyectos/CheckIn/QA/QA - portal-marcar-modern-ui.md",
-    "GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Fix - supresion-falsa-alarma-precio-subtotal.md",
-    "GeboArt.Dev/Proyectos/Kelor Original Clothing/QA/QA - devfix-supresion-falsa-alarma-precio-subtotal.md",
-    "GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 018 - Rediseño del Portal de Marcaje del Colaborador.md",
-    "GeboArt.Dev/Proyectos/CheckIn/Fixes/Fix - auth-viewport-adaptive-scaling.md",
-    "GeboArt.Dev/Proyectos/TETE360/Specs/Spec - Especializacion-Agentes-Playbooks.md",
-    "GeboArt.Dev/Proyectos/TETE360/Especificaciones/Spec-Especializacion-Agentes-Playbooks.md",
     "GeboArt.Dev/Proyectos/TETE360/Especificaciones",
-    "GeboArt.Dev/Proyectos/CheckIn/QA/QA - devfix-auth-viewport-adaptive-scaling.md",
-    "GeboArt.Dev/Proyectos/CheckIn/Inicio.md",
-    "GeboArt.Dev/Proyectos/CheckIn/Fixes/Fix - auth-fullwidth-no-scroll.md",
-    "GeboArt.Dev/Proyectos/Kelor Original Clothing/Fixes/Despliegue-Desbloqueo-Checkout-Contra-Entrega.md",
-    "GeboArt.Dev/Proyectos/CheckIn/QA/QA - devfix-auth-fullwidth-layout.md",
-    "Proyectos/kelororiginalclothing.com/kelororiginalclothing.com.md",
-    "Proyectos/kelororiginalclothing.com/Fixes/Despliegue-Desbloqueo-Checkout-Contra-Entrega.md",
     "Proyectos/kelororiginalclothing.com/Fixes",
     "Proyectos/kelororiginalclothing.com",
     "Proyectos",
@@ -228,7 +229,6 @@
     "Pasted image 20261027215854.png",
     "Pasted image 20261027220204.png",
     "Pasted image 20261027215849.png",
-    "Sin título.canvas",
     "Proyectos/Municipalidad En Tus Manos/Versión 2/Sin título.canvas",
     "Proyectos/Municipalidad En Tus Manos/Sin título.canvas"
   ]
