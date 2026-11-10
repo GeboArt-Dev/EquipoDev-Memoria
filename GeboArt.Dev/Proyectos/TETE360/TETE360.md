@@ -77,6 +77,8 @@ Agencia boutique integral de **Marketing Estratégico, Branding, Automatización
 - [[Fix - sincronizacion-reglas-globales-harnesses|Fix: Sincronización Automática de Reglas Globales Multi-Harness y Erradicación del Modo "Solo-Skills"]]
 - [[Fix - anti-root-drift-delegacion-subagentes|Fix: Protocolo Anti Root-Drift, Despacho Inmediato Paso 0 y Prohibición de Simulación Textual de Subagentes]]
 - [[Fix - origen-respira-default|Fix: Invocación Inviolable de RESPIRA por Defecto en /origen y Soporte de Flag --no-respira]]
+- [[Fix - Directiva Ejecucion Quirurgica devfix|Fix: Directiva de Ejecución Quirúrgica (Cero Relleno) en devfix y dev-rules (v0.7.10)]]
+- [[QA - Directiva Ejecucion Quirurgica devfix|QA: Directiva de Ejecución Quirúrgica devfix (v0.7.10) - APROBADO]]
 
 ---
 

@@ -74,6 +74,13 @@ La Asignación de Turnos por Contrato y Horario Base (ADR 007) vincula una plant
 ### 📦 Nuevas Capacidades y Cambios (nomina)
 El Módulo de Pre-nómina Comercial Dominicana automatiza la liquidación periódica (Semanal, Quincenal, Mensual) integrando horas aprobadas, recargos de ley (35%, 100% y 15% nocturno), feriados trabajados y deducciones proporcionales de tardanzas minuto a minuto. Incorpora retenciones exactas de TSS (con topes CNSS) e ISR (Opción A y B), sellado inmutable del periodo mediante PostgreSQL advisory lock, generación de volantes imprimibles por colaborador y exportación de archivos planos de dispersión para Banreservas, Banco BHD y Banco Popular.
 
+### 📦 Cambios 0.2.0: Etapa 2, tablas, modales y procesamiento por lote
+- **Colaboradores** (antes Empleados, ruta `/admin/colaboradores`; `/admin/empleados` sirve la misma vista) y **Sucursales** inician en tabla con buscador y CTA "+ Agregar" en modal; Editar y Eliminar por fila. Eliminar protege la integridad: colaborador con historial (marcajes, turnos, solicitudes, nómina o ajustes) recibe baja lógica con limpieza de turnos futuros; sucursal con colaboradores, marcajes, dispositivos o supervisores se bloquea con mensaje accionable. Todo auditado y acotado por empresa.
+- **Turnos** (`/admin/turnos`) abre en tabla de colaboradores (horario, sucursal, estado) con filtros, hover con CTAs y modal de edición rápida; selector Tabla/Calendario. Procesamiento por lote transaccional y todo o nada: asignar turno, día libre, horario contractual y cambio de sucursal, con validación de solapes, nómina cerrada y publicación inmediata de fechas pasadas para ADMIN/RRHH.
+- Decisión de diseño: los contratos no se reabren; un contrato cerrado solo se reemplaza asignando una plantilla (contrato nuevo desde la semana visible). Quitar un contrato cierra su vigencia para conservar el historial de reportes.
+- Calidad: lint sin errores, suite completa en verde, helper compartido de baja y revalidación fuera de la transacción.
+- **Limitaciones conocidas:** el directorio de Turnos se limita a 500 colaboradores (sin paginación en servidor); el cambio de estado Activo/Inactivo en lote y el versionado de contratos (reabrir sin perder historial previo) están pendientes; sin control de concurrencia optimista en la edición rápida.
+
 ### 🔧 Referencia Técnica de Funciones y Hooks
 | Identificador | Ubicación | Descripción |
 |---|---|---|

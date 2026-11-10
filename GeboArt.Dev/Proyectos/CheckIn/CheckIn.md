@@ -163,3 +163,8 @@ Sistema web especializado en el registro de entradas y salidas, cálculo de hora
 - [[GeboArt.Dev/Proyectos/CheckIn/Revelacion/Diagnostico-Analitica|Diagnostico-Analitica]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Revelacion/Diagnostico-Cuenta|Diagnostico-Cuenta]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Revelacion/Auditoria-Tecnica-Arquitectura|Auditoria-Tecnica-Arquitectura]]
+
+## Etapa 2 y Etapa 3 (2026-11-10)
+- Etapa 2 ✅ (v0.2.0, commits `f34b86f` y `1150b92`): [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - etapa-2-tablas-modales-colaboradores-sucursales-turnos-lotes|Spec]] · [[GeboArt.Dev/Proyectos/CheckIn/Implementacion/Dev - etapa-2-tablas-modales-colaboradores-sucursales-turnos-lotes|Dev]] · [[GeboArt.Dev/Proyectos/CheckIn/QA/QA - etapa-2-tablas-modales-colaboradores-sucursales-turnos-lotes|QA]] · [[GeboArt.Dev/Proyectos/CheckIn/Code-Review/CR - etapa-2-tablas-modales-colaboradores-sucursales-turnos-lotes|CR]] · [[GeboArt.Dev/Proyectos/CheckIn/Fixes/Fix - lint-errores-preexistentes|Fix lint]]
+- Decisiones: [[GeboArt.Dev/Proyectos/CheckIn/Decisiones/Decision - baja-colaborador-solo-por-novedad|Baja solo por Novedad y contratos no reabribles]] · [[GeboArt.Dev/Proyectos/CheckIn/Decisiones/Decision - desactivacion-sucursales-y-limites-por-plan|Desactivación de sucursales y límites por plan]]
+- Etapa 3 (borrador, pendiente de aprobación): [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - etapa-3-multiempresa-notificaciones-novedades-contratos-sucursales|Spec Etapa 3]]

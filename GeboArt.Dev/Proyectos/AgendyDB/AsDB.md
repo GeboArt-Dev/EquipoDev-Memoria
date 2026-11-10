@@ -34,3 +34,14 @@ Rutas adaptadas el 2026-10-26. Los estados de entrega siguen siendo los indicado
 - [[GeboArt.Dev/Proyectos/AgendyDB/Specs/roadmap|roadmap.md]]
 
 [[Proyectos|Todos los proyectos]] · [[GeboArt.Dev/Estructura de proyectos|Estructura común]]
+
+- [[GeboArt.Dev/Proyectos/AgendyDB/Fixes/Fix - crear-proyecto-arranque|Correcci?n de creaci?n de proyectos (2026-11-10)]]
+
+- [[GeboArt.Dev/Proyectos/AgendyDB/QA/QA - crear-proyecto-arranque|QA de creacion de proyectos (2026-11-10)]]
+
+- [[GeboArt.Dev/Proyectos/AgendyDB/Perfil-Cliente|Revelación del motor SQL (2026-11-10)]]
+- [[GeboArt.Dev/Proyectos/AgendyDB/Specs/motor-renderizado-sql|Motor de renderizado SQL: alcance y aceptación]]
+
+- [[GeboArt.Dev/Proyectos/AgendyDB/Arquitectura/ADR-motor-renderizado-sql|ADR motor de renderizado SQL]]
+
+- [[GeboArt.Dev/Proyectos/AgendyDB/Dev - Motor SQL Stored Procedures|Dev - Motor SQL Stored Procedures]]
