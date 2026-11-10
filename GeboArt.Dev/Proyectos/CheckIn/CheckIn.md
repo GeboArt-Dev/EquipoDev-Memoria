@@ -1,4 +1,4 @@
-﻿---
+---
 tipo: inicio
 proyecto: CheckIn
 estado: activo
@@ -48,6 +48,9 @@ Sistema web especializado en el registro de entradas y salidas, cálculo de hora
 
 ## Certificaciones de Calidad (QA)
 
+- [[GeboArt.Dev/Proyectos/CheckIn/QA/QA - Fix Regresion CTA Vinculacion QR|QA - Fix Regresión CTA en Vinculación QR (/pair - devfix, APROBADO)]]
+- [[GeboArt.Dev/Proyectos/CheckIn/QA/QA - Fix Tema Oscuro Dashboard|QA - Fix Tema Oscuro en App Shell y Dashboard (devfix, APROBADO)]]
+- [[GeboArt.Dev/Proyectos/CheckIn/QA/QA - Modernizacion Interfaz Grafica|QA - Modernización Integral de Interfaz Gráfica, Bento Layouts y Calidad Visual (ADR 019)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/QA/QA - portal-marcar-modern-ui|QA - Rediseño del Portal de Marcaje del Colaborador (/marcar - ADR 018)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/QA/QA - devfix-auth-viewport-adaptive-scaling|QA - Escalado Adaptativo Vertical en Autenticación (devfix)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/QA/QA - devfix-auth-fullwidth-layout|QA - Layout Full-Width y Eliminación de Scrollbars en Autenticación (devfix)]]
@@ -68,6 +71,8 @@ Sistema web especializado en el registro de entradas y salidas, cálculo de hora
 - [[GeboArt.Dev/Proyectos/CheckIn/Code-Review/CR - auth-split-screen-payoneer|Code Review - Autenticación Split-Screen Estilo Payoneer y Registro Autónomo (ADR 017)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Code-Review/CR - rediseno-visual-flyonui|Code Review - Rediseño Integral de UI y Dashboard Estilo FlyonUI (ADR 016)]]
 
+- [[GeboArt.Dev/Proyectos/CheckIn/Fixes/Fix - regresion-cta-vinculacion-qr|Fix - Remediación y Auditoría: Regresión de Botones CTA en Vinculación QR (/pair)]]
+- [[GeboArt.Dev/Proyectos/CheckIn/Fixes/Fix - tema-oscuro-dashboard|Fix - Remediación y Auditoría: Tema Oscuro en App Shell y Dashboard (/admin)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Fixes/Fix - auth-viewport-adaptive-scaling|Fix - Remediación y Auditoría: Escalado Adaptativo Vertical en Autenticación (/login y /registro)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Fixes/Fix - auth-fullwidth-no-scroll|Fix - Remediación y Auditoría: Layout Full-Width y Eliminación de Scrollbars en Autenticación (/login y /registro)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Fixes/Fix - pairing-session-error|Fix - Remediación y Auditoría: Generación de Sesión de Emparejamiento (DevicePairingSession)]]
@@ -128,6 +133,7 @@ Sistema web especializado en el registro de entradas y salidas, cálculo de hora
 - [[GeboArt.Dev/Proyectos/CheckIn/Migracion/Evidencia-2026-11-07|Migración y hashes]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Revelacion/Diagnostico-Tecnico|Diagnóstico técnico preliminar]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Revelacion/Auditoria-Tecnica-Arquitectura|Auditoría Técnica e Infraestructura (Etapa R)]]
+- **Consolidación Modernización Integral de UI y Bento Layouts (ADR 019, 2026-11-09)**: Suite completa de Bento Grids modulares, App Shell con Sidebar 260px y Topbar flotante desacoplada con ⌘K, tablas de alta densidad con avatares deterministas, planificador semanal de 7 días con alerta preventiva >44h (Art. 147 CT), Bento financiero de 5 tarjetas en pre-nómina con SlideDrawer lateral accesible, quiosco táctil con purga a 3s y accesibilidad WCAG 2.1 AA. Suite de 1,580 tests verdes al 100% y compilación limpia en Next.js 16.4.5 Turbopack. Certificado en [[GeboArt.Dev/Proyectos/CheckIn/QA/QA - Modernizacion Interfaz Gráfica|QA - Modernización Interfaz Gráfica]].
 - **Consolidación Rediseño Portal del Colaborador `/marcar` (ADR 018, Commits `c08f276`, `2d5cfe6`)**: Portal dark-mode moderno en `/marcar` con reloj digital en vivo sincronizado con Santo Domingo, radar geocerca Haversine reactivo, tarjeta de estado contextual esmeralda, 6 burbujas de asistencia semanal (L-S) con puntualidad, indicador de horas vs 44h del Código de Trabajo RD y acordeón de marcajes recientes. Suite completa de 1,561 tests verdes (0 fallos) y compilación Turbopack 100% limpia sin errores de hidratación ni SSR. Certificado en [[GeboArt.Dev/Proyectos/CheckIn/QA/QA - portal-marcar-modern-ui|QA - portal-marcar-modern-ui]].
 - **Consolidación Autenticación Split-Screen (ADR 017, Commit `59420ee`)**: Rediseño integral de login y registro estilo Payoneer con chasis de smartphone interactivo en SVG/CSS, aros orbitales, badge legal Ley 16-92, selector de rol con tabs accesibles, medidor de robustez de contraseña, consentimiento Ley 172-13 y mitigación de timing attacks con DUMMY_HASH. Suite completa de 1,540 tests verdes (0 fallos) y compilación limpia de 36 rutas en Next.js Turbopack.
 - **Consolidación Rediseño FlyonUI (ADR 016, Commit `2b2d58b`)**: Shell con sidebar 260px categorizado en mayúsculas, topbar con ?K e indicador en vivo, 6 tarjetas squircle pastel, gráfico bicolor Recharts, radial gauge y tabla en vivo con avatares. Suite con 1,512 tests verdes (0 fallos) y compilación limpia en Turbopack.
