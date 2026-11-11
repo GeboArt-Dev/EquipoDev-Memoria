@@ -8,7 +8,7 @@ fecha: 2026-11-08
 
 # QA - Certificación: Devfix Persistencia DevicePairingSession y Generación de Sesión QR
 
-Enlace al proyecto: [[CheckIn]] · [[GeboArt.Dev/Proyectos/CheckIn/Inicio|Inicio]]  
+Enlace al proyecto: [[CheckIn]] · [[GeboArt.Dev/Proyectos/CheckIn/CheckIn|Inicio]]  
 Referencia de Arquitectura: [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 015 - Unificacion Vinculacion Dispositivos QR y OTP|ADR 015 - Unificación Vinculación Dispositivos QR y OTP]]  
 Fecha de Auditoría: 2026-11-08  
 Responsable: QA Engineer  

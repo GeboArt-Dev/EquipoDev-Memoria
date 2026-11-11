@@ -9,7 +9,7 @@ tags: [checkin, code-review, etapa-2]
 
 # CR — Etapa 2: Tablas, Modales y Procesamiento por Lote (Ronda 1)
 
-Proyecto: [[GeboArt.Dev/Proyectos/CheckIn/Inicio|Inicio]] · Spec: [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - etapa-2-tablas-modales-colaboradores-sucursales-turnos-lotes|Spec Etapa 2]] · QA: [[GeboArt.Dev/Proyectos/CheckIn/QA/QA - etapa-2-tablas-modales-colaboradores-sucursales-turnos-lotes|QA Etapa 2]] · Dev: [[GeboArt.Dev/Proyectos/CheckIn/Implementacion/Dev - etapa-2-tablas-modales-colaboradores-sucursales-turnos-lotes|Dev Etapa 2]]
+Proyecto: [[GeboArt.Dev/Proyectos/CheckIn/CheckIn|Inicio]] · Spec: [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - etapa-2-tablas-modales-colaboradores-sucursales-turnos-lotes|Spec Etapa 2]] · QA: [[GeboArt.Dev/Proyectos/CheckIn/QA/QA - etapa-2-tablas-modales-colaboradores-sucursales-turnos-lotes|QA Etapa 2]] · Dev: [[GeboArt.Dev/Proyectos/CheckIn/Implementacion/Dev - etapa-2-tablas-modales-colaboradores-sucursales-turnos-lotes|Dev Etapa 2]]
 
 > Persistido por el orquestador, porque el rol code-reviewer es de solo lectura.
 

@@ -8,7 +8,7 @@ fecha: 2026-11-09
 
 # Code Review: Rediseño Integral de UI y Dashboard Estilo FlyonUI (ADR 016)
 
-Enlace al proyecto: [[CheckIn]] · [[GeboArt.Dev/Proyectos/CheckIn/Inicio|Inicio]]  
+Enlace al proyecto: [[CheckIn]] · [[GeboArt.Dev/Proyectos/CheckIn/CheckIn|Inicio]]  
 Decisión de arquitectura: [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 016 - Rediseño Integral de UI y Dashboard Estilo FlyonUI|ADR 016 - Rediseño Integral de UI y Dashboard Estilo FlyonUI]]  
 Certificación de QA: [[GeboArt.Dev/Proyectos/CheckIn/QA/QA - rediseno-visual-flyonui|QA - Rediseño Integral de UI y Dashboard Estilo FlyonUI (ADR 016)]]  
 Rama auditada: `feature/flyonui-redesign` (Commits: `2b2d58b` + `3baa8f0`)

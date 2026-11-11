@@ -8,7 +8,7 @@ fecha: 2026-11-09
 
 # ADR 017 - Autenticación Split-Screen Estilo Payoneer y Registro Autónomo
 
-Enlace al proyecto: [[CheckIn]] · [[GeboArt.Dev/Proyectos/CheckIn/Inicio|Inicio]]  
+Enlace al proyecto: [[CheckIn]] · [[GeboArt.Dev/Proyectos/CheckIn/CheckIn|Inicio]]  
 Referencia visual CEO: `Payoneer Auth Split-Screen` (`media_1794196807413_df579f9f.jpg`)  
 Estado: Propuesto para aprobación del dueño  
 Fecha: 2026-11-09  

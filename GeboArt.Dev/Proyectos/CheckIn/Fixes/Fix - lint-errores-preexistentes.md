@@ -3,7 +3,7 @@ tags: [checkin, fix, lint]
 ---
 # Fix - lint-errores-preexistentes
 
-Proyecto: [[GeboArt.Dev/Proyectos/CheckIn/Inicio]]
+Proyecto: [[GeboArt.Dev/Proyectos/CheckIn/CheckIn]]
 
 Resultado: `npm run lint` pasó de 4 errores a 0 errores (29 warnings, sin cambio). `tsc --noEmit` limpio. `vitest run`: 115 archivos, 1721 tests en verde. Sin `eslint-disable`.
 

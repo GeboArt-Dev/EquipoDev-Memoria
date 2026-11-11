@@ -4,7 +4,7 @@ fecha: 2026-11-10
 ---
 # Dev - Etapa 2: tablas, modales y lotes
 
-Inicio: [[GeboArt.Dev/Proyectos/CheckIn/Inicio]] · Spec: [[Spec - etapa-2-tablas-modales-colaboradores-sucursales-turnos-lotes]]
+Inicio: [[GeboArt.Dev/Proyectos/CheckIn/CheckIn]] · Spec: [[Spec - etapa-2-tablas-modales-colaboradores-sucursales-turnos-lotes]]
 
 ## Matriz de criterios
 | Criterio | Estado | Archivos |

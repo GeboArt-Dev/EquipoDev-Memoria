@@ -8,7 +8,7 @@ fecha: 2026-11-09
 
 # Code Review: Autenticación Split-Screen Estilo Payoneer y Registro Autónomo (ADR 017)
 
-Enlace al proyecto: [[CheckIn]] · [[GeboArt.Dev/Proyectos/CheckIn/Inicio|Inicio]]  
+Enlace al proyecto: [[CheckIn]] · [[GeboArt.Dev/Proyectos/CheckIn/CheckIn|Inicio]]  
 Decisión de arquitectura: [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 017 - Autenticacion Split-Screen Estilo Payoneer|ADR 017 - Autenticación Split-Screen Estilo Payoneer y Registro Autónomo]]  
 Certificación de QA: [[GeboArt.Dev/Proyectos/CheckIn/QA/QA - auth-split-screen-payoneer|QA - Autenticación Split-Screen Estilo Payoneer y Registro Autónomo]]  
 Rama auditada: `feature/auth-split-screen` (Commits: `a94638e` ➔ `59420ee`)  

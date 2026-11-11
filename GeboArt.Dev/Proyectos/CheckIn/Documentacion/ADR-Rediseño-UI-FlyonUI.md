@@ -8,7 +8,7 @@ fecha: 2026-11-09
 
 # ADR 016 - Rediseño Integral de Interfaz Gráfica y Dashboard Operativo Estilo FlyonUI
 
-Enlace al proyecto: [[CheckIn]] · [[GeboArt.Dev/Proyectos/CheckIn/Inicio|Inicio]]  
+Enlace al proyecto: [[CheckIn]] · [[GeboArt.Dev/Proyectos/CheckIn/CheckIn|Inicio]]  
 Referencia de diseño visual: `FlyonUI Dashboard Template` (Referencia CEO `media_1794195391445_9961d905.png`)  
 Estado: Propuesto para aprobación del dueño  
 Fecha: 2026-11-09  

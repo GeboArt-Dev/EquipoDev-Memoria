@@ -8,7 +8,7 @@ tags: [CheckIn, adr, arquitectura, seguridad]
 
 # ADR 010: Fortalecimiento Arquitectónico, Aislamiento Multi-Tenant y Resiliencia de Despliegue
 
-Enlace al proyecto: [[GeboArt.Dev/Proyectos/CheckIn/Inicio|CheckIn]]  
+Enlace al proyecto: [[GeboArt.Dev/Proyectos/CheckIn/CheckIn|CheckIn]]  
 Fecha: 2026-11-08 · Estado: Propuesto para aprobación del dueño · Rol: Arquitecto de Software  
 Dependencias previas: ADR 001 (Rediseño visual), ADR 002 (Panel modular), ADR 003 (Turnos), ADR 004 (Aprobación marcajes), ADR 005 (Turnos fase 2), ADR 006 (Nómina), ADR 007 (Horario contractual), ADR 008 (Reportes), ADR 009 (Configuración y gobierno).
 

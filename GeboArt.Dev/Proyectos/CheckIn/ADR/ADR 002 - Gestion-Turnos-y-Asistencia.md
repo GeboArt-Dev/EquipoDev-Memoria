@@ -8,7 +8,7 @@ fecha: 2026-11-09
 
 # ADR 002 - Gestión de Personal por Turnos y Asistencia (Workforce Management)
 
-Enlace al proyecto: [[CheckIn]] · [[GeboArt.Dev/Proyectos/CheckIn/Inicio|Inicio]]  
+Enlace al proyecto: [[CheckIn]] · [[GeboArt.Dev/Proyectos/CheckIn/CheckIn|Inicio]]  
 Especificación funcional: [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - Gestion-Turnos-y-Asistencia|Spec - Gestión de Personal por Turnos y Asistencia (Workforce Management)]]  
 Diseño de interfaz: [[GeboArt.Dev/Proyectos/CheckIn/UX/UX - Gestion-Turnos-y-Asistencia|UX - Gestión de Personal por Turnos y Asistencia (Workforce Management)]]  
 Estado: Propuesto para aprobación del dueño  

@@ -7,7 +7,7 @@ estado: completado
 fecha: 2026-11-08
 responsable: UX/UI Designer (TÊTE 360 & Equipo-Dev)
 referencias:
-  - "[[GeboArt.Dev/Proyectos/CheckIn/Inicio|Inicio]]"
+  - "[[GeboArt.Dev/Proyectos/CheckIn/CheckIn|Inicio]]"
   - "[[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - auto-onboarding-biometria-kiosco-colaboradores|Spec - Auto-Onboarding Colaboradores]]"
   - "[[GeboArt.Dev/Proyectos/CheckIn/Estructura/Direccion-Arte-Tokens|Dirección de Arte y Tokens]]"
   - "[[GeboArt.Dev/Proyectos/CheckIn/Documentacion/design-system/checkin/MASTER|Design System Master]]"

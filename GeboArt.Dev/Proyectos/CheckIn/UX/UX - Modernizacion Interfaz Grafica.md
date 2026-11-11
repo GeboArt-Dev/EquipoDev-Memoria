@@ -12,7 +12,7 @@ referencia_arquitectura: "[[ADR/ADR 016 - Rediseño Integral de UI y Dashboard E
 
 # UX & Design Architecture — Modernización Integral de Interfaz Gráfica, Bento Layouts y Calidad Visual
 
-Enlace al proyecto: [[CheckIn]] · [[GeboArt.Dev/Proyectos/CheckIn/Inicio|Inicio]] · [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - Modernizacion Interfaz Grafica|Spec - Modernización Interfaz Gráfica]] · [[GeboArt.Dev/Proyectos/CheckIn/Documentacion/Design-System-FlyonUI-CheckIn|Design System FlyonUI]]
+Enlace al proyecto: [[CheckIn]] · [[GeboArt.Dev/Proyectos/CheckIn/CheckIn|Inicio]] · [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - Modernizacion Interfaz Grafica|Spec - Modernización Interfaz Gráfica]] · [[GeboArt.Dev/Proyectos/CheckIn/Documentacion/Design-System-FlyonUI-CheckIn|Design System FlyonUI]]
 
 ---
 

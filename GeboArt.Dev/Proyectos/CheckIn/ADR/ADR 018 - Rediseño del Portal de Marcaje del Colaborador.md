@@ -8,7 +8,7 @@ fecha: 2026-11-09
 
 # ADR 018 - Rediseño del Portal de Marcaje del Colaborador (/marcar)
 
-Enlace al proyecto: [[CheckIn]] · [[GeboArt.Dev/Proyectos/CheckIn/Inicio|Inicio]]  
+Enlace al proyecto: [[CheckIn]] · [[GeboArt.Dev/Proyectos/CheckIn/CheckIn|Inicio]]  
 Referencia de diseño visual: Dark-mode moderno con tarjeta de marcaje en vivo esmeralda neón, radar de geocerca en tiempo real, burbujas de asistencia semanal (L-M-M-J-V-S) y badge de horas acumuladas.  
 Estado: Propuesto para aprobación del dueño  
 Fecha: 2026-11-09  

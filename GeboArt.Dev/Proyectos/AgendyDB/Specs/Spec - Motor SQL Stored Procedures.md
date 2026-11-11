@@ -3,7 +3,7 @@ tags: [agendydb, spec]
 ---
 # Spec - Motor SQL Stored Procedures
 
-Proyecto: [[Proyectos/AgendyDB/Inicio]]. Spec aprobada por el dueño (resumen vinculante). Detalle ampliado en [[GeboArt.Dev/Proyectos/AgendyDB/Specs/motor-renderizado-sql|motor-renderizado-sql]].
+Proyecto: [[AgendyDB]]. Spec aprobada por el dueño (resumen vinculante). Detalle ampliado en [[GeboArt.Dev/Proyectos/AgendyDB/Specs/motor-renderizado-sql|motor-renderizado-sql]].
 
 - Paquete Go `core` (packages/core). EngineType: sql_server, postgres. StepType: ASSIGN_VARIABLE, CONDITION_IF, QUERY_INSERT, QUERY_UPDATE, QUERY_SELECT.
 - Structs: Parameter, Variable, SPStep, StoredProcedureAST con tags JSON snake_case.

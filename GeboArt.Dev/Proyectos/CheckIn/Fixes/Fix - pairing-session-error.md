@@ -8,7 +8,7 @@ fecha: 2026-11-08
 
 # Fix - Remediación y Auditoría: Generación de Sesión de Emparejamiento (DevicePairingSession)
 
-Enlace al proyecto: [[CheckIn]] · [[GeboArt.Dev/Proyectos/CheckIn/Inicio|Inicio]]  
+Enlace al proyecto: [[CheckIn]] · [[GeboArt.Dev/Proyectos/CheckIn/CheckIn|Inicio]]  
 Referencia de Especificación: [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - Unificacion Vinculacion Dispositivo QR-OTP|Spec - Unificación de Vinculación de Dispositivos (QR + OTP de Doble Factor)]]  
 Decisión de Arquitectura: [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 015 - Unificacion Vinculacion Dispositivo QR-OTP|ADR 015 - Unificación de Vinculación de Dispositivos (QR + OTP de Doble Factor)]]  
 Certificación de Calidad: [[GeboArt.Dev/Proyectos/CheckIn/QA/QA - devfix-device-pairing-session|QA - Certificación: Devfix Persistencia DevicePairingSession y Generación de Sesión QR]]  

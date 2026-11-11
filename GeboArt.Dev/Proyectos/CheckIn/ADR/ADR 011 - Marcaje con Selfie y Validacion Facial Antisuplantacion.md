@@ -7,7 +7,7 @@ fecha: 2026-11-08
 ---
 # ADR 011 - Marcaje con Selfie y Validación Facial Antisuplantación
 
-Enlace al proyecto: [[GeboArt.Dev/Proyectos/CheckIn/Inicio|CheckIn]]  
+Enlace al proyecto: [[GeboArt.Dev/Proyectos/CheckIn/CheckIn|CheckIn]]  
 Spec de referencia: [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - marcaje-con-selfie-y-validacion-facial|Spec - Marcaje con Selfie y Validación Facial Antisuplantación]]  
 Estado: Propuesto para aprobación del dueño  
 Fecha: 2026-11-08  

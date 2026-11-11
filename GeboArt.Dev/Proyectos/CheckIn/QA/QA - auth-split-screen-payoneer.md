@@ -8,7 +8,7 @@ fecha: 2026-11-09
 
 # QA - Autenticación Split-Screen Estilo Payoneer y Registro Autónomo
 
-Enlace al proyecto: [[CheckIn]] · [[GeboArt.Dev/Proyectos/CheckIn/Inicio|Inicio]]  
+Enlace al proyecto: [[CheckIn]] · [[GeboArt.Dev/Proyectos/CheckIn/CheckIn|Inicio]]  
 Decisión de arquitectura: [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 017 - Autenticacion Split-Screen Estilo Payoneer|ADR 017 - Autenticación Split-Screen Estilo Payoneer y Registro Autónomo]]  
 Guía de Diseño de Arte: [[GeboArt.Dev/Proyectos/CheckIn/Documentacion/Design-System-Auth-SplitScreen|Design-System-Auth-SplitScreen.md]]  
 Referencias visuales: `media_1794229648939_6a9b40ee.png` y `media_1794229648948_66458309.png`  

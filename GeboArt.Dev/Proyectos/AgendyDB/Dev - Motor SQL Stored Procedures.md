@@ -3,7 +3,7 @@ tags: [agendydb, dev]
 ---
 # Dev - Motor SQL Stored Procedures
 
-Proyecto: [[Proyectos/AgendyDB/Inicio]] · Spec: [[Specs/Spec - Motor SQL Stored Procedures]] · Fecha: 2026-11-10 · Versión paquete: 0.2.0
+Proyecto: [[AgendyDB]] · Spec: [[Specs/Spec - Motor SQL Stored Procedures]] · Fecha: 2026-11-10 · Versión paquete: 0.2.0
 
 ## Archivos (packages/core)
 ast.go (tipos e interfaz), generate.go (GenerateSQL, GenerateSQLFromJSON, NewDialect, validación), sqlserver.go, postgres.go, generate_test.go, README.md.

@@ -26,3 +26,7 @@ Commit y push en el repo `Equipo-Dev` (submódulo) y actualizar el puntero en TE
 - Regla de evidencia: si la causa no se confirma con traza o test, detener y reportar al dueño.
 - Respuesta de chat limitada al orquestador.
 - CHANGELOG sin nota de submódulo; enlace a Inicio.md retirado de esta nota.
+
+## Commits
+- Submódulo Equipo-Dev (Production, publicado): b562d3c
+- TETE360 (production, local, sin push): 55065b8

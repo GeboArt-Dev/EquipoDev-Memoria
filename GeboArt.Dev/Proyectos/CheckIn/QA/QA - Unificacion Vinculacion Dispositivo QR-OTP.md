@@ -8,7 +8,7 @@ fecha: 2026-11-09
 
 # QA - Unificación de Vinculación de Dispositivos (QR + OTP de Doble Factor)
 
-Enlace al proyecto: [[GeboArt.Dev/Proyectos/CheckIn/Inicio|CheckIn]]  
+Enlace al proyecto: [[GeboArt.Dev/Proyectos/CheckIn/CheckIn|CheckIn]]  
 Especificación funcional: [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - Unificacion Vinculacion Dispositivo QR-OTP|Spec - Unificación de Vinculación de Dispositivos (QR + OTP de Doble Factor)]]  
 Decisión de arquitectura: [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 015 - Unificacion Vinculacion Dispositivo QR-OTP|ADR 015 - Unificación de Vinculación de Dispositivos (QR + OTP de Doble Factor)]]  
 Diseño de interfaz: [[GeboArt.Dev/Proyectos/CheckIn/UX/UX - Unificacion Vinculacion Dispositivo QR-OTP|UX - Unificación de Vinculación de Dispositivos (QR + OTP de Doble Factor)]]  

@@ -8,7 +8,7 @@ tags: [checkin, decision, colaboradores, novedades, etapa-3]
 
 # Decisión — La baja de un colaborador solo ocurre mediante una Novedad
 
-Proyecto: [[GeboArt.Dev/Proyectos/CheckIn/Inicio|Inicio]] · Origen: revisión de la [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - etapa-2-tablas-modales-colaboradores-sucursales-turnos-lotes|Spec Etapa 2]] · Hoja de ruta: [[GeboArt.Dev/Proyectos/CheckIn/Planificacion/Hoja-de-Ruta-11-Requerimientos-Dueno|Hoja de Ruta]]
+Proyecto: [[GeboArt.Dev/Proyectos/CheckIn/CheckIn|Inicio]] · Origen: revisión de la [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - etapa-2-tablas-modales-colaboradores-sucursales-turnos-lotes|Spec Etapa 2]] · Hoja de ruta: [[GeboArt.Dev/Proyectos/CheckIn/Planificacion/Hoja-de-Ruta-11-Requerimientos-Dueno|Hoja de Ruta]]
 
 ## Decisión del dueño (2026-11-10)
 

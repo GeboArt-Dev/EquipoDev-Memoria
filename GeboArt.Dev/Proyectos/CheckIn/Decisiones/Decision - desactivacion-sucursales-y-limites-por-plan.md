@@ -8,7 +8,7 @@ tags: [checkin, decision, sucursales, planes, etapa-3]
 
 # Decisión: desactivación de sucursales y límites por plan comercial
 
-Proyecto: [[GeboArt.Dev/Proyectos/CheckIn/Inicio|Inicio]] · Relacionada: [[GeboArt.Dev/Proyectos/CheckIn/Decisiones/Decision - baja-colaborador-solo-por-novedad|Baja de colaborador solo por Novedad]] · CR: [[GeboArt.Dev/Proyectos/CheckIn/Code-Review/CR - etapa-2-tablas-modales-colaboradores-sucursales-turnos-lotes|CR Etapa 2]]
+Proyecto: [[GeboArt.Dev/Proyectos/CheckIn/CheckIn|Inicio]] · Relacionada: [[GeboArt.Dev/Proyectos/CheckIn/Decisiones/Decision - baja-colaborador-solo-por-novedad|Baja de colaborador solo por Novedad]] · CR: [[GeboArt.Dev/Proyectos/CheckIn/Code-Review/CR - etapa-2-tablas-modales-colaboradores-sucursales-turnos-lotes|CR Etapa 2]]
 
 ## 1. Desactivación de sucursales (opción B, aprobada)
 

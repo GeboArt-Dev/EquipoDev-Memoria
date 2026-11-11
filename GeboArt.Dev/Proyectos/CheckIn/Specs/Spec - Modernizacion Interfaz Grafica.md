@@ -10,7 +10,7 @@ referencia_arquitectura: "[[ADR/ADR 016 - Rediseño Integral de UI y Dashboard E
 
 # Spec - Modernización Integral de Interfaz Gráfica, Bento Layouts y Calidad Visual
 
-Enlace al proyecto: [[CheckIn]] · [[GeboArt.Dev/Proyectos/CheckIn/Inicio|Inicio]] · [[GeboArt.Dev/Proyectos/CheckIn/Documentacion/Design-System-FlyonUI-CheckIn|Design System FlyonUI]] · [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 016 - Rediseño Integral de UI y Dashboard Estilo FlyonUI|ADR 016]]
+Enlace al proyecto: [[CheckIn]] · [[GeboArt.Dev/Proyectos/CheckIn/CheckIn|Inicio]] · [[GeboArt.Dev/Proyectos/CheckIn/Documentacion/Design-System-FlyonUI-CheckIn|Design System FlyonUI]] · [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 016 - Rediseño Integral de UI y Dashboard Estilo FlyonUI|ADR 016]]
 
 ## 1. Objetivo
 Modernizar de manera holística la interfaz gráfica de CheckIn transformándola en una suite corporativa de Workforce Management premium, atractiva e innovadora `[Seguro]`, homologando la estética FlyonUI en todas las vistas administrativas, extendiendo Bento Grids responsivos, enriqueciendo micro-métricas y garantizando cobertura universal de los 5 estados de interfaz con accesibilidad WCAG 2.1 AA `[Probable]`. Beneficia a directores de RRHH, gerentes operativos, supervisores de sucursal y colaboradores en República Dominicana.

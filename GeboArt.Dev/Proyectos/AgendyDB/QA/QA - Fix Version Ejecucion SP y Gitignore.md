@@ -3,7 +3,7 @@ tags: [agendydb, qa]
 ---
 # QA - Fix Version, Ejecucion SP y .gitignore
 
-Indice: [[Proyectos/AgendyDB/Inicio]]. Fix: [[Fix - Version Ejecucion SP y Gitignore]]. Fecha: 2026-11-10. Alcance: cambios sin commitear sobre `cfae7ea`.
+Indice: [[AgendyDB]]. Fix: [[Fix - Version Ejecucion SP y Gitignore]]. Fecha: 2026-11-10. Alcance: cambios sin commitear sobre `cfae7ea`.
 
 ## Tabla de verificacion
 | Criterio | Test / evidencia | Resultado |

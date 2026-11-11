@@ -9,7 +9,7 @@ tags: [checkin, qa, etapa-2]
 
 # QA - Etapa 2: tablas, modales y lotes
 
-Inicio: [[GeboArt.Dev/Proyectos/CheckIn/Inicio]] · Spec: [[Spec - etapa-2-tablas-modales-colaboradores-sucursales-turnos-lotes]] · Dev: [[Dev - etapa-2-tablas-modales-colaboradores-sucursales-turnos-lotes]]
+Inicio: [[GeboArt.Dev/Proyectos/CheckIn/CheckIn]] · Spec: [[Spec - etapa-2-tablas-modales-colaboradores-sucursales-turnos-lotes]] · Dev: [[Dev - etapa-2-tablas-modales-colaboradores-sucursales-turnos-lotes]]
 
 ## Resultados medidos (verificados por QA)
 - `npx vitest run`: 115 archivos, 1674 tests, 0 fallos (dev reportaba 112/1644; +3 archivos y +30 tests son los de QA).

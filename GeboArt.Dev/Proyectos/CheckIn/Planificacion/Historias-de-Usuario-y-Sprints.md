@@ -18,7 +18,7 @@ tags:
 
 # Backlog Integral de Historias de Usuario Técnicas y Secuenciación de Sprints — CheckIn
 
-Enlace al proyecto: [[CheckIn]] · [[GeboArt.Dev/Proyectos/CheckIn/Inicio|Inicio]] · [[Sistema/ADR-Hibrido]] · [[Estructura/Narrativa-y-UX]] · [[GeboArt.Dev/Proyectos/SLS/Perfil-Cliente]]  
+Enlace al proyecto: [[CheckIn]] · [[GeboArt.Dev/Proyectos/CheckIn/CheckIn|Inicio]] · [[Sistema/ADR-Hibrido]] · [[Estructura/Narrativa-y-UX]] · [[GeboArt.Dev/Proyectos/SLS/Perfil-Cliente]]  
 Estado: Propuesto para aprobación del dueño  
 Fecha: 2026-11-08  
 Autor: Product Owner TÊTE 360  

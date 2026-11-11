@@ -8,7 +8,7 @@ fecha: 2026-11-09
 
 # QA - Remediación de Layout Full-Width y Eliminación de Scrollbars en Autenticación (/login y /registro)
 
-Enlace al proyecto: [[CheckIn]] · [[GeboArt.Dev/Proyectos/CheckIn/Inicio|Inicio]]  
+Enlace al proyecto: [[CheckIn]] · [[GeboArt.Dev/Proyectos/CheckIn/CheckIn|Inicio]]  
 Referencia de arquitectura: [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 017 - Autenticacion Split-Screen Estilo Payoneer|ADR 017 - Autenticación Split-Screen Estilo Payoneer y Registro Autónomo]]  
 Commit de remediación: `11fcc89`  
 Fecha de certificación: 2026-11-09  

@@ -78,6 +78,7 @@ Agencia boutique integral de **Marketing Estratégico, Branding, Automatización
 - [[Fix - anti-root-drift-delegacion-subagentes|Fix: Protocolo Anti Root-Drift, Despacho Inmediato Paso 0 y Prohibición de Simulación Textual de Subagentes]]
 - [[Fix - origen-respira-default|Fix: Invocación Inviolable de RESPIRA por Defecto en /origen y Soporte de Flag --no-respira]]
 - [[Fix - Directiva Ejecucion Quirurgica devfix|Fix: Directiva de Ejecución Quirúrgica (Cero Relleno) en devfix y dev-rules (v0.7.10)]]
+- [[Fix - Inicio secundario AgendyDB|Fix: Inicio.md secundario de AgendyDB renombrado a AgendyDB.md (Graph View)]]
 - [[QA - Directiva Ejecucion Quirurgica devfix|QA: Directiva de Ejecución Quirúrgica devfix (v0.7.10) - APROBADO]]
 
 ---

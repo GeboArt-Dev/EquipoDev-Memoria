@@ -8,7 +8,7 @@ fecha: 2026-11-09
 
 # QA - Rediseño Integral de Interfaz Gráfica y Dashboard Operativo Estilo FlyonUI
 
-Enlace al proyecto: [[CheckIn]] · [[GeboArt.Dev/Proyectos/CheckIn/Inicio|Inicio]]  
+Enlace al proyecto: [[CheckIn]] · [[GeboArt.Dev/Proyectos/CheckIn/CheckIn|Inicio]]  
 Decisión de arquitectura: [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 016 - Rediseño Integral de UI y Dashboard Estilo FlyonUI|ADR 016 - Rediseño Integral de UI y Dashboard Estilo FlyonUI]]  
 Referencia de diseño: FlyonUI Dashboard Template (`media_1794195391445_9961d905.png`)  
 Rama auditada: `feature/flyonui-redesign` (Worktree: `d:\GeboArt.Dev\CheckIn-ui-redesign`)  

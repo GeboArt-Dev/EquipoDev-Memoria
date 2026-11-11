@@ -3,7 +3,7 @@ tags: [agendydb, fix]
 ---
 # Fix - Higiene Repo (v0.1.1)
 
-Inicio: [[Proyectos/AgendyDB/Inicio]]
+Inicio: [[AgendyDB]]
 
 ## 1. .vscode sin ignorar
 - RCA: `.vscode/` no figuraba en `.gitignore` y aparecía como no rastreado.
@@ -22,3 +22,6 @@ Inicio: [[Proyectos/AgendyDB/Inicio]]
 
 ## Versión
 0.1.0 -> 0.1.1 (parche): `VERSION`, README raíz, CLAUDE.md (nota gofmt retirada). `apps/web/package.json`/lock a 0.1.1 lo hace frontend-dev.
+
+## Cierre
+QA APROBADO y code-reviewer APROBADO (2026-11-10). Observaciones menores aplicadas (README, CLAUDE.md, bloque muerto en App.tsx, salto de línea de VERSION). Commit `c63743f` "chore: higiene del repo y lint web sin errores (v0.1.1)", sin push.

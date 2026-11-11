@@ -19,7 +19,7 @@ tags:
 
 # ADR Híbrido (ADR 014): Arquitectura de Sistema para Colaboradores, Onboarding con OCR Cédula, Biometría Facial y Enrolamiento OTP
 
-Enlace al proyecto: [[CheckIn]] · [[GeboArt.Dev/Proyectos/CheckIn/Inicio|Inicio]] · [[Estructura/Narrativa-y-UX]] · [[GeboArt.Dev/Proyectos/SLS/Perfil-Cliente]]  
+Enlace al proyecto: [[CheckIn]] · [[GeboArt.Dev/Proyectos/CheckIn/CheckIn|Inicio]] · [[Estructura/Narrativa-y-UX]] · [[GeboArt.Dev/Proyectos/SLS/Perfil-Cliente]]  
 Estado: Propuesto para aprobación del dueño  
 Fecha: 2026-11-08  
 Autor: Arquitecto de Software TÊTE 360  

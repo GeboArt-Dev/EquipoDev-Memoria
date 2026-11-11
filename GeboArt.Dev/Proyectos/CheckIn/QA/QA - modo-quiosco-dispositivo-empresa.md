@@ -7,7 +7,7 @@ fecha: 2026-11-08
 ---
 # QA - Modo Quiosco Físico y Terminal de Sucursal
 
-Enlace al proyecto: [[CheckIn]] · [[GeboArt.Dev/Proyectos/CheckIn/Inicio|Inicio]]  
+Enlace al proyecto: [[CheckIn]] · [[GeboArt.Dev/Proyectos/CheckIn/CheckIn|Inicio]]  
 Spec de referencia: [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - modo-quiosco-dispositivo-empresa|Spec - Modo Quiosco y Marcaje Compartido en Dispositivo de Empresa]]  
 ADR de referencia: [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 012 - Modo Quiosco Fisico y Terminal de Sucursal|ADR 012 - Modo Quiosco Físico y Terminal de Sucursal]]  
 Veredicto final: **APROBADO**

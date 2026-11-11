@@ -2,13 +2,13 @@
 tipo: pendientes
 proyecto: CheckIn
 estado: vigente
-fecha: 2026-11-08
+fecha: 2026-11-11
 tags: [checkin, backlog, mejoras, seguimiento, respira, alineacion]
 ---
 # Backlog de Producto y Pendientes — CheckIn
 
 Documento vivo de priorización de producto e ingeniería bajo gobernanza TÊTE 360.
-Referencia canónica: [[GeboArt.Dev/Proyectos/CheckIn/Inicio|Inicio]] · Especificaciones activas: [[GeboArt.Dev/Proyectos/CheckIn/Planificacion/Hoja-de-Ruta-11-Requerimientos-Dueno|Hoja de Ruta 11 Requerimientos del Dueño (5 Etapas)]] · [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - auto-onboarding-biometria-kiosco-colaboradores|Spec - Auto-Onboarding, Biometría, Quiosco OTP y Colaboradores]] · [[GeboArt.Dev/Proyectos/CheckIn/Planificacion/Backlog-y-Presupuesto|Planificación Backlog y Presupuesto]] · [[GeboArt.Dev/Proyectos/CheckIn/Planificacion/Historias-de-Usuario-y-Sprints|Planificación de Sprints y HU]] · [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - marcaje-con-selfie-y-validacion-facial|Spec - Marcaje con Selfie]] · [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - modo-quiosco-dispositivo-empresa|Spec - Modo Quiosco]] · [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - gestion-dispositivos-y-onboarding-qr|Spec - Gestión de Dispositivos y Onboarding QR]] · Decisiones de Arquitectura: [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 019 - Evolucion Multi-Empresa, Login Cero Friccion, Biometria 1-N con Voz y OCR Hibrido|ADR 019]] · [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 018 - Rediseño del Portal de Marcaje del Colaborador|ADR 018]] · [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 014 - Sistema de Colaboradores Onboarding con OCR Biometria Facial y Enrolamiento OTP|ADR 014]] · [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 013 - Gestion de Dispositivos Onboarding por QR e Invitacion Magica|ADR 013]] · [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 012 - Modo Quiosco Fisico y Terminal de Sucursal|ADR 012]] · [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 011 - Marcaje con Selfie y Validacion Facial Antisuplantacion|ADR 011]] · [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 010 - Fortalecimiento Arquitectonico, Aislamiento Multi-Tenant y Resiliencia|ADR 010]] · Resultados y Aprendizajes: [[GeboArt.Dev/Proyectos/CheckIn/Resultados/Reporte-Telemetria-Dual|Reporte de Telemetría Dual]] · [[GeboArt.Dev/Proyectos/CheckIn/Aprendizajes/Hipotesis-Validadas|Hipótesis Validadas (Etapa A)]]
+Referencia canónica: [[GeboArt.Dev/Proyectos/CheckIn/CheckIn|Inicio]] · Especificaciones activas: [[GeboArt.Dev/Proyectos/CheckIn/Planificacion/Hoja-de-Ruta-11-Requerimientos-Dueno|Hoja de Ruta 11 Requerimientos del Dueño (5 Etapas)]] · [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - auto-onboarding-biometria-kiosco-colaboradores|Spec - Auto-Onboarding, Biometría, Quiosco OTP y Colaboradores]] · [[GeboArt.Dev/Proyectos/CheckIn/Planificacion/Backlog-y-Presupuesto|Planificación Backlog y Presupuesto]] · [[GeboArt.Dev/Proyectos/CheckIn/Planificacion/Historias-de-Usuario-y-Sprints|Planificación de Sprints y HU]] · [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - marcaje-con-selfie-y-validacion-facial|Spec - Marcaje con Selfie]] · [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - modo-quiosco-dispositivo-empresa|Spec - Modo Quiosco]] · [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - gestion-dispositivos-y-onboarding-qr|Spec - Gestión de Dispositivos y Onboarding QR]] · Decisiones de Arquitectura: [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 019 - Evolucion Multi-Empresa, Login Cero Friccion, Biometria 1-N con Voz y OCR Hibrido|ADR 019]] · [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 018 - Rediseño del Portal de Marcaje del Colaborador|ADR 018]] · [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 014 - Sistema de Colaboradores Onboarding con OCR Biometria Facial y Enrolamiento OTP|ADR 014]] · [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 013 - Gestion de Dispositivos Onboarding por QR e Invitacion Magica|ADR 013]] · [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 012 - Modo Quiosco Fisico y Terminal de Sucursal|ADR 012]] · [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 011 - Marcaje con Selfie y Validacion Facial Antisuplantacion|ADR 011]] · [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 010 - Fortalecimiento Arquitectonico, Aislamiento Multi-Tenant y Resiliencia|ADR 010]] · Resultados y Aprendizajes: [[GeboArt.Dev/Proyectos/CheckIn/Resultados/Reporte-Telemetria-Dual|Reporte de Telemetría Dual]] · [[GeboArt.Dev/Proyectos/CheckIn/Aprendizajes/Hipotesis-Validadas|Hipótesis Validadas (Etapa A)]]
 
 ---
 
@@ -51,7 +51,7 @@ Referencia canónica: [[GeboArt.Dev/Proyectos/CheckIn/Inicio|Inicio]] · Especif
 | **P0** | ✅ **Cerrado** | **Estabilización de Reloj Virtual en Vitest** | Fragilidad temporal en `actions.test.ts`, `qa-turnos-recurrencia.test.ts` y `reportes/actions.test.ts` resuelta con `vi.setSystemTime` determinista. | 100% de tests unitarios aprobados (1,409/1,409). Commit `902c532`. | backend-dev + qa |
 
 
-# IDEAS DEL DUEÑO
+# IDEAS DEL DUEÑO — 2026-11-10
 [origen](slashCommand;origen) Quiero calidad mas que rapidez por lo que te pido que analices cada detalle de los siguientes requerimientos pensando en escalabilidad del proyecto y facilidad de uso. Dividelo en varias etapas segun convenga para el desarrollo.:  
   
 1. En el modulo de /admin/turnos al entrar la primera vista debe ser una tabla con la lista de colaboradores. Entiendo que debe tener Una barra de busqueda con filtros, las columnas Colaborador | Horario o Turno | Surcursal | Estado; - En la misma misma tabla, al hacer mouse over sobre cualquier fila, esa fila se sombrea sutilmente para mejorar el enfoque, y habilita visualmente botones o CTA's para ver y editar detalles de ese colaborador y poder editarlo (En un Modal). Una vez tengamos la tabla, debemos tambien permitir el procesamiento por lote (Asignar a los colaboradores seleccionados un turno o día libre o cualquier otras acción que pueda ser de caracter colectivo)  
@@ -74,6 +74,7 @@ Referencia canónica: [[GeboArt.Dev/Proyectos/CheckIn/Inicio|Inicio]] · Especif
    
 10. En el centro de notificaciones, agrega la opcion de marcar como leidas una, varias o todas las notificaciones.
 11. Para la lectura de la cedula, verifica si esto es mejor que lo que ta tenemos implementado https://tesseractocr.org/install/
+
 ---
 
 ## 3. Decisiones del dueño — 2026-11-10 (Etapa 2 en curso)
@@ -87,3 +88,35 @@ Referencia canónica: [[GeboArt.Dev/Proyectos/CheckIn/Inicio|Inicio]] · Especif
 - [ ] **Arquitectura (P1), sugerida para la Etapa 3 o posterior:** versionar el contrato u horario contractual del colaborador. Hoy el modelo guarda un único contrato sin historial (ADR 007), así que reemplazar la plantilla o reabrir un contrato reescribe la proyección histórica en los reportes de asistencia. Esa es la causa raíz de R3-I2 y R4-I1 del CR de la Etapa 2. Propuesta: tabla `EmployeeContractPeriod` (plantilla, inicio, fin), sin solapes; requiere ADR y migración autorizada por el dueño. Encaja con las Novedades de la Etapa 3 (fin de contrato y desahucio). Responsables: architect + backend-dev.
 - [ ] **Deuda técnica (P2) · R5-M1 del CR de la Etapa 2 (ampliado en la ronda 6).** El cierre y la prórroga del horario contractual se calculan por semana, no por día. Dentro de la semana en curso pasan dos cosas: (a) al quitar el horario se deja de proyectar desde el lunes, aunque ya hayan pasado días; (b) un contrato que venció entre el lunes y ayer todavía puede prorrogarse. Fix: `closeDate = max(lunes-1, hoy-1)` y `alreadyClosed = currentEnd < hoy`. Solo afecta a los reportes de la semana en curso; la nómina no se ve afectada. El versionado de contratos de la Etapa 3 lo resuelve de raíz.
 - [ ] **Documentación (P3):** añadir a la tabla "Referencia Técnica de Funciones y Hooks" del README las funciones nuevas de la Etapa 2: `bulkProcessShifts`, `deactivateEmployeeTx`, `quickSaveCollaboratorAndSchedule`, `revalidateAdminViews`, `needsContractRemovalConfirmation` y `shouldResetContractEnd`.
+
+### 3.1 Decisiones del dueño — 2026-11-11 (ADR 020, Etapa 3A)
+
+Fuente: [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 020 - Etapa 3A Novedades de Terminacion, Contratos Versionados y Desactivacion de Sucursales|ADR 020]], §9.3 · Ficha legal: [[GeboArt.Dev/Proyectos/CheckIn/Legal/Legal - inventario-datos-novedades-para-abogado|Inventario de datos para el abogado]]
+
+- [x] **ADR 020 aprobado-condicionado (P-ADR-0).** El desarrollo de la 3A arranca. En producción, las Novedades legales quedan apagadas con `CHECKIN_FLAG_NOVEDADES`.
+- [ ] **Compuerta para activar `CHECKIN_FLAG_NOVEDADES`** (Nivel 3, solo el dueño). Requiere las dos condiciones:
+  - (1) el abogado laboral valida el anexo legal (enviarle la ficha legal);
+  - (2) el code-reviewer emite la auditoría `CR - auditoria-no-penalizacion-y-datos-salud` con veredicto APROBADO (el sistema solo mide tiempo y no aplica multas ni descuentos; Arts. 42, 132 y 201).
+- [x] **Requisito legal (a), no penalización:** incorporado al ADR como invariante de diseño (§2.5, I-NP-1 a I-NP-7), criterio de QA (Q7) y de code review (CR-A). Prohibido calcular, sugerir o aplicar descuentos fijos o multiplicadores por tardanzas o faltas; una falta sin justificar es "0 horas laboradas" y se paga el tiempo servido (Art. 192).
+- [ ] **Backlog nuevo (fuera de la 3A, requiere Spec del product-owner): alertas por faltas y tardanzas repetidas para Gestión Humana.** El sistema solo genera una alerta o reporte; Gestión Humana actúa por la vía del Art. 42 (amonestación escrita o anotación en el expediente). Sin ninguna acción automática sobre el salario ni el estado laboral. Responsables: product-owner → ux-designer → architect.
+- [x] **Requisito legal (c), ius variandi:** el uso general de la plataforma no se condiciona a adendas firmadas; solo las Novedades van detrás del flag.
+- [x] **Requisito legal (d) en la 3A:** la 3A no maneja adjuntos médicos. Los tipos de terminación con datos de salud solo los ve HR, con sus campos sensibles cifrados (ADR §7.2, test Q9).
+- [ ] **Requisito legal (d) para una etapa futura (licencias e incapacidades temporales con adjuntos):** solo los ven HR y el futuro rol de médico ocupacional; la primera vez que el colaborador sube una incapacidad, checkbox de consentimiento explícito para datos de salud, versionado y con fecha; adjuntos cifrados con URL firmada (R-172-1 a R-172-4). Requiere Spec.
+- [x] **P-ADR-1 aprobado tal cual:** anulación con O; la condición (a) solo para desahucio, despido y dimisión; el resto, solo la ventana de 48 h.
+- [x] **P-ADR-6, Q4, Q5 y P-ADR-4 aprobados** según la recomendación (supervisor en solo lectura, bloqueo `INCOMPATIBLE_CONTRACT`, dimisión con aviso de 15 días, archivar una plantilla cierra sus horarios).
+- [x] **P-ADR-5:** M0 autorizada. [ ] En ejecución por backend-dev (en paralelo); la aplicación en producción requiere la confirmación del dueño a la vista del informe.
+- [x] **P-ADR-3:** modo estricto, 0 diferencias en reportes pasados, verificado sobre una copia de staging.
+- [x] **P-ADR-2, fórmula de nómina parcial del dueño:** diseñada en ADR §4.6 (factor por periodicidad 23.83, 11.91 y 5.5 en `rd-rules.ts`; redondeo half-up a centavos; peso del día; tope; asalariados por hora sin prorrateo), detrás de un flag propio, `CHECKIN_FLAG_PAYROLL_PRORATION`.
+- [ ] **Ratificación del contador colegiado** de la fórmula, la lectura del numerador, los factores (sobre todo 5.5 y 11.91 frente a 11.915), el peso del día, los feriados, el tope y el redondeo, antes de activar `CHECKIN_FLAG_PAYROLL_PRORATION`.
+- [ ] **Devfix H-4, H-5 y H-6 (en curso, backend-dev):** H-4, inclusión en nómina de quien se dio de baja dentro del periodo (sin prorrateo y con aviso de ajuste manual); H-5, validación del dispositivo del quiosco; H-6, estado laboral después del PIN. La 3A parte de ese parche (tareas B5 y B9).
+- [ ] **Preguntas nuevas al dueño (ADR §9.3):**
+  - P-ADR-9: "Baja sin causa clasificada" mientras el flag esté apagado;
+  - P-ADR-10: retirar en la 3A la propuesta automática de `LATE_DEDUCTION` (hallazgo H-11: hoy la nómina propone descuentos por tardanza, y a quien cobra por hora le descuenta dos veces el mismo tiempo);
+  - P-ADR-11: faltas en un periodo completo de un asalariado (se mantiene el nominal);
+  - P-ADR-12: lectura estricta de "solo HR" para los datos de salud, que excluye también al ADMIN.
+- [ ] **Enviar al abogado laboral** la [[GeboArt.Dev/Proyectos/CheckIn/Legal/Legal - inventario-datos-novedades-para-abogado|ficha de datos]] y registrar su respuesta en `Legal/Legal - validacion-abogado-anexo-a`.
+- [ ] **Devfix 0.2.2 (pendientes):** retirar el valor `LATE_DEDUCTION` del enum `AdjustmentType` en una migración futura (hoy sin uso); decidir el destino de los `PayrollAdjustment` LATE_DEDUCTION históricos de periodos abiertos; confirmar el pago de salario fijo a quien no marca (M-3). Ver [[GeboArt.Dev/Proyectos/CheckIn/Fixes/Fix - eliminar-descuentos-tardanza-y-hallazgos-cr-021|Fix 0.2.2]].
+- [ ] **Deuda técnica (M-2 del CR 0.2.2):** guardar `requiresManualAdjustment` en `PayrollItem` al crear o recalcular; hoy se calcula al leer (`periodo != CLOSED && !active`) y un REOPENED antiguo puede mostrar el aviso. Además, la 3A (M1) debe retirar el enum `LATE_DEDUCTION` y la columna `lateDeduction`/`lateDeductionTotal`.
+
+# Objeciones — 2026-11-11
+Al abrir /kiosk no estoy de acuerdo con que el usuario tenga que seleccionar el motivo del registro (Entrada, salida, Inicio de descanso, etc.). Eso debe ser automatico porque el sistema ya sabe al identificar el usuario cual es su horario, a que hora sale y a que hora entra.

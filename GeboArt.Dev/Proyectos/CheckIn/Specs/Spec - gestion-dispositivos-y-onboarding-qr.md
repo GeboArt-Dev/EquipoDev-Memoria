@@ -7,7 +7,7 @@ fecha: 2026-11-08
 ---
 # Spec - Gestión de Dispositivos y Onboarding QR de Fricción Cero
 
-Enlace al proyecto: [[GeboArt.Dev/Proyectos/CheckIn/Inicio|CheckIn]]
+Enlace al proyecto: [[GeboArt.Dev/Proyectos/CheckIn/CheckIn|CheckIn]]
 
 ## 1. Objetivo
 La falta de un inventario unificado de dispositivos y la necesidad de digitar credenciales maestras en terminales públicas o configurar manualmente teléfonos personales generan riesgos de seguridad y alta fricción operativa en pymes [Seguro]. Esta funcionalidad habilita un panel administrativo centralizado (`/admin/dispositivos`) para gobernar el parque de terminales (quioscos compartidos y móviles BYOD), un flujo de emparejamiento mediante códigos QR dinámicos con expiración para anclar quioscos de sucursal en menos de 45 segundos, y un sistema de invitaciones individuales por correo electrónico con enlaces de uso único (48h) que permite a los colaboradores enrolar su smartphone, firmar el consentimiento de la Ley 172-13 y capturar su selfie de referencia de forma autónoma [Seguro].

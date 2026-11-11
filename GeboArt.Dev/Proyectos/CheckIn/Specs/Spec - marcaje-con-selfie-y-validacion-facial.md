@@ -7,7 +7,7 @@ fecha: 2026-11-08
 ---
 # Spec - Marcaje con Selfie y Validación Facial Antisuplantación
 
-Enlace al proyecto: [[GeboArt.Dev/Proyectos/CheckIn/Inicio|CheckIn]]
+Enlace al proyecto: [[GeboArt.Dev/Proyectos/CheckIn/CheckIn|CheckIn]]
 
 ## 1. Objetivo
 Las pymes dominicanas sufren pérdidas por suplantación de identidad ("buddy punching") en registros móviles o remotos cuando el marcaje solo valida geolocalización [Seguro]. Esta funcionalidad exige la captura de una fotografía instantánea (selfie) del colaborador y su verificación biométrica facial con consentimiento legal (Ley 172-13 de Protección de Datos en República Dominicana), garantizando a directores de RRHH y gerentes de operaciones que la persona que registra la jornada laboral es física y efectivamente el colaborador contratado [Seguro].

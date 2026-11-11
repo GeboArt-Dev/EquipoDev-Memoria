@@ -8,7 +8,7 @@ fecha: 2026-11-09
 
 # Spec - Gestión de Personal por Turnos y Asistencia (Workforce Management)
 
-Enlace al proyecto: [[GeboArt.Dev/Proyectos/CheckIn/Inicio|CheckIn]]
+Enlace al proyecto: [[GeboArt.Dev/Proyectos/CheckIn/CheckIn|CheckIn]]
 
 ---
 

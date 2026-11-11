@@ -8,7 +8,7 @@ fecha: 2026-11-09
 
 # Code Review: Rediseño del Portal de Marcaje del Colaborador (/marcar) (ADR 018)
 
-Enlace al proyecto: [[CheckIn]] · [[GeboArt.Dev/Proyectos/CheckIn/Inicio|Inicio]]  
+Enlace al proyecto: [[CheckIn]] · [[GeboArt.Dev/Proyectos/CheckIn/CheckIn|Inicio]]  
 Decisión de arquitectura: [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 018 - Rediseño del Portal de Marcaje del Colaborador|ADR 018 - Rediseño del Portal de Marcaje del Colaborador (/marcar)]]  
 Certificación de QA: [[GeboArt.Dev/Proyectos/CheckIn/QA/QA - portal-marcar-modern-ui|QA - Rediseño del Portal de Marcaje del Colaborador (/marcar - ADR 018)]]  
 Rama auditada: `feature/marcar-modern-ui` (Commits: `c08f276` ➔ `2d5cfe6`)  

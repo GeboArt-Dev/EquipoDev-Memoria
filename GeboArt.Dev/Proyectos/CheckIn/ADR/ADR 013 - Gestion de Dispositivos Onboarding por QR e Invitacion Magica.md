@@ -7,7 +7,7 @@ fecha: 2026-11-08
 ---
 # ADR 013 - Gestión de Dispositivos, Onboarding por QR e Invitación Mágica
 
-Enlace al proyecto: [[CheckIn]] · [[GeboArt.Dev/Proyectos/CheckIn/Inicio|Inicio]]  
+Enlace al proyecto: [[CheckIn]] · [[GeboArt.Dev/Proyectos/CheckIn/CheckIn|Inicio]]  
 Estado: Propuesto para aprobación del dueño  
 Fecha: 2026-11-08  
 Autor: Arquitecto de Software  

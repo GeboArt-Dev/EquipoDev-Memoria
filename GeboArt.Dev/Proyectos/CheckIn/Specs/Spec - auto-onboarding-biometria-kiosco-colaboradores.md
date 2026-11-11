@@ -11,7 +11,7 @@ referencia_estructura: "[[Estructura/Narrativa-y-UX]]"
 
 # Spec - Auto-Onboarding, Biometría Facial, Enrolamiento Kiosco OTP y Módulo Colaboradores
 
-Enlace al proyecto: [[CheckIn]] · [[GeboArt.Dev/Proyectos/CheckIn/Inicio|Inicio]] · [[Planificacion/Historias-de-Usuario-y-Sprints]] · [[Sistema/ADR-Hibrido]]
+Enlace al proyecto: [[CheckIn]] · [[GeboArt.Dev/Proyectos/CheckIn/CheckIn|Inicio]] · [[Planificacion/Historias-de-Usuario-y-Sprints]] · [[Sistema/ADR-Hibrido]]
 
 ## 1. Objetivo
 Automatizar el alta de colaboradores en CheckIn mediante auto-enrolamiento móvil con extracción OCR de Cédula Dominicana y biometría facial antisuplantación Ley 172-13, junto con el enrolamiento rápido de terminales quiosco por OTP de 6 dígitos y la evolución semántica al módulo `/admin/colaboradores` con cero downtime en base de datos `[Seguro]`. Beneficia a administradores de RRHH, supervisores de sucursal y colaboradores en República Dominicana.

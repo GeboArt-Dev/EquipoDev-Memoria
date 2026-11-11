@@ -2,7 +2,7 @@
 tipo: inicio
 proyecto: CheckIn
 estado: activo
-fecha: 2026-11-09
+fecha: 2026-11-11
 tags: [checkin, control-asistencia, republica-dominicana, rrhh]
 ---
 # CheckIn — Control de asistencia y turnos para empresas en República Dominicana
@@ -45,9 +45,15 @@ Sistema web especializado en el registro de entradas y salidas, cálculo de hora
 - [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 017 - Autenticacion Split-Screen Estilo Payoneer|ADR 017 - Autenticación Split-Screen Estilo Payoneer y Registro Autónomo]]
 - [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 018 - Rediseño del Portal de Marcaje del Colaborador|ADR 018 - Rediseño del Portal de Marcaje del Colaborador (/marcar)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 019 - Modernizacion Integral de Interfaz Grafica y Experiencia de Usuario|ADR 019 - Modernización Integral de Interfaz Gráfica, Bento Layouts y Experiencia de Usuario]]
+- [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 020 - Etapa 3A Novedades de Terminacion, Contratos Versionados y Desactivacion de Sucursales|ADR 020 - Etapa 3A: Novedades de Terminación, Contratos Versionados y Desactivación de Sucursales (aprobado-condicionado, 2026-11-11)]]
+
+## Legal
+
+- [[GeboArt.Dev/Proyectos/CheckIn/Legal/Legal - inventario-datos-novedades-para-abogado|Legal - Inventario de datos del módulo de Novedades para el abogado laboral (2026-11-11)]]
 
 ## Certificaciones de Calidad (QA)
 
+- [[GeboArt.Dev/Proyectos/CheckIn/QA/QA - devfix-kiosco-dispositivo-y-nomina-bajas|QA - Devfix v0.2.1 Dispositivo de Quiosco, Enumeración y Nómina de Bajas (H-4/H-5/H-6, APROBADO)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/QA/QA - Fix Regresion CTA Vinculacion QR|QA - Fix Regresión CTA en Vinculación QR (/pair - devfix, APROBADO)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/QA/QA - Fix Tema Oscuro Dashboard|QA - Fix Tema Oscuro en App Shell y Dashboard (devfix, APROBADO)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/QA/QA - Modernizacion Interfaz Grafica|QA - Modernización Integral de Interfaz Gráfica, Bento Layouts y Calidad Visual (ADR 019)]]
@@ -67,6 +73,9 @@ Sistema web especializado en el registro de entradas y salidas, cálculo de hora
 
 ## Correcciones y Revisiones de Código (Fixes)
 
+- [[GeboArt.Dev/Proyectos/CheckIn/Code-Review/CR - m0-reconciliacion-drift-migraciones|Code Review - M0 reconciliación del drift de migraciones (APROBADO, 1 importante)]]
+- [[GeboArt.Dev/Proyectos/CheckIn/Code-Review/CR - devfix-eliminar-descuentos-tardanza-y-hallazgos-cr-021|Code Review - Devfix v0.2.2 sin descuentos por tardanza (APROBADO en ronda 3; rondas 1-2 CAMBIOS REQUERIDOS)]]
+- [[GeboArt.Dev/Proyectos/CheckIn/Code-Review/CR - devfix-kiosco-dispositivo-y-nomina-bajas|Code Review - Devfix v0.2.1 quiosco por dispositivo y nómina con bajas (APROBADO, 4 importantes)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Code-Review/CR - portal-marcar-modern-ui|Code Review - Rediseño del Portal de Marcaje del Colaborador (/marcar - ADR 018)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Code-Review/CR - auth-split-screen-payoneer|Code Review - Autenticación Split-Screen Estilo Payoneer y Registro Autónomo (ADR 017)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Code-Review/CR - rediseno-visual-flyonui|Code Review - Rediseño Integral de UI y Dashboard Estilo FlyonUI (ADR 016)]]
@@ -166,5 +175,15 @@ Sistema web especializado en el registro de entradas y salidas, cálculo de hora
 
 ## Etapa 2 y Etapa 3 (2026-11-10)
 - Etapa 2 ✅ (v0.2.0, commits `f34b86f` y `1150b92`): [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - etapa-2-tablas-modales-colaboradores-sucursales-turnos-lotes|Spec]] · [[GeboArt.Dev/Proyectos/CheckIn/Implementacion/Dev - etapa-2-tablas-modales-colaboradores-sucursales-turnos-lotes|Dev]] · [[GeboArt.Dev/Proyectos/CheckIn/QA/QA - etapa-2-tablas-modales-colaboradores-sucursales-turnos-lotes|QA]] · [[GeboArt.Dev/Proyectos/CheckIn/Code-Review/CR - etapa-2-tablas-modales-colaboradores-sucursales-turnos-lotes|CR]] · [[GeboArt.Dev/Proyectos/CheckIn/Fixes/Fix - lint-errores-preexistentes|Fix lint]]
+- M0 (ADR 020, B0) preparada, sin aplicar: [[GeboArt.Dev/Proyectos/CheckIn/Implementacion/M0 - reconciliacion-drift-migraciones|M0 reconciliación del drift de migraciones]]
+- M0 Fase 2 (2026-11-11): diff de producción no ejecutado (sin credenciales; staging Supabase inalcanzable); ensayo local sustituto OK (diff vacío, resolve y deploy); runbook Nivel 3 en [[GeboArt.Dev/Proyectos/CheckIn/Implementacion/M0 - reconciliacion-drift-migraciones|M0, sección 7]]
+- M0 simplificada (2026-11-11, sin producción): `enable_rls` corregido con `IF EXISTS`, `migrate deploy` desde cero, diff vacío y shadow OK en BD local temporal; runbook reescrito en [[GeboArt.Dev/Proyectos/CheckIn/Implementacion/M0 - reconciliacion-drift-migraciones|M0, sección 8]]
+- M0 menores del CR aplicados (2026-11-11): comentario, `conrelid` en las FK y `.gitattributes` (LF); reverificado en BD temporal; ver [[GeboArt.Dev/Proyectos/CheckIn/Implementacion/M0 - reconciliacion-drift-migraciones|M0, sección 9]]
 - Decisiones: [[GeboArt.Dev/Proyectos/CheckIn/Decisiones/Decision - baja-colaborador-solo-por-novedad|Baja solo por Novedad y contratos no reabribles]] · [[GeboArt.Dev/Proyectos/CheckIn/Decisiones/Decision - desactivacion-sucursales-y-limites-por-plan|Desactivación de sucursales y límites por plan]]
-- Etapa 3 (borrador, pendiente de aprobación): [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - etapa-3-multiempresa-notificaciones-novedades-contratos-sucursales|Spec Etapa 3]]
+- Etapa 3 (Spec APROBADA 2026-11-10 · dividida en 3A Novedades/contratos/sucursales y 3B multi-empresa/notificaciones): [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - etapa-3-multiempresa-notificaciones-novedades-contratos-sucursales|Spec Etapa 3]]
+- Etapa 3A UX: [[GeboArt.Dev/Proyectos/CheckIn/UX/UX - etapa-3a-novedades-contratos-sucursales|UX Etapa 3A]]
+- Etapa 3A ADR (**aprobado-condicionado 2026-11-11**; Novedades detrás de `CHECKIN_FLAG_NOVEDADES` hasta la validación del abogado y la auditoría de no penalización; prorrateo detrás de `CHECKIN_FLAG_PAYROLL_PRORATION` hasta la ratificación del contador): [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 020 - Etapa 3A Novedades de Terminacion, Contratos Versionados y Desactivacion de Sucursales|ADR 020]]
+- Etapa 3A Legal (2026-11-11): [[GeboArt.Dev/Proyectos/CheckIn/Legal/Legal - inventario-datos-novedades-para-abogado|Ficha de datos de Novedades para el abogado laboral]] (pendiente de enviar y de respuesta)
+- Fix 0.2.1 (H-4/H-5/H-6): [[GeboArt.Dev/Proyectos/CheckIn/Fixes/Fix - kiosco-dispositivo-y-nomina-bajas|Fix - quiosco ligado a dispositivo, enumeración de códigos y nómina con bajas]]
+- Fix 0.2.2 (sin descuentos por tardanza + CR I-1, I-2, M-1, I-4): [[GeboArt.Dev/Proyectos/CheckIn/Fixes/Fix - eliminar-descuentos-tardanza-y-hallazgos-cr-021|Fix - eliminar descuentos por tardanza y hallazgos del CR 0.2.1]]
+- QA 0.2.2: [[GeboArt.Dev/Proyectos/CheckIn/QA/QA - devfix-eliminar-descuentos-tardanza-y-hallazgos-cr-021|QA - Devfix v0.2.2 sin descuentos por tardanza + CR 0.2.1 (APROBADO en ronda 3; ronda 1 RECHAZADO por B1)]]

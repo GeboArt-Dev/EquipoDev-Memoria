@@ -8,7 +8,7 @@ fecha: 2026-11-08
 
 # Fix - Remediación y Auditoría: Pantalla "Emparejar Dispositivo" (/pair)
 
-Enlace al proyecto: [[CheckIn]] · [[GeboArt.Dev/Proyectos/CheckIn/Inicio|Inicio]]  
+Enlace al proyecto: [[CheckIn]] · [[GeboArt.Dev/Proyectos/CheckIn/CheckIn|Inicio]]  
 Referencia de Especificación: [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - gestion-dispositivos-y-onboarding-qr|Spec - Gestión de Dispositivos y Onboarding QR de Fricción Cero]]  
 Decisión de Arquitectura: [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 013 - Gestion de Dispositivos Onboarding por QR e Invitacion Magica|ADR 013 - Gestión de Dispositivos, Onboarding por QR e Invitación Mágica]]  
 Certificación de Calidad: [[GeboArt.Dev/Proyectos/CheckIn/QA/QA - devfix-emparejar-dispositivo|QA - Validación No-Regresión /devfix (/pair)]]  

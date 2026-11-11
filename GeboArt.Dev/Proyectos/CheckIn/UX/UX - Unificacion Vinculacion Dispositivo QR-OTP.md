@@ -6,13 +6,13 @@ estado: listo-para-arquitectura
 fecha: 2026-11-09
 responsable: UI/UX Designer (Equipo Dev GeboArt.Dev)
 referencias:
-  - "[[GeboArt.Dev/Proyectos/CheckIn/Inicio|CheckIn]]"
+  - "[[GeboArt.Dev/Proyectos/CheckIn/CheckIn|CheckIn]]"
   - "[[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - Unificacion Vinculacion Dispositivo QR-OTP|Spec - Unificación de Vinculación de Dispositivos (QR + OTP de Doble Factor)]]"
 ---
 
 # UX/UI - Unificación de Vinculación de Dispositivo por QR + OTP (Doble Factor)
 
-Enlace al proyecto: [[GeboArt.Dev/Proyectos/CheckIn/Inicio|CheckIn]]
+Enlace al proyecto: [[GeboArt.Dev/Proyectos/CheckIn/CheckIn|CheckIn]]
 Especificación técnica de referencia: [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - Unificacion Vinculacion Dispositivo QR-OTP|Spec - Unificación de Vinculación de Dispositivos (QR + OTP de Doble Factor)]]
 
 ---

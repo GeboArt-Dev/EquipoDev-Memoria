@@ -3,7 +3,7 @@ tags: [agendydb, qa]
 ---
 # QA - Motor SQL Stored Procedures
 
-Proyecto: [[Proyectos/AgendyDB/Inicio]] · Spec: [[Specs/Spec - Motor SQL Stored Procedures]] · Dev: [[Dev - Motor SQL Stored Procedures]] · Fecha: 2026-11-10
+Proyecto: [[AgendyDB]] · Spec: [[Specs/Spec - Motor SQL Stored Procedures]] · Dev: [[Dev - Motor SQL Stored Procedures]] · Fecha: 2026-11-10
 
 ## Ejecución
 - `go vet ./...` (packages/core): limpio.

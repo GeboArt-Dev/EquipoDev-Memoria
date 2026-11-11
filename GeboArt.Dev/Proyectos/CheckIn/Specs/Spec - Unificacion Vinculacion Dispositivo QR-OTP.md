@@ -8,7 +8,7 @@ fecha: 2026-11-09
 
 # Spec - Unificación de Vinculación de Dispositivos (QR + OTP de Doble Factor)
 
-Enlace al proyecto: [[GeboArt.Dev/Proyectos/CheckIn/Inicio|CheckIn]]
+Enlace al proyecto: [[GeboArt.Dev/Proyectos/CheckIn/CheckIn|CheckIn]]
 
 ---
 

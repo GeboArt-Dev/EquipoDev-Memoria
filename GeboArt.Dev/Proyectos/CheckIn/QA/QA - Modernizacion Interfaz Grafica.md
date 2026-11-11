@@ -11,7 +11,7 @@ referencia_adr: "[[ADR/ADR 019 - Modernizacion Integral de Interfaz Grafica y Ex
 
 # QA - Modernización Integral de Interfaz Gráfica, Bento Layouts y Calidad Visual
 
-Enlace al proyecto: [[CheckIn]] · [[GeboArt.Dev/Proyectos/CheckIn/Inicio|Inicio]] · [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - Modernizacion Interfaz Grafica|Spec - Modernización Interfaz Gráfica]] · [[GeboArt.Dev/Proyectos/CheckIn/UX/UX - Modernizacion Interfaz Grafica|UX - Modernización Interfaz Gráfica]] · [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 019 - Modernizacion Integral de Interfaz Grafica y Experiencia de Usuario|ADR 019]]
+Enlace al proyecto: [[CheckIn]] · [[GeboArt.Dev/Proyectos/CheckIn/CheckIn|Inicio]] · [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - Modernizacion Interfaz Grafica|Spec - Modernización Interfaz Gráfica]] · [[GeboArt.Dev/Proyectos/CheckIn/UX/UX - Modernizacion Interfaz Grafica|UX - Modernización Interfaz Gráfica]] · [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 019 - Modernizacion Integral de Interfaz Grafica y Experiencia de Usuario|ADR 019]]
 
 ---
 

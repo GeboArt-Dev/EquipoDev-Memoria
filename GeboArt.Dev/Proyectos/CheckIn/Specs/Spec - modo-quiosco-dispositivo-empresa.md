@@ -7,7 +7,7 @@ fecha: 2026-11-08
 ---
 # Spec - Modo Quiosco y Marcaje Compartido en Dispositivo de Empresa
 
-Enlace al proyecto: [[GeboArt.Dev/Proyectos/CheckIn/Inicio|CheckIn]]
+Enlace al proyecto: [[GeboArt.Dev/Proyectos/CheckIn/CheckIn|CheckIn]]
 
 ## 1. Objetivo
 Las pymes dominicanas asumen costos elevados (RD$ 5,000 a RD$ 15,000+ por terminal) al comprar relojes checadores dedicados (tipo ZKTeco), mientras que el marcaje BYOD excluye a empleados sin smartphone o sin consentimiento para usar su teléfono personal [Seguro]. Esta funcionalidad transforma cualquier dispositivo con navegador y cámara frontal (tablet, iPad, laptop o smartphone corporativo) en una estación de marcaje compartida para sucursales y centros de trabajo, permitiendo a los colaboradores registrar su asistencia en menos de 3 segundos mediante código/PIN o QR con captura de selfie antifraude, con costo cero de hardware propietario [Seguro].

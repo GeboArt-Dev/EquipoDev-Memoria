@@ -11,7 +11,7 @@ tags: [proyectos, indice]
 
 - **[[GeboArt.Dev/Proyectos/Office OpenClaw Server/Inicio|Office OpenClaw Server]]** — Servidor local Raspberry Pi 3 B+ para OpenClaw (ventas y admin) con SSD de 1TB.
 - **[[GeboArt.Dev/Proyectos/juegocontrol.com/Indice|juegocontrol.com]]** — Plataforma cuantitativa y predictiva fintech para el análisis estadístico de sorteos de Power Lotto Loteka (6+2).
-- **[[GeboArt.Dev/Proyectos/AgendyDB/Inicio|AgendyDB]]** — Base de datos y arquitectura modular de agenda médica.
+- **[[AgendyDB|AgendyDB]]** — Base de datos y arquitectura modular de agenda médica.
 - **[[GeboArt.Dev/Proyectos/Equipo-Dev/Inicio|Equipo-Dev]]** — Ecosistema operativo y flujos de ingeniería de software.
 - **[[GeboArt.Dev/Proyectos/EquipoDev-Memoria/Inicio|EquipoDev-Memoria]]** — Bóveda de memoria compartida y herramientas de validación.
 - **[[GeboArt.Dev/Proyectos/Kelor Original Clothing/Inicio|Kelor Original Clothing]]** — E-commerce y plataforma textil de autor.

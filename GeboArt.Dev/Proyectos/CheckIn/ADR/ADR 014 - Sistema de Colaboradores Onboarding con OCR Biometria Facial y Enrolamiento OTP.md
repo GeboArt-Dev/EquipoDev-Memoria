@@ -7,7 +7,7 @@ fecha: 2026-11-08
 ---
 # ADR 014 - Sistema de Colaboradores, Onboarding con OCR Cédula, Biometría Facial y Enrolamiento OTP
 
-Enlace al proyecto: [[CheckIn]] · [[GeboArt.Dev/Proyectos/CheckIn/Inicio|Inicio]] · [[Sistema/ADR-Hibrido|ADR Híbrido Oficial (Etapa S)]]  
+Enlace al proyecto: [[CheckIn]] · [[GeboArt.Dev/Proyectos/CheckIn/CheckIn|Inicio]] · [[Sistema/ADR-Hibrido|ADR Híbrido Oficial (Etapa S)]]  
 Estado: Propuesto para aprobación del dueño  
 Fecha: 2026-11-08  
 Autor: Arquitecto de Software  

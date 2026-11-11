@@ -5,7 +5,7 @@ estado: aprobado
 ---
 # Review - Motor SQL Stored Procedures
 
-Proyecto: [[Proyectos/AgendyDB/Inicio]] · Dev: [[Proyectos/AgendyDB/Dev - Motor SQL Stored Procedures]]
+Proyecto: [[AgendyDB]] · Dev: [[Proyectos/AgendyDB/Dev - Motor SQL Stored Procedures]]
 
 ## Revisión 1 (2026-11-10): CAMBIOS REQUERIDOS
 

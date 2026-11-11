@@ -3,7 +3,7 @@ tags: [agendydb, fix]
 ---
 # Fix - Version, ejecucion de SP y .gitignore
 
-Indice: [[Proyectos/AgendyDB/Inicio]]. Fecha: 2026-11-10. Commit 1 (motor SP v0.2.1): `cfae7ea`. Estado global: pendiente de QA y review.
+Indice: [[AgendyDB]]. Fecha: 2026-11-10. Commit 1 (motor SP v0.2.1): `cfae7ea`. Estado global: pendiente de QA y review.
 
 ## 1. Version del proyecto (hecho)
 - RCA: sin CLAUDE.md ni fuente unica; la version del proyecto solo estaba en el README raiz (0.0.1) y `apps/web/package.json` (0.0.1); el repo no tiene tags git. El README de core lleva su propio changelog (componente).
