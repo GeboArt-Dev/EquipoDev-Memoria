@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "GeboArt.Dev/Proyectos/CheckIn/Pendientes.md",
+                "file": "GeboArt.Dev/Proyectos/TETE360/Pendientes.md",
                 "mode": "source",
                 "source": false
               },
@@ -99,6 +99,7 @@
             "state": {
               "type": "backlink",
               "state": {
+                "file": "GeboArt.Dev/Proyectos/TETE360/Pendientes.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -171,8 +172,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 300,
-    "collapsed": true
+    "width": 300
   },
   "left-ribbon": {
     "hiddenItems": {
@@ -187,6 +187,9 @@
   },
   "active": "cf644eb780569ede",
   "lastOpenFiles": [
+    "GeboArt.Dev/Proyectos/CheckIn/Pendientes.md",
+    "GeboArt.Dev/Proyectos/TETE360/Pendientes.md",
+    "GeboArt.Dev/Proyectos/TETE360/Tete_Creativa_AI_Arquitectura_Estrategica_v2.md",
     "GeboArt.Dev/Proyectos/CheckIn/Planificacion/Hoja-de-Ruta-11-Requerimientos-Dueno.md",
     "GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 020 - Etapa 3A Novedades de Terminacion, Contratos Versionados y Desactivacion de Sucursales.md.tmp.5868.4ab2dfd290cd",
     "GeboArt.Dev/Proyectos/CheckIn/sedF2D1eQ",
@@ -220,9 +223,6 @@
     "GeboArt.Dev/Proyectos/AgendyDB/QA/QA - Fix Higiene y Lint Web.md",
     "GeboArt.Dev/Proyectos/AgendyDB/Fixes/Fix - Lint Web.md",
     "GeboArt.Dev/Proyectos/AgendyDB/Specs/Spec - Migraciones con Stored Procedures.md",
-    "GeboArt.Dev/Proyectos/AgendyDB/Fixes/Fix - Higiene Repo.md",
-    "GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - etapa-3-multiempresa-notificaciones-novedades-contratos-sucursales.md",
-    "GeboArt.Dev/Proyectos/TETE360/QA/QA - Directiva Ejecucion Quirurgica devfix.md",
     "Sin título.canvas",
     "GeboArt.Dev/Proyectos/Kelor Original Clothing/Pasted image 20261028083120.png",
     "GeboArt.Dev/Proyectos/Kelor Original Clothing/Pasted image 20261028083138.png",

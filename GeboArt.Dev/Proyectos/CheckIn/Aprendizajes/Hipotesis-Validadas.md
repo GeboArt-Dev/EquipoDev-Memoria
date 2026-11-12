@@ -10,7 +10,7 @@ tags: ["CheckIn", "aprendizaje", "hipotesis-validadas", "alineacion", "respira",
 
 # Aprendizaje Validado: CheckIn — Etapa A (Alineación)
 
-Enlace al proyecto: [[CheckIn]] · [[Inicio]] · [[Pendientes]] · [[Resultados/Reporte-Telemetria-Dual]] · [[Implementacion/Certificado-Doble-QA]] · [[Sistema/ADR-Hibrido]] · [[GeboArt.Dev/Proyectos/SLS/Perfil-Cliente]]  
+Enlace al proyecto: [[CheckIn]] · [[Inicio]] · [[GeboArt.Dev/Proyectos/SLS/Pendientes]] · [[Resultados/Reporte-Telemetria-Dual]] · [[Implementacion/Certificado-Doble-QA]] · [[Sistema/ADR-Hibrido]] · [[GeboArt.Dev/Proyectos/SLS/Perfil-Cliente]]  
 Fecha de Consolidación: 2026-11-08  
 Responsable Estratégico: Consultor de Negocio y Estratega de Marca (`strategy-consultant`)  
 Aprobación y Cierre de Ciclo: AI COO / Director de Operaciones (`operations-director`)  

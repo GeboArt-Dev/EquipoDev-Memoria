@@ -17,7 +17,7 @@ tags: ["CheckIn", "resultados", "telemetria-dual", "data-analyst", "respira", "u
 
 # Reporte de Telemetría Dual: CheckIn
 
-Enlace al proyecto: [[CheckIn]] · [[Inicio]] · [[Pendientes]] · [[Implementacion/Certificado-Doble-QA]] · [[Sistema/ADR-Hibrido]] · [[Estructura/Narrativa-y-Microcopy]]  
+Enlace al proyecto: [[CheckIn]] · [[Inicio]] · [[GeboArt.Dev/Proyectos/SLS/Pendientes]] · [[Implementacion/Certificado-Doble-QA]] · [[Sistema/ADR-Hibrido]] · [[Estructura/Narrativa-y-Microcopy]]  
 Fecha de Análisis: 2026-11-08  
 Responsable Técnico: Analista de Datos e Inteligencia de Mercado (`data-analyst`)  
 Metodología: Oficial RESPIRA® — Etapa R (Resultados)  
