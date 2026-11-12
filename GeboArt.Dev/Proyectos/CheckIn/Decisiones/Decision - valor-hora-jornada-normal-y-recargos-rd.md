@@ -72,3 +72,25 @@ tags: [checkin, decision, nomina, legal]
   - Los **feriados** sí llevan el ×2.00 automático.
 
 **Valor por defecto de los existentes:** 8 h diarias y 44 h semanales.
+
+## Aclaraciones del dueño, 3.ª respuesta (2026-11-11) — VINCULANTES
+1. **Semana a caballo de dos periodos: APROBADO.** La semana se calcula completa (capas diaria y semanal, escala de 68 h), y cada periodo paga solo las horas que caen dentro de él. Así no hay doble pago ni horas perdidas.
+2. **Turno que cruza la medianoche: APROBADO.** Para la capa diaria cuenta como una sola jornada, la del día en que empezó. El feriado se determina por el día calendario de cada tramo. El dueño considera ambos criterios conformes con la Ley 16-92.
+3. **Modalidad "Diario": añadir.** El `SalaryType` debe incluir la modalidad diaria (salario diario = S; VHN = S / H_jornada), como indica la tabla del Paso 1.
+
+## Instrucción del dueño (2026-11-11): el Código de Trabajo es la fuente legal obligatoria
+Toda regla de negocio se contrasta con el Código de Trabajo y el Reglamento 258-93 (PDF del dueño, `C:\Users\geboa\Downloads\codigo_de_trabajo.pdf`). No se inventan reglas.
+
+### Contraste del criterio de días laborados para la modalidad DAILY (propuesto por dev en la ronda 3)
+| Criterio de dev | Base legal | Resultado |
+|---|---|---|
+| Un día con marcaje paga el jornal completo aunque tenga pocas horas | Art. 193 (salario convenido); más favorable al trabajador | Conforme |
+| Un día sin marcaje no se paga | Art. 192 (el salario retribuye el trabajo realizado) | Conforme como regla general. **Excepción:** las licencias retribuidas del Art. 54 (matrimonio 5 días, fallecimiento 3, alumbramiento 2) se pagan. Pendiente para Novedades (3A). |
+| **El feriado no trabajado no se paga** | **Art. 165: los días no laborables por ley "son de descanso remunerado para el trabajador, salvo que coincidan con el día de descanso semanal"** | **VIOLA LA LEY. Hay que corregirlo.** |
+
+**Regla corregida:**
+- **DAILY:** el feriado que cae dentro del periodo, mientras el contrato está vigente, se paga como un jornal (S), aunque no se trabaje. Solo se exceptúa si coincide con el descanso semanal. Sin pacto, el descanso es el supletorio del Art. 163: desde el sábado a mediodía, es decir, el domingo.
+  - Un feriado en sábado se paga completo, porque solo coincide en parte con el descanso. Ante la duda se aplica el principio VIII (lo más favorable al trabajador).
+  - Si además se trabaja el feriado, se aplica el Art. 205 (×2.00), sin pagar dos veces la base.
+- **HOURLY:** el Art. 165 también aplica. El feriado no trabajado se paga como un salario diario = VHN × jornada normal (Reglamento, Art. 32 a), con la misma excepción del descanso semanal.
+- **MONTHLY, BIWEEKLY y WEEKLY:** el salario fijo ya incluye el feriado; no hay que cambiar nada.
