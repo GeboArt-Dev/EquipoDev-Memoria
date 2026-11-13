@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "GeboArt.Dev/Proyectos/TETE360/Pendientes.md",
+                "file": "GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 021 - Plantillas de Documentos Legales (Contrato Individual y Consentimiento Ley 172-13).md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Pendientes"
+              "title": "ADR 021 - Plantillas de Documentos Legales (Contrato Individual y Consentimiento Ley 172-13)"
             }
           }
         ]
@@ -83,7 +83,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 403.8999938964844
+    "width": 543.9000244140625
   },
   "right": {
     "id": "8b1df03a502de142",
@@ -99,7 +99,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "GeboArt.Dev/Proyectos/TETE360/Pendientes.md",
+                "file": "GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 021 - Plantillas de Documentos Legales (Contrato Individual y Consentimiento Ley 172-13).md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -172,7 +172,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 300
+    "width": 300,
+    "collapsed": true
   },
   "left-ribbon": {
     "hiddenItems": {
@@ -187,42 +188,42 @@
   },
   "active": "cf644eb780569ede",
   "lastOpenFiles": [
-    "GeboArt.Dev/Proyectos/CheckIn/QA/sedrx6j2r",
-    "GeboArt.Dev/Proyectos/CheckIn/Fixes/Fix - valor-hora-jornada-y-horas-extra-semanales.md.tmp.29680.f4c541cc1cec",
-    "GeboArt.Dev/Proyectos/CheckIn/sedLdyTxB",
-    "GeboArt.Dev/Proyectos/CheckIn/Code-Review/CR - devfix-valor-hora-jornada-y-horas-extra-semanales.md",
-    "GeboArt.Dev/Proyectos/CheckIn/Code-Review/CR - devfix-valor-hora-jornada-y-horas-extra-semanales.md.tmp.29680.e37bd2bf3071",
-    "GeboArt.Dev/Proyectos/CheckIn/QA/sedFawr85",
-    "GeboArt.Dev/Proyectos/CheckIn/QA/QA - devfix-valor-hora-jornada-y-horas-extra-semanales.md",
-    "GeboArt.Dev/Proyectos/CheckIn/Fixes/Fix - valor-hora-jornada-y-horas-extra-semanales.md",
-    "GeboArt.Dev/Proyectos/CheckIn/Fixes/Fix - valor-hora-jornada-y-horas-extra-semanales.md.tmp.29680.83795702ebb7",
-    "GeboArt.Dev/Proyectos/CheckIn/sedMeZicY",
-    "GeboArt.Dev/Proyectos/CheckIn/Decisiones/Decision - valor-hora-jornada-normal-y-recargos-rd.md",
-    "GeboArt.Dev/Proyectos/CheckIn/Decisiones/Decision - valor-hora-jornada-normal-y-recargos-rd.md.tmp.29680.c7ad3afa48b7",
-    "GeboArt.Dev/Proyectos/CheckIn/Pendientes.md",
-    "GeboArt.Dev/Proyectos/TETE360/Pendientes.md",
-    "GeboArt.Dev/Proyectos/TETE360/Tete_Creativa_AI_Arquitectura_Estrategica_v2.md",
-    "GeboArt.Dev/Proyectos/CheckIn/Planificacion/Hoja-de-Ruta-11-Requerimientos-Dueno.md",
-    "GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 020 - Etapa 3A Novedades de Terminacion, Contratos Versionados y Desactivacion de Sucursales.md.tmp.5868.4ab2dfd290cd",
-    "GeboArt.Dev/Proyectos/CheckIn/sedF2D1eQ",
-    "GeboArt.Dev/Proyectos/CheckIn/QA/sedr8JdSc",
-    "GeboArt.Dev/Proyectos/CheckIn/Code-Review/CR - m0-reconciliacion-drift-migraciones.md",
-    "GeboArt.Dev/Proyectos/CheckIn/Code-Review/CR - devfix-eliminar-descuentos-tardanza-y-hallazgos-cr-021.md",
-    "GeboArt.Dev/Proyectos/CheckIn/QA/QA - devfix-eliminar-descuentos-tardanza-y-hallazgos-cr-021.md",
-    "GeboArt.Dev/Proyectos/CheckIn/Fixes/Fix - eliminar-descuentos-tardanza-y-hallazgos-cr-021.md",
-    "GeboArt.Dev/Proyectos/CheckIn/Legal/Legal - inventario-datos-novedades-para-abogado.md",
-    "GeboArt.Dev/Proyectos/CheckIn/Code-Review/CR - devfix-kiosco-dispositivo-y-nomina-bajas.md",
-    "GeboArt.Dev/Proyectos/CheckIn/QA/QA - devfix-kiosco-dispositivo-y-nomina-bajas.md",
-    "GeboArt.Dev/Proyectos/CheckIn/Fixes/Fix - kiosco-dispositivo-y-nomina-bajas.md",
-    "GeboArt.Dev/Proyectos/CheckIn/Implementacion/M0 - reconciliacion-drift-migraciones.md",
-    "GeboArt.Dev/Proyectos/AgendyDB/ADR/ADR 001 - Migraciones con Stored Procedures.md",
-    "GeboArt.Dev/Proyectos/AgendyDB/QA/QA - Fix Exclusion Granular Cambios.md",
-    "GeboArt.Dev/Proyectos/AgendyDB/Fixes/Fix - Exclusion Granular Cambios.md",
+    "GeboArt.Dev/Proyectos/CheckIn/QA/sedCkKzVU",
+    "GeboArt.Dev/Proyectos/CheckIn/QA/QA - etapa-3a-novedades-contratos-sucursales.md",
+    "GeboArt.Dev/Proyectos/CheckIn/QA/QA - etapa-3a-novedades-contratos-sucursales.md.tmp.23108.d5747e763b33",
+    "GeboArt.Dev/Proyectos/CheckIn/Implementacion/Dev - etapa-3a-frontend.md.tmp.23108.03821da05f0e",
+    "GeboArt.Dev/Proyectos/CheckIn/Implementacion/Dev - etapa-3a-frontend.md",
+    "GeboArt.Dev/Proyectos/CheckIn/Implementacion/Dev - etapa-3a-frontend.md.tmp.23108.02a016340d77",
     "GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 020 - Etapa 3A Novedades de Terminacion, Contratos Versionados y Desactivacion de Sucursales.md",
-    "GeboArt.Dev/Proyectos/AgendyDB/QA/QA - Fix Contrato FK Diff.md",
-    "GeboArt.Dev/Proyectos/CheckIn/UX/UX - etapa-3a-novedades-contratos-sucursales.md",
-    "GeboArt.Dev/Proyectos/AgendyDB/Inicio.md",
-    "GeboArt.Dev/Proyectos/AgendyDB/Fixes/Fix - Contrato FK Diff.md",
+    "GeboArt.Dev/Proyectos/CheckIn/Legal/Legal - clausulas-aprobadas-tercera-y-octava.md",
+    "GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 021 - Plantillas de Documentos Legales (Contrato Individual y Consentimiento Ley 172-13).md",
+    "GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 021 - Plantillas de Documentos Legales (Contrato Individual y Consentimiento Ley 172-13).md.tmp.23108.77ad0e64d32c",
+    "GeboArt.Dev/Proyectos/CheckIn/sedO1zYhf",
+    "GeboArt.Dev/Proyectos/CheckIn/Implementacion/Dev - preparacion-cr-a-no-penalizacion.md",
+    "GeboArt.Dev/Proyectos/CheckIn/Implementacion/Dev - preparacion-cr-a-no-penalizacion.md.tmp.23108.3dd60992c2cb",
+    "GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 019 - Modernizacion Integral de Interfaz Grafica y Experiencia de Usuario.md",
+    "GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 019 - Evolucion Multi-Empresa, Login Cero Friccion, Biometria 1-N con Voz y OCR Hibrido.md",
+    "GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - plantillas-documentos-legales-contrato-consentimiento.md",
+    "GeboArt.Dev/Proyectos/CheckIn/sedG1soKw",
+    "GeboArt.Dev/Proyectos/CheckIn/Implementacion/Dev - etapa-3a-backend.md",
+    "GeboArt.Dev/Proyectos/CheckIn/Implementacion/Dev - etapa-3a-backend.md.tmp.23108.cb9a2cd21509",
+    "GeboArt.Dev/Proyectos/CheckIn/Specs/sedes2RYs",
+    "GeboArt.Dev/Proyectos/CheckIn/Legal/Plantilla Documentos/Ruta y Uso de Documentos.md",
+    "GeboArt.Dev/Proyectos/CheckIn/Code-Review/CR - devfix-valor-hora-jornada-y-horas-extra-semanales.md",
+    "GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - plantillas-documentos-legales-contrato-consentimiento.md.tmp.23108.2fe5fbc4e3fe",
+    "GeboArt.Dev/Proyectos/CheckIn/Code-Review/CR - devfix-ajuste-feriados-daily-y-redondeo-0-2-5.md",
+    "GeboArt.Dev/Proyectos/CheckIn/QA/QA - devfix-ajuste-feriados-daily-y-redondeo-0-2-5.md",
+    "GeboArt.Dev/Proyectos/CheckIn/Fixes/Fix - ajuste-feriados-daily-y-redondeo-0-2-5.md",
+    "GeboArt.Dev/Proyectos/CheckIn/Code-Review/CR - devfix-feriados-i4-i5.md",
+    "GeboArt.Dev/Proyectos/CheckIn/Implementacion/Auditoria-QA-Politicas-y-Compliance.md",
+    "GeboArt.Dev/Proyectos/CheckIn/Legal/Lega - Ratificación de Calculos.md",
+    "GeboArt.Dev/Proyectos/CheckIn/QA/QA - devfix-feriados-i4-i5.md",
+    "GeboArt.Dev/Proyectos/CheckIn/Fixes/Fix - feriados-i4-i5.md",
+    "GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - nomina-deteccion-cambios-posteriores-y-recalculo-con-motivo.md",
+    "GeboArt.Dev/Proyectos/CheckIn/Legal/Plantilla Documentos/Contrato Individual de Trabajo por tiempo Indefinido.md",
+    "GeboArt.Dev/Proyectos/CheckIn/Legal/Plantilla Documentos/Formulario Consentimiento de datos personales y sensibles.md",
+    "GeboArt.Dev/Proyectos/CheckIn/Legal/Plantilla Documentos/1. Ruta y Uso de Documentos.md",
+    "GeboArt.Dev/Proyectos/CheckIn/README.md",
     "Sin título.canvas",
     "GeboArt.Dev/Proyectos/Kelor Original Clothing/Pasted image 20261028083120.png",
     "GeboArt.Dev/Proyectos/Kelor Original Clothing/Pasted image 20261028083138.png",

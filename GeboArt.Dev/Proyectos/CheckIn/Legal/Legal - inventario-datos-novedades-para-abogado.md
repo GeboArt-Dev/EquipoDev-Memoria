@@ -156,12 +156,12 @@ Todos los permisos se comprueban en el servidor en cada consulta; ocultar un bot
 
 ## 8. Plazo de conservación (propuesta a validar por usted)
 
-| Información | Propuesta | Razonamiento |
-|---|---|---|
-| Registro de la Novedad (todos los datos salvo los de salud) | Durante la relación laboral y **5 años** después de la fecha efectiva | `[Especulando]` Cubre con margen la prescripción de las acciones laborales y los plazos de revisión tributaria y de la seguridad social. **Necesitamos que usted fije el plazo correcto** |
-| Datos de salud cifrados | El plazo mínimo que usted indique. Después, se destruye la clave del dato (queda ilegible) y se conserva solo "terminación reservada" con su fecha | Minimización (Ley 172-13) |
-| Historial de auditoría | El mismo plazo que la Novedad | Prueba de quién hizo qué y cuándo |
-| Plantilla biométrica de un trabajador que salió | Se borra si no reingresa en 12 meses (o antes, si revoca el consentimiento) | Ya aplicado según la Ley 172-13; le pedimos que lo confirme |
+| Información                                                 | Propuesta                                                                                                                                          | Razonamiento                                                                                                                                                                              |
+| ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Registro de la Novedad (todos los datos salvo los de salud) | Durante la relación laboral y **5 años** después de la fecha efectiva                                                                              | `[Especulando]` Cubre con margen la prescripción de las acciones laborales y los plazos de revisión tributaria y de la seguridad social. **Necesitamos que usted fije el plazo correcto** |
+| Datos de salud cifrados                                     | El plazo mínimo que usted indique. Después, se destruye la clave del dato (queda ilegible) y se conserva solo "terminación reservada" con su fecha | Minimización (Ley 172-13)                                                                                                                                                                 |
+| Historial de auditoría                                      | El mismo plazo que la Novedad                                                                                                                      | Prueba de quién hizo qué y cuándo                                                                                                                                                         |
+| Plantilla biométrica de un trabajador que salió             | Se borra si no reingresa en 12 meses (o antes, si revoca el consentimiento)                                                                        | Ya aplicado según la Ley 172-13; le pedimos que lo confirme                                                                                                                               |
 
 Hoy el sistema **no borra nada automáticamente**. Cuando usted fije los plazos, se programará la depuración.
 

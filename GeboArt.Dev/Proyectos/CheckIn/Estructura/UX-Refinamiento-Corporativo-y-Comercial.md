@@ -10,8 +10,15 @@ referencias:
   - "[[GeboArt.Dev/Proyectos/CheckIn/CheckIn|Inicio]]"
   - "[[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - auto-onboarding-biometria-kiosco-colaboradores|Spec - Auto-Onboarding Colaboradores]]"
   - "[[GeboArt.Dev/Proyectos/CheckIn/Estructura/Direccion-Arte-Tokens|Dirección de Arte y Tokens]]"
-  - "[[GeboArt.Dev/Proyectos/CheckIn/Documentacion/design-system/checkin/MASTER|Design System Master]]"
-tags: [checkin, ux-ui, linear-stripe-ramp-agendrix, design-tokens, wireframes, microinteracciones, wcag-aa]
+  - "[[GeboArt.Dev/Proyectos/CheckIn/MASTER|Design System Master]]"
+tags:
+  - checkin
+  - ux-ui
+  - linear-stripe-ramp-agendrix
+  - design-tokens
+  - wireframes
+  - microinteracciones
+  - wcag-aa
 ---
 
 # Especificación UX/UI: Refinamiento Corporativo y Comercial de Alta Gama

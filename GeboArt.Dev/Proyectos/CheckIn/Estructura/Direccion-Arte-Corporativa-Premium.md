@@ -1,15 +1,24 @@
 ---
 tipo: direccion-arte
-proyecto: "CheckIn"
-etapa_respira: "Estructura"
-estado: "completado"
-fecha: "2026-11-08"
-autor: "Creative Director & Art Director (Tête Creative Agency)"
+proyecto: CheckIn
+etapa_respira: Estructura
+estado: completado
+fecha: 2026-11-08
+autor: Creative Director & Art Director (Tête Creative Agency)
 referencias:
   - "[[Inicio]]"
   - "[[Estructura/Narrativa-y-UX]]"
-  - "[[Documentacion/design-system/checkin/MASTER]]"
-tags: ["CheckIn", "direccion-arte", "sistema-visual", "linear", "stripe", "ramp", "agendrix", "apple-for-work", "b2b-corporativo"]
+  - "[[GeboArt.Dev/Proyectos/CheckIn/MASTER]]"
+tags:
+  - CheckIn
+  - direccion-arte
+  - sistema-visual
+  - linear
+  - stripe
+  - ramp
+  - agendrix
+  - apple-for-work
+  - b2b-corporativo
 ---
 
 # Dirección de Arte & Sistema Visual Corporativo Elevado — CheckIn

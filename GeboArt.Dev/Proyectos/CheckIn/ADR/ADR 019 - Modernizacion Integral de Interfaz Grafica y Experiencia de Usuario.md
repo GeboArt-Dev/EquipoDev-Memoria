@@ -1,5 +1,11 @@
 ---
-tags: [CheckIn, adr, ui-modernization, bento-grid, flyonui, multi-tenant]
+tags:
+  - CheckIn
+  - adr
+  - ui-modernization
+  - bento-grid
+  - flyonui
+  - multi-tenant
 tipo: adr
 proyecto: CheckIn
 estado: propuesto
@@ -7,12 +13,12 @@ fecha: 2026-11-09
 autor: Arquitecto de Software — Equipo-Dev / TÊTE 360
 referencia_spec: "[[Specs/Spec - Modernizacion Interfaz Grafica]]"
 referencia_ux: "[[UX/UX - Modernizacion Interfaz Grafica]]"
-referencia_design_system: "[[Documentacion/Design-System-FlyonUI-CheckIn]]"
+referencia_design_system: "[[Design-System-FlyonUI-CheckIn]]"
 ---
 
 # ADR 019 - Modernización Integral de Interfaz Gráfica, Bento Layouts y Experiencia de Usuario
 
-Enlace al proyecto: [[CheckIn]] · [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - Modernizacion Interfaz Grafica|Spec - Modernización Interfaz Gráfica]] · [[GeboArt.Dev/Proyectos/CheckIn/UX/UX - Modernizacion Interfaz Grafica|UX - Modernización Interfaz Gráfica]] · [[GeboArt.Dev/Proyectos/CheckIn/Documentacion/Design-System-FlyonUI-CheckIn|Design System FlyonUI]] · [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 016 - Rediseño Integral de UI y Dashboard Estilo FlyonUI|ADR 016]]
+Enlace al proyecto: [[CheckIn]] · [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - Modernizacion Interfaz Grafica|Spec - Modernización Interfaz Gráfica]] · [[GeboArt.Dev/Proyectos/CheckIn/UX/UX - Modernizacion Interfaz Grafica|UX - Modernización Interfaz Gráfica]] · [[Design-System-FlyonUI-CheckIn|Design System FlyonUI]] · [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 016 - Rediseño Integral de UI y Dashboard Estilo FlyonUI|ADR 016]]
 
 ---
 

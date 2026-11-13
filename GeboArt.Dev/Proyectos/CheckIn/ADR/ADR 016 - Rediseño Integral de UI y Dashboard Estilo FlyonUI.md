@@ -10,7 +10,7 @@ fecha: 2026-11-09
 
 Enlace al proyecto: [[CheckIn]] · [[GeboArt.Dev/Proyectos/CheckIn/CheckIn|Inicio]]  
 Referencia de diseño visual: `FlyonUI Dashboard Template` (Referencia CEO `media_1794195391445_9961d905.png`)  
-Documentación complementaria: [[GeboArt.Dev/Proyectos/CheckIn/Documentacion/ADR-Rediseño-UI-FlyonUI|ADR-Rediseño-UI-FlyonUI]]  
+Documentación complementaria: [[ADR-Rediseño-UI-FlyonUI|ADR-Rediseño-UI-FlyonUI]]  
 Estado: Propuesto para aprobación del dueño  
 Fecha: 2026-11-09  
 Autor: Arquitecto de Software TÊTE 360 (GeboArt.Dev)  

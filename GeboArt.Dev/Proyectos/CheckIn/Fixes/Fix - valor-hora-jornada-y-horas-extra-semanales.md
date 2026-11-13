@@ -91,3 +91,83 @@ Notas relacionadas: [[GeboArt.Dev/Proyectos/CheckIn/Code-Review/CR - devfix-valo
 - `npx tsc --noEmit`: sin errores. `npx eslint`: 0 errores y 29 avisos preexistentes.
 - Tests existentes ajustados por la estructura nueva (no regresión): `tests/qa-devfix-022-qa.test.tsx` C2 verifica y excluye `dailyNormalHours` y `workedDays` del item; `overtime-weekly.test.ts` (DAY_FACTOR con DAILY y feriado de HOURLY como recargo); `actions.test.ts` y `devfix-023.test.ts` (items con jornada guardada; feriado con `holidayHours` reales).
 - Pendiente: nueva ronda de QA y CR; confirmar con el dueño el criterio de días laborados de DAILY.
+
+## Ronda 4 (tras CR ronda 2: B-2 e I-3)
+
+### B-2 (bloqueante): feriado no trabajado remunerado, Art. 165 CT
+- Fuente: PDF del Código de Trabajo del dueño, Art. 165: "Los días declarados no laborables por la Constitución o las leyes, son de descanso remunerado para el trabajador, salvo que coincidan con el día de descanso semanal."
+- `paidHolidayDays` (`src/lib/payroll/period-hours.ts`): feriados con fecha dentro de [inicio, fin] del periodo y de [hireDate, contractEndDate] (ambos inclusive), no domingo (descanso supletorio, Art. 163) y sin turno iniciado ese día (`PeriodHours.workedDates`, nuevo). Sábado cuenta completo (principio VIII). `employeePeriodHours` lo devuelve junto con las horas.
+- Motor: DAILY base = (workedDays + paidHolidayDays) × S (`calculateBasePeriodAmount`, parámetro nuevo); HOURLY `regularAmount += paidHolidayDays × VHN × jornada`. Feriado trabajado: ya está en workedDays (un jornal) y el recargo va por la novedad; no hay base doble. MONTHLY, BIWEEKLY y WEEKLY sin cambio.
+- Persistencia: `PayrollItem.paidHolidayDays Int @default(0)`, migración aditiva nueva `20261112040000_payroll_item_paid_holiday_days` (solo `ADD COLUMN`; no se editaron las anteriores; NO aplicada a ninguna BD, solo `prisma generate`). Se guarda al crear, recalcular y en `saveAdjustmentAction` (que lo conserva del item). El select de colaboradores incluye `hireDate` y `contractEndDate`. Volante y detalle de periodo muestran workedDays + paidHolidayDays.
+- Respeta I-NP-1..7: solo suma pago; no hay descuentos ni penalizaciones.
+- Tests: `src/lib/payroll/paid-holiday-days.test.ts` (lunes = 1 jornal; domingo = 0; sábado = 1; trabajado = jornal + recargo sin doble base; HOURLY con jornadas de 8 y 6 h; MONTHLY sin cambio; alta y baja el mismo día del feriado y fuera de contrato; feriados fuera del periodo; alta a mitad de periodo de extremo a extremo). `tests/qa-devfix-022-qa.test.tsx` C2 excluye también `paidHolidayDays`.
+- Riesgo: un turno que empieza el día anterior y cruza a un feriado no marca el feriado como trabajado, y se paga el jornal del feriado además del recargo de sus horas; criterio favorable al trabajador, a confirmar con el dueño. Los periodos ya calculados no se recalculan solos: hay que usar Recalcular.
+
+### I-3
+- `vitest.flight.config.mts` incluye `tests/qa-devfix-023-flight.test.ts`.
+
+### Resultados
+- `npx vitest run`: 131 archivos, 1 998 tests en verde, 2 omitidos. `npm run test:flight`: 2 archivos, 5 tests en verde. `tsc --noEmit`: sin errores. `eslint`: 0 errores, 29 avisos preexistentes.
+
+## Ronda 5: turno nocturno que cruza a o desde un feriado (decisión del dueño, 2026-11-12)
+Cierra el riesgo pendiente del CR ronda 3 y del test r4 "RIESGO". Fuente legal contrastada con el PDF del Código de Trabajo: Art. 205 ("día declarado legalmente no laborable", salario aumentado 100 %), Art. 204 (nocturna +15 %), Art. 203 (extra 35 % hasta 68 h y 100 % después) y Art. 165 (feriado remunerado salvo descanso semanal).
+
+### Regla
+- El feriado se cuenta por **día calendario civil exacto** (00:00 a 23:59, America/Santo_Domingo, `rd-time.ts`), por tramos de horas. Solo las horas dentro del día feriado llevan 2.00 (nocturnas 2.30 = 2.00 × 1.15); las horas fuera son día ordinario.
+- El **límite diario de 8 h** (jornada normal) sigue imputándose a la **fecha de inicio** del turno.
+- Un día feriado con horas trabajadas dentro de él **cuenta como trabajado**: no genera `paidHolidayDays` (sin doble base). Sin horas dentro y sin ser domingo, sigue generando `paidHolidayDays` (Art. 165).
+- No se paga el jornal completo con recargo por tocar el feriado: el recargo es solo por las horas dentro del feriado. I-NP-1..7 intactos (solo suma).
+
+### Cambios
+- `src/lib/domain/hours.ts`: `PeriodHours.hoursDates` (días calendario con horas dentro de la ventana, por tramo). Las horas del tramo feriado ahora consumen la jornada diaria de la fecha de inicio (`byDay`), de modo que lo que excede las 8 h del turno sigue siendo extra aunque parte del turno sea feriado. El conteo semanal y la escala de 68 h siguen excluyendo las horas de feriado (sin cambio).
+- `src/lib/payroll/period-hours.ts`: `paidHolidayDays` usa `hoursDates` (antes `workedDates`, que es el día de inicio). `payrollHoursInput` entrega `holidayNightHours`.
+- `src/lib/domain/payroll-engine.ts`: `holidayNightHours` opcional; el recargo propuesto por el motor ya distingue 2.30 nocturno (antes solo lo hacía la acción de crear periodo).
+- Sin migración. `workedDays`/`workedDates` no cambian (día de inicio).
+
+### Cómo queda el jornal
+| Caso | DAILY (S = 1 000, VHN 125) | HOURLY (125/h) |
+|---|---|---|
+| Víspera dom 22:00 a lun 06:00, lunes feriado | 1 jornal (domingo, día de inicio) + plus nocturno 2 h (37.50) + recargo feriado nocturno 6 h × 125 × 1.30 (975); el lunes no paga jornal adicional | 8 h a la base (1 000) + 37.50 + 975 |
+| Feriado a siguiente: lun feriado 22:00 a mar 06:00 | 1 jornal (lunes) + plus nocturno 6 h (112.50) + recargo 2 h × 125 × 1.30 (325); martes sin jornal adicional | 8 h a la base + 112.50 + 325 |
+| Turno completo dentro del feriado | 1 jornal + recargo 1.00 × VHN por hora | horas a la base + recargo |
+| Turno que no toca el feriado | feriado remunerado: 1 jornal adicional (Art. 165) | VHN × jornada adicional |
+
+### Ambigüedades residuales para el dueño
+1. DAILY paga un solo jornal por turno, el del día de inicio. En la víspera, el lunes feriado queda cubierto por el jornal del domingo y solo recibe recargo; si el dueño prefiere un jornal por cada día calendario tocado, hay que cambiar `workedDays`.
+2. Si el periodo empieza en el feriado y el turno empezó en el periodo anterior, el jornal lo paga el periodo anterior y este solo paga el recargo.
+3. Las horas del tramo feriado consumen la jornada diaria del día de inicio (turno de 16 h con 10 h de feriado: las 6 h posteriores son extra al 35 %). Es el criterio literal "límite por fecha de inicio" y favorable al trabajador; si el dueño prefiere que el feriado no consuma jornada, se retira una línea.
+4. El tramo feriado paga 2.00 y no escala a extra por sí mismo (decisión previa: el feriado no entra en el conteo ordinario/extra).
+
+### Tests
+- Nuevo `src/lib/domain/holiday-crossing.test.ts` (14): víspera, feriado a siguiente, turno dentro, turno que no toca el feriado, feriado tocado solo por la salida, límite de 8 h por fecha de inicio, DAILY y HOURLY con importes a mano, I-NP.
+- Actualizados: `tests/qa-devfix-023-r4.test.ts` ("RIESGO" -> criterio nuevo) y `src/lib/payroll/paid-holiday-days.test.ts` (parámetro `hoursDates`).
+- Resultados: `npx vitest run` 133 archivos y 2 030 tests en verde (2 omitidos); `npm run test:flight` 5 en verde; `tsc --noEmit` sin errores; `eslint` 0 errores y 29 avisos preexistentes.
+
+### Entorno staging (`.env.staging`)
+Opción A del dueño: `.env.staging` apunta a la BD local `checkin_staging` (Postgres 16, localhost:5432) con `DATABASE_URL` y `DIRECT_URL` iguales; usuario y clave tomados del `.env` de desarrollo sin copiarlos a ningún documento; sin referencias a Supabase. `.env*` está en `.gitignore` (solo `.env.example` se versiona). No se ejecutó nada contra ninguna BD; las migraciones `20261112030000` y `20261112040000` siguen sin aplicar a `checkin_staging`.
+
+## Ronda 6: H5-1, horas de feriado fuera de la jornada (pago a menos pre-existente)
+Fuente legal contrastada (PDF del dueño): Art. 203 (extra 35 % / 100 %), Art. 204 (nocturna +15 %), Art. 205 (día no laborable: salario aumentado 100 %) y Art. 165 (feriado remunerado). Una hora trabajada siempre cobra su salario (base) y el aumento correspondiente; no existe hora trabajada que cobre solo el aumento.
+
+### Causa
+En `summarizePeriodHours` las horas del tramo feriado consumen la jornada de la fecha de inicio (Ronda 5, ambigüedad 3), pero lo que excede esa jornada no era ordinario ni extra. DAILY y asalariados cubren con la base solo `dailyNormalHours`, así que esas horas cobraban solo el recargo (1.00/1.30); HOURLY ya las pagaba a la base (`holidayHours × VHN`).
+
+### Cambio
+- `src/lib/domain/hours.ts`: `PeriodHours.holidayExcess` = horas de feriado por encima de lo que queda de la jornada del día de inicio (dentro de la ventana). No cambia las demás horas ni la regla de 8 h por fecha de inicio.
+- `src/lib/domain/payroll-engine.ts`: `holidayExcessHours` y `fixedHolidayExcessAmount`; para no-HOURLY, `regularAmount += holidayExcessHours × VHN` (exacto). HOURLY no cambia (ya cobra todas las horas de feriado a la base: sin doble conteo). El recargo sigue por la novedad (1.00 / 1.30).
+- `src/lib/payroll/period-hours.ts`: `payrollHoursInput` entrega `holidayExcessHours`.
+- `src/app/admin/nomina/actions.ts`: `saveAdjustmentAction` no tiene columna con las horas; deriva la base del exceso como `regularAmount guardado - base del periodo` y la pasa como `fixedHolidayExcessAmount`. Sin migración.
+- Reportes de horas: sin cambio (muestran recargos; la base del exceso no es recargo).
+
+### Montos
+| Caso | Antes | Ahora |
+|---|---|---|
+| lun feriado 14:00 a mar 06:00 (16 h), DAILY 800 | 2 821.50 | **3 021.50** (= HOURLY 100) |
+| mismo turno, HOURLY 100 | 3 021.50 | 3 021.50 |
+| mismo turno, MONTHLY 23 830 (VHN 125) | base + extra... sin las 2 h | base + 2 × 125 = +250 |
+| feriado 08:00-18:00 (10 h), DAILY 800 | 1 800 | **2 000** (= HOURLY) |
+Turnos dentro de la jornada (víspera, salida, 8 h en feriado): sin cambio. I-NP-1..7 intactos (solo suma; sin descuentos). Los periodos ya calculados no cambian hasta Recalcular.
+
+### Tests
+- `tests/qa-devfix-023-r5.test.ts` R5-4: H5-1 actualizado a 3 021.50 y casos nuevos (paridad DAILY/HOURLY/MONTHLY, 10 h en feriado, sin exceso dentro de jornada, base fija). `src/app/admin/nomina/devfix-023.test.ts`: `saveAdjustmentAction` conserva la base del exceso.
+- `npx vitest run` 134 archivos y 2 060 tests en verde (2 omitidos); `npm run test:flight` 5 en verde; `tsc --noEmit` sin errores; `eslint` 0 errores y 29 avisos preexistentes.

@@ -57,3 +57,50 @@ Diff sin commitear respecto a HEAD (`development`), incluidos los archivos sin s
 - **Versión 0.2.3:** coherente en `package.json`, `package-lock.json`, README del repo y README canónico.
 
 **CAMBIOS REQUERIDOS.** Corregir B-1 con su test de regresión; se recomienda I-1 en la misma ronda. Después, nueva ronda de QA y CR.
+
+## Ronda 2 (2026-11-12)
+**Veredicto: CAMBIOS REQUERIDOS** (1 bloqueante, 1 importante, 1 menor).
+### Verificación ejecutada
+- `npx vitest run`: 130 archivos, 1 985 en verde, 2 omitidos (Flight 0.2.3). `npm run test:flight`: 3 en verde. `tsc --noEmit`: 0 errores. `eslint`: 0 errores, 29 avisos preexistentes.
+- Art. 165 CT contrastado con el PDF del dueño.
+### Hallazgos de la ronda 1
+- B-1 cerrado (`period-hours.ts:28`, `report-queries.ts:318-342`; test qa-r3 R3-1). I-1 cerrado (`payroll-engine.ts:377-379`, `holidayPayable` = recargo). I-2 cerrado (`PayrollItem.dailyNormalHours/workedDays`, `nomina/actions.ts:645-694`). M-1 y M-3 cerrados. M-2 parcial. M-4 aceptado; la migración `20261112030000_salary_daily_item_jornada` también es aditiva.
+### Bloqueantes
+- **B-2** `hours.ts:166` / `payroll-engine.ts:155`: el feriado no trabajado no se paga a DAILY (ni el salario diario a HOURLY). Viola el Art. 165 CT y la "Regla corregida" de la [[GeboArt.Dev/Proyectos/CheckIn/Decisiones/Decision - valor-hora-jornada-normal-y-recargos-rd|Decisión]]. Solución: `paidHolidayDays` (feriados del periodo y del contrato vigente, no domingo, no trabajados); DAILY base = (workedDays + paidHolidayDays) × S; HOURLY + paidHolidayDays × VHN × jornada; columna aditiva `paidHolidayDays Int @default(0)` en `PayrollItem`; tests: lunes = 1 jornal, domingo = 0, trabajado sin doble base.
+### Importantes
+- **I-3** `vitest.flight.config.mts:6`: añadir `tests/qa-devfix-023-flight.test.ts` al `include`.
+### Menores
+- **M-2** CheckIn.md: etiquetas de QA (ronda 3) y CR (ronda 2) actualizadas por el orquestador.
+**CAMBIOS REQUERIDOS.** Después: QA ronda 4 (con `migrate deploy` en BD desechable) y CR ronda 3.
+
+## Ronda 3 (2026-11-12)
+**Veredicto: APROBADO** (0 bloqueantes, 0 importantes, 2 menores).
+### Verificación ejecutada
+- `npx vitest run`: 132 archivos y 2 016 tests en verde, 2 omitidos. `npm run test:flight`: 2 archivos y 5 tests en verde. `tsc --noEmit`: 0 errores. `eslint`: 0 errores y 29 avisos preexistentes.
+- Art. 163, 164 y 165 CT contrastados con el PDF del dueño.
+### Hallazgos de la ronda 2
+- **B-2 cerrado.** `paidHolidayDays` (`period-hours.ts`): feriado dentro del periodo y del contrato (inclusive), no domingo, no trabajado; sábado completo. Motor: DAILY = (workedDays + paidHolidayDays) × S; HOURLY suma paidHolidayDays × VHN × jornada; MONTHLY/BIWEEKLY/WEEKLY sin cambio; cumple I-NP-1..7.
+- Persistencia al crear, recalcular y `saveAdjustmentAction`; consultas filtradas por `companyId`. Migración `20261112040000_payroll_item_paid_holiday_days` aditiva.
+- **I-3 cerrado** (`vitest.flight.config.mts`). Sin regresiones en B-1, I-1 e I-2.
+### Riesgo pendiente del dueño (no bloqueante)
+- Turno del día anterior que cruza a un feriado: no marca el feriado como trabajado; se paga jornal más recargo (favorable al trabajador). Test r4 "RIESGO".
+### Menores
+- **M-5** Volante y detalle del periodo: mostrar "N feriado(s) remunerado(s) (Art. 165)" (`payslip-document.tsx:246-248`, `period-detail-view.tsx:407,537`).
+- **M-6** HOURLY/DAILY sin marcajes en el periodo (licencia/suspensión) cobran el feriado; favorable (VIII); pendiente para la 3A.
+**APROBADO.** Pendiente: decisión del dueño sobre el cruce a un feriado y Recalcular los periodos abiertos ya calculados.
+
+## Ronda 4 (2026-11-12)
+**Veredicto: APROBADO** (0 bloqueantes, 2 importantes de criterio legal, 2 menores).
+### Verificación ejecutada
+- `npx vitest run`: 134 archivos y 2 060 tests en verde, 2 omitidos. `npm run test:flight`: 5 en verde. `tsc --noEmit`: 0 errores. `eslint`: 0 errores y 29 avisos preexistentes.
+- Arts. 163-165 y 203-205 CT contrastados con el PDF del dueño. `.env.staging` ignorado por git (`.gitignore:34 .env*`); solo `.env.example` versionado; sin credenciales en el diff.
+### Alcance revisado (Fix Rondas 5 y 6)
+- Feriado por día calendario (`hours.ts`): `hoursDates` por tramo; el tramo feriado consume la jornada del día de inicio y queda fuera del tope semanal y de la escala de 68 h. `paidHolidayDays` usa `hoursDates`. `holidayNightHours` llega al motor (2.30) sin duplicarse en `nightHours`.
+- H5-1: `holidayExcess`; no-HOURLY suma `excess × VHN`; HOURLY ya pagaba la base, sin doble conteo; `saveAdjustmentAction` deriva la base del exceso al centavo. Paridad DAILY/HOURLY/MONTHLY comprobada (3 021.50 y 2 000).
+- Bordes: periodo que empieza en feriado con turno previo (A + B = 1 610), salida de feriado, domingo feriado (Art. 163), offset fijo -04:00. Seguridad: consultas por `companyId`. I-NP-1..7 intactos. Sin regresión en B-1, I-1, I-2 ni B-2.
+### Importantes (criterio del dueño, no bloquean)
+- **I-4** Feriado tocado solo por la cola del turno anterior pierde el jornal del Art. 165 (dom 18:00-lun 02:00 cobra 540 menos que dom 16:00-24:00). Validar con el abogado (A5-1).
+- **I-5** Las horas de feriado no cuentan para la escala de 68 h (Art. 203.2) y el exceso de feriado no acumula el 35 % (Art. 203.1). Confirmar con el abogado.
+### Menores
+- **M-5** Volante sin "N feriado(s) remunerado(s) (Art. 165)". **M-7** Volante DAILY/HOURLY no refleja la base del exceso de feriado ni los feriados remunerados.
+**APROBADO.** Nada impide el commit. Pendiente: decisión del dueño sobre I-4 e I-5; Recalcular los periodos abiertos ya calculados.

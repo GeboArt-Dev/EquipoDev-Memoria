@@ -1,18 +1,20 @@
 ---
-tags: [CheckIn, ux]
+tags:
+  - CheckIn
+  - ux
 tipo: ux-specification
 proyecto: CheckIn
 estado: aprobado
 fecha: 2026-11-09
 autor: Principal UI/UX Designer — Equipo-Dev / TÊTE 360
 referencia_spec: "[[Specs/Spec - Modernizacion Interfaz Grafica]]"
-referencia_diseno: "[[Documentacion/Design-System-FlyonUI-CheckIn]]"
+referencia_diseno: "[[Design-System-FlyonUI-CheckIn]]"
 referencia_arquitectura: "[[ADR/ADR 016 - Rediseño Integral de UI y Dashboard Estilo FlyonUI]]"
 ---
 
 # UX & Design Architecture — Modernización Integral de Interfaz Gráfica, Bento Layouts y Calidad Visual
 
-Enlace al proyecto: [[CheckIn]] · [[GeboArt.Dev/Proyectos/CheckIn/CheckIn|Inicio]] · [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - Modernizacion Interfaz Grafica|Spec - Modernización Interfaz Gráfica]] · [[GeboArt.Dev/Proyectos/CheckIn/Documentacion/Design-System-FlyonUI-CheckIn|Design System FlyonUI]]
+Enlace al proyecto: [[CheckIn]] · [[GeboArt.Dev/Proyectos/CheckIn/CheckIn|Inicio]] · [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - Modernizacion Interfaz Grafica|Spec - Modernización Interfaz Gráfica]] · [[Design-System-FlyonUI-CheckIn|Design System FlyonUI]]
 
 ---
 

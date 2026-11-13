@@ -9,7 +9,7 @@ fecha: 2026-11-09
 # Fix - Remediación y Auditoría: Layout Full-Width Edge-to-Edge y Eliminación de Scrollbars en Autenticación (/login y /registro)
 
 Enlace al proyecto: [[CheckIn]] · [[GeboArt.Dev/Proyectos/CheckIn/CheckIn|Inicio]]  
-Referencia de Especificación: [[GeboArt.Dev/Proyectos/CheckIn/Documentacion/Design-System-Auth-SplitScreen|Design System - Auth Split-Screen (Login & Register)]]  
+Referencia de Especificación: [[Design-System-Auth-SplitScreen|Design System - Auth Split-Screen (Login & Register)]]  
 Decisión de Arquitectura: [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 017 - Autenticacion Split-Screen Estilo Payoneer|ADR 017 - Autenticación Split-Screen Estilo Payoneer y Registro Autónomo]]  
 Certificación de Calidad: [[GeboArt.Dev/Proyectos/CheckIn/QA/QA - devfix-auth-fullwidth-layout|QA - Remediación de Layout Full-Width y Eliminación de Scrollbars en Autenticación]]  
 Commit de remediación: 11fcc89  

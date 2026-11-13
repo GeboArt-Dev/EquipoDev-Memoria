@@ -5,7 +5,7 @@ tags: [checkin, qa]
 
 Proyecto: [[GeboArt.Dev/Proyectos/CheckIn/CheckIn]] · Fix: [[GeboArt.Dev/Proyectos/CheckIn/Fixes/Fix - valor-hora-jornada-y-horas-extra-semanales]] · Decisión vinculante (con 2.ª respuesta): [[GeboArt.Dev/Proyectos/CheckIn/Decisiones/Decision - valor-hora-jornada-normal-y-recargos-rd]] · ADR 020 §9.4.2 (H-13, H-14).
 
-## Veredicto: RECHAZADO (ronda 1; ver "Ronda 2" y "Ronda 3": APROBADO)
+## Veredicto: RECHAZADO (ronda 1; rondas 2, 3, 4 y 5: APROBADO)
 Un solo hallazgo (B-1, severidad media, arreglo de una línea). Todo lo demás cumple la Decisión del dueño con valores calculados a mano.
 
 ## Ejecución real
@@ -144,3 +144,112 @@ Ninguno bloqueante.
 
 ### Documentación
 `README.md`: la sección 0.2.3 ya recoge DAILY, B-1, I-1 e I-2; QA añadió a la tabla de referencia técnica `holidayPayable` y `restWindowWork`. Versión sin cambio (0.2.3). M-1 del CR verificado: el enlace "Inicio" del README apunta a `CheckIn.md`.
+
+## Ronda 4
+Contexto: [[GeboArt.Dev/Proyectos/CheckIn/Code-Review/CR - devfix-valor-hora-jornada-y-horas-extra-semanales|CR ronda 2]] pidió B-2 (feriado no trabajado, Art. 165 CT) e I-3 (flight config). Fix: [[GeboArt.Dev/Proyectos/CheckIn/Fixes/Fix - valor-hora-jornada-y-horas-extra-semanales]] (Ronda 4).
+
+### Veredicto ronda 4: APROBADO
+B-2 e I-3 cumplen. Sin bugs. Un incidente de proceso de QA (ver "Incidente") y una decisión pendiente del dueño (turno nocturno que cruza al feriado).
+
+### Fuente legal
+Contrastado con el PDF del dueño (`codigo_de_trabajo.pdf`, texto extraído): **Art. 165** "Los días declarados no laborables por la Constitución o las leyes, son de descanso remunerado para el trabajador, salvo que coincidan con el día de descanso semanal." **Art. 163**: descanso de 36 h, convenido o, a falta de convención, el domingo (de ahí que `paidHolidayDays` excluya el domingo). **Art. 164**: trabajo en descanso = salario +100 % o descanso compensatorio (no modelado, pendiente 3A). La implementación coincide con la letra del Art. 165; el sábado se paga completo (principio VIII).
+
+### Tabla de verificación
+| Criterio | Test asociado | Resultado |
+|---|---|---|
+| Feriado lunes no trabajado, DAILY 1 000: (4 + 1) x 1 000 = 5 000 | qa-r4 R4-1 | OK |
+| Feriado domingo: no se paga aparte (4 000) | qa-r4 R4-1 | OK |
+| Feriado sábado: no trabajado se paga; trabajado = un solo jornal | qa-r4 R4-1 | OK |
+| Feriado trabajado: base x1 + recargo 1.00 = 2.00 total, sin doble base ni jornal extra | qa-r4 R4-1 | OK |
+| Dos feriados consecutivos no trabajados = 2 jornales | qa-r4 R4-1 | OK |
+| HOURLY 100/h: jornada 8 = 3 200 + 800; jornada 6 = 3 200 + 600; 157.43 x 8 = 1 259.44 | qa-r4 R4-1 | OK |
+| MONTHLY, BIWEEKLY, WEEKLY sin cambio con `paidHolidayDays` = 3 | qa-r4 R4-1 | OK |
+| Alta y baja a mitad de periodo (inclusive en ambos extremos; alta y baja el mismo día = 0 si no es el feriado) | qa-r4 R4-2 + tests del dev | OK |
+| createPayrollPeriod DAILY con baja el miércoles: workedDays 2, paidHolidayDays 1, base 3 000 | qa-r4 R4-4 | OK |
+| createPayrollPeriod HOURLY jornada 6 con alta posterior al feriado: 0 días pagados | qa-r4 R4-4 | OK |
+| Recalcular HOURLY jornada 6: paidHolidayDays 1, regularAmount 1 200 (create y update) | qa-r4 R4-4 | OK |
+| `saveAdjustmentAction` conserva `paidHolidayDays` del item (hueco del dev): 3 días + 1 feriado = 4 000 | qa-r4 R4-4 | OK |
+| I-NP-1..7: el feriado remunerado solo suma, `lateDeduction` 0, neto positivo sin marcajes, `paidHolidayDays` negativo = 0 | qa-r4 R4-3 | OK |
+| I-3: `vitest.flight.config.mts` incluye `qa-devfix-023-flight.test.ts` | `npm run test:flight` (2 archivos, 5 tests) | OK |
+| Migración `20261112040000_payroll_item_paid_holiday_days` | BD temporal `checkin_qa_tmp_023` | OK |
+
+Test QA nuevo: `tests/qa-devfix-023-r4.test.ts` (18 casos, esperados calculados a mano).
+
+### Ejecución real
+| Comando | Resultado |
+|---|---|
+| `npx vitest run` | 132 archivos; 2 016 tests en verde, 2 omitidos (Flight sin `react-server`) |
+| `npm run test:flight` | 2 archivos, 5 tests en verde |
+| `npx tsc --noEmit` | 0 errores |
+| `npx eslint` | 0 errores, 29 avisos preexistentes |
+| Migración | BD `checkin_qa_tmp_023` creada, `migrate deploy` desde cero aplicó las 13 migraciones (incluida la nueva); `migrate diff --from-url ... --exit-code`: "No difference detected"; columna `PayrollItem.paidHolidayDays` integer NOT NULL default 0; BD borrada (solo quedan `checkin` y `checkin_staging`). |
+
+### Decisión pendiente del dueño: turno nocturno que cruza al feriado
+Confirmado con test (R4-2): turno domingo 22:00 a lunes 06:00 con el lunes feriado: el lunes no consta como trabajado (el turno pertenece al día de inicio), por lo que se paga el jornal del feriado (+1 jornal) y además las 6 h de feriado nocturnas como recargo (x2.30 vía novedad). Es decir, jornal + recargo sobre horas del mismo feriado. Favorece al trabajador (principio VIII) y puede ser un sobrepago de un jornal por turno de este tipo. Con turno lunes 22:00 a martes 06:00 el lunes sí consta trabajado y no hay jornal extra. Alternativa a decidir: marcar como trabajado todo día calendario que tenga horas del turno. No bloquea.
+
+### Incidente de QA (a conocimiento del dueño)
+Al preparar la BD temporal, `prisma migrate deploy` con `DATABASE_URL` por variable de entorno **se aplicó a la BD local `checkin`**, no a la temporal: `schema.prisma` usa también `directUrl = env("DIRECT_URL")`, que en ese primer intento vino del `.env` (no leído ni impreso por QA). Efecto: se aplicaron a `checkin` (Postgres local de desarrollo) las 4 migraciones pendientes: `20261110000000_reconcile_baseline`, `20261112014256_employee_jornada_normal`, `20261112030000_salary_daily_item_jornada` y `20261112040000_payroll_item_paid_holiday_days`. Son aditivas o idempotentes (la baseline solo repone constraints con IF EXISTS); sin DROP de datos. No se revirtió (no hay reversión no destructiva del `ADD VALUE` ni de columnas). `checkin_staging` no se tocó (12 migraciones, última `...030000`). Recomendación: el dueño decide si deja `checkin` migrado (lo normal tras el merge) o lo restaura. Intento correcto posterior: se exportaron `DATABASE_URL` y `DIRECT_URL` a la BD temporal y se verificó la línea "Datasource" antes de aplicar. Aprendizaje: en este repo, siempre fijar también `DIRECT_URL`.
+
+### Observaciones sin bloqueo
+- Los periodos ya calculados no se recalculan solos: usar Recalcular (anotado por el dev).
+- La carpeta de migraciones tiene 13 entradas; `checkin` registra 14 (incluye `20261108230000_device_pairing_session`, ya presente en su historial).
+- Pendientes 3A: día de descanso por contrato, Art. 164 (opción de descanso compensatorio).
+
+### Documentación
+README: añadida la fila `paidHolidayDays` a la tabla de referencia técnica 0.2.3 y corregida la frase "sin aplicar a ninguna BD" (aplicada solo a la BD local de desarrollo). Versión sin cambio (0.2.3).
+
+## Ronda 5
+Contexto: decisión del dueño (2026-11-12) sobre turnos nocturnos que cruzan a o desde un feriado, y reescritura de `.env.staging`. Fix: [[GeboArt.Dev/Proyectos/CheckIn/Fixes/Fix - valor-hora-jornada-y-horas-extra-semanales]] (Ronda 5). Pendientes §3.2.
+
+### Veredicto ronda 5: APROBADO
+Sin bugs bloqueantes ni regresiones. Un hallazgo no bloqueante (H5-1, pre-existente, a decidir por el dueño) y una ambigüedad de lectura legal (A5-1).
+
+### Fuente legal (PDF del dueño, texto extraído)
+- **Art. 165:** "Los días declarados no laborables por la Constitución o las leyes, son de descanso remunerado para el trabajador, salvo que coincidan con el día de descanso semanal."
+- **Art. 203:** extra con aumento no menor del 35 % hasta 68 h semanales y 100 % desde ahí. **Art. 204:** nocturna +15 %.
+- **Art. 205:** "Cuando por convención entre las partes, el trabajador preste servicios en un día declarado legalmente no laborable, recibirá como retribución el salario a que tiene derecho aumentado en un cien por ciento."
+- La implementación coincide con la decisión del dueño (tramos por día calendario). La letra del Art. 205 habla de "día" y de "salario a que tiene derecho", no de horas: el criterio por tramos es interpretación del dueño (ver A5-1).
+
+### Tabla de verificación (esperados a mano; DAILY 800 = VHN 100, HOURLY 100)
+| Criterio de la regla | Test asociado (`tests/qa-devfix-023-r5.test.ts`) | Resultado |
+|---|---|---|
+| Víspera dom 22:00 a lun 06:00 (lunes feriado): 2 h ord. nocturnas + 6 h feriado nocturnas; el lunes cuenta como trabajado | R5-1 | OK |
+| Víspera DAILY: 800 + 30 + 780 (6x100x1.30) = 1 610; HOURLY 800 + 30 + 780 = 1 610; sin jornal completo + recargo | R5-1 | OK |
+| Salida lun feriado 22:00 a mar 06:00: 2 h feriado nocturnas + 6 ord.; DAILY y HOURLY = 800 + 90 + 260 = 1 150; martes sin jornal | R5-2 | OK |
+| Turno dentro del feriado: 8 h feriado, 800 + 800 = 1 600, sin jornal extra | R5-3 | OK |
+| Turno que no toca el feriado (martes; o termina 24:00 del domingo): feriado remunerado Art. 165, 1 600 en DAILY y HOURLY | R5-3 | OK |
+| Límite de 8 h por fecha de inicio: lun 22:00 a mar 10:00 = 2 feriado + 6 ord. + 4 extra 35 % (1 nocturna): 1 710.25 | R5-3 | OK |
+| Turno del martes tras víspera tiene su propio límite diario | R5-3 | OK |
+| Turno 14:00 a 06:00 sobre feriado (16 h): 10 h feriado consumen la jornada, 6 h extra 35 % nocturnas; HOURLY 1 000 + 810 + 121.50 + 1 090 = 3 021.50 | R5-4 | OK |
+| Periodo que empieza en el feriado con turno del periodo anterior: A (jornal + 2 h) 830, B (solo 6 h feriado) 780, suma 1 610 = un solo periodo; HOURLY 230 + 1 380 | R5-5 | OK |
+| MONTHLY, BIWEEKLY, WEEKLY (VHN 125) sin cambio: base = salario, 37.50 y 975 | R5-6 | OK |
+| Art. 165 y domingo: feriado domingo tocado solo por la salida = trabajado; domingo no trabajado no se paga aparte (Art. 163) | R5-7 | OK |
+| Reportes de asistencia = nómina (misma `summarizePeriodHours`): víspera 2 / 6 / 780; periodo que empieza en feriado 0 / 6 / 780; salida 6 / 2 / 260 | R5-8 (`buildHoursReport`) | OK |
+| I-NP-1..7: los cruces solo suman, `lateDeduction` 0, neto positivo | R5-9 | OK |
+| `.env.staging` (estructura) | verificación por comandos, sin imprimir valores | OK |
+
+### Revisión independiente: "el jornal DAILY del lunes feriado queda cubierto por el jornal del domingo"
+- **Confirmado en código y en cálculo:** en la víspera, `workedDays` = 1 (día de inicio) y `paidHolidayDays` = 0 porque `hoursDates` incluye el lunes. El lunes solo recibe el recargo de 6 h (780). Total 1 610 por 8 h trabajadas = 1.75 jornales.
+- **A5-1 (ambigüedad para el dueño, no es error):** en la víspera el trabajador no recibe un jornal propio del lunes feriado. Si se lee el Art. 165 como "el feriado es siempre un día remunerado" aunque se trabaje parte, el lunes debería pagar su jornal además del recargo (+800 en este ejemplo). La regla del dueño ("no se paga jornal completo + recargo por tocar el feriado") coincide con lo implementado y es consistente con el turno completo dentro del feriado (1 jornal + recargo = 2 jornales, que es el Art. 205). Además el domingo de inicio es el descanso supletorio (Art. 163): el jornal de ese turno se paga una sola vez, en el día de inicio. Conviene dejar constancia de la lectura elegida.
+- **H5-1 (media, no bloqueante, pre-existente y no regresión de la ronda 5):** las horas de feriado que exceden la jornada diaria de la fecha de inicio no son ordinarias ni extra, por lo que en DAILY (y en asalariados) solo reciben el recargo (1.00 o 1.30), sin base. Ejemplo: lun feriado 14:00 a mar 06:00, DAILY 800 paga 2 821.50 y HOURLY 100 paga 3 021.50 por las mismas 16 h; las 2 h nocturnas de feriado sobre las 8 h cobran 1.30 en lugar de 2.30 (y menos que una extra normal, 1.5525). Igual ocurre con las 6 h de feriado de dom 14:00 a lun 06:00 y con cualquier turno de más de 8 h dentro del feriado (ya anotado como observación 2 de la ronda 3). El fix documenta que esas horas consumen jornada, pero no que quedan sin base. Reproduce: test R5-4 "HALLAZGO H5-1" (documenta el valor actual; si el dueño decide, hay que cambiar el esperado). Decisión pedida al dueño: (a) pagar las horas de feriado sobre la jornada con base + recargo (2.00/2.30 completo), o (b) tratarlas como extra al 35 % más recargo de feriado. Hoy HOURLY sí queda correcto (base de todas las horas de feriado).
+- **Ambigüedad residual 3 del dev** (la jornada consumida por el tramo feriado) es consistente con el cálculo: confirmado a mano.
+
+### `.env.staging` (solo estructura)
+- `DATABASE_URL` y `DIRECT_URL` presentes y **idénticas** (comparación por hash, sin imprimir); ambas apuntan a host local `localhost:5432`, base `checkin_staging`, esquema postgresql.
+- 0 apariciones de "supabase" (sin distinguir mayúsculas). Solo 3 claves: `DATABASE_URL`, `DIRECT_URL`, `SESSION_SECRET`.
+- `git check-ignore -v .env.staging`: ignorado por `.gitignore:34 (.env*)`; `git ls-files` no lo rastrea.
+- No se leyó ni se imprimió ninguna credencial; no se conectó a ninguna BD.
+
+### Ejecución real
+| Comando | Resultado |
+|---|---|
+| `npx vitest run` | 134 archivos; 2 055 tests en verde, 2 omitidos (Flight sin `react-server`). Dev: 133 / 2 030; +1 archivo y +25 tests de QA |
+| `npm run test:flight` | 2 archivos, 5 tests en verde |
+| `npx tsc --noEmit` | 0 errores |
+| `npx eslint` | 0 errores, 29 avisos preexistentes |
+| BD | No se usó ninguna; `checkin` y `checkin_staging` intactas; sin migraciones |
+
+Test QA nuevo: `tests/qa-devfix-023-r5.test.ts` (25 casos, importes distintos a los del dev).
+
+### Documentación
+README: la sección 0.2.3 y la tabla de referencia técnica ya incluyen la regla y `PeriodHours.hoursDates` / `paidHolidayDays`; sin cambios de QA. Versión sin cambio (0.2.3).
