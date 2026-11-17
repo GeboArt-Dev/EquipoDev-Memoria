@@ -48,6 +48,8 @@ Sistema web especializado en el registro de entradas y salidas, cálculo de hora
 - [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 018 - Rediseño del Portal de Marcaje del Colaborador|ADR 018 - Rediseño del Portal de Marcaje del Colaborador (/marcar)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 019 - Modernizacion Integral de Interfaz Grafica y Experiencia de Usuario|ADR 019 - Modernización Integral de Interfaz Gráfica, Bento Layouts y Experiencia de Usuario]]
 - [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 020 - Etapa 3A Novedades de Terminacion, Contratos Versionados y Desactivacion de Sucursales|ADR 020 - Etapa 3A: Novedades de Terminación, Contratos Versionados y Desactivación de Sucursales (aprobado-condicionado, 2026-11-11)]]
+- [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 021 - Plantillas de Documentos Legales (Contrato Individual y Consentimiento Ley 172-13)|ADR 021 - Plantillas de Documentos Legales (Contrato Individual y Consentimiento Ley 172-13)]]
+- [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 022 - Recibo de Pago Oficial Dominicano con Asistencia Diaria y Modo 2 Copias|ADR 022 - Recibo de Pago Oficial Dominicano con Asistencia Diaria y Modo 2 Copias]]
 
 ## Legal
 
