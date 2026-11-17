@@ -175,3 +175,32 @@ Configuración verificada en la cadena `INPUT` (`policy DROP`):
   - Configurado `expose_php = Off` en `/opt/plesk/php/{7.4,8.3,8.4}/etc/php.ini`, `/var/www/vhosts/system/*/etc/php.ini` y `conf/php.ini`, y recargados todos los pools `plesk-php*-fpm`.
 - **Estado del Agente Wazuh (`LMD-SRVADM01`)**:
   - Servicio `wazuh-agent.service`: **`active`** (`status='connected'`, `last_keepalive='2026-11-16 16:32:56'`, `last_ack='2026-11-16 16:32:56'`).
+
+### 8. Resolución de Error 403 Forbidden tras Renombrar Subdominio de Staging a Beta (`2026-11-17`)
+- **Síntoma Reportado**: Al renombrar el subdominio de `staging` a `beta` (`https://beta.municipalidadentusmanos.gob.do/`), el acceso arrojaba:
+  `Forbidden: You don't have permission to access this resource. Apache Server at beta.municipalidadentusmanos.gob.do Port 443`
+- **Causas Raíz Identificadas**:
+  1. **Desalineación de DocumentRoot en Plesk**: Al renombrar la suscripción/subdominio, el directorio físico en disco se renombró a `/var/www/vhosts/municipalidadentusmanos.gob.do/beta.municipalidadentusmanos.gob.do`, pero la directiva `DocumentRoot` en la configuración de Plesk permanecía apuntando a `/var/www/vhosts/municipalidadentusmanos.gob.do/staging.municipalidadentusmanos.gob.do` (ruta inexistente). Apache devolvía error `AH01276: Cannot serve directory ... No matching DirectoryIndex found, and server-generated directory index forbidden`.
+  2. **Colisión de Autoloader en Drop-in `db.php` de Query Monitor**: El archivo `wp-content/db.php` era un enlace simbólico que apuntaba de forma cruzada hacia la ruta de producción (`/var/www/vhosts/municipalidadentusmanos.gob.do/httpdocs/wp-content/plugins/query-monitor/...`), generando colisión `PHP Fatal error: Cannot declare class ComposerAutoloaderInit... because the name is already in use`.
+- **Acciones Aplicadas**:
+  1. Actualización de raíz web del dominio con comando de Plesk:
+     ```bash
+     plesk bin site --update beta.municipalidadentusmanos.gob.do -www-root beta.municipalidadentusmanos.gob.do
+     ```
+  2. Corrección del enlace simbólico `db.php` hacia su propia instalación local de Query Monitor en beta:
+     ```bash
+     cd /var/www/vhosts/municipalidadentusmanos.gob.do/beta.municipalidadentusmanos.gob.do/wp-content
+     ln -sf /var/www/vhosts/municipalidadentusmanos.gob.do/beta.municipalidadentusmanos.gob.do/wp-content/plugins/query-monitor/wp-content/db.php db.php
+     ```
+  3. Creación de enlace simbólico de seguridad para preservar retrocompatibilidad:
+     ```bash
+     ln -s beta.municipalidadentusmanos.gob.do /var/www/vhosts/municipalidadentusmanos.gob.do/staging.municipalidadentusmanos.gob.do
+     ```
+  4. Réplica de optimizaciones de Nginx, ModSecurity y PHP (`memory_limit = 512M`, `vhost_nginx.conf`, `vhost.conf`, `vhost_ssl.conf`) y reconfiguración con `plesk sbin httpdmng --reconfigure-domain beta.municipalidadentusmanos.gob.do`.
+  5. Reinicio del pool `plesk-php82-fpm_beta.municipalidadentusmanos.gob.do_16.service`, Apache y Nginx.
+- **Resultado Verificado**:
+  - `GET https://beta.municipalidadentusmanos.gob.do/` ➔ **`HTTP/2 200 OK`**
+  - `GET https://beta.municipalidadentusmanos.gob.do/wp-login.php` ➔ **`HTTP/2 200 OK`**
+  - `GET https://beta.municipalidadentusmanos.gob.do/wp-json/municipalidades/v1` ➔ **`HTTP/2 200 OK`**
+  - Acceso perimetral protegido por Cloudflare Zero Trust Access.
+

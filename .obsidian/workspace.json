@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "GeboArt.Dev/Proyectos/Liga Municipal Dominicana/Municipalidad En Tus Manos/Implementacion/DevFix-Login-502-504.md",
+                "file": "GeboArt.Dev/Proyectos/CheckIn/Sistema/Auditoria-ControlDeAsistenciaRD-Kelor.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "DevFix-Login-502-504"
+              "title": "Auditoria-ControlDeAsistenciaRD-Kelor"
             }
           }
         ]
@@ -188,12 +188,19 @@
   },
   "active": "cf644eb780569ede",
   "lastOpenFiles": [
+    "GeboArt.Dev/Proyectos/CheckIn/Code-Review/CR - devfix-login-user-column-existe.md",
+    "GeboArt.Dev/Proyectos/CheckIn/QA/QA - devfix-login-user-column-existe.md",
+    "GeboArt.Dev/Proyectos/CheckIn/Code-Review/CR - Cortes-Diarios-Automatizados-ADR021.md",
+    "GeboArt.Dev/Proyectos/CheckIn/QA/QA - Cortes-Diarios-Automatizados-ADR021.md",
+    "GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 021 - Integracion Novedades Asistencia RD Cortes Diarios TSS y API Publica.md",
+    "GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - Novedades-AsistenciaRD-Cortes-TSS-y-API.md",
+    "GeboArt.Dev/Proyectos/Liga Municipal Dominicana/Municipalidad En Tus Manos/Implementacion/DevFix-Login-502-504.md",
+    "GeboArt.Dev/Proyectos/CheckIn/Sistema/Auditoria-ControlDeAsistenciaRD-Kelor.md",
     "GeboArt.Dev/Proyectos/Liga Municipal Dominicana/Municipalidad En Tus Manos/ADR/Auditoria-Infraestructura-Login-502-504.md",
     "GeboArt.Dev/Proyectos/Liga Municipal Dominicana/Municipalidad En Tus Manos/ADR/ADR 002 - Auditoria e Implementacion Agente Wazuh SIEM.md",
     "GeboArt.Dev/Proyectos/Liga Municipal Dominicana/Municipalidad En Tus Manos/ADR/ADR 008 - Integracion API Directorio en Tema y Panel Admin.md",
     "GeboArt.Dev/Proyectos/Liga Municipal Dominicana/Municipalidad En Tus Manos/Sistema/ADR-Sanitizacion-Evidencias-WhatsApp.md",
     "GeboArt.Dev/Proyectos/Liga Municipal Dominicana/Municipalidad En Tus Manos/Sistema",
-    "GeboArt.Dev/Proyectos/Liga Municipal Dominicana/Municipalidad En Tus Manos/Implementacion/DevFix-Login-502-504.md",
     "GeboArt.Dev/Proyectos/Liga Municipal Dominicana/Municipalidad En Tus Manos/Implementacion/DevFix-Login-502-504 1.md",
     "GeboArt.Dev/Proyectos/Liga Municipal Dominicana/Liga Municipal Dominicana.md",
     "GeboArt.Dev/Proyectos/Liga Municipal Dominicana/Servidor/Servidor - srvadm01 (LMD).md",
@@ -217,13 +224,6 @@
     "GeboArt.Dev/Proyectos/CheckIn/Legal/Legal - clausulas-aprobadas-tercera-y-octava.md",
     "GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 021 - Plantillas de Documentos Legales (Contrato Individual y Consentimiento Ley 172-13).md.tmp.23108.77ad0e64d32c",
     "GeboArt.Dev/Proyectos/CheckIn/Implementacion/Dev - preparacion-cr-a-no-penalizacion.md",
-    "GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 019 - Modernizacion Integral de Interfaz Grafica y Experiencia de Usuario.md",
-    "GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 019 - Evolucion Multi-Empresa, Login Cero Friccion, Biometria 1-N con Voz y OCR Hibrido.md",
-    "GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - plantillas-documentos-legales-contrato-consentimiento.md",
-    "GeboArt.Dev/Proyectos/CheckIn/Implementacion/Dev - etapa-3a-backend.md",
-    "GeboArt.Dev/Proyectos/CheckIn/Legal/Plantilla Documentos/Ruta y Uso de Documentos.md",
-    "GeboArt.Dev/Proyectos/CheckIn/Code-Review/CR - devfix-valor-hora-jornada-y-horas-extra-semanales.md",
-    "GeboArt.Dev/Proyectos/CheckIn/Code-Review/CR - devfix-ajuste-feriados-daily-y-redondeo-0-2-5.md",
     "Sin título.canvas",
     "GeboArt.Dev/Proyectos/Kelor Original Clothing/Pasted image 20261028083120.png",
     "GeboArt.Dev/Proyectos/Kelor Original Clothing/Pasted image 20261028083138.png",

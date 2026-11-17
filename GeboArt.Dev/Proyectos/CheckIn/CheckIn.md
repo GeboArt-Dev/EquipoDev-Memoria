@@ -74,6 +74,7 @@ Sistema web especializado en el registro de entradas y salidas, cálculo de hora
 
 ## Correcciones y Revisiones de Código (Fixes)
 
+- [[GeboArt.Dev/Proyectos/CheckIn/Code-Review/CR - devfix-login-user-column-existe|Code Review - Remediación Login User db.user.findUnique (devfix, APROBADO)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Code-Review/CR - m0-reconciliacion-drift-migraciones|Code Review - M0 reconciliación del drift de migraciones (APROBADO, 1 importante)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Code-Review/CR - devfix-eliminar-descuentos-tardanza-y-hallazgos-cr-021|Code Review - Devfix v0.2.2 sin descuentos por tardanza (APROBADO en ronda 3; rondas 1-2 CAMBIOS REQUERIDOS)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Code-Review/CR - devfix-kiosco-dispositivo-y-nomina-bajas|Code Review - Devfix v0.2.1 quiosco por dispositivo y nómina con bajas (APROBADO, 4 importantes)]]
