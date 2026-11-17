@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "GeboArt.Dev/Proyectos/CheckIn/Sistema/Auditoria-ControlDeAsistenciaRD-Kelor.md",
+                "file": "GeboArt.Dev/Proyectos/CheckIn/Pendientes.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Auditoria-ControlDeAsistenciaRD-Kelor"
+              "title": "Pendientes"
             }
           }
         ]
@@ -188,6 +188,7 @@
   },
   "active": "cf644eb780569ede",
   "lastOpenFiles": [
+    "GeboArt.Dev/Proyectos/CheckIn/Sistema/Auditoria-ControlDeAsistenciaRD-Kelor.md",
     "GeboArt.Dev/Proyectos/CheckIn/Code-Review/CR - devfix-login-user-column-existe.md",
     "GeboArt.Dev/Proyectos/CheckIn/QA/QA - devfix-login-user-column-existe.md",
     "GeboArt.Dev/Proyectos/CheckIn/Code-Review/CR - Cortes-Diarios-Automatizados-ADR021.md",
@@ -195,7 +196,6 @@
     "GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 021 - Integracion Novedades Asistencia RD Cortes Diarios TSS y API Publica.md",
     "GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - Novedades-AsistenciaRD-Cortes-TSS-y-API.md",
     "GeboArt.Dev/Proyectos/Liga Municipal Dominicana/Municipalidad En Tus Manos/Implementacion/DevFix-Login-502-504.md",
-    "GeboArt.Dev/Proyectos/CheckIn/Sistema/Auditoria-ControlDeAsistenciaRD-Kelor.md",
     "GeboArt.Dev/Proyectos/Liga Municipal Dominicana/Municipalidad En Tus Manos/ADR/Auditoria-Infraestructura-Login-502-504.md",
     "GeboArt.Dev/Proyectos/Liga Municipal Dominicana/Municipalidad En Tus Manos/ADR/ADR 002 - Auditoria e Implementacion Agente Wazuh SIEM.md",
     "GeboArt.Dev/Proyectos/Liga Municipal Dominicana/Municipalidad En Tus Manos/ADR/ADR 008 - Integracion API Directorio en Tema y Panel Admin.md",
