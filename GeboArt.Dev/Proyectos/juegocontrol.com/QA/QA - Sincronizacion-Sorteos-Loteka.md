@@ -8,7 +8,7 @@ veredicto: APROBADO
 
 # QA - Sincronización de Sorteos Loteka (Power Lotto)
 
-[[juegocontrol.com]] · [[Historial-Decisiones]] · [[GeboArt.Dev/Proyectos/Municipalidad/Perfil-Cliente]]
+[[juegocontrol.com]] · [[Historial-Decisiones]] · [[GeboArt.Dev/Proyectos/Liga Municipal Dominicana/Municipalidad En Tus Manos/Perfil-Cliente]]
 
 ## Resumen Ejecutivo de QA
 Se completó la verificación técnica de la remediación aplicada sobre el subsistema de extracción y sincronización delta de sorteos de Power Lotto (Loteka 6+2). Se certificó el funcionamiento del fallback resiliente hacia la tabla HTML oficial ante nonces de WordPress caducados o fallos del endpoint AJAX (`admin-ajax.php`), así como la ingesta exitosa de los sorteos pendientes del #898 al #902 (hasta la fecha 2026-11-02), alcanzando un histórico oficial consolidado de 406 sorteos.

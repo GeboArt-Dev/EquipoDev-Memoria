@@ -4,7 +4,7 @@ proyecto: juegocontrol.com
 etapa_respira: Estructura
 estado: completado
 fecha: 2026-11-04
-referencia_revelacion: "[[GeboArt.Dev/Proyectos/Municipalidad/Perfil-Cliente]]"
+referencia_revelacion: "[[GeboArt.Dev/Proyectos/Liga Municipal Dominicana/Municipalidad En Tus Manos/Perfil-Cliente]]"
 tags:
   - juegocontrol-com
   - estructura
@@ -730,4 +730,4 @@ Con la arquitectura de flujos UX mobile-first, wireframes de pantallas críticas
 
 ---
 
-[[GeboArt.Dev/Proyectos/Municipalidad/Perfil-Cliente|Volver al Perfil de Cliente]] · [[Auditoria-Tecnica|Auditoría Técnica]] · [[juegocontrol.com|MOC del Proyecto]]
+[[GeboArt.Dev/Proyectos/Liga Municipal Dominicana/Municipalidad En Tus Manos/Perfil-Cliente|Volver al Perfil de Cliente]] · [[Auditoria-Tecnica|Auditoría Técnica]] · [[juegocontrol.com|MOC del Proyecto]]

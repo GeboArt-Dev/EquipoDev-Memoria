@@ -8,7 +8,7 @@ veredicto: APROBADO
 
 # Certificado de Doble QA — Remediación Sincronización Sorteos Loteka
 
-[[juegocontrol.com]] · [[Historial-Decisiones]] · [[GeboArt.Dev/Proyectos/Municipalidad/Perfil-Cliente]] · [[QA - Sincronizacion-Sorteos-Loteka|Reporte Detallado QA]]
+[[juegocontrol.com]] · [[Historial-Decisiones]] · [[GeboArt.Dev/Proyectos/Liga Municipal Dominicana/Municipalidad En Tus Manos/Perfil-Cliente]] · [[QA - Sincronizacion-Sorteos-Loteka|Reporte Detallado QA]]
 
 ## Alcance del Certificado
 Certificación de calidad técnica y de usuario para la remediación de sincronización delta de sorteos de Power Lotto (Loteka 6+2) y actualización del ticker en el portal público de `juegocontrol.com`.
