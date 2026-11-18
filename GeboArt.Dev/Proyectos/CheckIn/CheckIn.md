@@ -19,6 +19,7 @@ Sistema web especializado en el registro de entradas y salidas, cálculo de hora
 - [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - Certificado-Laboral-Salida-Art70|Spec - Certificado Laboral de Salida (Art. 70 CT) (P1 #1)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - Cartel-Oficial-Horario-Sucursal-Art159|Spec - Cartel Oficial de Horario de Trabajo en Sucursal (Art. 159 CT y Art. 27 Regl. 258-93) (P1 #1)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - Formulario-DGT-2-Horas-Extras|Spec - Formulario DGT-2: Cartel Mensual de Horas Extraordinarias (Arts. 203, 204 y 205 CT) (P1 #7)]]
+- [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - Semanas-Partidas-Horas-Extras|Spec - Reglas de "Semanas Partidas" (Week-Spanning) en Horas Extras RD (Arts. 147 y 203 CT) (P1 #8)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - Auto-Onboarding-OCR-Cedula-y-OTP-Quiosco|Spec - Auto-Onboarding con OCR de Cédula Dominicana (Módulo 10 JCE) y Enrolamiento de Quiosco por OTP de 6 Dígitos (P0 #1)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - Control-Periodo-Prueba-TSS-noCotizaTss|Spec - Control de Período de Prueba TSS (3 Meses / 90 Días) y Alerta de Cotización (noCotizaTss) (P0 #1)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - Planillas-DGT-3-y-DGT-4-SIRLA|Spec - Generación Automatizada de Planillas DGT-3 y DGT-4 para SIRLA (Ministerio de Trabajo RD) (P0 #1)]]
