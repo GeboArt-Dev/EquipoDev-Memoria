@@ -61,6 +61,7 @@ Sistema web especializado en el registro de entradas y salidas, cálculo de hora
 - [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 025 - Comunicaciones de Terminacion DGT 48 Horas|ADR 025 - Comunicaciones Formales de Terminación DGT en Plazo Fatal de 48h (Arts. 77, 91, 92 y 100 CT)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 026 - Generacion Automatizada de Planillas DGT-3 y DGT-4 para SIRLA|ADR 026 - Generación Automatizada de Planillas DGT-3 y DGT-4 para SIRLA (Ministerio de Trabajo RD)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 027 - Control de Periodo de Prueba TSS y Alerta noCotizaTss|ADR 027 - Control de Período de Prueba TSS (3 Meses / 90 Días) y Alerta de Cotización (noCotizaTss)]]
+- [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 028 - Actualizacion Parametros Fiscales TSS y DGII|ADR 028 - Actualización y Certificación de Parámetros Fiscales Oficiales de la Seguridad Social (TSS Ley 87-01 / Res. 01-2025) e ISR (DGII Ley 11-92)]]
 
 ## Legal
 
@@ -144,6 +145,7 @@ Sistema web especializado en el registro de entradas y salidas, cálculo de hora
 - [[GeboArt.Dev/Proyectos/CheckIn/QA/panel-modular|docs\qa\panel-modular.md]]
 - [[GeboArt.Dev/Proyectos/CheckIn/QA/nomina|docs\qa\nomina.md]]
 - [[GeboArt.Dev/Proyectos/CheckIn/QA/configuracion|docs\qa\configuracion.md]]
+- [[GeboArt.Dev/Proyectos/CheckIn/QA/aprobacion-marcajes|docs\qa\aprobacion-marcajes.md]]
 - [[GeboArt.Dev/Proyectos/CheckIn/QA/aprobacion-marcajes|docs\qa\aprobacion-marcajes.md]]
 - [[DESPLIEGUE|docs\DESPLIEGUE.md]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Specs/turnos|docs\specs\turnos.md]]
