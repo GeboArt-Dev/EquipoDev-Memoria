@@ -19,6 +19,9 @@ El marcaje con selfie implementa captura frontal comprimida a WebP en cliente co
 La terminal de quiosco físico en `/kiosk` habilita marcaje compartido por código y PIN con visor de cámara continuo y temporizador determinista de 3,000 ms para purga automática de memoria. La estación se ancla a la sucursal mediante sesión criptográfica HttpOnly de 90 días con desvinculación protegida.
 La gestión de dispositivos y onboarding (ADR 013) implementa emparejamiento por QR con cuenta regresiva circular visible de 120 segundos y enrolamiento BYOD mobile-first con consentimiento Ley 172-13. El inventario en `/admin/dispositivos` permite supervisar y revocar quioscos o smartphones en tiempo real, mientras `/admin/empleados` facilita emitir invitaciones mágicas de enrolamiento.
 
+### 📦 Nuevas Capacidades y Cambios (Auto-Onboarding con OCR y Enrolamiento OTP Quiosco - ADR 029)
+El wizard de onboarding en `/onboarding/[token]` integra captura y compresión en Canvas HTML5 con verificación asistida de cédula y validación algorítmica Módulo 10 JCE bajo WCAG 2.1 AA. Para terminales empotradas en pared, `/admin/dispositivos` y `/pair` habilitan vinculación por código OTP criptográfico de 6 dígitos mediante `<dialog>` nativo y casillas segmentadas con autofoco y pegado inteligente.
+
 ### 📦 Nuevas Capacidades y Cambios (Control de Período de Prueba TSS y Alerta noCotizaTss - ADR 027)
 El sistema incorpora el semáforo reactivo `TssProbationBadge` con CSS Container Queries (`@container`) y el modal accesible nativo `<dialog>` `TssFormalizeDialog` para la formalización en 1 clic de la cotización ante el SUIR/TSS tras 90 días (Art. 32 CT). El formulario de colaboradores y el desglose de pre-nómina integran el switch asistido `noCotizaTss` y píldoras `Exento TSS (Prueba)` con recálculo atómico de nóminas abiertas bajo WCAG 2.1 AA.
 
@@ -76,6 +79,9 @@ El Marcaje con Selfie y Validación Facial Antisuplantación (ADR 011) erradica 
 ### 🔧 Referencia Técnica de Funciones y Hooks
 | Identificador | Ubicación | Descripción |
 |---|---|---|
+| `DeviceOtpModal` | `src/app/admin/dispositivos/device-otp-modal.tsx` | Modal nativo `<dialog>` accesible para generación y cuenta regresiva de código OTP de quiosco (TTL 600s). |
+| `PairClient` | `src/app/pair/pair-client.tsx` | Vista unificada de enrolamiento con selector segmentado (QR o 6 casillas OTP con avance y pegado inteligente). |
+| `OnboardingWizardView` | `src/app/onboarding/[token]/page.tsx` | Wizard de onboarding de 4 pasos con OCR de Cédula Dominicana, compresión Canvas y validación Módulo 10 JCE. |
 | `getTssProbationStatus` | `src/lib/domain/payroll/tss-probation.ts` | Evalúa el estado del período de prueba de 90 días naturales y vigencia de la exención de TSS conforme al Art. 32 CT. |
 | `toggleEmployeeTssCotizacionAction` | `src/app/admin/empleados/actions.ts` | Server Action para formalizar la cotización TSS recalculando atómicamente nóminas abiertas e ignorando cerradas. |
 | `TssProbationBadge` | `src/components/payroll/tss-probation-badge.tsx` | Semáforo reactivo con CSS Container Queries para seguimiento del plazo de prueba y alerta crítica de vencimiento. |
