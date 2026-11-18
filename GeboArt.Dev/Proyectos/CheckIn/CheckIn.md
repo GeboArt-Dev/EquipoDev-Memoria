@@ -71,6 +71,7 @@ Sistema web especializado en el registro de entradas y salidas, cálculo de hora
 
 ## Certificaciones de Calidad (QA)
 
+- [[GeboArt.Dev/Proyectos/CheckIn/QA/QA - Auto-Onboarding-OCR-Cedula-y-OTP-Quiosco|QA - Auto-Onboarding OCR Cédula JCE y Enrolamiento OTP Quiosco (ADR 029, APROBADO)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/QA/QA - Actualizacion-Parametros-Fiscales-TSS-DGII|QA - Actualización y Certificación de Parámetros Fiscales TSS y DGII (ADR 028, APROBADO)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/QA/QA - Control-Periodo-Prueba-TSS-noCotizaTss|QA - Control de Período de Prueba TSS (3 Meses / 90 Días) y Alerta noCotizaTss (ADR 027, APROBADO)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/QA/QA - Planillas-Oficiales-DGT-3-y-DGT-4-SIRLA|QA - Planillas Oficiales DGT-3 y DGT-4 para SIRLA (ADR 026, APROBADO)]]
