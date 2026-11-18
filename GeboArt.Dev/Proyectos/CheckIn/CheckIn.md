@@ -16,6 +16,7 @@ Sistema web especializado en el registro de entradas y salidas, cálculo de hora
 
 ## Especificaciones Funcionales (Specs)
 
+- [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - Tutorial-Interactivo-Contextual-Como-se-hace|Spec - Tutorial Interactivo Contextual ("¿Cómo se hace?") con Botón X de Cierre]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - Recibo-de-Pago-Oficial-Dominicano-2-Copias|Spec - Recibo de Pago Oficial Dominicano con Impresión en 2 Copias (Copia Empresa / Colaborador)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - Modernizacion Interfaz Grafica|Spec - Modernización Integral de Interfaz Gráfica, Bento Layouts y Calidad Visual]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - Gestion-Turnos-y-Asistencia|Spec - Gestión de Personal por Turnos y Asistencia (Workforce Management)]]
