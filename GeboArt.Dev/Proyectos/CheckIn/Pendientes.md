@@ -259,4 +259,15 @@ Al abrir /kiosk no estoy de acuerdo con que el usuario tenga que seleccionar el 
 - [x] **P-21:** bloquear la emisión para menores de 18 años con el mensaje: "La contratación de personas menores de 18 años requiere un protocolo legal diferenciado conforme a los Arts. 17 y 245 y sgtes. del Código de Trabajo y la Resolución 52/2004. Función deshabilitada temporalmente." Backlog: tipo YOUTH_EMPLOYMENT_CONTRACT (≥ 16 años, o ≥ 14 con autorización ministerial; jornada máx. 6 h en menores de 16; sin franja nocturna; declaración jurada de puesto no peligroso).
 - [x] Guía `Legal/Plantilla Documentos/1. Ruta y Uso de Documentos.md` renombrada a `Ruta y Uso de Documentos.md` (el grafo no indexa nombres con punto).
 - [ ] Pendiente: revisión de un abogado colegiado de las plantillas antes de uso real; corregir en el texto del consentimiento lo que hoy no es cierto (AES-256 solo en datos de salud, rol de médico laboral, 5 años frente a 12 meses de biometría) y la cláusula de horas extra "con autorización previa" (primacía de la realidad).
-- [ ] En la plantilla de RECIBO DE PAGO (En el Footer) si no hay diferencia de datos entre la COPIA DE EMPRESA y la COPIA DE colaborador, quitar el texto dinstintivo de copia.
+### 3.4 Decisiones del dueño y Actualizaciones de Gobernanza TÊTE 360 — 2026-11-17
+
+- [x] **Invariante de Diseño de Recibos de Pago (Decisión del Dueño):** Para los recibos de pago de los colaboradores se exige exactamente el formato del PDF Kelor entregado (formato canónico vinculante): membrete de la empresa, parámetros salariales oficiales RD (`÷ 23.83` valor día, `÷ 190.64` VHN), grilla cronológica quincenal de 15 días con 10 columnas (entradas, descansos, salidas, tardanzas, observaciones), resumen de horas extras (35% y 100%), deducciones de ley (AFP 2.87%, SFS 3.04%, ISR), aportes patronales informativos (AFP 7.10%, SFS 7.09%, SRL 1.10%, INFOTEP 1.00%), neto en cifras y en letras mayúsculas con centavos (`formatMontoEnLetrasRD`), bloque de firmas doble y opción de imprimir 2 copias rotuladas ("COPIA EMPRESA" y "COPIA COLABORADOR") ajustadas a 1 página Letter.
+- [x] **Actualización de Gobernanza Técnica TÊTE 360 (Vinculante para Todo el Equipo):**
+  - **Para `frontend-dev` (Desarrollo Frontend):**
+    - *Obligatoriedad Baseline:* Antes de incorporar librerías externas de interfaz o animaciones JS, debe priorizarse el uso de primitivas nativas (`<dialog>`, Popover API, CSS Subgrid, Container Queries, View Transitions).
+    - *Consulta CLI Bajo Demanda:* Búsqueda quirúrgica sin sobrecargar contexto: `npx modern-web-guidance@latest search "<componente/patrón>"`.
+  - **Para `qa-engineer` y `code-reviewer` (Doble QA y DoD):**
+    - *Auditoría Automatizada:* El escaneo contra patrones legados (`legacy-scan`) es ahora condición *sine qua non* para la certificación de calidad: `npx modern-web-guidance@latest legacy-scan .`.
+    - *Frontmatter del Certificado:* Se incorpora el campo obligatorio `legacy_web_scan: "PASSED"` en `Implementacion/Certificado-Doble-QA.md`.
+  - **Para `architect` (Etapa S - Sistema):**
+    - *Obligación de estipular contratos de rendimiento y compatibilidad Baseline en la Sección 3 del ADR Híbrido.*
