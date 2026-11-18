@@ -21,7 +21,7 @@ Sistema web especializado en el registro de entradas y salidas, cálculo de hora
 - [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - Auto-Onboarding-OCR-Cedula-y-OTP-Quiosco|Spec - Auto-Onboarding con OCR de Cédula Dominicana (Módulo 10 JCE) y Enrolamiento de Quiosco por OTP de 6 Dígitos (P0 #1)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - Control-Periodo-Prueba-TSS-noCotizaTss|Spec - Control de Período de Prueba TSS (3 Meses / 90 Días) y Alerta de Cotización (noCotizaTss) (P0 #1)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - Planillas-DGT-3-y-DGT-4-SIRLA|Spec - Generación Automatizada de Planillas DGT-3 y DGT-4 para SIRLA (Ministerio de Trabajo RD) (P0 #1)]]
-- [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - Comunicaciones-Terminacion-DGT-48h|Spec - Comunicaciones Formales de Terminación Laboral DGT en Plazo Fatal de 48h (Arts. 77, 91, 92 y 100 CT) (P0 #1)]]
+- [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - Comunicaciones-Terminacion-DGT-48h|Spec - Comunicaciones Formales de Terminación DGT en Plazo Fatal de 48h (Arts. 77, 91, 92 y 100 CT) (P0 #1)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - Gestion-de-Puestos-y-Documentacion-Adjunta|Spec - Gestión de Puestos / Posiciones con Documentación Operativa Adjunta (P0 #1)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - Tutorial-Interactivo-Contextual-Como-se-hace|Spec - Tutorial Interactivo Contextual ("¿Cómo se hace?") con Botón X de Cierre]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - Recibo-de-Pago-Oficial-Dominicano-2-Copias|Spec - Recibo de Pago Oficial Dominicano con Impresión en 2 Copias (Copia Empresa / Colaborador)]]
@@ -75,6 +75,7 @@ Sistema web especializado en el registro de entradas y salidas, cálculo de hora
 
 ## Certificaciones de Calidad (QA)
 
+- [[GeboArt.Dev/Proyectos/CheckIn/QA/QA - Cartel-Oficial-Horario-Sucursal-Art159|QA - Cartel Oficial de Horario de Trabajo en Sucursal (ADR 031, APROBADO)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/QA/QA - Formulario-DGT-2-Horas-Extras|QA - Formulario DGT-2 Cartel Mensual de Horas Extraordinarias (ADR 030, APROBADO)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/QA/QA - Auto-Onboarding-OCR-Cedula-y-OTP-Quiosco|QA - Auto-Onboarding OCR Cédula JCE y Enrolamiento OTP Quiosco (ADR 029, APROBADO)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/QA/QA - Actualizacion-Parametros-Fiscales-TSS-DGII|QA - Actualización y Certificación de Parámetros Fiscales TSS y DGII (ADR 028, APROBADO)]]
