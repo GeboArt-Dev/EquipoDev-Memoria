@@ -1,4 +1,4 @@
-﻿---
+---
 tipo: inicio
 proyecto: CheckIn
 estado: activo
@@ -80,6 +80,8 @@ Sistema web especializado en el registro de entradas y salidas, cálculo de hora
 - [[GeboArt.Dev/Proyectos/CheckIn/QA/QA - devfix-emparejar-dispositivo|QA - Validación No-Regresión /devfix (/pair)]]
 
 ## Correcciones y Revisiones de Código (Fixes)
+
+- [[GeboArt.Dev/Proyectos/CheckIn/Code-Review/CR - Tutorial-Interactivo-Contextual-Como-se-hace|Code Review - Tutorial Interactivo Contextual "¿Cómo se hace?" con Botón X (ADR 023, APROBADO)]]
 
 - [[GeboArt.Dev/Proyectos/CheckIn/Code-Review/CR - Recibo-de-Pago-Oficial-Dominicano-2-Copias|Code Review - Recibo de Pago Oficial Dominicano 2 Copias (ADR 022, APROBADO)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Code-Review/CR - devfix-login-user-column-existe|Code Review - Remediación Login User db.user.findUnique (devfix, APROBADO)]]
