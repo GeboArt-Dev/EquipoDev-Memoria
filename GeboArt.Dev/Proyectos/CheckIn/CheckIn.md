@@ -53,6 +53,7 @@ Sistema web especializado en el registro de entradas y salidas, cálculo de hora
 - [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 021 - Plantillas de Documentos Legales (Contrato Individual y Consentimiento Ley 172-13)|ADR 021 - Plantillas de Documentos Legales (Contrato Individual y Consentimiento Ley 172-13)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 022 - Recibo de Pago Oficial Dominicano con Asistencia Diaria y Modo 2 Copias|ADR 022 - Recibo de Pago Oficial Dominicano con Asistencia Diaria y Modo 2 Copias]]
 - [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 023 - Tutorial Interactivo Contextual Como se hace con Boton X|ADR 023 - Tutorial Interactivo Contextual ("¿Cómo se hace?") con Botón X de Cierre]]
+- [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 024 - Gestion de Puestos y Documentacion Operativa Adjunta|ADR 024 - Gestión de Puestos y Documentación Operativa Adjunta (P0 #1)]]
 
 ## Legal
 
