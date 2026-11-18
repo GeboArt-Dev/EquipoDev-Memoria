@@ -16,6 +16,7 @@ Sistema web especializado en el registro de entradas y salidas, cálculo de hora
 
 ## Especificaciones Funcionales (Specs)
 
+- [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - Auto-Onboarding-OCR-Cedula-y-OTP-Quiosco|Spec - Auto-Onboarding con OCR de Cédula Dominicana (Módulo 10 JCE) y Enrolamiento de Quiosco por OTP de 6 Dígitos (P0 #1)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - Control-Periodo-Prueba-TSS-noCotizaTss|Spec - Control de Período de Prueba TSS (3 Meses / 90 Días) y Alerta de Cotización (noCotizaTss) (P0 #1)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - Planillas-DGT-3-y-DGT-4-SIRLA|Spec - Generación Automatizada de Planillas DGT-3 y DGT-4 para SIRLA (Ministerio de Trabajo RD) (P0 #1)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - Comunicaciones-Terminacion-DGT-48h|Spec - Comunicaciones Formales de Terminación Laboral DGT en Plazo Fatal de 48h (Arts. 77, 91, 92 y 100 CT) (P0 #1)]]
