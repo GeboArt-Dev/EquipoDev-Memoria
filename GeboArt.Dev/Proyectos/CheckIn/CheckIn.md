@@ -2,7 +2,7 @@
 tipo: inicio
 proyecto: CheckIn
 estado: activo
-fecha: 2026-11-11
+fecha: 2026-11-18
 tags: [checkin, control-asistencia, republica-dominicana, rrhh]
 ---
 # CheckIn — Control de asistencia y turnos para empresas en República Dominicana
@@ -16,6 +16,7 @@ Sistema web especializado en el registro de entradas y salidas, cálculo de hora
 
 ## Especificaciones Funcionales (Specs)
 
+- [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - Planillas-DGT-3-y-DGT-4-SIRLA|Spec - Generación Automatizada de Planillas DGT-3 y DGT-4 para SIRLA (Ministerio de Trabajo RD) (P0 #1)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - Comunicaciones-Terminacion-DGT-48h|Spec - Comunicaciones Formales de Terminación Laboral DGT en Plazo Fatal de 48h (Arts. 77, 91, 92 y 100 CT) (P0 #1)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - Gestion-de-Puestos-y-Documentacion-Adjunta|Spec - Gestión de Puestos / Posiciones con Documentación Operativa Adjunta (P0 #1)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - Tutorial-Interactivo-Contextual-Como-se-hace|Spec - Tutorial Interactivo Contextual ("¿Cómo se hace?") con Botón X de Cierre]]
@@ -50,7 +51,7 @@ Sistema web especializado en el registro de entradas y salidas, cálculo de hora
 - [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 017 - Autenticacion Split-Screen Estilo Payoneer|ADR 017 - Autenticación Split-Screen Estilo Payoneer y Registro Autónomo]]
 - [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 018 - Rediseño del Portal de Marcaje del Colaborador|ADR 018 - Rediseño del Portal de Marcaje del Colaborador (/marcar)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 019 - Modernizacion Integral de Interfaz Grafica y Experiencia de Usuario|ADR 019 - Modernización Integral de Interfaz Gráfica, Bento Layouts y Experiencia de Usuario]]
-- [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 020 - Etapa 3A Novedades de Terminacion, Contratos Versionados y Desactivacion de Sucursales|ADR 020 - Etapa 3A: Novedades de Terminación, Contratos Versionados y Desactivación de Sucursales (aprobado-condicionado, 2026-11-11)]]
+- [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 020 - Etapa 3A Novedades de Terminacion, Contratos Versionados y Desactivacion de Sucursales|ADR 020 - Etapa 3A: Novedades de Terminación, Contratos Versionados y Desactivacion de Sucursales (aprobado-condicionado, 2026-11-11)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 021 - Integracion Novedades Asistencia RD Cortes Diarios TSS y API Publica|ADR 021 - Integración Novedades Asistencia RD Cortes Diarios TSS y API Pública]]
 - [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 021 - Plantillas de Documentos Legales (Contrato Individual y Consentimiento Ley 172-13)|ADR 021 - Plantillas de Documentos Legales (Contrato Individual y Consentimiento Ley 172-13)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 022 - Recibo de Pago Oficial Dominicano con Asistencia Diaria y Modo 2 Copias|ADR 022 - Recibo de Pago Oficial Dominicano con Asistencia Diaria y Modo 2 Copias]]
@@ -91,7 +92,6 @@ Sistema web especializado en el registro de entradas y salidas, cálculo de hora
 - [[GeboArt.Dev/Proyectos/CheckIn/Code-Review/CR - Comunicaciones-Terminacion-DGT-48h|Code Review - Comunicaciones Formales de Terminación DGT en Plazo Fatal de 48h (ADR 025, APROBADO)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Code-Review/CR - Gestion-de-Puestos-y-Documentacion-Adjunta|Code Review - Gestión de Puestos / Posiciones con Documentación Operativa Adjunta (ADR 024, APROBADO)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Code-Review/CR - Tutorial-Interactivo-Contextual-Como-se-hace|Code Review - Tutorial Interactivo Contextual "¿Cómo se hace?" con Botón X (ADR 023, APROBADO)]]
-
 - [[GeboArt.Dev/Proyectos/CheckIn/Code-Review/CR - Recibo-de-Pago-Oficial-Dominicano-2-Copias|Code Review - Recibo de Pago Oficial Dominicano 2 Copias (ADR 022, APROBADO)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Code-Review/CR - devfix-login-user-column-existe|Code Review - Remediación Login User db.user.findUnique (devfix, APROBADO)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Code-Review/CR - m0-reconciliacion-drift-migraciones|Code Review - M0 reconciliación del drift de migraciones (APROBADO, 1 importante)]]
