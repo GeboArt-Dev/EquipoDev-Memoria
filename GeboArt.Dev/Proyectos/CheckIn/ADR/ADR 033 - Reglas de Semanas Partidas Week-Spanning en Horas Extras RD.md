@@ -463,9 +463,9 @@ model PayrollItem {
 - [ ] **Tarea 5 (Guardas de Inmutabilidad)**: Asegurar en `actions.ts` (`recalculatePayrollPeriodAction` y `recalculatePayrollItemAction`) el bloqueo estricto ante períodos `CLOSED`.
 
 ### Tareas Asignadas a `frontend-dev`:
-- [ ] **Tarea 6 (Drawer Accesible Baseline)**: Implementar el componente accesible `WeekAuditDrawer.tsx` en `src/app/(admin)/admin/nomina/[id]/` utilizando `<dialog>` nativo, CSS Container Queries (`@container`), resumen Bento Grid de porciones Q1 / Q2, y cero clases `dark:`.
-- [ ] **Tarea 7 (Punto de Entrada en Pre-Nómina)**: Integrar botón de inspección con icono `Scale` / `Clock` en la tabla de items de pre-nómina para abrir el drawer con la bitácora semanal del colaborador.
-- [ ] **Tarea 8 (Volante de Pago Oficial)**: Extender `payslip-document.tsx` para mostrar nota explicativa fáctica cuando el colaborador registre horas extras devengadas en semanas partidas.
+- [x] **Tarea 6 (Drawer Accesible Baseline)**: Implementar el componente accesible `WeekAuditDrawer.tsx` en `src/components/payroll/` utilizando `<dialog>` nativo, CSS Container Queries (`@container`), resumen Bento Grid de porciones Q1 / Q2, y cero clases `dark:`.
+- [x] **Tarea 7 (Punto de Entrada en Pre-Nómina)**: Integrar botón de inspección con icono `CalendarClock` en la tabla de items de pre-nómina y desglose individual para abrir el drawer con la bitácora semanal del colaborador.
+- [x] **Tarea 8 (Volante de Pago Oficial)**: Extender `payslip-document.tsx` para mostrar nota explicativa fáctica cuando el colaborador registre horas extras devengadas en semanas partidas.
 
 ### Tareas Asignadas a `qa-engineer`:
 - [ ] **Tarea 9 (Suite Exhaustiva de Pruebas Unitarias)**: Crear la suite `src/lib/domain/week-spanning.test.ts` validando al 100% los escenarios Gherkin de la Spec:
