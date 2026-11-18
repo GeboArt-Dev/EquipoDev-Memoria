@@ -64,6 +64,7 @@ Sistema web especializado en el registro de entradas y salidas, cálculo de hora
 
 ## Certificaciones de Calidad (QA)
 
+- [[GeboArt.Dev/Proyectos/CheckIn/QA/QA - Comunicaciones-Terminacion-DGT-48h|QA - Comunicaciones Formales de Terminación DGT en Plazo Fatal de 48h (ADR 025, APROBADO)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/QA/QA - Gestion-de-Puestos-y-Documentacion-Adjunta|QA - Gestión de Puestos / Posiciones con Documentación Operativa Adjunta (ADR 024, APROBADO)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/QA/QA - Tutorial-Interactivo-Contextual-Como-se-hace|QA - Tutorial Interactivo Contextual ("¿Cómo se hace?") con Botón X de Cierre (ADR 023, APROBADO)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/QA/QA - Recibo-de-Pago-Oficial-Dominicano-2-Copias|QA - Recibo de Pago Oficial Dominicano con Impresión en 2 Copias (ADR 022, APROBADO)]]
@@ -161,7 +162,7 @@ Sistema web especializado en el registro de entradas y salidas, cálculo de hora
 - [[GeboArt.Dev/Proyectos/CheckIn/Migracion/Evidencia-2026-11-07|Migración y hashes]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Revelacion/Diagnostico-Tecnico|Diagnóstico técnico preliminar]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Revelacion/Auditoria-Tecnica-Arquitectura|Auditoría Técnica e Infraestructura (Etapa R)]]
-- **Consolidación Comunicaciones Formales de Terminación DGT 48h (ADR 025, 2026-11-18)**: Motor puro de cálculo temporal de 48h hábiles en Santo Domingo (UTC-4) con exclusión de fines de semana y feriados dominicanos, catálogo taxativo inmutable de los 19 ordinales del Art. 88 CT e inmutabilidad procesal (Art. 92 CT), compilador vectorial PDF de cartas oficiales de desahucio, despido y dimisión, semáforo visual reactivo con CSS Container Queries y registro auditable de radicación DGT con comprobante de sello escaneado.
+- **Consolidación Comunicaciones Formales de Terminación DGT 48h (ADR 025, 2026-11-18)**: Motor puro de cálculo temporal de 48h hábiles en Santo Domingo (UTC-4) con exclusión de fines de semana y feriados dominicanos, catálogo taxativo inmutable de los 19 ordinales del Art. 88 CT e inmutabilidad procesal (Art. 92 CT), compilador vectorial PDF de cartas oficiales de desahucio, despido y dimisión, semáforo visual reactivo con CSS Container Queries y registro auditable de radicación DGT con comprobante de sello escaneado. Certificado en [[GeboArt.Dev/Proyectos/CheckIn/QA/QA - Comunicaciones-Terminacion-DGT-48h|QA - Comunicaciones Formales de Terminación DGT en Plazo Fatal de 48h]].
 - **Consolidación Puestos y Documentación Operativa Adjunta (ADR 024, 2026-11-18)**: Módulo de Puestos (`/admin/puestos`) con Bento Grid de 4 KPIs, modales accesibles nativos `<dialog>`, repositorio de manuales con streaming seguro y Magic Bytes antimalware. Integración con colaboradores y 100% aislamiento multi-tenant. Certificado en [[GeboArt.Dev/Proyectos/CheckIn/QA/QA - Gestion-de-Puestos-y-Documentacion-Adjunta|QA - Gestión de Puestos / Posiciones con Documentación Operativa Adjunta]].
 - **Consolidación Modernización Integral de UI y Bento Layouts (ADR 019, 2026-11-09)**: Suite completa de Bento Grids modulares, App Shell con Sidebar 260px y Topbar flotante desacoplada con ⌘K, tablas de alta densidad con avatares deterministas, planificador semanal de 7 días con alerta preventiva >44h (Art. 147 CT), Bento financiero de 5 tarjetas en pre-nómina con SlideDrawer lateral accesible, quiosco táctil con purga a 3s y accesibilidad WCAG 2.1 AA. Suite de 1,580 tests verdes al 100% y compilación limpia en Next.js 16.4.5 Turbopack. Certificado en [[GeboArt.Dev/Proyectos/CheckIn/QA/QA - Modernizacion Interfaz Gráfica|QA - Modernización Interfaz Gráfica]].
 - **Consolidación Rediseño Portal del Colaborador `/marcar` (ADR 018, Commits `c08f276`, `2d5cfe6`)**: Portal dark-mode moderno en `/marcar` con reloj digital en vivo sincronizado con Santo Domingo, radar geocerca Haversine reactivo, tarjeta de estado contextual esmeralda, 6 burbujas de asistencia semanal (L-S) con puntualidad, indicador de horas vs 44h del Código de Trabajo RD y acordeón de marcajes recientes. Suite completa de 1,561 tests verdes (0 fallos) y compilación limpia Turbopack sin errores de hidratación ni SSR. Certificado en [[GeboArt.Dev/Proyectos/CheckIn/QA/QA - portal-marcar-modern-ui|QA - portal-marcar-modern-ui]].
@@ -188,7 +189,7 @@ Sistema web especializado en el registro de entradas y salidas, cálculo de hora
 - [[GeboArt.Dev/Proyectos/CheckIn/Implementacion/Certificado-Doble-QA|Certificado de Doble QA e Implementación (Etapa I)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Resultados/Reporte-Telemetria-Dual|Reporte de Telemetría Dual (Etapa R - Resultados)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Aprendizajes/Hipotesis-Validadas|Aprendizajes e Hipótesis Validadas (Etapa A - Alineación)]]
-- [[GeboArt.Dev/Proyectos/CheckIn/Pendientes|Pendientes]]
+- [[Pendientes|Pendientes]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Revelacion/Diagnostico-Estrategia|Diagnostico-Estrategia]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Revelacion/Diagnostico-Analitica|Diagnostico-Analitica]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Revelacion/Diagnostico-Cuenta|Diagnostico-Cuenta]]
