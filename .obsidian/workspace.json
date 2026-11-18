@@ -11,10 +11,14 @@
             "id": "cf644eb780569ede",
             "type": "leaf",
             "state": {
-              "type": "graph",
-              "state": {},
-              "icon": "lucide-git-fork",
-              "title": "Vista gráfica"
+              "type": "markdown",
+              "state": {
+                "file": "GeboArt.Dev/Proyectos/CheckIn/Pendientes.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Pendientes"
             }
           }
         ]
