@@ -16,6 +16,7 @@ Sistema web especializado en el registro de entradas y salidas, cálculo de hora
 
 ## Especificaciones Funcionales (Specs)
 
+- [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - Certificado-Laboral-Salida-Art70|Spec - Certificado Laboral de Salida (Art. 70 CT) (P1 #1)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - Cartel-Oficial-Horario-Sucursal-Art159|Spec - Cartel Oficial de Horario de Trabajo en Sucursal (Art. 159 CT y Art. 27 Regl. 258-93) (P1 #1)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - Formulario-DGT-2-Horas-Extras|Spec - Formulario DGT-2: Cartel Mensual de Horas Extraordinarias (Arts. 203, 204 y 205 CT) (P1 #7)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - Auto-Onboarding-OCR-Cedula-y-OTP-Quiosco|Spec - Auto-Onboarding con OCR de Cédula Dominicana (Módulo 10 JCE) y Enrolamiento de Quiosco por OTP de 6 Dígitos (P0 #1)]]
@@ -105,6 +106,7 @@ Sistema web especializado en el registro de entradas y salidas, cálculo de hora
 
 ## Correcciones y Revisiones de Código (Fixes)
 
+- [[GeboArt.Dev/Proyectos/CheckIn/Code-Review/CR - Cartel-Oficial-Horario-Sucursal-Art159|Code Review - Cartel Oficial de Horario de Trabajo en Sucursal (Art. 159 CT) (ADR 031, APROBADO)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Code-Review/CR - Formulario-DGT-2-Horas-Extras|Code Review - Formulario DGT-2 Cartel Mensual de Horas Extraordinarias (ADR 030, APROBADO)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Code-Review/CR - Auto-Onboarding-OCR-Cedula-y-OTP-Quiosco|Code Review - Auto-Onboarding OCR Cédula JCE y Enrolamiento OTP Quiosco (ADR 029, APROBADO)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Code-Review/CR - Actualizacion-Parametros-Fiscales-TSS-DGII|Code Review - Actualización y Certificación de Parámetros Fiscales TSS y DGII (ADR 028, APROBADO)]]
