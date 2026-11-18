@@ -16,6 +16,7 @@ Sistema web especializado en el registro de entradas y salidas, cálculo de hora
 
 ## Especificaciones Funcionales (Specs)
 
+- [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - Gestion-de-Puestos-y-Documentacion-Adjunta|Spec - Gestión de Puestos / Posiciones con Documentación Operativa Adjunta (P0 #1)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - Tutorial-Interactivo-Contextual-Como-se-hace|Spec - Tutorial Interactivo Contextual ("¿Cómo se hace?") con Botón X de Cierre]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - Recibo-de-Pago-Oficial-Dominicano-2-Copias|Spec - Recibo de Pago Oficial Dominicano con Impresión en 2 Copias (Copia Empresa / Colaborador)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - Modernizacion Interfaz Grafica|Spec - Modernización Integral de Interfaz Gráfica, Bento Layouts y Calidad Visual]]
@@ -219,4 +220,3 @@ Sistema web especializado en el registro de entradas y salidas, cálculo de hora
 - Legal, cláusulas aprobadas TERCERA variable y OCTAVA A/B (2026-11-12): [[GeboArt.Dev/Proyectos/CheckIn/Legal/Legal - clausulas-aprobadas-tercera-y-octava|Cláusulas]]
 - Etapa 3A frontend (F1 a F12, v0.3.0, sin commit): [[GeboArt.Dev/Proyectos/CheckIn/Implementacion/Dev - etapa-3a-frontend|Dev frontend 3A]]
 - Etapa 3A QA (v0.3.0, 2026-11-12, **RECHAZADO**: CA-3.1.3, CA-3.6.1 y CA-3.6.2): [[GeboArt.Dev/Proyectos/CheckIn/QA/QA - etapa-3a-novedades-contratos-sucursales|QA Etapa 3A]]
-
