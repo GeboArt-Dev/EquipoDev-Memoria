@@ -68,7 +68,7 @@ Sistema web especializado en el registro de entradas y salidas, cálculo de hora
 
 ## Certificaciones de Calidad (QA)
 
-- [[GeboArt.Dev/Proyectos/CheckIn/QA/QA - Control-Periodo-Prueba-TSS-noCotizaTss|QA - Control de Período de Prueba TSS (3 Meses / 90 Días) y Alerta noCotizaTss (ADR 027, RECHAZADO)]]
+- [[GeboArt.Dev/Proyectos/CheckIn/QA/QA - Control-Periodo-Prueba-TSS-noCotizaTss|QA - Control de Período de Prueba TSS (3 Meses / 90 Días) y Alerta noCotizaTss (ADR 027, APROBADO)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/QA/QA - Planillas-Oficiales-DGT-3-y-DGT-4-SIRLA|QA - Planillas Oficiales DGT-3 y DGT-4 para SIRLA (ADR 026, APROBADO)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/QA/QA - Comunicaciones-Terminacion-DGT-48h|QA - Comunicaciones Formales de Terminación DGT en Plazo Fatal de 48h (ADR 025, APROBADO)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/QA/QA - Gestion-de-Puestos-y-Documentacion-Adjunta|QA - Gestión de Puestos / Posiciones con Documentación Operativa Adjunta (ADR 024, APROBADO)]]
@@ -94,6 +94,7 @@ Sistema web especializado en el registro de entradas y salidas, cálculo de hora
 
 ## Correcciones y Revisiones de Código (Fixes)
 
+- [[GeboArt.Dev/Proyectos/CheckIn/Code-Review/CR - Control-Periodo-Prueba-TSS-noCotizaTss|Code Review - Control de Período de Prueba TSS y Alerta noCotizaTss (ADR 027, APROBADO)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Code-Review/CR - Planillas-Oficiales-DGT-3-y-DGT-4-SIRLA|Code Review - Planillas Oficiales DGT-3 y DGT-4 para SIRLA (ADR 026, REQUIERE CAMBIOS)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Code-Review/CR - Comunicaciones-Terminacion-DGT-48h|Code Review - Comunicaciones Formales de Terminación DGT en Plazo Fatal de 48h (ADR 025, APROBADO)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Code-Review/CR - Gestion-de-Puestos-y-Documentacion-Adjunta|Code Review - Gestión de Puestos / Posiciones con Documentación Operativa Adjunta (ADR 024, APROBADO)]]
