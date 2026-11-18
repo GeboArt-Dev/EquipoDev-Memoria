@@ -1,4 +1,4 @@
----
+﻿---
 tipo: inicio
 proyecto: CheckIn
 estado: activo
@@ -88,6 +88,7 @@ Sistema web especializado en el registro de entradas y salidas, cálculo de hora
 
 ## Correcciones y Revisiones de Código (Fixes)
 
+- [[GeboArt.Dev/Proyectos/CheckIn/Code-Review/CR - Comunicaciones-Terminacion-DGT-48h|Code Review - Comunicaciones Formales de Terminación DGT en Plazo Fatal de 48h (ADR 025, APROBADO)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Code-Review/CR - Gestion-de-Puestos-y-Documentacion-Adjunta|Code Review - Gestión de Puestos / Posiciones con Documentación Operativa Adjunta (ADR 024, APROBADO)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Code-Review/CR - Tutorial-Interactivo-Contextual-Como-se-hace|Code Review - Tutorial Interactivo Contextual "¿Cómo se hace?" con Botón X (ADR 023, APROBADO)]]
 
