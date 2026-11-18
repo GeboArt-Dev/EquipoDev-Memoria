@@ -1,4 +1,4 @@
----
+﻿---
 tipo: inicio
 proyecto: CheckIn
 estado: activo
@@ -59,7 +59,7 @@ Sistema web especializado en el registro de entradas y salidas, cálculo de hora
 
 ## Certificaciones de Calidad (QA)
 
-- [[GeboArt.Dev/Proyectos/CheckIn/QA/QA - Tutorial-Interactivo-Contextual-Como-se-hace|QA - Tutorial Interactivo Contextual ("¿Cómo se hace?") con Botón X de Cierre (ADR 023, RECHAZADO)]]
+- [[GeboArt.Dev/Proyectos/CheckIn/QA/QA - Tutorial-Interactivo-Contextual-Como-se-hace|QA - Tutorial Interactivo Contextual ("¿Cómo se hace?") con Botón X de Cierre (ADR 023, APROBADO)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/QA/QA - Recibo-de-Pago-Oficial-Dominicano-2-Copias|QA - Recibo de Pago Oficial Dominicano con Impresión en 2 Copias (ADR 022, APROBADO)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/QA/QA - devfix-kiosco-dispositivo-y-nomina-bajas|QA - Devfix v0.2.1 Dispositivo de Quiosco, Enumeración y Nómina de Bajas (H-4/H-5/H-6, APROBADO)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/QA/QA - Fix Regresion CTA Vinculacion QR|QA - Fix Regresión CTA en Vinculación QR (/pair - devfix, APROBADO)]]
@@ -217,3 +217,4 @@ Sistema web especializado en el registro de entradas y salidas, cálculo de hora
 - Legal, cláusulas aprobadas TERCERA variable y OCTAVA A/B (2026-11-12): [[GeboArt.Dev/Proyectos/CheckIn/Legal/Legal - clausulas-aprobadas-tercera-y-octava|Cláusulas]]
 - Etapa 3A frontend (F1 a F12, v0.3.0, sin commit): [[GeboArt.Dev/Proyectos/CheckIn/Implementacion/Dev - etapa-3a-frontend|Dev frontend 3A]]
 - Etapa 3A QA (v0.3.0, 2026-11-12, **RECHAZADO**: CA-3.1.3, CA-3.6.1 y CA-3.6.2): [[GeboArt.Dev/Proyectos/CheckIn/QA/QA - etapa-3a-novedades-contratos-sucursales|QA Etapa 3A]]
+
