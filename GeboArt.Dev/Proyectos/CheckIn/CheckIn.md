@@ -16,6 +16,7 @@ Sistema web especializado en el registro de entradas y salidas, cálculo de hora
 
 ## Especificaciones Funcionales (Specs)
 
+- [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - Comunicaciones-Terminacion-DGT-48h|Spec - Comunicaciones Formales de Terminación Laboral DGT en Plazo Fatal de 48h (Arts. 77, 91, 92 y 100 CT) (P0 #1)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - Gestion-de-Puestos-y-Documentacion-Adjunta|Spec - Gestión de Puestos / Posiciones con Documentación Operativa Adjunta (P0 #1)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - Tutorial-Interactivo-Contextual-Como-se-hace|Spec - Tutorial Interactivo Contextual ("¿Cómo se hace?") con Botón X de Cierre]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - Recibo-de-Pago-Oficial-Dominicano-2-Copias|Spec - Recibo de Pago Oficial Dominicano con Impresión en 2 Copias (Copia Empresa / Colaborador)]]
@@ -85,6 +86,7 @@ Sistema web especializado en el registro de entradas y salidas, cálculo de hora
 
 ## Correcciones y Revisiones de Código (Fixes)
 
+- [[GeboArt.Dev/Proyectos/CheckIn/Code-Review/CR - Gestion-de-Puestos-y-Documentacion-Adjunta|Code Review - Gestión de Puestos / Posiciones con Documentación Operativa Adjunta (ADR 024, APROBADO)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Code-Review/CR - Tutorial-Interactivo-Contextual-Como-se-hace|Code Review - Tutorial Interactivo Contextual "¿Cómo se hace?" con Botón X (ADR 023, APROBADO)]]
 
 - [[GeboArt.Dev/Proyectos/CheckIn/Code-Review/CR - Recibo-de-Pago-Oficial-Dominicano-2-Copias|Code Review - Recibo de Pago Oficial Dominicano 2 Copias (ADR 022, APROBADO)]]
