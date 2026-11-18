@@ -60,6 +60,7 @@ Sistema web especializado en el registro de entradas y salidas, cálculo de hora
 - [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 024 - Gestion de Puestos y Documentacion Operativa Adjunta|ADR 024 - Gestión de Puestos y Documentación Operativa Adjunta (P0 #1)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 025 - Comunicaciones de Terminacion DGT 48 Horas|ADR 025 - Comunicaciones Formales de Terminación DGT en Plazo Fatal de 48h (Arts. 77, 91, 92 y 100 CT)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 026 - Generacion Automatizada de Planillas DGT-3 y DGT-4 para SIRLA|ADR 026 - Generación Automatizada de Planillas DGT-3 y DGT-4 para SIRLA (Ministerio de Trabajo RD)]]
+- [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 027 - Control de Periodo de Prueba TSS y Alerta noCotizaTss|ADR 027 - Control de Período de Prueba TSS (3 Meses / 90 Días) y Alerta de Cotización (noCotizaTss)]]
 
 ## Legal
 
