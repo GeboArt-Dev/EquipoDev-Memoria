@@ -99,6 +99,7 @@ Sistema web especializado en el registro de entradas y salidas, cálculo de hora
 
 ## Correcciones y Revisiones de Código (Fixes)
 
+- [[GeboArt.Dev/Proyectos/CheckIn/Code-Review/CR - Auto-Onboarding-OCR-Cedula-y-OTP-Quiosco|Code Review - Auto-Onboarding OCR Cédula JCE y Enrolamiento OTP Quiosco (ADR 029, APROBADO)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Code-Review/CR - Actualizacion-Parametros-Fiscales-TSS-DGII|Code Review - Actualización y Certificación de Parámetros Fiscales TSS y DGII (ADR 028, APROBADO)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Code-Review/CR - Control-Periodo-Prueba-TSS-noCotizaTss|Code Review - Control de Período de Prueba TSS y Alerta noCotizaTss (ADR 027, APROBADO)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Code-Review/CR - Planillas-Oficiales-DGT-3-y-DGT-4-SIRLA|Code Review - Planillas Oficiales DGT-3 y DGT-4 para SIRLA (ADR 026, REQUIERE CAMBIOS)]]
