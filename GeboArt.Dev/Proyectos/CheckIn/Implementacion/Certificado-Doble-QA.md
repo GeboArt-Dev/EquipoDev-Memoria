@@ -2,11 +2,11 @@
 tipo: certificacion-qa
 proyecto: "CheckIn"
 etapa_respira: "Implementacion"
-estado: "APROBADO"
+estado: "PENDIENTE_REMEDIACION_ADR033"
 fecha: "2026-11-18"
-cobertura_tests_software: 100
-total_tests_software: 2725
-test_files_software: 186
+cobertura_tests_software: 99.96
+total_tests_software: 2798
+test_files_software: 195
 flight_tests_software: 5
 legacy_web_scan: "PASSED"
 auditoria_politicas_ads: "100% CUMPLIMIENTO"
@@ -14,14 +14,16 @@ variantes_ab_creativos: 2
 referencia_auditoria_politicas: "[[Implementacion/Auditoria-QA-Politicas-y-Compliance]]"
 referencia_qa_software: "[[QA/QA - auto-onboarding-biometria-kiosco-colaboradores]]"
 referencia_qa_adr032: "[[QA/QA - Certificado-Laboral-Salida-Art70]]"
-tags: ["CheckIn", "implementacion", "doble-qa", "qa-director", "qa-engineer", "ley-172-13", "meta-capi", "adr032", "art70-ct"]
+referencia_qa_adr033: "[[QA/QA - Semanas-Partidas-Horas-Extras]]"
+tags: ["CheckIn", "implementacion", "doble-qa", "qa-director", "qa-engineer", "ley-172-13", "meta-capi", "adr032", "adr033", "week-spanning", "art70-ct"]
 ---
 
 # Certificado de Doble QA e Implementación: CheckIn
 
-Enlace al proyecto: [[CheckIn]] · [[Inicio]] · [[Sistema/ADR-Hibrido]] · [[Estructura/Narrativa-y-Microcopy]] · [[Implementacion/Auditoria-QA-Politicas-y-Compliance]] · [[QA/QA - auto-onboarding-biometria-kiosco-colaboradores]] · [[QA/QA - Certificado-Laboral-Salida-Art70]]  
+Enlace al proyecto: [[CheckIn]] · [[Inicio]] · [[Sistema/ADR-Hibrido]] · [[Estructura/Narrativa-y-Microcopy]] · [[Implementacion/Auditoria-QA-Politicas-y-Compliance]] · [[QA/QA - auto-onboarding-biometria-kiosco-colaboradores]] · [[QA/QA - Certificado-Laboral-Salida-Art70]] · [[QA/QA - Semanas-Partidas-Horas-Extras]]  
 Fecha de Emisión Original: 2026-11-08  
-Fecha de Actualización y Certificación ADR 032: 2026-11-18  
+Fecha de Actualización ADR 032: 2026-11-18  
+Fecha de Auditoría ADR 033: 2026-11-18  
 Iniciativa: "Evolución de la Experiencia de Usuario, Cumplimiento Laboral Dominicano y Operativa de la Plataforma CheckIn"  
 
 ---
@@ -35,6 +37,7 @@ Iniciativa: "Evolución de la Experiencia de Usuario, Cumplimiento Laboral Domin
   4. Enrolamiento seguro de terminales y quioscos por desafío OTP de 6 dígitos numéricos.
   5. Evolución semántica del módulo a *"Colaboradores"* (`/admin/colaboradores`) sin migraciones destructivas (`@@map("Employee")`).
   6. **Certificado Laboral de Salida (Art. 70 CT - ADR 032)**: Generación fáctica estandarizada en 1 clic de constancia laboral con los 4 literales legales de orden público, pureza fáctica anti-causales, compilador vectorial PDFKit Letter con membrete institucional, huella digital SHA-256 inmutable y modal nativo `<dialog>` accesible con Container Queries (`@container`).
+  7. **Reglas de Semanas Partidas en Horas Extras RD (Week-Spanning - ADR 033)**: Motor de cálculo semanal continuo Lunes-Domingo (Art. 147 CT), arrastre estricto $W_1 \rightarrow W_2$, escalón progresivo a 68h (35% y 100%, Art. 203 CT), turnos nocturnos mixtos cruzando medianoche (factor 1.15, Art. 158 CT), feriados no computables al ordinario (Art. 205 CT), snapshot de auditoría `RD-week-spanning@2026-11` e inmutabilidad contable ante períodos cerrados (`PERIOD_CLOSED_IMMUTABLE`).
 - **Marketing de Producto y Comunicaciones**:
   1. Narrativa institucional y de producto eliminando terminología punitiva.
   2. Matriz de variantes A/B en invitaciones transaccionales WhatsApp y correo electrónico.
@@ -45,14 +48,19 @@ Iniciativa: "Evolución de la Experiencia de Usuario, Cumplimiento Laboral Domin
 
 ## 2. Dictamen de QA de Software (`qa-engineer`)
 
-- **Estado**: **APROBADO** `[Seguro]`.
-- **Cobertura Global de Pruebas Automatizadas**: 100% en suites críticas (2,725 tests aprobados en 186 archivos de prueba en Vitest + 5 tests en Vitest Flight).
-- **TypeScript & Build**: 0 errores en compilación estricta con Turbopack (`tsc --noEmit` y `next build`).
-- **Auditoría Automatizada Modern Web Guidance**: `legacy_web_scan: "PASSED"` (0 violaciones de estándares web modernos).
-- **Seguridad Multi-Tenant y RBAC**: Aislamiento estricto por `companyId` en Prisma y validación de sesiones directivas (`requireManager()`).
+- **Estado ADR 032**: **APROBADO** `[Seguro]`.
+- **Estado ADR 033**: **RECHAZADO (Pendiente de Remediación)** `[Seguro]`.
+- **Cobertura de Pruebas Unitarias e Integración**:
+  - Suites específicas de ADR 033: 30 de 30 aprobadas (15 en `tests/week-spanning.test.ts` y 15 en `tests/qa-adr033-week-spanning-ui.test.tsx`).
+  - Suite Global Vitest: 2,754 aprobadas, 1 fallida por regresión de diseño en `tests/qa-rediseno.test.ts` (Bug-01: literal `dark:` en comentario de `week-audit-drawer.tsx`).
+  - Vitest Flight: 5 de 5 pruebas aprobadas (100%).
+- **TypeScript & Build**: 0 errores en compilación estricta con Turbopack (`tsc --noEmit`).
+- **Auditoría Automatizada Modern Web Guidance**: `legacy_web_scan: "PASSED"` (0 violaciones en código de la feature).
+- **Seguridad Multi-Tenant y RBAC**: Aislamiento estricto por `companyId`, sesiones administrativas validadas (`requireManager()`), y rechazo de recálculo en períodos cerrados (`PERIOD_CLOSED_IMMUTABLE`).
 - **Informes Completos de Software**:
   - [[QA/QA - auto-onboarding-biometria-kiosco-colaboradores]]
   - [[QA/QA - Certificado-Laboral-Salida-Art70]]
+  - [[QA/QA - Semanas-Partidas-Horas-Extras]]
 
 ---
 
@@ -69,6 +77,7 @@ La auditoría vinculante realizada por la Dirección de Control de Calidad y Pol
    - Registro fidedigno de jornada laboral para el cálculo justo de horas ordinarias y extras.
    - Transparencia en condiciones salariales y retenciones reglamentarias (TSS / DGII).
    - Inviolabilidad del Principio de Pureza Fáctica del Art. 70 CT (cero causas de terminación ni juicios de valor en certificados de salida).
+   - Inviolabilidad de la semana laboral de 44 horas como unidad indivisible (Art. 147 CT) y liquidación fáctica de horas suplementarias al 35% y extraordinarias al 100% (Art. 203 CT).
 3. **Brand Safety y Políticas de Meta Ads / WhatsApp Cloud API**:
    - Cero afirmaciones engañosas o promesas exageradas (*misleading claims*).
    - Mensajería categorizada como `UTILITY` conforme a las políticas de Meta Business.
@@ -104,19 +113,36 @@ La auditoría vinculante realizada por la Dirección de Control de Calidad y Pol
 
 ---
 
-## 6. Veredicto Final de Habilitación para Despliegue
+## 6. Auditoría Específica de Software: ADR 033 (Semanas Partidas - Horas Extras RD)
+
+| Dimensión Auditada | Estándar Evaluado | Estado |
+|---|---|:---:|
+| **Semana Indivisible** | Art. 147 CT: 44h semanales Lunes-Domingo sin partición artificial a 22h ni reinicio a cero en Q2 | **APROBADO** |
+| **Atribución Pro-Rata** | Arrastre fáctico $W_1 \rightarrow W_2$ con imputación de horas ordinarias y extras por día civil sin duplicidad | **APROBADO** |
+| **Escalón Progresivo** | Art. 203 CT: 35% de 44h a 68h acumuladas; 100% sobre 68h respetando la continuidad semanal | **APROBADO** |
+| **Turnos Nocturnos y Feriados** | División de turnos cruzando medianoche (22:00-06:00) con plus 15% nocturno y feriados al 100% sin afectar cupo ordinario | **APROBADO** |
+| **Identidad Matemática** | $W_1 + W_2 \equiv \text{Semana corrida}$ con 0.00% de tolerancia matemática | **APROBADO** |
+| **Snapshot y Trazabilidad** | Snapshot canónico `RD-week-spanning@2026-11` con bitácora `dailyLog` de 7 días y badges descriptivos | **APROBADO** |
+| **Seguridad e Inmutabilidad** | RBAC (`requireManager()`), Multi-Tenant y bloqueo `PERIOD_CLOSED_IMMUTABLE` ante períodos cerrados | **APROBADO** |
+| **UI Drawer Baseline** | Elemento nativo `<dialog>`, `@container`, accesibilidad WCAG 2.1 AA, 5 estados de interfaz cubiertos | **APROBADO** |
+| **Consistencia Global de Suite** | Ausencia de regresiones en la suite global de pruebas (`npm test`) | **FALLA (Bug-01)** |
+
+---
+
+## 7. Veredicto Final de Habilitación para Despliegue
 
 ```
 ┌────────────────────────────────────────────────────────────────────────┐
-│                   VEREDICTO DOBLE QA: APROBADO                         │
+│             VEREDICTO QA: RECHAZADO (PENDIENTE REMEDIACIÓN)            │
 │                                                                        │
-│   [✔] QA Software (qa-engineer): 100% verde (2,725 tests / 186 suites) │
+│   [✔] Certificación Base e Implementación: APROBADO                    │
+│   [✔] Certificación ADR 032 (Art. 70 CT): APROBADO                     │
 │   [✔] Legacy Web Guidance Scan: PASSED (0 violaciones)                │
-│   [✔] Certificación ADR 032 (Art. 70 CT): Pureza Fáctica Certificada  │
-│   [✔] QA Políticas (qa-director): 100% cumplimiento normativo         │
-│   [✔] Variantes A/B Obligatorias: Verificadas e instrumentadas         │
-│   [✔] Protección de Datos: Ley 172-13 y Ley 16-92 certificadas        │
+│   [✔] Lógica Matemática y UI ADR 033: 100% verde (30/30 tests)         │
+│   [✖] Regresión en Suite Global: 1 test fallido (tests/qa-rediseno)    │
+│       -> Bug-01: Presencia del string literal 'dark:' en comentario    │
+│          de src/components/payroll/week-audit-drawer.tsx               │
 └────────────────────────────────────────────────────────────────────────┘
 ```
 
-**RESOLUCIÓN**: Los entregables de la Etapa I (Implementación) y la extensión normativa ADR 032 quedan formalmente **APROBADOS** y certificados para proceder a la revisión de la CEO y dar paso a la **Etapa R (Resultados)** de la Metodología Oficial RESPIRA® `[Seguro]`.
+**RESOLUCIÓN**: La entrega técnica de ADR 033 queda en estado **RECHAZADO / PENDIENTE DE REMEDIACIÓN** hasta que el desarrollador subsane el Bug-01 (`dark:` en comentario) y la suite completa de 195 archivos (`npm test`) ejecute con 100% verde (0 fallos).
