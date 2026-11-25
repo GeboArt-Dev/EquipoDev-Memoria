@@ -84,6 +84,7 @@ tags: [portal-institucional-lmd, inicio]
 - [[Fix - adaptar-diseno-inicial-a-normativa-y-contenido-editable]] (frontend-dev, rama test-78ab576: normativa sin cambiar la estructura, 198 campos editables en Personalizar > Portal LMD, plantillas faltantes, guía para la persona editora, desviaciones y pendientes, 2026-11-24)
 - [[Fix - limpieza-menciones-herramienta-plan]] (auditoría y plan de limpieza de menciones de la herramienta de IA; sin ejecutar, 2026-11-24)
 - [[Fix - limpieza-menciones-herramienta-ejecucion]] (ejecución de la limpieza: tabla de hashes, respaldos y verificación, 2026-11-25)
+- [[Fix - fase-0-conector-directorio-adr-008]] (backend-dev: Fase 0 del ADR 008; conector METM sin datos de prueba, token solo por constante, lista blanca https, limites, stale-if-error y avisos; vigencia de sellos; 70 casos PHP en verde, 2026-11-25)
 
 ## QA
 - [[QA - Fix limpiar-municipio-al-cambiar-provincia]]

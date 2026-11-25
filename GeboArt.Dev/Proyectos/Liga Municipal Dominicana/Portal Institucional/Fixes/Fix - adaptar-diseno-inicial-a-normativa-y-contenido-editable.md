@@ -206,3 +206,21 @@ Pendientes sin tocar: O-2 a O-6. O-5 (una página ya asignada con el nombre anti
 | M-14 | README y guía: el texto del editor en las pantallas de estado pasa por `wp_kses_post` (admite formato y enlaces, no formularios, iframes ni incrustaciones) |
 
 Validación: `php -l` limpio, runner PHP 55 casos / 1372 aserciones / 0 fallos (caso nuevo de pies con todas las redes y ocultos si vacíos), node en verde (347 comprobaciones), CDP a 320/768/1280 px sin desborde, red solo con jsDelivr, 404 del hijo servida por la del padre. Pendientes sin tocar: S-1 a S-8, O-2 a O-6 y las decisiones de la CEO (teléfono, D-8, D-10).
+
+## Cierre de observaciones abiertas (rama Development, commits bad5b95 y 05d2c67)
+| Id | Cambio |
+|---|---|
+| O-2 | Los pies del padre (claro y oscuro) y del hijo imprimen cada columna solo si tiene algún dato: CONÓCENOS, CONTÁCTENOS, BÚSQUENOS e INFÓRMATE ya no quedan con encabezado vacío. Pruebas PHP con y sin datos |
+| O-3 | El pie claro del padre ya no trae cuatro enlaces fijos: Portal LMD → "Pie del tema padre: redes y enlaces adicionales" tiene texto y dirección de cada uno (por defecto los actuales: ¿Quiénes Somos?, Marco Legal, Servicios y Noticias, sin `#`), ocultos si están vacíos. El pie del hijo usa el menú "Pie: Conócenos" y ahora oculta el encabezado si no hay menú |
+| O-4 | `.stamp-box` con `min-width: 80px`. Reproducido el defecto (32 px a 320 px con un contenedor que se ajusta al contenido, como el pie del padre) y corregido (80 px); el hijo sigue en 93-100 px |
+| O-6 | Un teléfono con etiquetas conserva el valor válido sin ellas; si solo había etiquetas, el Personalizador avisa y no se guarda. Nunca se vacía en silencio |
+| S-1 | Una sola función de portales, `lmd_get_portales_interes()`; los dos encabezados del padre y el del hijo la usan (el del padre también muestra el portal adicional del Personalizador) |
+| S-2 | Selector de idioma con una sola opción: se quitó el desplegable; queda el enlace con la bandera y la flecha, sin cambio de aspecto |
+| S-3 / S-4 | Límites de 200 y 600 caracteres en la ayuda del panel y en el README; el README explica cómo regenerar el subconjunto de iconos y `home-utilities.css` (sin la regla `.collapse`) |
+| S-6 | La prueba exige `private $lmd_parent_id` antes de `start_lvl()` y el docblock propio de este |
+| S-7 | La plantilla Gracias envía `noindex, nofollow` (meta robots y `X-Robots-Tag`); la prueba que decía lo contrario se invirtió |
+| S-8 | `lmd_attachment_id_from_url()` usa una versión en la clave que `add_attachment` y `delete_attachment` incrementan (y vacían el grupo si el caché de objetos lo permite); prueba incluida |
+
+**Lista de verificación previa a publicar (O-5 y S-5)**, también en el README: (1) volver a elegir la plantilla de las páginas que usaban `page-contacto.php`, `page-transparencia.php`, `page-carta-compromiso.php`, `page-preguntas-frecuentes.php` y `page-mapa-del-sitio.php`; (2) regenerar los enlaces permanentes por el CPT `certificacion` sin URL pública; (3) cargar los datos de contacto; (4) cargar el vencimiento de cada sello; (5) definir la constante del token METM en `wp-config.php`; (6) revisar el pie con y sin datos, el sello y los códigos 503/403/410.
+
+Validación: `php -l` limpio; runner PHP 74 casos / 1587 aserciones / 0 fallos; node en verde (366 comprobaciones en el test de plantillas); CDP a 320/768/1280 px sin desborde, red solo con jsDelivr (4) y 0 fallos; el aspecto de la portada no cambia a 320 y 768 px (a 1280 px solo el rectángulo dinámico de 210×16 px ya conocido). Siguen pendientes, sin tocar: D-8, D-10 y el ADR 008 Fase 1/2; los datos de contacto y el teléfono de la mesa de ayuda dependen de la CEO.
