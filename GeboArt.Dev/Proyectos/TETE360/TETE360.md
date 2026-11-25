@@ -45,6 +45,7 @@ Agencia boutique integral de **Marketing Estratégico, Branding, Automatización
 - [[Spec - Version de Estabilizacion y Consistencia Operativa|Spec: Versión de Estabilización y Consistencia Operativa]]
 - [[Spec - Integracion GitHub Copilot|Spec: Integración Oficial de GitHub Copilot en TÊTE 360]]
 - [[Spec - Especializacion-Agentes-Playbooks|Spec: Especialización y Playbooks Canónicos de Agentes TÊTE 360]]
+- [[Spec - Independizar Content Creator|Spec: Independizar y Crear el Agente content-creator en TÊTE 360]]
 
 ---
 
@@ -57,6 +58,7 @@ Agencia boutique integral de **Marketing Estratégico, Branding, Automatización
 - [[ADR 005 - Arquitectura de Transicion Harness CLI a Web Platform Multi-Tenant|ADR 005: Arquitectura de Transición de Harness CLI a Plataforma Web Multi-Tenant]]
 - [[ADR 006 - Estabilizacion Operativa, Delegacion Adaptativa, Memoria Dual y Wizard Start|ADR 006: Estabilización Operativa, Delegación Adaptativa, Gobernanza Proporcional, Memoria Dual y Wizard Start]]
 - [[ADR 008 - Especializacion Canonica y Playbooks de Oro de Agentes TETE360|ADR 008: Especialización Canónica, Playbooks de Oro y Elevación de Maestría de Agentes TÊTE 360]]
+- [[ADR 009 - Independizar Content Creator|ADR 009: Independizar y Crear el Agente content-creator en TÊTE 360]]
 - [[ADR 024 - Soporte Oficial GitHub Copilot|ADR 024: Soporte Oficial e Integración de GitHub Copilot en TÊTE 360]]
 
 ---

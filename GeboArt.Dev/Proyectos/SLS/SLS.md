@@ -14,6 +14,7 @@ Sistema integral de facturación, logística y distribución para entregas de pa
 - [[GeboArt.Dev/Proyectos/SLS/Perfil-Cliente|Perfil del Cliente y Diagnóstico 360° (Revelación)]]
 - [[GeboArt.Dev/Proyectos/SLS/Diagnostico-WhatsApp-Business-MCP|Diagnóstico: WhatsApp Business Tools MCP (Meta)]]
 - [[GeboArt.Dev/Proyectos/SLS/Auditoria-Tecnica-WhatsApp-Cloud-API|Auditoría Técnica: WhatsApp Cloud API en Backend]]
+- [[GeboArt.Dev/Proyectos/SLS/Auditoria-Meta-Public-Profile|Auditoría y Justificación: Permiso public_profile en Meta App Review]]
 - [[GeboArt.Dev/Proyectos/SLS/Pendientes|Pendientes y Backlog Priorizado]]
 - [[GeboArt.Dev/Proyectos/SLS/Specs/Hoja-de-Ruta-SLS-2026|Hoja de Ruta y Plan de Modernización]]
 - [[GeboArt.Dev/Guía de trabajo para agentes|Guía de trabajo común]]

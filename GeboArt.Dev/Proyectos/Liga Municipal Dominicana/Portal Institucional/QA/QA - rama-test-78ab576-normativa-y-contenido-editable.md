@@ -1,0 +1,156 @@
+---
+tags: [portal-institucional-lmd, qa]
+fecha: 2026-11-24
+rama: test-78ab576eca74bb38715e4aa9e5ca830e850d0840
+commits: e4413e6, 9bc4f57, d2ee3c8, 9c5e9bf, 678512a, 2770d4d
+version_tema: 2.1.0-dev
+---
+# QA - rama test-78ab576: normativa y contenido editable
+
+Proyecto: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Inicio]] · Informe del desarrollador: [[Fix - adaptar-diseno-inicial-a-normativa-y-contenido-editable]]
+
+Entorno: Local WP `http://lmd.local/` (tema hijo activo, PHP 8.4.28, Chrome por CDP, sin tocar mysqld). Base de comparación: copia temporal de `58b2e4e` renderizada con el mismo contenido (retirada). Todo se midió en local, no en producción.
+
+## Veredicto: RECHAZADO
+La estructura, el aspecto, la normativa de terceros y el contenido editable están sólidos. Se rechaza por 1 defecto Alto y 3 Medios que incumplen justo lo que la rama pretende cerrar (contraste, reflujo a 320 px, operabilidad por teclado). Son correcciones pequeñas; tras ellas, re-verificación parcial.
+
+## Tabla criterio - resultado - evidencia
+| Criterio | Resultado | Evidencia |
+|---|---|---|
+| `php -l` en los 76 PHP versionados | OK | 0 errores |
+| Suite PHP del tema | OK | 51 casos, 1195 aserciones, 0 fallos |
+| Suites node (5 archivos) | OK | 98/98, 208/208, 27/27, 23/23 y escenarios de reinicio de provincia OK |
+| Aspecto igual a 58b2e4e salvo lo documentado | OK con 1 desviación no documentada (D-5) | Comparación por sección a 320/768/1280 (píxeles y estilos). Cabecera, carrusel y cifras: 0 % de diferencia a 768 y 1280. Servicios, directorio, transparencia y agenda: solo lo documentado. Pie y noticias: desfase de 1 px por redondeo, no real |
+| Sustitución de Tailwind CDN por `home-utilities.css` | OK | Carrusel y cifras idénticos a 1280 y 768; a 320 el carrusel difiere por D-5; el resto sin diferencias |
+| Desborde horizontal 320/768/1280 | OK salvo búsqueda (D-3) | scrollWidth = clientWidth; portada antes 426 px a 320, ahora 320 |
+| Red real: solo `cdn.jsdelivr.net` | OK con matiz (D-6) | Caché y cookies limpias, antes de consentimiento: 4 peticiones jsdelivr, 0 a Google, gstatic, cdnjs, flagcdn, raw.githubusercontent, Tailwind; 0 fallidas, 0 errores de consola |
+| Versión fija y SRI | OK | Bootstrap 5.2.1, ssd-lib y official-header por hash de commit, todos con `integrity` sha384 y `crossorigin` |
+| 0 `href="#"` servidos | OK | Portada, 7 páginas, búsqueda y 404: 0; con campos vacíos, rellenos y hostiles: 0 |
+| 0 `href="#"` en el código | FALLA parcial (D-7) | `shortcodes.php` 281 y 284 (fallback `'#'`), navwalker 533 (clase `disabled`); no reproducido en runtime |
+| Teclado: submenús Tab/Enter/Espacio/Escape | FALLA parcial (D-4) | Tab, Enter y Escape OK a 1280 y 320; Espacio no abre el disparador `role="button"` |
+| Foco visible | OK | Anillo 3 px #002d5d en saltar, logo, buscador, menú y subítems (Tab real por CDP) |
+| Landmarks, idioma, título, saltar al contenido | OK | 1 `main`, 1 `h1`, `lang="es"`, títulos únicos, skip link con destino, migas con `aria-current`, 0 ids duplicados, 0 imágenes sin `alt` |
+| Contraste normal (4,5:1 texto) | FALLA (D-1, D-2) | Script propio sobre fondos planos: portada sin fallos salvo lo anotado; títulos de transparencia ya legibles (antes 1:1) |
+| Alto contraste | No probado | No se encontró interruptor |
+| Contenido editable: 198 campos en el Personalizador | OK | 198 campos = 198 ajustes = 198 controles en 18 secciones del panel, 0 huérfanos, todos con `edit_theme_options` |
+| Defaults idénticos al original | OK | 0 diferencias entre `lmd_hc()` y el valor por defecto; render con defaults igual al base |
+| Guardar valor cambia la salida | OK | Siembra en memoria con marcador por campo: 190 de 196 aparecen en portada o plantillas; los 6 restantes son condicionales (estados vacíos, servicios publicados, entradas que completan el carrusel) |
+| Campo vacío oculta el elemento | OK con matiz (D-8) | 198 vacíos: sin avisos PHP, sin `#`, 1 `h1`, sin desborde; quedan cascarones y 4 encabezados vacíos |
+| Saneamiento por tipo / XSS | OK (D-9 menor) | `<script>`, `onerror`, `javascript:`, `data:`, `//host`, `vbscript:` rechazados; teléfono, número, imagen y categoría validados; 0 scripts ni atributos inyectados en 8 páginas |
+| Capacidad y rechazo sin ella | OK | administrador: sí; editor y suscriptor: no; `check_capabilities()` del editor = falso |
+| Plantillas nuevas (Contacto, Transparencia, Carta, FAQ, Mapa, búsqueda, 404, migas) | OK con defectos (D-2, D-3, D-12) | Sin avisos PHP; 1 `main`, 1 `h1`, migas, estado vacío, textos editables; sin desborde salvo búsqueda |
+| Sin contenido institucional inventado en plantillas | OK con matiz | Transparencia reutiliza los 4 accesos de la portada (marcados pendientes de verificar); FAQ solo aviso; Contacto toma datos de las opciones |
+| Parciales muertos retirados no referenciados | OK | `git grep` sin resultados |
+| Versión 2.1.0-dev coherente | OK | `style.css`, `LMD_VERSION` y README = 2.1.0-dev; hijo 2.0.0-alpha.1 documentado |
+| README con guía "dónde cambio qué" | OK | Tabla en la nota del desarrollador; README del tema actualizado |
+| Menciones a Claude/Anthropic | OK en lo validado | 0 en el árbol versionado y 0 en los 6 commits. Existentes, sin modificar: 58b2e4e, 6275be5, 088d106, 5c6b983, 98f463c, 7405ad9, 475d728, 138341b, af9a939 (coincide con el informe del desarrollador) |
+
+## Defectos
+### Alta
+**D-1. Título "Mesa de Ayuda a los Gobiernos Locales" ilegible (contraste cercano a 1:1).** Portada, sección agenda y mesa de ayuda. Pasos: abrir `/` a cualquier ancho. Esperado: texto legible (WCAG 1.4.3). Obtenido: h3 `rgb(0,45,93)` sobre degradado #002d5d a #0A2540 (captura 1280). Ya existe en 58b2e4e y no está en las desviaciones: es el mismo defecto que se corrigió en los accesos de transparencia.
+
+### Media
+**D-2. Plantilla Transparencia: enlaces de tarjeta con 3,55:1 y tipografía de respaldo serif.** `.card-link` de la biblioteca SDD: #0087ff, 12 px, sobre blanco, familia `Inter` no cargada (cae a serif subrayada). Esperado: >= 4,5:1 y tipografía del sitio. Obtenido: 3,55:1 en los cuatro enlaces. Además la introducción y las tarjetas se ven sin estilizar frente al resto del sitio.
+**D-3. Desborde horizontal a 320 px en la búsqueda.** Pasos: `/?s=` a 320 px. Esperado: sin desplazamiento horizontal (1.4.10). Obtenido: scrollWidth 503 > 320 por un resultado titulado con la URL `https://nortic.ogtic.gob.do/instituciones/LMD` (entrada de certificación). Con una búsqueda normal no ocurre. Corregir con ajuste de palabra larga en el título. Relacionado (Menor): la búsqueda vacía lista las 270 entradas y mezcla certificaciones.
+**D-4. Espacio no activa el disparador de submenú.** Pasos: foco en "Sobre Nosotros" (enlace `role="button"` sin URL), pulsar Espacio. Esperado: alterna `aria-expanded` como Enter. Obtenido: sin cambio (Enter y Escape sí funcionan). La variante con botón conmutador separado no se probó (el menú actual no tiene ese caso).
+
+### Menor
+- **D-5. Desviación no documentada en el carrusel a 320 px.** El contenedor de imagen añade `bg-gov-blue-dark`; donde la imagen no cubre los 380 px, el fondo pasa de degradado grisáceo a azul sólido #0A2540. Es una mejora de legibilidad, pero debe constar.
+- **D-6. Segundo host de terceros al desplazarse.** El iframe del sello `be.nortic.ogtic.gob.do/stampprocesses/stamp/453` (CPT Certificaciones, carga diferida) se pide al bajar al pie; también ocurre en el base. Es sitio oficial OGTIC, pero el informe afirma que jsdelivr es el único.
+- **D-7. Quedan `'#'` en el código:** `inc/shortcodes.php` 281 y 284 (reporte sin PDF, usado por la plantilla Carta Compromiso) y navwalker 533 (clase `disabled`). No reproducido en runtime.
+- **D-8. Estado vacío total deja cascarones.** Con los 198 campos vacíos quedan la tarjeta del directorio con campo en blanco, la tarjeta oscura del visor, la agenda y la mesa de ayuda sin contenido, y 4 encabezados vacíos.
+- **D-9. Saneamiento sin retroalimentación.** Una URL inválida en un campo de portada se vacía en silencio (la validación del Personalizador no avisa); un byte NUL en texto se conserva (inocuo al escapar).
+- **D-10. Editorial no editable desde el panel:** insignia "NOTICIAS" de cada tarjeta, encabezados del pie (CONÓCENOS, CONTÁCTENOS, BÚSQUENOS), "Actualidad destacada", títulos "Categorías de noticias" y "Últimas noticias" del mapa del sitio, textos del shortcode de la Carta ("SECCIONES", "Sobre la Carta Compromiso").
+- **D-11. Pie del tema padre con datos fijos y distintos:** `footer-light.php` trae tel. 1-809-533-3686, correo y dirección en código (el hijo activo usa las opciones: 286-1009). Solo afecta si se activa el padre solo.
+- **D-12. Otros:** "SECCIONES" de la Carta a 4,45:1; las migas de "Quiénes somos" usan `aria-label="breadcrumb"` (inglés) y no "Migas de pan"; página Carta con saltos de encabezado (H1 a H3).
+
+## Clasificación del barrido de textos
+Editorial editable (campo): titulares, cifras, servicios, directorio, transparencia, noticias (Entradas), agenda, mesa de ayuda, textos de plantillas, contacto y redes. Editorial no editable: ver D-10. Rótulos de interfaz (aceptables): etiquetas aria, "Saltar al contenido", "Migas de pan", controles del carrusel, estados del buscador, nombres de iconos, provincias.
+
+## Decisiones para la CEO
+1. Autorizar la corrección de D-1 a D-4 y una re-verificación parcial.
+2. Teléfono de la mesa de ayuda: el panel muestra 286-1009; la spec indica 533-3686. Confirmar cuál publicar.
+3. ¿El sello OGTIC (iframe) se acepta como excepción documentada a "solo jsdelivr"?
+4. ¿Se acepta el fondo sólido del carrusel a 320 px (D-5) como desviación?
+5. ¿Hace falta editar desde el panel las insignias y encabezados del pie (D-10)?
+
+## Lo no probado
+Personalizador en el navegador con sesión de administrador (solo registro, saneamiento y capacidades por PHP); alto contraste (no se halló interruptor); lectores de pantalla y otros navegadores; contraste sobre degradados e imágenes (solo revisión visual); Tab con botón conmutador de submenú; sitio con el tema padre activo; shortcodes con reportes sin PDF; producción; API del directorio METM; PDF de la Carta.
+
+## Limpieza
+Páginas temporales (7), mu-plugin, dos temas temporales y perfiles de Chrome retirados. Conteos antes/después: entradas 4811/4811, metadatos de entradas 33009/33009, usuarios 31/31, términos 543/543, hash de opciones (sin transitorios) idéntico; opciones 1427/1383 (transitorios caducados) y `usermeta` 680/681 (un metadato no atribuible a una siembra). Las páginas temporales avanzaron el autoincremento de IDs. `git status` limpio; no se tocó `.vscode/settings.json` ni el stash.
+
+## Segunda ronda (re-QA acotado, commits e720ad3 y 6050612)
+Medido de forma independiente en `http://lmd.local/` con la copia temporal de 58b2e4e, siembras temporales (páginas con título largo, menú modificado solo en memoria) ya revertidas.
+
+| Defecto / criterio | Resultado | Evidencia |
+|---|---|---|
+| D-1 título "Mesa de Ayuda…" | OK | h3 `rgb(255,255,255)` sobre degradado #002d5d a #0A2540 a 320/768/1280 (antes ~1:1); captura revisada |
+| D-1 contraste sobre degradados e imágenes | OK por revisión visual y estilos calculados; muestreo automático no concluyente | El muestreo de píxeles bajo el texto dio falsos positivos en chips con fondo propio (la captura no coincidía con el diseño), por lo que no se afirma una cifra. Revisados a ojo: titular del carrusel y leyenda del visor SIG legibles |
+| Velo del carrusel (<= 640 px) | OK | `rgba(10,37,64) .95/.8/.5`; titular blanco legible; sin solapes |
+| Tarjeta del visor SIG apilada (<= 480 px) | OK | Estado, leyenda y botón apilados, sin solapes (en 58b2e4e se pisaban). Sin imagen de mapa remota: degradado, ya documentado |
+| D-2 enlaces de tarjeta de Transparencia | OK | color #002d5d (>= 10:1), Poppins 14 px cargada (`document.fonts.check`) |
+| D-3 `/?s=` y `/?s=zzqlong` (título URL de 90 caracteres) | OK | Sin desborde a 320/768/1280 |
+| D-3 Transparencia, Carta y Contacto con título largo sin espacios | FALLA | Ver D-14 |
+| D-4 Espacio, Enter, Escape | OK | Disparador `role="button"` y enlace con URL + botón conmutador (menú alterado en memoria), a 1280 y 320: Espacio abre y cierra, Enter abre, Escape cierra y devuelve el foco, Tab entra al submenú |
+| D-5 carrusel a 320 px | OK con matiz (D-15) | Imagen llena la diapositiva con velo; ya no hay fondo sólido visible |
+| D-6 README y Fix | OK | Ambos citan jsDelivr (4 peticiones) y el iframe `be.nortic.ogtic.gob.do` al llegar al pie, con excepción pendiente de la CEO |
+| D-7 `'#'` | OK | `shortcodes.php` y navwalker sin `'#'` como valor de enlace (solo comparaciones `'#' !== url`); `href="#"` servidos: 0 en 10 URL (portada, 6 plantillas, 2 búsquedas, 404) |
+| D-12 migas, SECCIONES, jerarquía | OK | Todas las migas `aria-label="Migas de pan"` (incluida Quiénes somos); "SECCIONES" rgb(86,93,100) sobre blanco (~6,5:1); Carta H1, H2, H2, H2 |
+| Regresión | OK | `php -l` 0 errores; runner PHP 51 casos, 1195 aserciones, 0 fallos; node 98/98, 218/218, 27/27, 23/23 y escenarios de provincia OK; red real antes del consentimiento: solo jsDelivr (4) y, al bajar, el iframe del sello; 0 fallidas |
+| Menciones a Claude/Anthropic | OK | 0 en el árbol y 0 en los 8 commits nuevos de la rama (los 9 históricos anteriores siguen sin modificar) |
+
+### Defectos nuevos o abiertos
+- **D-14 (Media). Desborde con título largo sin espacios en las migas.** `li.breadcrumb-item.active` no corta la palabra: página de Transparencia con título de 90 caracteres sin espacios desborda a 320, 768 y 1280 px (scrollWidth hasta 1313); Carta y Contacto a 320 y 768. La regla `overflow-wrap:anywhere` de `main.css` cubre `.lmd-page h1..a` pero no las migas. Corrección de una regla CSS en `migas.php`/cabecera.
+- **D-15 (Menor, no documentado). El recorte de la foto del carrusel cambió también a 768 y 1280 px** (antes 0 % de diferencia con 58b2e4e, ahora 20 % y 64 %): `img.h-full{height:100%}` se aplica a todos los anchos, no solo a 320. Es visualmente aceptable (la foto cubre la diapositiva), pero el Fix solo lo anuncia para 320 px.
+- **D-13 (Menor, ya existía en 58b2e4e y se me pasó en la primera ronda). Tarjeta del directorio a 320 px:** "¿Prefieres la vista geográfica?" se pinta letra por letra en vertical, el título corta "Ayuntamient/os" y el selector y el campo recortan su texto. Igual en la base; no es regresión, pero contradice el objetivo de reflujo.
+
+### Lo no probado (segunda ronda)
+Contraste cuantitativo sobre fotos y degradados (método automático descartado); Personalizador con sesión; alto contraste; lectores de pantalla; producción.
+
+### Limpieza
+Nueve páginas temporales, mu-plugin y dos temas temporales retirados. Conteos antes/después idénticos: entradas 4811, postmeta 33009, usuarios 31, usermeta 681, términos 543, opciones 1383, relaciones de términos (menús) y hash de opciones iguales. `git status` limpio.
+
+## Veredicto final (segunda ronda): RECHAZADO
+D-1, D-2, D-4, D-5, D-6, D-7 y D-12 quedan corregidos y verificados. Se mantiene el rechazo solo por D-14, que incumple el criterio de no desborde (1.4.10) con títulos largos en Transparencia y Carta; es una regla CSS. Con D-14 corregido y confirmado (y D-15 documentado), recomiendo APROBADO sin otra ronda completa.
+
+## Tanda de decisiones de la CEO (commits cba648f, 7a21d6e, 995de98, fc3135a; HEAD fc3135a)
+Medido de forma independiente en `http://lmd.local/` con copia temporal de d90ecb7 (retirada), siembras temporales en memoria o en páginas (retiradas).
+
+| Criterio | Resultado | Evidencia |
+|---|---|---|
+| Contacto editable (D-11): pies del padre (claro y oscuro), del hijo y página Contacto | OK | Con datos reales los 4 pies y Contacto muestran teléfono, fax, correo, dirección y redes de Datos institucionales y Redes sociales. Con la opción vacía no aparece ninguno (0 valores fijos); Contacto muestra el aviso de estado vacío. Barrido del código: solo quedan valores por defecto en `home-content.php` (mesa de ayuda, marcados pendientes) |
+| Campos "(pendiente de verificar)" | OK | Teléfono, fax, correo, dirección y horario rotulados así en el Personalizador |
+| Saneamiento de teléfono, correo y URL | OK | Teléfono `abc` y correo `no-es-correo` o de otro dominio dan error en español; `<script>` se limpia; `javascript:` y `http://` se rechazan en redes |
+| WhatsApp: número y enlace del mismo campo | OK | Verificado en la ronda anterior con el mismo registro; sin cambios |
+| Sello OGTIC (M-3) | OK | `lmd_stamp_url` acepta solo https en `be.nortic.ogtic.gob.do` y `nortic.ogtic.gob.do`; rechaza http, otros hosts, sufijos engañosos, credenciales, `//host` y `javascript:`. Iframe servido con `sandbox=""`, `referrerpolicy="no-referrer"`, `loading="lazy"` y `title`. Host hostil: 0 iframes y 0 apariciones; degrada a enlace de texto si el enlace de verificación es válido, o no imprime nada |
+| Red real, antes del consentimiento | OK | Solo jsDelivr (4) y, al llegar al pie, `be.nortic.ogtic.gob.do` (1); 0 fallidas, 0 errores de consola |
+| Sello NORTIC A3 al final del pie | OK | Una sola instancia, dentro del pie y sobre la barra azul; 0 en `<main>`; sin franja gris (captura 1280 y 320). Sin solapes con "SÍGANOS" ni "Desarrollado por" (el sello termina antes de la barra a 320/768/1280, hijo y padre claro y oscuro). Visible. Prueba estática (338/338) falla si vuelve antes de las columnas |
+| `.collapse` eliminada no rompe colapsables | OK | Portales de interés y "Certificaciones obtenidas" abren y cierran a 320 y 1280, igual que en la base |
+| M-4 caché de `lmd_attachment_id_from_url()` | OK | 1 consulta la primera vez, 0 la segunda |
+| M-8 `dominican-flag.svg` | OK | 563 bytes, sin scripts ni referencias externas; bandera legible a 23x15 (captura ampliada); solo cabeceras la usan (alt vacío) |
+| D-9 avisos del Personalizador | OK a nivel PHP | `WP_Customize_Setting::validate` devuelve error en español para URL, teléfono e imagen inválidos y para texto de más de 200 y textarea de más de 600; válidos devuelven true. En navegador con sesión de administrador: no probado |
+| 404 padre e hijo | OK | HTTP 404; "404", título, mensaje, buscador, botón #a84a0a con texto blanco (~6,6:1), texto #595959 (~6,9:1); enlaces útiles ocultos si están vacíos; sin desborde; 0 `href="#"` |
+| Plantillas Mantenimiento, Acceso restringido, Contenido no disponible, Gracias | OK | HTTP 503 (con `Retry-After: 3600`), 403, 410 y 200; texto del editor debajo; estado vacío con los textos por defecto, sin contenido inventado; sin desborde a 320/768/1280; un `main` y un `h1`. Páginas con slug `mantenimiento`, `acceso-restringido` y `gracias` y plantilla por defecto responden 200 (no se aplican solas) |
+| Aspecto de la portada | OK | Contra d90ecb7: 10 secciones con 0 % de diferencia en 320/768/1280; agenda cambia solo en la franja inferior (el sello duplicado); cabecera 12 a 14 píxeles (bandera). `main` pierde 112 px a 768 y 1280 y a 320 (el pie gana 149 px y el documento 37 px) |
+| `href="#"` servidos | OK | 0 en 13 URL (portada, 5 plantillas, 4 estados, 404, 2 búsquedas) |
+| Regresión | OK | `php -l` 0 errores; runner PHP 55 casos, 1348 aserciones, 0 fallos; node 98/98, 338/338, 27/27, 23/23 y escenarios de provincia; sin desborde a 320/768/1280 en portada, plantillas y estados |
+| D-14 de la segunda ronda | OK | Página de Transparencia con título de 130 caracteres sin espacios: sin desborde a 320/768/1280 |
+| Menciones a Claude/Anthropic | OK | 0 en el árbol y 0 en los 16 commits de `58b2e4e..HEAD` |
+
+### Observaciones (Menores, no bloquean)
+- **O-1.** Las páginas 403, 410 y 503 no llevan `noindex` ni `X-Robots-Tag`; el 410 no envía `Cache-Control: no-cache` (sí lo envían 403, 503 y 404). El código HTTP ya indica a los buscadores el estado, pero para el 403 conviene `noindex`.
+- **O-2.** Con los datos de contacto vacíos, los pies dejan los encabezados "CONTÁCTENOS"/"BÚSQUENOS" (hijo) o "CONTÁCTANOS"/"BÚSCANOS" (padre) sin contenido debajo.
+- **O-3.** Pie claro del padre: los enlaces de "CONÓCENOS" (¿Quiénes somos?, Marco Legal, Servicios, Noticias) siguen fijos en el código con rutas `/quienes-somos`, `/marco-legal`, etc. No son datos de contacto, pero no son editables.
+- **O-4.** Con el tema padre solo activo, a 320 px el sello se reduce a 32 x 32 px (a 768 y 1280 mide 100 x 100); el hijo lo muestra a 93 x 93.
+- **O-5.** Las plantillas de página se movieron a `page-templates/` con nombres nuevos (`plantilla-*.php`): cualquier página ya asignada con el nombre anterior (`page-contacto.php`, etc.) pierde la plantilla al actualizar. En este sitio local ninguna estaba en uso; en producción, revisar antes de publicar.
+- **O-6.** Un teléfono con etiquetas (`<script>1</script>`) se vacía en silencio al guardar en Datos institucionales (sin mensaje).
+
+### Lo no probado (esta tanda)
+Personalizador en navegador con sesión de administrador (el aviso se probó a nivel de validación PHP); alto contraste; lectores de pantalla; producción; contraste sobre degradados e imágenes de forma cuantitativa.
+
+### Limpieza
+22 páginas temporales, mu-plugin y dos temas temporales retirados. Conteos antes/después idénticos: entradas 4811, postmeta 33009, usuarios 31, usermeta 681, términos 543, opciones 1399, hash de opciones y relaciones de menús iguales. Nota: las opciones eran 1383 en la ronda anterior y 1399 al empezar esta (cambio ajeno a mi siembra, previo a mis pruebas). `git status` limpio.
+
+## Veredicto final (tanda de decisiones de la CEO): APROBADO
+Los cuatro commits cumplen lo verificado. Las seis observaciones son menores y se dejan a criterio de la CEO (O-1 y O-5 son las que conviene decidir antes de publicar).

@@ -4,11 +4,16 @@
 - **Tipo**: Software SaaS / API Backend en Go + Frontend Next.js
 - **Infraestructura**: cPanel (CloudLinux / Apache Reverse Proxy + PostgreSQL)
 - **Metodología Activa**: RESPIRA® (Etapa I — Remediación y Hardening Completados)
-- **Fecha de Actualización**: 2026-11-18
+- **Fecha de Actualización**: 2026-11-24
 
 ---
 
 ## 📂 Índice de Documentación y Artefactos
+
+### Especificaciones Funcionales (Specs)
+- [[Specs/Spec - clientes-tipo-y-contacto-principal.md|Spec - Diferenciación de Tipo de Cliente (Persona Física vs Empresa) y Persistencia de Contacto Principal]]
+- [[Specs/Spec - notas-observaciones-por-item.md|Spec - Notas y Observaciones por Ítem en Cotizaciones y Facturas]]
+- [[Specs/Spec - porcentaje-descuento-y-footer-elegante.md|Spec - Porcentaje de Descuento Efectivo y Footer Elegante en Cotizaciones y Facturas]]
 
 ### Etapa R — Revelación (Auditorías de Infraestructura y Backend)
 - [[Revelacion/Auditoria-Arquitectura-cPanel.md|Auditoría de Arquitectura para cPanel]]: Dictamen técnico de despliegue, modo Daemon Go + Apache Reverse Proxy, límites LVE y semáforos 4x4.
@@ -32,3 +37,7 @@
 | **Rendimiento Servidor HTTP** | 🟢 VERDE | `&http.Server{}` con timeouts estrictos contra Slowloris y mitigación de agotamiento de procesos LVE. |
 | **Apagado Limpio (Shutdown)** | 🟢 VERDE | Captura de `SIGINT`/`SIGTERM` con ventana de 15s y cierre de pool SQL; `pkill -15` en script cPanel. |
 | **Compilación y Build cPanel** | 🟢 VERDE | Standalone Next.js y binario Go estático de 24.5 MB compilando sin advertencias ni errores. |
+
+- [[Revelacion/Revelacion - Auditoria tecnica cPanel y portabilidad]] - auditoria backend/infra y portabilidad (2026-11-21)
+- [[Revelacion/Revelacion - Hosting gratuito produccion]] - decision de hosting gratuito para produccion y pipeline de promocion aprobada (2026-11-21, architect)
+- Indice del proyecto: [[Proyectos/AgendySuite/Inicio]]

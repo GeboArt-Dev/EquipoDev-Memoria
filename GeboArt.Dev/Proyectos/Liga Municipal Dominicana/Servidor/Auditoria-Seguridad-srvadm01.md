@@ -7,7 +7,7 @@ tags:
   - hardening
   - ubuntu-24-04
   - devsecops
-proyecto: "[[Liga Municipal Dominicana]]"
+proyecto: "[[LMD]]"
 fecha: 2026-11-16
 rol: backend-dev
 ---

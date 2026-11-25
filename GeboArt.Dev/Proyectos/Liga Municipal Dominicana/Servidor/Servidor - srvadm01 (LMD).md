@@ -8,7 +8,7 @@ tags:
   - ubuntu-24-04
   - ssh
   - php-fpm
-proyecto: "[[Liga Municipal Dominicana]]"
+proyecto: "[[LMD]]"
 fecha: 2026-11-16
 rol: architect
 ---
@@ -105,7 +105,7 @@ Configuración verificada en la cadena `INPUT` (`policy DROP`):
 ---
 
 ## Enlaces Relacionados
-- [[Liga Municipal Dominicana]]
+- [[LMD]]
 - [[Municipalidad En Tus Manos]]
 - [[Auditoria-Infraestructura-Login-502-504]]
 - [[Auditoria-Seguridad-srvadm01]]

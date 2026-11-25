@@ -19,6 +19,9 @@ El marcaje con selfie implementa captura frontal comprimida a WebP en cliente co
 La terminal de quiosco físico en `/kiosk` habilita marcaje compartido por código y PIN con visor de cámara continuo y temporizador determinista de 3,000 ms para purga automática de memoria. La estación se ancla a la sucursal mediante sesión criptográfica HttpOnly de 90 días con desvinculación protegida.
 La gestión de dispositivos y onboarding (ADR 013) implementa emparejamiento por QR con cuenta regresiva circular visible de 120 segundos y enrolamiento BYOD mobile-first con consentimiento Ley 172-13. El inventario en `/admin/dispositivos` permite supervisar y revocar quioscos o smartphones en tiempo real, mientras `/admin/empleados` facilita emitir invitaciones mágicas de enrolamiento.
 
+### 📦 Nuevas Capacidades y Cambios (Régimen Disciplinario Progresivo y Amonestaciones Escritas - ADR 035)
+Se implementan el modal nativo `<dialog>` accesible `DisciplinaryModal` y el drawer `@container` `DisciplinaryNoticeDrawer` para la formalización asistida de amonestaciones y registro de acuse bajo los Arts. 42 y 47 del Código de Trabajo RD. La interfaz incorpora validación bloqueante anti-multas (Arts. 196 y 211 CT), registro de fe pública con dos testigos patronales ante negativa de firma según doctrina SCJ, y puntos de acceso directo en la ficha del colaborador bajo WCAG 2.1 AA.
+
 ### 📦 Nuevas Capacidades y Cambios (Auto-Onboarding con OCR y Enrolamiento OTP Quiosco - ADR 029)
 El wizard de onboarding en `/onboarding/[token]` integra captura y compresión en Canvas HTML5 con verificación asistida de cédula y validación algorítmica Módulo 10 JCE bajo WCAG 2.1 AA. Para terminales empotradas en pared, `/admin/dispositivos` y `/pair` habilitan vinculación por código OTP criptográfico de 6 dígitos mediante `<dialog>` nativo y casillas segmentadas con autofoco y pegado inteligente.
 

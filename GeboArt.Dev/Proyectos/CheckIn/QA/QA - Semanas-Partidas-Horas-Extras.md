@@ -6,12 +6,12 @@ tipo: qa-report
 proyecto: CheckIn
 feature: "Semanas-Partidas-Horas-Extras"
 adr: "033"
-estado: RECHAZADO
+estado: APROBADO
 fecha: 2026-11-18
 legacy_web_scan: "PASSED"
 total_tests_suite: 2798
-passed_tests_suite: 2754
-failed_tests: 1
+passed_tests_suite: 2755
+failed_tests: 0
 skipped_tests: 43
 test_files: 195
 ---
@@ -22,9 +22,9 @@ Enlace al proyecto: [[CheckIn]] · [[Inicio]] · [[ADR 033 - Reglas de Semanas P
 
 ## 1. Resumen Ejecutivo de Auditoría
 
-Se realizó la auditoría técnica exhaustiva y verificación de conformidad legal para la implementación de las **Reglas de Semanas Partidas (Week-Spanning) en Horas Extras RD**, de acuerdo con el **ADR 033** y la **Spec - Semanas-Partidas-Horas-Extras** bajo el marco del Código de Trabajo de la República Dominicana (Ley No. 16-92; Arts. 147, 157, 158, 203, 204 y 205).
+Se realizó la re-auditoría técnica y verificación de conformidad legal para la implementación de las **Reglas de Semanas Partidas (Week-Spanning) en Horas Extras RD**, de acuerdo con el **ADR 033** y la **Spec - Semanas-Partidas-Horas-Extras** bajo el marco del Código de Trabajo de la República Dominicana (Ley No. 16-92; Arts. 147, 157, 158, 203, 204 y 205).
 
-La validación funcional, matemática, de seguridad e interfaz confirmó el cumplimiento pleno de las reglas de arrastre fáctico y cálculo pro-rata continuo. Sin embargo, la suite global de regresión (`npm test`) detectó un fallo bloqueante de CI en la suite de diseño `tests/qa-rediseno.test.ts` debido a la presencia no permitida de la subcadena `dark:` en el comentario de cabecera de `src/components/payroll/week-audit-drawer.tsx`. En estricto apego a las reglas de gobernanza TÊTE 360, el rol de QA no corrige código de producción y emite dictamen **RECHAZADO** para remediación inmediata por el equipo de desarrollo.
+Tras la resolución y saneamiento del hallazgo `BUG-CHECKIN-ADR033-001` por parte del Frontend Developer en `src/components/payroll/week-audit-drawer.tsx`, la suite de diseño `tests/qa-rediseno.test.ts` (42/42 pruebas) y la suite global de regresión `npm test` (2,755 pruebas aprobadas, 0 fallidas) alcanzaron el 100% verde de ejecución limpia en CI. Se valida la exactitud matemática del arrastre $W_1 \rightarrow W_2$, el escalón a 68h al 35% y 100%, el snapshot inmutable `RD-week-spanning@2026-11`, la guarda `PERIOD_CLOSED_IMMUTABLE` y el drawer nativo accesible `<dialog>`. Se emite dictamen formal **APROBADO**.
 
 ---
 
@@ -38,11 +38,12 @@ La validación funcional, matemática, de seguridad e interfaz confirmó el cump
 
 ### 2.2. Suite Global de Pruebas (Unitarias, Integración y Flight)
 - **Comando**: `npm test` (`vitest run && npm run test:flight`)
-- **Archivos de Prueba**: 195 procesados (187 aprobados, 1 fallido, 7 omitidos/integración db).
-- **Pruebas Totales**: 2,798 pruebas (2,754 aprobadas, 1 fallida, 43 omitidas).
+- **Archivos de Prueba**: 195 procesados (188 aprobados, 0 fallidos, 7 omitidos/integración db).
+- **Pruebas Totales**: 2,798 pruebas (2,755 aprobadas, 0 fallidas, 43 omitidas).
 - **Vitest Flight**: 5 de 5 pruebas aprobadas (`tests/qa-devfix-022-flight.test.ts`, `tests/qa-devfix-023-flight.test.ts`).
 - **Nuevas Pruebas de la Feature**: 30 pruebas aprobadas al 100% (15 en backend `tests/week-spanning.test.ts` y 15 en UI `tests/qa-adr033-week-spanning-ui.test.tsx`).
-- **Fallo Detectado**: 1 prueba fallida en `tests/qa-rediseno.test.ts` (ver sección de Bugs).
+- **Suite de Regresión de Diseño**: 42 de 42 pruebas aprobadas (`tests/qa-rediseno.test.ts`).
+- **Fallo Detectado**: 0 fallos.
 
 ---
 
@@ -65,52 +66,36 @@ La validación funcional, matemática, de seguridad e interfaz confirmó el cump
 | **UI: 5 Estados de Interfaz**<br>Verificación de estados de Carga (`Spinner`), Error (`Alert tone="error"`), Vacío, Éxito (Bento Grid comparativo W1 vs W2) y Deshabilitado/Cerrado. | `tests/qa-adr033-week-spanning-ui.test.tsx`<br>`2. Cobertura de los 5 Estados de UI` | **OK** |
 | **UI: Accesibilidad WCAG 2.1 AA**<br>Touch targets $\ge 44 \times 44$ px, foco visible `focus-visible:ring-2 focus-visible:ring-brand`, contraste de texto y badges semánticos. | `tests/qa-adr033-week-spanning-ui.test.tsx`<br>`3. Cumplimiento WCAG 2.1 AA` | **OK** |
 | **UI: Integración en Vistas Administrativas**<br>Botón de acceso a auditoría de semana partida integrado en el desglose de colaborador y en la tabla de nómina con badge descriptivo. | `tests/qa-adr033-week-spanning-ui.test.tsx`<br>`4. Integración en Desglose de Colaborador y Vista de Período` | **OK** |
-| **Regresión Global de Diseño (CI)**<br>Verificación de consistencia del diseño del proyecto: ningún archivo en `src/components` o `src/app` debe contener la cadena proscrita `dark:`. | `tests/qa-rediseno.test.ts`<br>`H2 consistencia: ningún archivo usa dark:` | **FALLA** |
+| **Regresión Global de Diseño (CI)**<br>Verificación de consistencia del diseño del proyecto: ningún archivo en `src/components` o `src/app` debe contener la cadena proscrita `dark:`. | `tests/qa-rediseno.test.ts`<br>`H2 consistencia: ningún archivo usa dark:` | **OK** |
 
 ---
 
 ## 4. Hallazgos y Bugs Encontrados
 
-### Bug-01: Regresión en Suite de Diseño Global por inclusión de literal `dark:` en comentario
+### Bug-01: Regresión en Suite de Diseño Global por inclusión de literal `dark:` en comentario [RESUELTO]
 - **Identificador**: `BUG-CHECKIN-ADR033-001`
-- **Archivo Afectado**: `src/components/payroll/week-audit-drawer.tsx` (Línea 4)
-- **Severidad**: Media (Bloqueante para el pase limpio de CI / Regresión en `npm test`)
-- **Pasos para Reproducir**:
-  1. Ejecutar en terminal: `npx vitest run tests/qa-rediseno.test.ts`
-  2. Verificar la aserción de `tests/qa-rediseno.test.ts:157:18`.
-- **Comportamiento Esperado**:
-  La prueba valida que ningún archivo de la aplicación contenga la cadena literal `"dark:"` (pues CheckIn utiliza tokens semánticos CSS y prohíbe el uso de variantes `dark:` de Tailwind legado). Debe retornar `[]`.
-- **Comportamiento Obtenido**:
-  La prueba falla con:
-  ```text
-  FAIL tests/qa-rediseno.test.ts > H2 consistencia: sin restos del diseño anterior > ningún archivo usa dark:
-  AssertionError: expected [ Array(1) ] to deeply equal []
-  - Expected
-  + Received
-  - []
-  + [
-  +   "components\\payroll\\week-audit-drawer.tsx",
-  + ]
-  ```
-- **Causa Raíz**:
-  En la cabecera de `src/components/payroll/week-audit-drawer.tsx`, el desarrollador redactó el comentario:
-  ```typescript
-  // Primitivas nativas: <dialog>, @container queries, tokens semánticos (sin prefijos dark:), WCAG 2.1 AA.
-  ```
-  La función de prueba escanea el contenido en texto plano mediante `readFileSync(f, "utf8").includes("dark:")`, coincidiendo con la cadena del comentario.
-- **Acción Requerida para el Desarrollador**:
-  Modificar la línea 4 de `src/components/payroll/week-audit-drawer.tsx` eliminando el literal `dark:`, por ejemplo:
-  ```typescript
-  // Primitivas nativas: <dialog>, @container queries, tokens semánticos de alto contraste, WCAG 2.1 AA.
-  ```
+- **Archivo Afectado**: `src/components/payroll/week-audit-drawer.tsx`
+- **Severidad**: Media
+- **Estado**: **RESUELTO / VERIFICADO**
+- **Descripción**:
+  La presencia del literal `"dark:"` en un comentario de cabecera violaba la prueba estricta de no presencia de variantes Tailwind en texto plano en `tests/qa-rediseno.test.ts`.
+- **Resolución Aplicada**:
+  El comentario fue modificado por el desarrollador para reemplazar `"dark:"` por `"tokens semánticos de alto contraste"`.
+- **Comprobación**:
+  `npx vitest run tests/qa-rediseno.test.ts` ejecutado exitosamente con 42/42 pruebas aprobadas. `npm test` ejecutado exitosamente con 2,755 pruebas aprobadas y 0 fallos.
 
 ---
 
 ## 5. Veredicto Final
 
-**Dictamen de QA**: **RECHAZADO**
+**Dictamen de QA**: **APROBADO**
 
 ### Justificación
-Aunque la lógica matemática del motor (`week-spanning.ts`), los endpoints de auditoría y las características de accesibilidad del componente UI superan rigurosamente todas sus pruebas individuales (30 de 30 aprobadas), el estándar de calidad TÊTE 360 prohíbe introducir regresiones en la suite global del proyecto. El fallo de `tests/qa-rediseno.test.ts` mantiene `npm test` con código de salida 1.
-
-Se retorna la entrega al Desarrollador para la remediación inmediata del Bug-01. Una vez subsanado, se procederá con la re-auditoría para la emisión del certificado **APROBADO**.
+1. El cálculo semanal pro-rata continuo cumple rigurosamente con los Arts. 147, 157, 158 y 203 del Código de Trabajo de la República Dominicana, garantizando la identidad matemática estricta ($W_1 + W_2 \equiv \text{Semana corrida}$) con $0.00\%$ de discrepancia.
+2. El snapshot de auditoría `RD-week-spanning@2026-11` proporciona trazabilidad inmutable y el drawer `<dialog>` nativo accesible cumple con WCAG 2.1 AA y diseño modular `@container`.
+3. El hallazgo de diseño `BUG-CHECKIN-ADR033-001` ha sido completamente subsanado.
+4. Las suites automatizadas registran 100% de éxito:
+   - Modern Web Guidance scan: `legacy_web_scan: "PASSED"`.
+   - Pruebas unitarias de la feature: 30 de 30 aprobadas.
+   - Suite global `npm test`: 2,755 de 2,755 pruebas aprobadas (0 fallos).
+   - Flight tests: 5 de 5 aprobadas.

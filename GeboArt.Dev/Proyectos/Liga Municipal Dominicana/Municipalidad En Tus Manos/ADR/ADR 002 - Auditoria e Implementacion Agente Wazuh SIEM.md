@@ -11,11 +11,11 @@ tags:
   - ubuntu-24-04
 tipo: adr
 proyecto: "[[Municipalidad En Tus Manos]]"
-proyecto_padre: "[[Liga Municipal Dominicana]]"
+proyecto_padre: "[[LMD]]"
 servidor: "[[../Servidor/Servidor - srvadm01 (LMD)]]"
 numero: "002"
 estado: implementado
-aprobado_por: "Aprobado y Ejecutado en Producción — Compuerta Gobernanza Nivel 3 (Dueño / CEO)"
+aprobado_por: Aprobado y Ejecutado en Producción — Compuerta Gobernanza Nivel 3 (Dueño / CEO)
 fecha: 2026-11-16
 rol: architect
 ---
