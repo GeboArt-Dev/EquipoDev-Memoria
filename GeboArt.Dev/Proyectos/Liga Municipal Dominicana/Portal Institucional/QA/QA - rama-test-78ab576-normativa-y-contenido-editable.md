@@ -154,3 +154,37 @@ Personalizador en navegador con sesión de administrador (el aviso se probó a n
 
 ## Veredicto final (tanda de decisiones de la CEO): APROBADO
 Los cuatro commits cumplen lo verificado. Las seis observaciones son menores y se dejan a criterio de la CEO (O-1 y O-5 son las que conviene decidir antes de publicar).
+
+## Fase 0 del ADR 008 y observaciones cerradas (rama Development, HEAD 05d2c67) - PARCIAL
+Commits sobre c37cf67: 7a9ca34, 5a0b4b8, bad5b95, 05d2c67. Los hashes de las secciones anteriores cambiaron con la reescritura del historial (tabla en el Fix de limpieza).
+
+**Estado: verificación interrumpida.** A mitad de la prueba el sitio Local (`lmd.local`, nginx, PHP y MySQL) dejó de responder (conexión rechazada; sin procesos mysqld ni nginx). No lo levanté por mi cuenta (regla de entorno). Lo pendiente necesita el sitio activo y se marca abajo.
+
+| Criterio | Resultado | Evidencia |
+|---|---|---|
+| `php -l` en los PHP versionados | OK | 0 errores |
+| Runner PHP | OK | 74 casos, 1587 aserciones, 0 fallos |
+| Suites node | OK | 92/92, 366/366, 27/27, 23/23 y escenarios de provincia |
+| Menciones a Claude/Anthropic | OK | 0 en el árbol y 0 en los 31 commits de `78ab576..HEAD` de Development |
+| Directorio sin datos de prueba | OK | Sin red ni caché: `WP_Error lmd_directory_unavailable` con estado 503 (antes, 32 provincias de prueba como `origin`); con el filtro `lmd_directory_use_mock_fallback` activo, la búsqueda de entidades da error; barrido del tema fuera de `tests/`: 0 fixtures y 0 referencias al filtro |
+| Caché antigua | OK | Éxito y luego fallo de transporte o 5xx: `stale-cache` con `notice` y `stale_age`; la caché buena no se pisa |
+| Token solo por constante | OK | Una sola cabecera `Authorization: Bearer` con el token de la constante; sin `X-API-Key`; un token puesto en la base de datos no viaja y genera aviso a administradores sin imprimir el valor; `lmd_get_secret` rechaza nombres inválidos y la opción de BD. Token en logs: 0 (línea de registro genérica); en cuerpos simulados de error: no se refleja |
+| Lista blanca y URL | OK | 14 de 15 variantes hostiles rechazadas sin hacer la petición (subdominio, sufijo engañoso, `http`, credenciales, puerto 8443, IP, localhost, IPv6, metadatos 169.254, `ftp`, `//`); se aceptan `:443` y el host en mayúsculas (equivalentes al host válido) |
+| Límites y respuestas anómalas | OK | `redirection=0`, timeout 6 s, `limit_response_size` 1 MB, `reject_unsafe_urls`; 3xx, 5xx, `text/html`, cuerpo de 1 MB, `Content-Length` excesivo, JSON inválido, esquema inválido y error de transporte devuelven su código; la respuesta de esquema inválido no escribe caché |
+| Pausa tras 3 fallos | OK | Intentos 1 a 3 hacen petición; 4 y 5 devuelven `lmd_directory_breaker_open` sin petición; un éxito reinicia la salud |
+| Avisos del escritorio | OK | Administrador: aviso de origen caído y aviso de token en base de datos (sin valor ni URL); editor y sin sesión: ninguno |
+| Contra el código anterior (c37cf67) | OK (fallan, como debe) | Sin red ni caché devolvía 32 provincias como `origin`; enviaba `Authorization` y `X-API-Key`, `redirection=5`, timeout 4 s; con host subdominio hostil hacía la petición; aceptaba `http`; no existían `lmd_get_secret` ni `lmd_directory_get_token` |
+| Sellos: vigencia y CPT no público | OK por lectura del código; runtime pendiente | `lmd_sello_es_visible` omite los vencidos en pie y shortcode (vigente hasta el día de vencimiento inclusive, sin fecha se muestra y se avisa); CPT con `public`, `publicly_queryable`, `rewrite` y `show_in_rest` en false. Falta ver el 404 de `/certificaciones/<slug>/`, la REST oculta y el pie con sellos sembrados |
+| Gracias con noindex (S-7) | OK por lectura del código; runtime pendiente | `wp_robots_no_robots` y `X-Robots-Tag: noindex, nofollow` en la plantilla |
+
+### Pendiente por la caída del sitio local (no probado)
+UI del directorio en "no disponible" y con aviso de caché antigua por CDP; REST por HTTP; pie del hijo y del padre con columnas vacías (O-2), 4 enlaces editables sin `#` (O-3), sello de al menos 80 px a 320 con el padre (O-4), selector de idioma (S-2), teléfono con etiquetas (O-6), invalidación de la caché de adjuntos (S-8), función única de portales (S-1) y documentación y pruebas (S-3, S-4, S-6, O-5); sellos con fecha vencida o sin fecha en el pie y shortcode; CDP a 320/768/1280 (reflujo, red, contraste, aspecto de portada) y `href="#"` servidos.
+
+### Observación nueva (Menor, informativa)
+El filtro `lmd_directory_upstream_response` sigue en el código de producción como punto de simulación; su resultado pasa por la validación de esquema, pero cualquier complemento podría usarlo para sustituir la respuesta del directorio. Valorar retirarlo o limitarlo a pruebas.
+
+### Limpieza
+Retirados los dos temas temporales (copia de c37cf67) y los mu-plugins temporales. No se sembró ninguna página. Las pruebas PHP usaron `pre_http_request` y caché de objetos en memoria; la opción `lmd_directory_health` se respaldó y restauró. No pude comparar conteos finales de base de datos porque el sitio quedó caído; conteos iniciales: entradas 4811, postmeta 33009, usuarios 31, usermeta 681, términos 543, opciones 1387. `.vscode/settings.json` aparece modificado en el repositorio (ajeno a esta prueba; no se tocó).
+
+## Veredicto (Fase 0 y observaciones): PENDIENTE de completar
+Lo verificado de la Fase 0 (conector, token, hosts, límites, pausa, caché, avisos) cumple y falla contra el código anterior. No emito APROBADO hasta completar las pruebas de runtime listadas.
