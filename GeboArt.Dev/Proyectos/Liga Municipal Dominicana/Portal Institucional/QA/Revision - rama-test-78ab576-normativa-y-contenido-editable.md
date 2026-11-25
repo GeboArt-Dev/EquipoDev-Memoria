@@ -76,6 +76,55 @@ Observaciones residuales (no bloquean):
 - S-6: la comprobación de M-6 pasa también en la base; podría exigir la posición del docblock.
 - Siguen abiertas M-3, M-4, M-8, S-1 a S-4 y las decisiones de la CEO (teléfono, excepción del sello OGTIC, D-8 a D-11).
 
+## Fase 0 del ADR 008 y observaciones abiertas (Development, diff c37cf67..e679eb7)
+Commits 7a9ca34, 5a0b4b8, bad5b95, 05d2c67, 6c0ef98, 17068c9, 13e9eae, e679eb7. Veredicto: **APROBADO CON OBSERVACIONES** (0 Bloqueantes, 1 Importante, 6 Menores). Revisión de solo lectura. Nota persistida por el orquestador.
+
+Pruebas del revisor: `php -l` 0 errores; runner PHP 75 casos, 1605 aserciones, 0 fallos; node 9/9, 92/92, 366/366, 27/27, 23/23 y escenarios de provincia. Sobre `git archive c37cf67`, los tests node nuevos fallan (plantillas aborta por falta de `inc/sellos.php`; aviso de provincias 0/2); los casos PHP nuevos dependen de funciones inexistentes en la base (deducción, no ejecutado). 0 menciones a la herramienta de IA en el árbol y en los 35 commits de `78ab576..HEAD`.
+
+Conforme: conector METM (hosts exactos, https, sin credenciales, SSRF, `redirection=0`, 6 s, 1 MB, Content-Type y esquema, caché fresca y antigua, pausa tras 3 fallos, token solo de constante en una cabecera, BD ignorada con aviso, logs sin secretos, avisos solo `manage_options`, REST con `Retry-After`/`Cache-Control`); sellos (fecha validada, vigencia inclusive, CPT sin `public` ni REST, `lmd_render_stamps()` única); cierre de observaciones (pie editable y escapado, teléfono sin vaciado silencioso, caché de adjuntos con invalidación, aviso del selector con `textContent`, Gracias `noindex`); README de constantes y filtros; Fase 1/2 del ADR 008 sin código.
+
+### Importante
+- **I-3.** `inc/directory-api.php:786-846` y `:887-894` (ya existía en c37cf67): `/wp-json/lmd/v1/directorio/entidades` es público y crea dos transients por cada combinación de `q`, `provincia`, `page` y `per_page` (uno de 7 días). Sin caché de objetos persistente, variar `q` o `page` (sin tope) llena `wp_options` y multiplica las llamadas a METM con el token; la pausa solo actúa ante fallos. Solución: tope a `page` (<= 100); caché antigua solo para búsquedas con resultados y `q` normalizada de >= 2 o 3 caracteres; limitación por IP (transient de 60 s) o nonce REST; registrar el riesgo en el ADR 008.
+
+### Menores
+- M-15: el CPT pasa a no público sin `flush_rewrite_rules()`; vaciar reglas una vez desde la rutina de actualización.
+- M-16: `inc/hooks/shortcode-certificaciones.php` devuelve texto fijo "No hay certificaciones registradas." sin `__()` y sin WPCS; devolver `''` o texto traducible y editable.
+- M-17: `wp_cache_flush_group('lmd_home')` en `home-content.php:353` vacía todo el grupo; usar grupo propio o solo cambio de versión de clave.
+- M-18: contador de fallos `lmd_directory_health` no atómico; documentar o usar `wp_cache_incr`.
+- M-19: flecha de desplegable sin desplegable en el selector de idioma; quitar o documentar como desviación.
+- M-20: `test-frontera-padre-hijo.js` pasa de 98 a 92 comprobaciones; confirmar que no se perdió ninguna de frontera.
+
+### Pendientes confirmados
+- `inc/theme-github-updater.php:79`: el actualizador del tema aún lee `LMD_github_token` de la BD; migrar a `lmd_get_secret()` (seguridad, fuera de alcance de esta rama).
+- ADR 008 Fase 1 y Fase 2 sin implementar; decisiones de la CEO abiertas (teléfono, datos institucionales, D-8, D-10) y S-5/O-5 (plantillas con nombre antiguo en producción).
+
+## Cierre de la revisión final (Development, diff e679eb7..fd94b47)
+Commits 49c6651 (I-3) y fd94b47 (M-15, M-16, M-17). Veredicto: **CAMBIOS REQUERIDOS** (1 Bloqueante). Revisión de solo lectura. Nota persistida por el orquestador.
+
+Pruebas del revisor: `php -l` 0 errores; runner PHP 79 casos, 1627 aserciones, 0 fallos; node 9/9, 92/92, 366/366, 27/27, 23/23 y escenarios de provincia. M-20: la salida de `test-frontera-padre-hijo.js` es idéntica entre c37cf67 y HEAD (92/92); la reducción de 98 a 92 es anterior a c37cf67. Los casos PHP nuevos no se ejecutaron sobre e679eb7 (que fallarían es deducción). 0 menciones a la herramienta de IA en el árbol y en los commits.
+
+### Bloqueante
+- **B-1.** `inc/directory-api.php`, `lmd_directory_rate_limited()`: cada incremento llama a `set_transient( $key, n+1, MINUTE_IN_SECONDS )` y WordPress reescribe la caducidad de un transient existente (`wp-includes/option.php:1569`). Con al menos una consulta nueva cada 60 s el contador nunca reinicia: al llegar a 120 todo el sitio recibe 429 (o copia antigua) durante 60 s, aunque el ritmo real sea muy inferior; igual por cliente. Solución: ventana fija por bucket de minuto (`floor( time() / 60 )`) con claves por bucket y TTL de 120 s; prueba que cambie de bucket y compruebe el reinicio.
+
+### Conforme
+- I-3: `page` <= 100 con 400 por encima; `q` normalizada con mínimo de 2 caracteres sin consulta ni caché; `rawurlencode` antes de `add_query_arg` y host exacto validado sobre la URL final; 429 con `Retry-After` y `no-store`; copia antigua de 7 días solo con resultados, vacías 5 minutos; huella HMAC con `wp_salt('auth')` sin guardar la IP; `REMOTE_ADDR` y no `X-Forwarded-For` (no se elude rotando cabeceras ni se envenena el contador de otro cliente); contadores acotados por el límite global.
+- M-15 (flush único en `admin_init`, opción `lmd_sellos_rewrite_v` sin autoload), M-16 (shortcode devuelve `''`), M-17 (grupo `lmd_att` con versión de clave), M-18 y M-19 documentados.
+
+### Observaciones
+- O-7: detrás de un proxy o CDN todos los visitantes comparten `REMOTE_ADDR` y el límite por cliente pasa a ser global; antes de publicar, confirmar la topología de producción e implementar `lmd_directory_client_ip` con la IP real solo desde un proxy de confianza.
+- M-21: `inc/hooks/shortcode-certificaciones.php` sin formato WPCS.
+- Pendientes: `inc/theme-github-updater.php:79` lee `LMD_github_token` de la BD (fuera de alcance); ADR 008 Fase 1/2 sin implementar; decisiones de la CEO sin cambios.
+
+## Cierre de B-1 (Development, diff fd94b47..56270c4)
+Commit 56270c4. Veredicto: **APROBADO CON OBSERVACIONES** (0 Bloqueantes). Revisión de solo lectura. Nota persistida por el orquestador.
+- Pruebas del revisor: `php -l` 0 errores; runner PHP 80 casos, 1632 aserciones, 0 fallos; node 9/9, 92/92, 366/366, 27/27, 23/23 y escenarios de provincia OK. 0 menciones a la herramienta de IA en el árbol y los commits.
+- B-1 cerrado: claves `lmd_dir_rl_<huella>_<minuto>` y `lmd_dir_rl_global_<minuto>` (minuto = `floor( time() / 60 )`), TTL 120 s; renovar la caducidad ya no prolonga la ventana. `Retry-After` = `60 - time() % 60` (1 a 60). HMAC `wp_salt('auth')` y `REMOTE_ADDR` sin cambios; contadores acotados por el límite global.
+- Prueba nueva: 130 consultas a 10 por minuto sin 429; en un mismo minuto se limita; al cambiar de minuto se reinicia. No se ejecutó sobre `git archive fd94b47` (el runner carga el tema activo); por razonamiento fallaría.
+- Filtro `lmd_directory_rate_bucket`: aceptable en producción (ninguna petición puede manipularlo ni inyecta datos); riesgo solo de configuración. S-9: ignorar valores lejos de `floor( time() / 60 )`.
+- `true|WP_Error` (`inc/directory-api.php:97` y `:263`): válido con PHP 8.2+, que exige el proyecto; `functions.php` corta antes de cargar `inc/` con PHP < 8.2. Se mantiene; `bool|WP_Error` solo si el archivo se cargara fuera de `functions.php`.
+- M-21 cerrado (guarda `ABSPATH`, docblocks, WPCS). O-7 documentado: confirmar topología del proxy de producción antes de publicar.
+- Siguen pendientes: `LMD_github_token` en la BD (`inc/theme-github-updater.php:79`), ADR 008 Fase 1/2 y decisiones de la CEO.
+
 ## Tanda de decisiones de la CEO (commits cba648f, 7a21d6e, 995de98, fc3135a, 9d9e408 · HEAD 9d9e408)
 Veredicto: **APROBADO CON OBSERVACIONES** (0 Bloqueantes, 0 Importantes, 6 Menores, 2 Sugerencias). Diff `d90ecb7..HEAD` (22 archivos, +707/-161).
 

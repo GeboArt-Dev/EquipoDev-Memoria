@@ -272,6 +272,7 @@ No se automatiza: cifra 4 (proyectos), agenda (hasta que exista el CPT), teléfo
 | La rama sigue con el cliente METM sin endurecer si se salta la fase 0 | `[Seguro]` | La fase 0 es requisito bloqueante de la fase 2 |
 | (-) Más superficie: 3 opciones, 1 evento cron, 1 página de admin, 2 a 3 proveedores | `[Seguro]` | Registro cerrado y pruebas con `pre_http_request` |
 | Términos de uso de las fuentes no verificados (licencia de datos.gob.do, del conjunto de la DIGEIG y de la DGCP según terceros) | `[Especulando]` | Confirmar por escrito antes de la fase 3 (P3) |
+| Nota de implementación Fase 0 (2026-11-25): la búsqueda pública de entidades podía llenar `wp_options` y multiplicar llamadas a METM variando `q` o `page` (revisión final I-3) | `[Seguro]` | Cerrado en la Fase 0: `page` <= 100, `q` normalizada y de 2 o más caracteres, límite de 20 consultas nuevas por minuto y cliente (120 global, huella HMAC de la IP) con 429 y `Retry-After`, copia antigua solo con resultados. Ver [[Fix - fase-0-conector-directorio-adr-008]] |
 
 ---
 

@@ -9,3 +9,4 @@ Portal institucional y plataforma de transparencia territorial y fiscal para los
 
 ## Especificaciones y Backlog
 - [[Spec - remediacion-funcional]]
+- [[Proyectos/METM/Fixes/Fix - sismap-tres-metricas]]

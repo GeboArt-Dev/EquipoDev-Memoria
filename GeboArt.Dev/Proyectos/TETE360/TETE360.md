@@ -46,6 +46,7 @@ Agencia boutique integral de **Marketing Estratégico, Branding, Automatización
 - [[Spec - Integracion GitHub Copilot|Spec: Integración Oficial de GitHub Copilot en TÊTE 360]]
 - [[Spec - Especializacion-Agentes-Playbooks|Spec: Especialización y Playbooks Canónicos de Agentes TÊTE 360]]
 - [[Spec - Independizar Content Creator|Spec: Independizar y Crear el Agente content-creator en TÊTE 360]]
+- [[Spec - Fabrica Creativa Alto Volumen Fase 1|Spec: Fábrica Creativa de Alto Volumen — Fase 1 (v0.9.0)]]
 
 ---
 
@@ -71,6 +72,7 @@ Agencia boutique integral de **Marketing Estratégico, Branding, Automatización
 - [[QA - Especialista SEO e Integraciones SEM-SEO|QA: Especialista SEO e Integraciones SEM-SEO (APROBADO)]]
 - [[QA - Invocacion Inviolable RESPIRA en Origen|QA: Invocación Inviolable RESPIRA en Origen (APROBADO)]]
 - [[QA - Version de Estabilizacion y Consistencia Operativa|QA: Versión de Estabilización y Consistencia Operativa (APROBADO)]]
+- [[QA - Independizar Content Creator|QA: Independizar Content Creator v0.8.0 (APROBADO)]]
 
 ---
 

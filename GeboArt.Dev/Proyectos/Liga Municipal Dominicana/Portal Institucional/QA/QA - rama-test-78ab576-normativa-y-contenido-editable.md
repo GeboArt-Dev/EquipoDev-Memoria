@@ -188,3 +188,46 @@ Retirados los dos temas temporales (copia de c37cf67) y los mu-plugins temporale
 
 ## Veredicto (Fase 0 y observaciones): PENDIENTE de completar
 Lo verificado de la Fase 0 (conector, token, hosts, límites, pausa, caché, avisos) cumple y falla contra el código anterior. No emito APROBADO hasta completar las pruebas de runtime listadas.
+
+## Fase 0 del ADR 008 y observaciones cerradas - COMPLETA (sustituye a la sección parcial anterior)
+Rama Development, HEAD 05d2c67; commits 7a9ca34, 5a0b4b8, bad5b95 y 05d2c67 sobre c37cf67. Sitio Local restablecido tras la caída; conteos iniciales tomados de nuevo (entradas 4811, postmeta 33009, usuarios 31, usermeta 681, términos 543, opciones 1393; las opciones varían por transitorios).
+
+| Criterio | Resultado | Evidencia |
+|---|---|---|
+| `php -l`, runner PHP, node | OK | 0 errores; 74 casos, 1587 aserciones, 0 fallos; node 92, 366, 27, 23 y provincias |
+| Conector METM (token, hosts, límites, pausa, caché, avisos) | OK | Ver tabla de la sección parcial; casos con `pre_http_request`, sin red real. Contra c37cf67 fallan (32 provincias como `origin`, `X-API-Key`, `redirection=5`, timeout 4 s, host subdominio y `http` aceptados) |
+| REST sin red ni caché | OK | `/wp-json/lmd/v1/directorio/provincias` y `/entidades`: 503 `lmd_directory_unavailable` con `retry_after` 30 y enlace al portal oficial; sin token ni cabeceras en la respuesta |
+| REST con caché antigua | OK | Provincias: 200 `stale-cache` con `notice` y `stale_age` 7200 |
+| UI del directorio sin red (CDP) | OK | La lista de provincias cae al catálogo estático (33 opciones); al buscar sale "Servicio no disponible temporalmente, Error HTTP 503" con "Reintentar búsqueda" e "Ir al portal oficial"; sin datos de prueba. Con caché antigua el selector usa las provincias guardadas y la búsqueda de entidades da el mismo aviso sobrio |
+| Sellos con vigencia (pie del hijo) | OK | Sembrados 5 sellos: vigente, vence hoy, por vencer y sin fecha se muestran; el vencido (hace 3 días) se omite; el sello real sin fecha se sigue mostrando |
+| Sellos con vigencia (shortcode `[certificaciones]`) | OK | 5 sellos impresos (el vencido ausente) |
+| Avisos de sellos a administradores | OK | Lista el vencido, el que vence hoy, el que vence en 30 días y los sin fecha; solo con `manage_options` |
+| CPT `certificacion` no público | OK | `/certificaciones/<slug>/` responde 404; `/wp/v2/certificacion` responde 404 (`rest_no_route`); `?certificacion=<slug>` no muestra la ficha; el pie y el shortcode siguen funcionando |
+| O-2 columnas sin datos | OK | Hijo con opciones vacías: 0 encabezados; con datos: CONTÁCTENOS y BÚSQUENOS con contenido. Padre claro y oscuro (CDP y render): ningún encabezado vacío con y sin datos |
+| O-3 enlaces editables del pie claro del padre | OK | 4 pares texto/dirección en "Pie del tema padre"; por defecto los de antes; vacíos se ocultan; 0 `href="#"` |
+| O-4 sello >= 80 px con el padre a 320 | OK | `stamp-box` e iframe de 100 px en padre claro y oscuro (antes 32 px); el hijo 93 px |
+| S-2 selector de idioma | OK | Un único enlace "Idioma del sitio: español", sin desplegable; la cabecera da 0 % de diferencia con c37cf67 a 320/768/1280 |
+| O-6 teléfono con etiquetas | OK | `<b>+1 (809) 286-1009</b>` se guarda limpio; `<script>1</script>` avisa y no se guarda; `abc` avisa |
+| S-8 caché de adjuntos | OK | 1 consulta y luego 0; `add_attachment` incrementa la versión de la clave |
+| S-1 portales | OK | Una sola `lmd_get_portales_interes()` usada por las dos cabeceras del padre y la del hijo |
+| S-3, S-4, S-6, S-7, O-5 | OK | Límites 200/600 en la ayuda y el README; README con regeneración de iconos y de `home-utilities.css` y la lista previa a publicar; prueba de `start_lvl` en las suites node; Gracias con `noindex` (código y suite) |
+| Reflujo, contraste | OK | Sin desborde a 320/768/1280 en portada, 404 y búsqueda; 0 fallos de contraste en fondos planos; pies con y sin datos sin desborde |
+| Red real antes del consentimiento | OK | Solo jsDelivr (4) y el iframe del sello (1) al llegar al pie; 0 fallidas; 0 errores de consola |
+| `href="#"` servidos | OK | 0 en portada, 404 y 2 búsquedas |
+| Aspecto de la portada | OK | Contra c37cf67: cabecera y las 7 secciones 0 % de diferencia en 320/768/1280; el pie cambia (2 a 5 %) solo por las columnas vacías que desaparecen |
+| Menciones a Claude/Anthropic | OK | 0 en el árbol y en los 31 commits de `78ab576..HEAD` |
+
+### Defectos
+- **Alta / Media:** ninguno.
+- **Menor 1 (mantenido):** el filtro `lmd_directory_upstream_response` sigue en el código de producción como gancho de simulación; pasa por la validación de esquema, pero cualquier complemento podría sustituir la respuesta del directorio. Retirarlo o limitarlo a pruebas.
+- **Menor 2:** el shortcode `[certificaciones]` imprime el iframe sin lista blanca de hosts, sin `sandbox`, sin `referrerpolicy` ni `title` (el pie sí está endurecido); incoherente con M-3.
+- **Menor 3:** la respuesta REST 503 del directorio lleva `retry_after` en el cuerpo pero no la cabecera `Retry-After`.
+- **Menor 4:** con caché antigua, el aviso "información guardada" solo se muestra en los resultados de búsqueda; el selector de provincias usa los datos guardados sin aviso.
+
+### Lo no probado
+Personalizador en navegador con sesión de administrador (validación probada por PHP); alto contraste; lectores de pantalla; producción; la API real de METM (sin red, por regla); filtros de la lista blanca por constante (cubiertos por la suite del desarrollador en proceso hijo).
+
+### Limpieza y conteos
+Retirados 5 sellos sembrados (borrado definitivo), dos temas temporales, mu-plugins y perfiles de Chrome. Conteos finales iguales a los iniciales: entradas 4811, postmeta 33009, usuarios 31, usermeta 681, términos 543; opciones 1393 a 1392 (un transitorio caducado; el hash de opciones sin transitorios es idéntico). `.vscode/settings.json` figura modificado en el repositorio por un cambio ajeno; no se tocó.
+
+## Veredicto final (Fase 0 del ADR 008 y observaciones cerradas): APROBADO

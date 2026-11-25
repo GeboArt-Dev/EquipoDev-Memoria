@@ -41,3 +41,15 @@
 - [[Revelacion/Revelacion - Auditoria tecnica cPanel y portabilidad]] - auditoria backend/infra y portabilidad (2026-11-21)
 - [[Revelacion/Revelacion - Hosting gratuito produccion]] - decision de hosting gratuito para produccion y pipeline de promocion aprobada (2026-11-21, architect)
 - Indice del proyecto: [[Proyectos/AgendySuite/Inicio]]
+
+- [[Specs/Spec - estructura-totales-documentos|Estructura de totales de documentos (2026-11-25)]]
+
+- [[UX/UX - estructura-totales-documentos|UX de totales de documentos (2026-11-25)]]
+
+- [[ADR/ADR 011 - estructura-totales-documentos|ADR 011 - Estructura de totales]]
+
+- [[QA/QA - estructura-totales-documentos]]
+
+- [[Review/Review - estructura-totales-documentos]]
+
+- [[Specs/Spec - fecha-emision-inmutable-y-clonacion-cotizaciones|Spec - Fecha de Emisión Inmutable y Clonación de Cotizaciones (2026-11-25)]]
