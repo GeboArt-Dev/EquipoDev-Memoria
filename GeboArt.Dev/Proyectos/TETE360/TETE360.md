@@ -77,6 +77,7 @@ Agencia boutique integral de **Marketing Estratégico, Branding, Automatización
 - [[QA - Version de Estabilizacion y Consistencia Operativa|QA: Versión de Estabilización y Consistencia Operativa (APROBADO)]]
 - [[QA - Independizar Content Creator|QA: Independizar Content Creator v0.8.0 (APROBADO)]]
 - [[QA - Fabrica Creativa Alto Volumen Fase 1|QA: Fábrica Creativa de Alto Volumen Fase 1 v0.9.0 (APROBADO)]]
+- [[QA - Fabrica Creativa Multimodal y Telemetria Fase 2|QA: Fábrica Creativa Multimodal y Telemetría Fase 2 v0.10.0 (APROBADO)]]
 
 ---
 
