@@ -9,7 +9,7 @@ requiere_ux: sí (pantallas de edición por sección; la portada pública no se 
 ---
 # Spec - Portada del diseño inicial con contenido editable desde el modo edición de WordPress
 
-Proyecto: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Inicio]] · Inventario: [[Aprendizaje - inventario-diseno-inicial-78ab576]] · Datos oficiales: [[Datos Institucionales Oficiales]] · Antecedentes: [[ADR 001 - frontera-padre-hijo-y-opciones-del-tema]] (frontera padre/hijo, `lmd_portal_options`), [[ADR 003 - activos-base-y-portada-d4]] (sin CDN, sin relleno), [[ADR 005 - cabecera-pie-migas-y-herramientas]], [[ADR 007 - medicion-ga4-y-consentimiento]], [[Decision - Restaurar diseno original portada 2026-11-23]]
+Proyecto: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Portal Institucional]] · Inventario: [[Aprendizaje - inventario-diseno-inicial-78ab576]] · Datos oficiales: [[Datos Institucionales Oficiales]] · Antecedentes: [[ADR 001 - frontera-padre-hijo-y-opciones-del-tema]] (frontera padre/hijo, `lmd_portal_options`), [[ADR 003 - activos-base-y-portada-d4]] (sin CDN, sin relleno), [[ADR 005 - cabecera-pie-migas-y-herramientas]], [[ADR 007 - medicion-ga4-y-consentimiento]], [[Decision - Restaurar diseno original portada 2026-11-23]]
 
 Numeración: épica **EP-40** (provisional, elegida para no chocar con EP-00 a EP-37 del backlog), historias HU-40.x y criterios CA-40.x.
 

@@ -5,7 +5,7 @@ fuente: "Suministrado por el dueño del proyecto (textos institucionales vigente
 ---
 # Datos Institucionales Oficiales
 
-Índice: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Inicio]] · Uso: [[Copy - UVP Voz y Pilares]] (sustituye los `[por confirmar]`)
+Índice: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Portal Institucional]] · Uso: [[Copy - UVP Voz y Pilares]] (sustituye los `[por confirmar]`)
 
 ## Nombre
 LIGA MUNICIPAL DOMINICANA (LMD)

@@ -5,7 +5,7 @@ fecha: 2026-11-23
 ---
 # Sprint 5 - Registro de Implementación
 
-Proyecto: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Inicio]] · ADR: [[ADR 002 - integridad-de-datos-sellos-y-directorio]], [[ADR 003 - activos-base-y-portada-d4]], [[ADR 004 - seguridad-pruebas-y-artefacto-de-release]], [[ADR 005 - cabecera-pie-migas-y-herramientas]] · Formato: [[Sprint 4 - Registro de Implementacion]] · Entorno: [[Decision - Entorno Aislado Local 2026-11-21]]
+Proyecto: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Portal Institucional]] · ADR: [[ADR 002 - integridad-de-datos-sellos-y-directorio]], [[ADR 003 - activos-base-y-portada-d4]], [[ADR 004 - seguridad-pruebas-y-artefacto-de-release]], [[ADR 005 - cabecera-pie-migas-y-herramientas]] · Formato: [[Sprint 4 - Registro de Implementacion]] · Entorno: [[Decision - Entorno Aislado Local 2026-11-21]]
 
 Registro reconstruido el 2026-11-23 a partir de `git log` y de los informes de QA y revisión (no existía en su momento; lo pidió la revisión de código, Importante 4). Todo lo validado es WordPress local (lmd.local), **no** producción. Rama `Development`, sin push.
 

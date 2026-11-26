@@ -9,7 +9,7 @@ estado: borrador para aprobación de Comunicaciones y Jurídica LMD
 
 # Propuesta de Contenido: Sobre nosotros
 
-Índice: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Inicio]] · Inventario: [[Inventario de Paginas Internas]] · Estructura y plantilla: [[Propuesta de Contenido - Arquitectura y Plantilla de Pagina Interna]] · Datos oficiales: [[Datos Institucionales Oficiales]] · Norma: [[Brechas - A2 2023 y B2 2017]]
+Índice: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Portal Institucional]] · Inventario: [[Inventario de Paginas Internas]] · Estructura y plantilla: [[Propuesta de Contenido - Arquitectura y Plantilla de Pagina Interna]] · Datos oficiales: [[Datos Institucionales Oficiales]] · Norma: [[Brechas - A2 2023 y B2 2017]]
 
 **Diagnóstico de comunicación:** de las 8 páginas de "Sobre nosotros", 4 están vacías en el editor (¿Quiénes somos?, Historia, Himno, Secretario General), 2 muestran "Contenido en Actualización" (Organigrama y Subsecretarías), 2 tienen contenido parcial (Despacho del Presidente sin mensaje de la máxima autoridad, y Carta Compromiso sin resumen de sus compromisos) y Marco legal no existe, así que ninguna subsección cumple A2 4.02.a por completo `[Seguro]` (Inventario, §3 y §5; HTML descargado).
 

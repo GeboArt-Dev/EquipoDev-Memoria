@@ -6,7 +6,7 @@ estado: "propuesto→aprobado por autonomía"
 ---
 # Índice de ADR P1 - Parte 1
 
-Proyecto: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Inicio]] · Specs: [[Indice de Specs P1]] · Marco: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Sistema/ADR-Hibrido|ADR-Hibrido]] · Entorno: [[Decision - Entorno Aislado Local 2026-11-21]] · Autonomía: [[Decision - Autonomia de Ejecucion 2026-11-19]]
+Proyecto: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Portal Institucional]] · Specs: [[Indice de Specs P1]] · Marco: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Sistema/ADR-Hibrido|ADR-Hibrido]] · Entorno: [[Decision - Entorno Aislado Local 2026-11-21]] · Autonomía: [[Decision - Autonomia de Ejecucion 2026-11-19]]
 
 Los ADR de la Parte 1 cubren las Specs 1, 2, 3 y 7 del índice de Specs. Los marcados como "aprobado por autonomía" quedan listos para backend-dev, frontend-dev y qa-engineer.
 

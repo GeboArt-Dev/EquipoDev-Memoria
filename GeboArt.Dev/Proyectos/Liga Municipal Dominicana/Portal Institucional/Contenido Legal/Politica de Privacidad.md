@@ -7,7 +7,7 @@ estado: borrador para revisión de Jurídica
 ---
 # Política de Privacidad (borrador)
 
-> **BORRADOR — requiere revisión de Jurídica LMD.** No es texto final. Todo lo marcado `[por confirmar]` lo completa o valida la LMD. Índice: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Inicio]] · Relacionados: [[Politica de Cookies y Banner]] · [[Terminos de Uso]] · [[Matriz de Eventos de Medicion]] · [[Datos Institucionales Oficiales]]
+> **BORRADOR — requiere revisión de Jurídica LMD.** No es texto final. Todo lo marcado `[por confirmar]` lo completa o valida la LMD. Índice: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Portal Institucional]] · Relacionados: [[Politica de Cookies y Banner]] · [[Terminos de Uso]] · [[Matriz de Eventos de Medicion]] · [[Datos Institucionales Oficiales]]
 
 Diagnóstico: el portal solo debe afirmar lo que hace hoy. La medición con GA4 es una decisión tomada, pero no está activa; el texto debe publicarse junto con la activación y verificarse con la configuración real. `[Seguro]` (decisión del dueño, 2026-11-19).
 

@@ -5,7 +5,7 @@ fecha: 2026-11-23
 ---
 # Sprint 6 - Registro de Implementación
 
-Proyecto: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Inicio]] · ADR: [[ADR 003 - activos-base-y-portada-d4]], [[ADR 005 - cabecera-pie-migas-y-herramientas]], [[ADR 006 - seo-busqueda-y-mapa-del-sitio]], [[ADR 007 - medicion-ga4-y-consentimiento]] · Spec: [[Spec - cabecera-pie-migas-y-herramientas]] · Formato: [[Sprint 4 - Registro de Implementacion]] · Entorno: [[Decision - Entorno Aislado Local 2026-11-21]]
+Proyecto: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Portal Institucional]] · ADR: [[ADR 003 - activos-base-y-portada-d4]], [[ADR 005 - cabecera-pie-migas-y-herramientas]], [[ADR 006 - seo-busqueda-y-mapa-del-sitio]], [[ADR 007 - medicion-ga4-y-consentimiento]] · Spec: [[Spec - cabecera-pie-migas-y-herramientas]] · Formato: [[Sprint 4 - Registro de Implementacion]] · Entorno: [[Decision - Entorno Aislado Local 2026-11-21]]
 
 Registro reconstruido el 2026-11-23 a partir de `git log`, QA y revisión. Todo lo validado es WordPress local (lmd.local, Local en :10011), **no** producción. Rama `Development`, sin push.
 

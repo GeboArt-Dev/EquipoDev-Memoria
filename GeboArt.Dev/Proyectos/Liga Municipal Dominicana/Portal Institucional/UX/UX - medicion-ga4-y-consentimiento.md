@@ -7,7 +7,7 @@ estado: listo para ADR de feature (condicionado a HU-00.2 y a los textos de Jur�
 ---
 # UX - Banner de consentimiento de medición (GA4)
 
-Proyecto: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Inicio]] · Spec: [[Spec - medicion-ga4-y-consentimiento]] · Base: [[Narrativa-y-UX]] §4.4, §4.5 · Texto: [[Politica de Cookies y Banner]] (borrador, pendiente de Jurídica) · Tokens: [[Direccion de Arte - Big Idea]] §3 · Decisión: [[Decision - Aprobacion ADR Sistema 2026-11-19]] (GA4, Consent Mode v2, banner obligatorio)
+Proyecto: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Portal Institucional]] · Spec: [[Spec - medicion-ga4-y-consentimiento]] · Base: [[Narrativa-y-UX]] §4.4, §4.5 · Texto: [[Politica de Cookies y Banner]] (borrador, pendiente de Jurídica) · Tokens: [[Direccion de Arte - Big Idea]] §3 · Decisión: [[Decision - Aprobacion ADR Sistema 2026-11-19]] (GA4, Consent Mode v2, banner obligatorio)
 
 Alcance: banner propio (móvil y escritorio), panel "Configurar preferencias", confirmación, reapertura desde el pie, alto contraste e impresión. La carga de GA4 y los eventos (HU-17.2 a HU-17.4) no tienen interfaz; solo se fija qué ve la persona.
 

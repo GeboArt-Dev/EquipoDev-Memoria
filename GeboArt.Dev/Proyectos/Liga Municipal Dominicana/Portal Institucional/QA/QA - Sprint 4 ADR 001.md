@@ -5,7 +5,7 @@ sprint: S4
 ---
 # QA - Sprint 4 (ADR 001): frontera padre/hijo y opciones del tema
 
-Proyecto: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Inicio]] · ADR: [[ADR 001 - frontera-padre-hijo-y-opciones-del-tema]] · Spec: [[Spec - frontera-padre-hijo-y-opciones-del-tema]] · Registro: [[Sprint 4 - Registro de Implementacion]] · Entorno: [[Decision - Entorno Aislado Local 2026-11-21]]
+Proyecto: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Portal Institucional]] · ADR: [[ADR 001 - frontera-padre-hijo-y-opciones-del-tema]] · Spec: [[Spec - frontera-padre-hijo-y-opciones-del-tema]] · Registro: [[Sprint 4 - Registro de Implementacion]] · Entorno: [[Decision - Entorno Aislado Local 2026-11-21]]
 
 **Alcance de lo validado: WordPress local (sitio Local "LMD", BD local), NO producción.** Commits af9a939, 138341b, 475d728, 7405ad9, 98f463c en la rama Development. No se tocó producción ni metm.local; no se hizo commit, push, reset ni checkout.
 

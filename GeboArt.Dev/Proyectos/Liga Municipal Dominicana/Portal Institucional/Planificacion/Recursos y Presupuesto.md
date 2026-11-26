@@ -11,7 +11,7 @@ tags: [portal-institucional-lmd, planificacion, presupuesto]
 
 # Recursos y Presupuesto: Portal Institucional LMD
 
-Índice: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Inicio]] · Cuenta: [[LMD]] · Revelación: [[Perfil-Cliente]] · Sistema: [[ADR-Hibrido]] · Decisiones: [[Decision - Aprobacion Revelacion 2026-11-19]] · [[Decision - Aprobacion Estructura 2026-11-19]] · [[Decision - Aprobacion ADR Sistema 2026-11-19]]
+Índice: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Portal Institucional]] · Cuenta: [[LMD]] · Revelación: [[Perfil-Cliente]] · Sistema: [[ADR-Hibrido]] · Decisiones: [[Decision - Aprobacion Revelacion 2026-11-19]] · [[Decision - Aprobacion Estructura 2026-11-19]] · [[Decision - Aprobacion ADR Sistema 2026-11-19]]
 
 Taxonomía: `[Seguro]` verificado en el vault o en el código · `[Probable]` inferido con evidencia parcial · `[Especulando]` hipótesis sin evidencia.
 
@@ -138,7 +138,7 @@ Dependencias críticas de recursos: el logo oficial bloquea EP-20; Jurídica blo
 
 ## 6. Estimación de presupuesto_total_usd
 
-`presupuesto_total_usd: 0.00` con la nota **no documentado**. No se encontró ninguna cifra de presupuesto, honorarios ni contrato del Portal Institucional en el vault: revisados [[Perfil-Cliente]], [[ADR-Hibrido]], las tres notas de `Decisiones/`, [[LMD]], `Municipalidad En Tus Manos\Cuenta\Memoria-Cuenta-LMD-Integracion-M2M.md` y [[Inicio]].
+`presupuesto_total_usd: 0.00` con la nota **no documentado**. No se encontró ninguna cifra de presupuesto, honorarios ni contrato del Portal Institucional en el vault: revisados [[Perfil-Cliente]], [[ADR-Hibrido]], las tres notas de `Decisiones/`, [[LMD]], `Municipalidad En Tus Manos\Cuenta\Memoria-Cuenta-LMD-Integracion-M2M.md` y [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Portal Institucional|Portal Institucional]].
 
 Nota de segregación de cuentas: el único presupuesto documentado en el vault (`Municipalidad En Tus Manos\Planificacion\Backlog-y-Presupuesto.md`, `presupuesto_total_usd: 0.00` con costo de infraestructura y licencias `$0.00 USD` para METM) pertenece a otro proyecto y **no se extrapola** al Portal Institucional.
 

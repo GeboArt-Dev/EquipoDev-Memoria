@@ -7,7 +7,7 @@ estado: borrador para revisión de Jurídica
 ---
 # Política de Gestión de Portales Web (esqueleto)
 
-> **BORRADOR — requiere revisión de Jurídica LMD.** Esqueleto según NORTIC A2:2023, apartado 1.06. No es texto final; los responsables son `[por confirmar]`. Índice: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Inicio]] · Relacionados: [[Politica de Contrasenas y MFA]] · [[Declaracion de Accesibilidad]] · [[Checklist HU-T4 Paquete Documental A2]] · [[Brechas - A2 2023 y B2 2017]]
+> **BORRADOR — requiere revisión de Jurídica LMD.** Esqueleto según NORTIC A2:2023, apartado 1.06. No es texto final; los responsables son `[por confirmar]`. Índice: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Portal Institucional]] · Relacionados: [[Politica de Contrasenas y MFA]] · [[Declaracion de Accesibilidad]] · [[Checklist HU-T4 Paquete Documental A2]] · [[Brechas - A2 2023 y B2 2017]]
 
 Requisito: A2 1.06.a-b. La política debe estar **firmada por la Máxima Autoridad Ejecutiva (MAE), la máxima autoridad de TIC y Planificación** `[Seguro]` (matriz de brechas, G1). Hoy no existe rastro de este documento.
 

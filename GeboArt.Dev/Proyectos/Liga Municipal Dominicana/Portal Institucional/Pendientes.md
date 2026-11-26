@@ -3,7 +3,7 @@ tags: [portal-institucional-lmd, pendientes]
 ---
 # Pendientes: Portal Institucional LMD
 
-Índice: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Inicio]]
+Índice: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Portal Institucional]]
 
 - [x] ✅ **Compuerta Nivel 3 [BLK-RESPIRA-PortalInstitucionalLMD-20261119]** (2026-11-19) | Etapa: **PLANIFICACIÓN** | Cuenta: **Portal Institucional LMD**
 

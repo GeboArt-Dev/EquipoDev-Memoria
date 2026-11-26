@@ -7,7 +7,7 @@ estado: listo para ADR de feature
 ---
 # UX - Integridad de datos, sellos y directorio
 
-Proyecto: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Inicio]] · Spec: [[Spec - integridad-de-datos-sellos-y-directorio]] · Base: [[Narrativa-y-UX]] §4.3 F1, §4.4, §4.6, §5.3, §5.7 · Tokens: [[Direccion de Arte - Big Idea]] §2.2, §3, §4, §5.3, §5.4 · Copy: [[Copy - UVP Voz y Pilares]] §4.5 · Datos: [[Datos Institucionales Oficiales]] · Decisiones: [[Decision - Aprobacion Estructura 2026-11-19]] (P-UX1: ficha en METM)
+Proyecto: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Portal Institucional]] · Spec: [[Spec - integridad-de-datos-sellos-y-directorio]] · Base: [[Narrativa-y-UX]] §4.3 F1, §4.4, §4.6, §5.3, §5.7 · Tokens: [[Direccion de Arte - Big Idea]] §2.2, §3, §4, §5.3, §5.4 · Copy: [[Copy - UVP Voz y Pilares]] §4.5 · Datos: [[Datos Institucionales Oficiales]] · Decisiones: [[Decision - Aprobacion Estructura 2026-11-19]] (P-UX1: ficha en METM)
 
 Alcance: estados del directorio (carga, vacío, sin resultados, copia guardada, error, sin conexión), opción con ficha externa en METM, chip "Último dato disponible", sello en el pie y página de mantenimiento. Se conserva la interacción del combobox WAI-ARIA 1.2 existente; solo se corrigen sus brechas.
 

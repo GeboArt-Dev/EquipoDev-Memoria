@@ -7,7 +7,7 @@ estado: borrador para revisión de Jurídica
 ---
 # Política de Cookies y texto del banner (borrador)
 
-> **BORRADOR — requiere revisión de Jurídica LMD.** No es texto final. Índice: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Inicio]] · Relacionados: [[Politica de Privacidad]] · [[Matriz de Eventos de Medicion]] · [[ADR-Hibrido]]
+> **BORRADOR — requiere revisión de Jurídica LMD.** No es texto final. Índice: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Portal Institucional]] · Relacionados: [[Politica de Privacidad]] · [[Matriz de Eventos de Medicion]] · [[ADR-Hibrido]]
 
 Decisión: analítica GA4 con banner obligatorio y Consent Mode v2 (Ley 172-13). `[Seguro]` Regla técnica: sin decisión afirmativa, 0 solicitudes a Google y 0 cookies de medición (prueba V1 de la matriz de medición).
 

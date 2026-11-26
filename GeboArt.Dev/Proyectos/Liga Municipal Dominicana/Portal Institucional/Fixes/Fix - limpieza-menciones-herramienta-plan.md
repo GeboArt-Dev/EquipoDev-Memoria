@@ -4,7 +4,7 @@ tags: [portal-institucional-lmd, fix]
 
 # Fix - limpieza de menciones de la herramienta de IA (plan, sin ejecutar)
 
-Proyecto: [[Inicio]] | Auditoría: 2026-11-24 | Orden de la CEO: ninguna mención a la herramienta de IA ni a su empresa en commits ni en documentación. Esta nota es solo auditoría y plan; no se ha reescrito nada.
+Proyecto: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Portal Institucional|Portal Institucional]] | Auditoría: 2026-11-24 | Orden de la CEO: ninguna mención a la herramienta de IA ni a su empresa en commits ni en documentación. Esta nota es solo auditoría y plan; no se ha reescrito nada.
 
 ## 1. Hallazgos
 

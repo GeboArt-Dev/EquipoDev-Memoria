@@ -9,7 +9,7 @@ requiere_ux: no
 ---
 # Spec - Secretos, actualizador, pruebas y artefacto de release
 
-Proyecto: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Inicio]] · Índice: [[Indice de Specs P1]] · ADR de sistema: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Sistema/ADR-Hibrido|ADR-Hibrido]] (DS-11, DS-12; §2.8, §2.12, §2.14) · Decisión: [[Decision - Autonomia de Ejecucion 2026-11-19]]
+Proyecto: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Portal Institucional]] · Índice: [[Indice de Specs P1]] · ADR de sistema: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Sistema/ADR-Hibrido|ADR-Hibrido]] (DS-11, DS-12; §2.8, §2.12, §2.14) · Decisión: [[Decision - Autonomia de Ejecucion 2026-11-19]]
 
 ## 1. Objetivo
 - **Problema** `[Seguro]`: la clave de METM y el token de GitHub se leen de `wp_options`; el token se imprime en el panel de administración y se adjunta a cualquier petición hacia GitHub, aunque venga de otro plugin; la clave se envía en dos cabeceras. El artefacto incluye `tests/`, y no hay entorno aislado para pruebas en runtime.

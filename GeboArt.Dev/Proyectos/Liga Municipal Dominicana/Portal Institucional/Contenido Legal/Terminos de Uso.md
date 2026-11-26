@@ -7,7 +7,7 @@ estado: borrador para revisión de Jurídica
 ---
 # Términos de Uso (borrador)
 
-> **BORRADOR — requiere revisión de Jurídica LMD.** No es texto final. Lo marcado `[por confirmar]` lo completa la LMD. Índice: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Inicio]] · Relacionados: [[Politica de Privacidad]] · [[Politica de Cookies y Banner]] · [[Declaracion de Accesibilidad]]
+> **BORRADOR — requiere revisión de Jurídica LMD.** No es texto final. Lo marcado `[por confirmar]` lo completa la LMD. Índice: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Portal Institucional]] · Relacionados: [[Politica de Privacidad]] · [[Politica de Cookies y Banner]] · [[Declaracion de Accesibilidad]]
 
 **Versión:** 1 · **Vigente desde:** `[por confirmar]`
 

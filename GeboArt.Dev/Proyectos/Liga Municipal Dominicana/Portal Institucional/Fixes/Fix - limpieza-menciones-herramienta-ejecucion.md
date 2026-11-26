@@ -4,7 +4,7 @@ tags: [portal-institucional-lmd, fix]
 
 # Fix - limpieza de menciones de la herramienta de IA (ejecución)
 
-Proyecto: [[Inicio]] | Plan previo: [[Fix - limpieza-menciones-herramienta-plan]] | Fecha: 2026-11-25. Todo local: sin push, fetch, pull ni borrado de ramas.
+Proyecto: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Portal Institucional|Portal Institucional]] | Plan previo: [[Fix - limpieza-menciones-herramienta-plan]] | Fecha: 2026-11-25. Todo local: sin push, fetch, pull ni borrado de ramas.
 
 ## Resultado
 - Se reescribieron los mensajes de los 27 commits de la rama de trabajo desde 8d5803e (9 tenían la mención; se quitó solo la línea de coautoría y las líneas en blanco finales). Autor, committer, fechas, asuntos, orden y árbol quedan idénticos.

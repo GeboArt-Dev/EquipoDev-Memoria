@@ -10,7 +10,7 @@ criterios: [CA-17, CA-05]
 ---
 # ADR 005 - Cabecera, pie, migas y barra de herramientas
 
-Proyecto: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Inicio]] · Spec: [[Spec - cabecera-pie-migas-y-herramientas]] · UX: [[UX - cabecera-pie-migas-y-herramientas]] · Marco: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Sistema/ADR-Hibrido]] (DS-01, DS-10, DS-15; §2.2, §2.3, §2.10) · Índice: [[Indice de ADR P1 - Parte 2]] · Autonomía: [[Decision - Autonomia de Ejecucion 2026-11-19]] · Entorno: [[Decision - Entorno Aislado Local 2026-11-21]]
+Proyecto: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Portal Institucional]] · Spec: [[Spec - cabecera-pie-migas-y-herramientas]] · UX: [[UX - cabecera-pie-migas-y-herramientas]] · Marco: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Sistema/ADR-Hibrido]] (DS-01, DS-10, DS-15; §2.2, §2.3, §2.10) · Índice: [[Indice de ADR P1 - Parte 2]] · Autonomía: [[Decision - Autonomia de Ejecucion 2026-11-19]] · Entorno: [[Decision - Entorno Aislado Local 2026-11-21]]
 
 **Diagnóstico.** La cabecera y el pie actuales no se pueden reutilizar: dependen de Bootstrap JS (`data-bs-toggle`), contienen selector de idioma con `flagcdn.com`, `href="#"`, "Desarrollado por OGTIC" y "No hay certificaciones registradas", y el padre no tiene migas ni barra de herramientas `[Seguro]`. La solución es un juego único de template parts en el padre, consumidos por plantillas delgadas en el hijo, con JS propio mínimo y preferencias en `localStorage` aplicadas antes del primer pintado.
 

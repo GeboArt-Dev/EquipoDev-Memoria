@@ -7,7 +7,7 @@ version_tema: 2.1.0-dev
 ---
 # QA - rama test-78ab576: normativa y contenido editable
 
-Proyecto: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Inicio]] · Informe del desarrollador: [[Fix - adaptar-diseno-inicial-a-normativa-y-contenido-editable]]
+Proyecto: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Portal Institucional]] · Informe del desarrollador: [[Fix - adaptar-diseno-inicial-a-normativa-y-contenido-editable]]
 
 Entorno: Local WP `http://lmd.local/` (tema hijo activo, PHP 8.4.28, Chrome por CDP, sin tocar mysqld). Base de comparación: copia temporal de `58b2e4e` renderizada con el mismo contenido (retirada). Todo se midió en local, no en producción.
 

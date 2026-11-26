@@ -9,7 +9,7 @@ requiere_ux: sí (estados del directorio, chip de dato desactualizado y aviso de
 ---
 # Spec - Integridad de datos, sellos y directorio
 
-Proyecto: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Inicio]] · Índice: [[Indice de Specs P1]] · ADR de sistema: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Sistema/ADR-Hibrido|ADR-Hibrido]] (DS-03 a DS-06, DS-08, DS-09) · UX: [[Narrativa-y-UX]] §4.3 F1, §4.4, §4.6, §5.3 · Decisiones: [[Decision - Aprobacion Estructura 2026-11-19]] (P-UX1) · [[Decision - Aprobacion Revelacion 2026-11-19]] (punto 1)
+Proyecto: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Portal Institucional]] · Índice: [[Indice de Specs P1]] · ADR de sistema: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Sistema/ADR-Hibrido|ADR-Hibrido]] (DS-03 a DS-06, DS-08, DS-09) · UX: [[Narrativa-y-UX]] §4.3 F1, §4.4, §4.6, §5.3 · Decisiones: [[Decision - Aprobacion Estructura 2026-11-19]] (P-UX1) · [[Decision - Aprobacion Revelacion 2026-11-19]] (punto 1)
 
 ## 1. Objetivo
 - **Problema** `[Seguro]`: el portal publica como oficiales datos simulados (provincias y entidades de prueba cuando METM falla), cifras sin fuente ("98.4%", "+1,420") y un sello A2 vencido. El directorio hace crecer `wp_options` sin límite y envía un nonce en peticiones públicas, lo que puede devolver 403 a usuarios anónimos `[Probable]`.

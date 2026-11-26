@@ -6,7 +6,7 @@ commits: [7a9ca34, 5a0b4b8]
 ---
 # Fix - Fase 0 del ADR 008: conector del directorio (METM) y vigencia de sellos
 
-Proyecto: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Inicio]] · Base: [[ADR - propuesta-actualizacion-automatica-de-datos]] (la CEO aprobó solo la Fase 0) · [[ADR 002 - integridad-de-datos-sellos-y-directorio]] · [[Decision - Token METM y Actualizador 2026-11-22]]
+Proyecto: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Portal Institucional]] · Base: [[ADR - propuesta-actualizacion-automatica-de-datos]] (la CEO aprobó solo la Fase 0) · [[ADR 002 - integridad-de-datos-sellos-y-directorio]] · [[Decision - Token METM y Actualizador 2026-11-22]]
 
 Rama `Development` (base c37cf67). Sin Fase 1, Fase 2 ni WP-Cron. Sin cambio visual en ninguna página.
 

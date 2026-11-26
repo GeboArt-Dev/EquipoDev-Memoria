@@ -4,7 +4,7 @@ fecha: 2026-11-21
 ---
 # Decisión - Entorno aislado de pruebas (Q5 resuelta)
 
-Índice: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Inicio]] · Plan: [[Backlog-y-Presupuesto]]
+Índice: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Portal Institucional]] · Plan: [[Backlog-y-Presupuesto]]
 
 **Autorizado por el dueño (2026-11-21):** el sitio local de LMD en **Local (WP Engine)** está activo y es el entorno aislado autorizado para ejecutar el código del tema y las pruebas de integración (CA-18, CA-19 y las demás).
 

@@ -4,7 +4,7 @@ fecha: 2026-11-21
 ---
 # Decisión - Ajustes UX P1
 
-Índice: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Inicio]]
+Índice: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Portal Institucional]]
 
 Decididas por el dueño en modo autónomo (2026-11-21).
 

@@ -5,7 +5,7 @@ fecha: 2026-11-19
 
 # Fix - limpiar municipio/junta al cambiar provincia
 
-Indice: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Inicio]] · Cuenta: [[LMD]]
+Indice: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Portal Institucional]] · Cuenta: [[LMD]]
 
 ## Bug
 En el Directorio (portada), tras elegir un municipio/junta y cambiar la provincia, el combobox conservaba el valor previo.

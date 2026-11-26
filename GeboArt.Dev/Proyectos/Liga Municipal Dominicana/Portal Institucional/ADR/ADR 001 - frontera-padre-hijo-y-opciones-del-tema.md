@@ -10,7 +10,7 @@ sprint: S4 (HU-18.5 en S8)
 ---
 # ADR 001 - Frontera padre/hijo y opciones del tema
 
-Proyecto: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Inicio]] · Spec: [[Spec - frontera-padre-hijo-y-opciones-del-tema]] · UX: no aplica (solo Customizer nativo) · Marco: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Sistema/ADR-Hibrido|ADR-Hibrido]] (DS-01, DS-02, §2.2, §2.4) · Índice: [[Indice de ADR P1 - Parte 1]] · Entorno: [[Decision - Entorno Aislado Local 2026-11-21]] · Autonomía: [[Decision - Autonomia de Ejecucion 2026-11-19]]
+Proyecto: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Portal Institucional]] · Spec: [[Spec - frontera-padre-hijo-y-opciones-del-tema]] · UX: no aplica (solo Customizer nativo) · Marco: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Sistema/ADR-Hibrido|ADR-Hibrido]] (DS-01, DS-02, §2.2, §2.4) · Índice: [[Indice de ADR P1 - Parte 1]] · Entorno: [[Decision - Entorno Aislado Local 2026-11-21]] · Autonomía: [[Decision - Autonomia de Ejecucion 2026-11-19]]
 
 **Diagnóstico.** La frontera padre/hijo está rota en tres puntos verificables y la configuración depende del tema activo. Este ADR fija el catálogo de template tags del padre, saca `<main>` de las cabeceras, reescribe el hijo sobre ese catálogo y mueve las opciones a `lmd_portal_options` con una migración simulable.
 

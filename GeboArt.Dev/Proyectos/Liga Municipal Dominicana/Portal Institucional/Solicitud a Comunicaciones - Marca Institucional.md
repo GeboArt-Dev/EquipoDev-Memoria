@@ -4,7 +4,7 @@ fecha: 2026-11-19
 ---
 # Solicitud a Comunicaciones - Marca Institucional
 
-Índice: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Inicio]] · Decisión: [[Decision - Aprobacion Estructura 2026-11-19]]
+Índice: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Portal Institucional]] · Decisión: [[Decision - Aprobacion Estructura 2026-11-19]]
 
 Asunto: Solicitud de recursos de marca institucional para el rediseño del portal lmd.gob.do
 

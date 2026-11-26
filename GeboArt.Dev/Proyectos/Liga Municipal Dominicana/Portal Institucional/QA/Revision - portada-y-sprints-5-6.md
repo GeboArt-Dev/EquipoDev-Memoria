@@ -5,7 +5,7 @@ alcance: f54218e..7688f37 (29 commits) - cierre S5, HU-16.2, Sprint 6, fix dise�
 veredicto: APROBADO CON OBSERVACIONES (0 Bloqueantes)
 ---
 # Revision - portada-y-sprints-5-6
-Proyecto: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Inicio]] · QA: [[QA - restaurar-diseno-original-portada-y-sprints-5-6]], [[QA - reverificacion-correcciones-portada-s6]] · Fixes: [[Fix - restaurar-diseno-original-portada]], [[Fix - correcciones-qa-portada-s6]]
+Proyecto: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Portal Institucional]] · QA: [[QA - restaurar-diseno-original-portada-y-sprints-5-6]], [[QA - reverificacion-correcciones-portada-s6]] · Fixes: [[Fix - restaurar-diseno-original-portada]], [[Fix - correcciones-qa-portada-s6]]
 
 Revisor: code-reviewer (solo lectura). Rama Development, HEAD 7688f37. Nota persistida por el orquestador a partir del informe del revisor (el revisor no tiene herramienta de escritura).
 

@@ -5,7 +5,7 @@ alcance: re-verificación de 22fb4ae, e21e51b, d915695, 8f87fa9, 10e618c (más 0
 ---
 # QA - re-verificación de las correcciones de la portada y del Sprint 6
 
-Proyecto: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Inicio]] · QA previo: [[QA - restaurar-diseno-original-portada-y-sprints-5-6]] · Fix: [[Fix - correcciones-qa-portada-s6]] · Spec: [[Spec - cabecera-pie-migas-y-herramientas]], [[Spec - activos-base-y-portada-d4]], [[Spec - medicion-ga4-y-consentimiento]]
+Proyecto: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Portal Institucional]] · QA previo: [[QA - restaurar-diseno-original-portada-y-sprints-5-6]] · Fix: [[Fix - correcciones-qa-portada-s6]] · Spec: [[Spec - cabecera-pie-migas-y-herramientas]], [[Spec - activos-base-y-portada-d4]], [[Spec - medicion-ga4-y-consentimiento]]
 
 Todo es WordPress local (lmd.local, Local en :10011, HTTP 200), NO producción. Rama `Development`, HEAD 10e618c. Sin commits, push ni cambios de código de producción. Verificación con CDP propio (no el del dev) y siembra temporal.
 

@@ -9,7 +9,7 @@ estado: borrador para aprobación del dueño y de Comunicaciones LMD
 
 # Propuesta de Contenido: Arquitectura y plantilla de página interna
 
-Índice: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Inicio]] · Fuente principal: [[Inventario de Paginas Internas]] · Voz: [[Copy - UVP Voz y Pilares]] · Menú y flujos: [[Narrativa-y-UX]] · Norma: [[Brechas - A2 2023 y B2 2017]]
+Índice: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Portal Institucional]] · Fuente principal: [[Inventario de Paginas Internas]] · Voz: [[Copy - UVP Voz y Pilares]] · Menú y flujos: [[Narrativa-y-UX]] · Norma: [[Brechas - A2 2023 y B2 2017]]
 
 Otras propuestas de esta serie: [[Propuesta de Contenido - Sobre Nosotros]] · [[Propuesta de Contenido - Servicios]] · [[Propuesta de Contenido - Datos Abiertos, Noticias, Reportes y Contacto]] · [[Propuesta de Contenido - Plan de Migracion y Prioridades]]
 

@@ -5,7 +5,7 @@ sprint: S4
 veredicto: APROBADO (ronda 2)
 ---
 # Review - Sprint 4 ADR 001
-Proyecto: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Inicio]] · ADR: [[ADR 001 - frontera-padre-hijo-y-opciones-del-tema]] · QA: [[QA - Sprint 4 ADR 001]] · Registro: [[Sprint 4 - Registro de Implementacion]]
+Proyecto: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Portal Institucional]] · ADR: [[ADR 001 - frontera-padre-hijo-y-opciones-del-tema]] · QA: [[QA - Sprint 4 ADR 001]] · Registro: [[Sprint 4 - Registro de Implementacion]]
 
 Commits revisados: af9a939, 138341b, 475d728, 7405ad9, 98f463c (Development) y el test QA sin commit. Revisor: code-reviewer (solo lectura).
 

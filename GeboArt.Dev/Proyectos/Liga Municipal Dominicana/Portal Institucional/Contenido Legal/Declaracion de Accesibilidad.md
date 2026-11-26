@@ -7,7 +7,7 @@ estado: borrador para revisión de Jurídica
 ---
 # Declaración de Accesibilidad (borrador)
 
-> **BORRADOR — requiere revisión de Jurídica LMD.** No es texto final. Esta declaración **no puede afirmar conformidad** hasta que exista una auditoría. Índice: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Inicio]] · Relacionados: [[Brechas - A2 2023 y B2 2017]] · [[Politica de Gestion de Portales Web]] · [[Terminos de Uso]]
+> **BORRADOR — requiere revisión de Jurídica LMD.** No es texto final. Esta declaración **no puede afirmar conformidad** hasta que exista una auditoría. Índice: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Portal Institucional]] · Relacionados: [[Brechas - A2 2023 y B2 2017]] · [[Politica de Gestion de Portales Web]] · [[Terminos de Uso]]
 
 Diagnóstico: la matriz de brechas cuenta 20 incumplimientos directos y 43 requisitos sin verificar `[Seguro]`. Por eso el texto declara un **objetivo** y un **estado de adecuación**, no una conformidad lograda. Se actualiza tras la auditoría.
 

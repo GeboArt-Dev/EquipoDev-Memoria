@@ -9,7 +9,7 @@ estado: borrador para aprobación de Comunicaciones, OAI y TIC LMD
 
 # Propuesta de Contenido: Datos abiertos, Noticias, Reportes, Contacto, Preguntas frecuentes, Mapa del sitio y 404
 
-Índice: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Inicio]] · Inventario: [[Inventario de Paginas Internas]] · Estructura y plantilla: [[Propuesta de Contenido - Arquitectura y Plantilla de Pagina Interna]] · Voz y microcopy: [[Copy - UVP Voz y Pilares]] · Norma: [[Brechas - A2 2023 y B2 2017]]
+Índice: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Portal Institucional]] · Inventario: [[Inventario de Paginas Internas]] · Estructura y plantilla: [[Propuesta de Contenido - Arquitectura y Plantilla de Pagina Interna]] · Voz y microcopy: [[Copy - UVP Voz y Pilares]] · Norma: [[Brechas - A2 2023 y B2 2017]]
 
 **Diagnóstico de comunicación:** las páginas que más podrían demostrar transparencia (Datos abiertos, Reportes, Noticias y Contacto) son las que menos dicen: Datos abiertos tiene unos 2 textos y un iframe, Reportes enlaza PDF sin título claro, Noticias no muestra lugar ni fuente y Contacto da solo teléfono y correo genérico `[Seguro]` (Inventario, §3; HTML del 2026-11-19).
 

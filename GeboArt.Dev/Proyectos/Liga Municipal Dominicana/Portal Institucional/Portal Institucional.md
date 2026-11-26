@@ -37,6 +37,9 @@ tags: [portal-institucional-lmd, inicio]
 ## Specs sobre el diseño inicial (rama test-78ab576)
 - [[Spec - portada-diseno-inicial-contenido-editable]] (EP-40, HU-40.0 a HU-40.27; portada de 58b2e4e sin rediseño, contenido editable desde el modo edición; decisión A/B/C pendiente de la CEO; requiere UX de las pantallas de edición; pendiente de aprobación, 2026-11-24)
 
+## Specs del ADR 008 (actualización de datos)
+- [[Spec - adr-008-fase-1-dato-gestionado]] (product-owner, rama Development: Fase 1 solo manual; registro de 6 datos, `lmd_dato()`, fuente, fecha de corte, autoría e historial de 10; etiquetas de aval solo con dato verificado; ajuste "mostrar sin verificar" con valores provisionales (P4 abierta); página "Fuentes de datos" de solo lectura; HU-08.1 a HU-08.11, 43 CA; sin UX; pendiente de aprobación, 2026-11-26)
+
 ## UX P1 (HU-PR2, ux-designer, listas para ADR de feature, 2026-11-21)
 - [[UX - integridad-de-datos-sellos-y-directorio]] (estados del directorio, ficha en METM avisada, chip de dato, sello en el pie, mantenimiento)
 - [[UX - activos-base-y-portada-d4]] (portada D4 móvil y escritorio, estilos destacada y carrusel conmutables, estados vacío y sin JS)
@@ -85,6 +88,7 @@ tags: [portal-institucional-lmd, inicio]
 - [[Fix - limpieza-menciones-herramienta-plan]] (auditoría y plan de limpieza de menciones de la herramienta de IA; sin ejecutar, 2026-11-24)
 - [[Fix - limpieza-menciones-herramienta-ejecucion]] (ejecución de la limpieza: tabla de hashes, respaldos y verificación, 2026-11-25)
 - [[Fix - fase-0-conector-directorio-adr-008]] (backend-dev: Fase 0 del ADR 008; conector METM sin datos de prueba, token solo por constante, lista blanca https, limites, stale-if-error y avisos; vigencia de sellos; 70 casos PHP en verde, 2026-11-25)
+- [[Fix - token-actualizador-solo-constante]] (backend-dev: el actualizador del tema lee el token de GitHub solo de la constante LMD_THEME_GITHUB_TOKEN; el de la BD se ignora y se avisa; sin formulario; 85 casos PHP en verde, 2026-11-26)
 
 ## QA
 - [[QA - Fix limpiar-municipio-al-cambiar-provincia]]
@@ -103,5 +107,6 @@ tags: [portal-institucional-lmd, inicio]
 - [[QA - rama-test-78ab576-normativa-y-contenido-editable]] (qa-engineer: rama test-78ab576, normativa y contenido editable; RECHAZADO por titulo de mesa de ayuda ilegible, contraste en Transparencia, desborde en busqueda a 320 px y Espacio en submenu; 2026-11-24)
 - [[Revision - rama-test-78ab576-normativa-y-contenido-editable]] (code-reviewer: APROBADO CON OBSERVACIONES, 0 bloqueantes, 2 importantes, 8 menores; HEAD d43b20b; 2026-11-24)
 - [[QA - reverificacion-correcciones-portada-s6]] (qa-engineer: re-verificación de D-1 a D-6; RECHAZADO por D-8 nombre de cabecera 1,71:1 en alto contraste, D-9 botón de menú cortado a 320 px y D-10 href=# en shortcodes, 2026-11-23) | Segunda ronda: APROBADO (D-8, D-9, D-10 corregidos)
+- [[QA - token-actualizador-solo-constante]] (qa-engineer: token del actualizador solo por constante; APROBADO por revisión estática, suite PHP no ejecutada por BD apagada; B-1 baja, 2026-11-26)
 - [[Revision - portada-y-sprints-5-6]] (code-reviewer: cierre S5, HU-16.2, Sprint 6, fix de diseño y correcciones QA; APROBADO CON OBSERVACIONES, 0 bloqueantes, 4 importantes, 2026-11-23)
 - [[Aprendizaje - inventario-diseno-inicial-78ab576]] (inventario del diseno inicial de la rama test-78ab576, 2026-11-23)

@@ -5,7 +5,7 @@ alcance: fix 0b260eb/78e0b92 + cierre S5 + actualizador (HU-16.2) + Sprint 6
 ---
 # QA - restaurar diseño original de la portada, cierre S5, actualizador y Sprint 6
 
-Proyecto: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Inicio]] · Fix: [[Fix - restaurar-diseno-original-portada]] · QA previo: [[QA - Sprint 4 ADR 001]] (S4, S4b, S5 y fix CA-09 aprobados) · Review: [[Review - Sprint 4 ADR 001]] · Entorno: [[Decision - Entorno Aislado Local 2026-11-21]]
+Proyecto: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Portal Institucional]] · Fix: [[Fix - restaurar-diseno-original-portada]] · QA previo: [[QA - Sprint 4 ADR 001]] (S4, S4b, S5 y fix CA-09 aprobados) · Review: [[Review - Sprint 4 ADR 001]] · Entorno: [[Decision - Entorno Aislado Local 2026-11-21]]
 
 **Todo lo validado es WordPress local (lmd.local, Local en ejecución, HTTP 200 en :10011), NO producción.** Rama `Development` (HEAD 78e0b92). Sin commit, push ni cambios de código de producción. Solo se añadió un archivo de pruebas sin versionar.
 

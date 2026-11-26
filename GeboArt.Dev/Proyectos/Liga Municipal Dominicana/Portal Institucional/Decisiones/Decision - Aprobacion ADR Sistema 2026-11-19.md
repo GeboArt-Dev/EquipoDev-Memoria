@@ -4,7 +4,7 @@ fecha: 2026-11-19
 ---
 # Decisión - Aprobación del ADR Híbrido (Sistema)
 
-Índice: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Inicio]] · ADR: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Sistema/ADR-Hibrido]] · Medición: [[Matriz de Eventos de Medicion]]
+Índice: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Portal Institucional]] · ADR: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Sistema/ADR-Hibrido]] · Medición: [[Matriz de Eventos de Medicion]]
 
 **Estado del ADR:** APROBADO por el dueño (2026-11-19).
 

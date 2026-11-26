@@ -9,7 +9,7 @@ estado: borrador para aprobación de Planificación, TIC y Comunicaciones LMD
 
 # Propuesta de Contenido: Servicios
 
-Índice: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Inicio]] · Inventario: [[Inventario de Paginas Internas]] · Estructura y plantilla: [[Propuesta de Contenido - Arquitectura y Plantilla de Pagina Interna]] · Norma: [[Brechas - A2 2023 y B2 2017]] (C9)
+Índice: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Portal Institucional]] · Inventario: [[Inventario de Paginas Internas]] · Estructura y plantilla: [[Propuesta de Contenido - Arquitectura y Plantilla de Pagina Interna]] · Norma: [[Brechas - A2 2023 y B2 2017]] (C9)
 
 **Diagnóstico de comunicación:** las 8 páginas de servicios describen qué es cada sistema, pero no dicen qué debe hacer una persona para obtenerlo, y al menos 5 repiten el mismo bloque de horario, costo, tiempo y canal, lo que indica un texto copiado y no verificado servicio por servicio `[Seguro]` (HTML y API del 2026-11-19).
 

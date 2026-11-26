@@ -4,7 +4,7 @@ fecha: 2026-11-19
 ---
 # Decisión - Aprobación de la Estructura (Narrativa-y-UX)
 
-Índice: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Inicio]] · Entregable: [[Narrativa-y-UX]]
+Índice: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Portal Institucional]] · Entregable: [[Narrativa-y-UX]]
 
 | # | Decisión | Resultado |
 |---|---|---|

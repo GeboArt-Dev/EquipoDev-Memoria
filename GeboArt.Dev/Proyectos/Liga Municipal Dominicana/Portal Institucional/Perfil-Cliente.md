@@ -20,7 +20,7 @@ tags: ["portal-institucional-lmd","revelacion","perfil"]
 
 # Diagnóstico de Revelación: Portal Institucional LMD
 
-Proyecto: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Inicio]] · Cuenta: [[LMD]]
+Proyecto: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Portal Institucional]] · Cuenta: [[LMD]]
 
 Matrices de brechas normativas (fuente de esta actualización): [[Brechas - A2 2023 y B2 2017]] · [[Brechas - A4 2024 y E1 2026]] · [[Brechas - A3 2018]]
 

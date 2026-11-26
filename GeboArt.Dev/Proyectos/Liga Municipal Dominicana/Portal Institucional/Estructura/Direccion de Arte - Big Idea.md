@@ -9,7 +9,7 @@ estado: "propuesta - requiere aprobacion del dueno"
 
 # Dirección de Arte y Big Idea: Portal Institucional LMD
 
-Proyecto: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Inicio]] · Antecedentes: [[Perfil-Cliente]] · [[Decision - Aprobacion Revelacion 2026-11-19]] · [[Brechas - A2 2023 y B2 2017]]
+Proyecto: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Portal Institucional]] · Antecedentes: [[Perfil-Cliente]] · [[Decision - Aprobacion Revelacion 2026-11-19]] · [[Brechas - A2 2023 y B2 2017]]
 
 **Diagnóstico creativo.** El portal no tiene un problema de estética, sino de credibilidad: hoy conviven tres sistemas visuales (Bootstrap, Kit SDD y Tailwind en runtime), cuatro familias tipográficas (Poppins, Inter, Roboto y DM Sans), dos rojos y tres azules institucionales sin jerarquía, y una portada que se apoya en cifras sin fuente, relleno ficticio y un sello vencido `[Seguro]`. La dirección de arte se diseña para que **cada elemento visible sea verificable**: la sofisticación aquí es sobriedad, precisión y dato con procedencia, no decoración.
 

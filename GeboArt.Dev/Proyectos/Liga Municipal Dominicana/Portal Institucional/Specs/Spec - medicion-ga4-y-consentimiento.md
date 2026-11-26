@@ -9,7 +9,7 @@ requiere_ux: sí (banner de consentimiento)
 ---
 # Spec - Medición con GA4 y banner de consentimiento
 
-Proyecto: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Inicio]] · Índice: [[Indice de Specs P1]] · ADR de sistema: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Sistema/ADR-Hibrido|ADR-Hibrido]] (DS-13; §4.3, §4.5) · Medición: [[Matriz de Eventos de Medicion]] · Decisión: [[Decision - Aprobacion ADR Sistema 2026-11-19]] (GA4 con Consent Mode v2, banner obligatorio)
+Proyecto: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Portal Institucional]] · Índice: [[Indice de Specs P1]] · ADR de sistema: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Sistema/ADR-Hibrido|ADR-Hibrido]] (DS-13; §4.3, §4.5) · Medición: [[Matriz de Eventos de Medicion]] · Decisión: [[Decision - Aprobacion ADR Sistema 2026-11-19]] (GA4 con Consent Mode v2, banner obligatorio)
 
 ## 1. Objetivo
 - **Problema** `[Seguro]`: el portal no tiene herramienta estadística, que A2 5.04.3 exige con informes al CIGETIC, ni mecanismo de consentimiento conforme a la Ley 172-13. El dueño decidió usar GA4, cargado solo tras el consentimiento.

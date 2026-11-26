@@ -6,7 +6,7 @@ estado: "propuesto→aprobado por autonomía"
 ---
 # Índice de ADR P1 - Parte 2 (ADR 005 a 007)
 
-Proyecto: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Inicio]] · Specs: [[Indice de Specs P1]] · Marco: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Sistema/ADR-Hibrido]] · Medición: [[Matriz de Eventos de Medicion]] · Autonomía: [[Decision - Autonomia de Ejecucion 2026-11-19]] · Entorno: [[Decision - Entorno Aislado Local 2026-11-21]]
+Proyecto: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Portal Institucional]] · Specs: [[Indice de Specs P1]] · Marco: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Sistema/ADR-Hibrido]] · Medición: [[Matriz de Eventos de Medicion]] · Autonomía: [[Decision - Autonomia de Ejecucion 2026-11-19]] · Entorno: [[Decision - Entorno Aislado Local 2026-11-21]]
 
 La parte 1 (ADR 001 a 004) cubre las Specs 1, 2, 3 y 7. Los nombres de esas notas se asumen con el patrón `ADR <NNN> - <slug de la Spec>` `[Probable]`.
 

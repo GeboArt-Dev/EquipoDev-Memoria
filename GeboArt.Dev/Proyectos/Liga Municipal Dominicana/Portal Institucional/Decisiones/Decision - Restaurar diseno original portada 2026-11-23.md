@@ -5,7 +5,7 @@ decide: CEO
 ---
 # Decision - Restaurar diseno original de la portada (2026-11-23)
 
-Proyecto: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Inicio]] · ADR afectado: [[ADR 003 - activos-base-y-portada-d4]] (enmienda 2026-11-23) · Fix: [[Fix - restaurar-diseno-original-portada]], [[Fix - correcciones-qa-portada-s6]] · Revisión: [[Revision - portada-y-sprints-5-6]]
+Proyecto: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Portal Institucional]] · ADR afectado: [[ADR 003 - activos-base-y-portada-d4]] (enmienda 2026-11-23) · Fix: [[Fix - restaurar-diseno-original-portada]], [[Fix - correcciones-qa-portada-s6]] · Revisión: [[Revision - portada-y-sprints-5-6]]
 
 ## Decisión
 La CEO pidió que Servicios, Directorio y Noticias de la portada recuperen el aspecto del diseño "Stitch" (Tailwind, D2) que existió en `Development` entre 7460d82 y 82ac2bd y que el Sprint 5 retiró en 872b044. Se implementa **sin Tailwind ni terceros** (CSS propio `home-original.css`) sobre el código actual de `Development`; **no** se restaura 82ac2bd.

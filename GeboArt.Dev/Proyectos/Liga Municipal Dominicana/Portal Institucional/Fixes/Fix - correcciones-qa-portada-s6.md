@@ -6,7 +6,7 @@ commits: [22fb4ae, e21e51b, d915695, 8f87fa9, 10e618c, 683ec9a, 7688f37, cd03727
 ---
 # Fix - correcciones del QA de la portada y del Sprint 6
 
-Proyecto: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Inicio]] · QA: [[QA - restaurar-diseno-original-portada-y-sprints-5-6]] · Fix previo: [[Fix - restaurar-diseno-original-portada]] · Spec: [[Spec - cabecera-pie-migas-y-herramientas]] · ADR: [[ADR 005 - cabecera-pie-migas-y-herramientas]]
+Proyecto: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Portal Institucional]] · QA: [[QA - restaurar-diseno-original-portada-y-sprints-5-6]] · Fix previo: [[Fix - restaurar-diseno-original-portada]] · Spec: [[Spec - cabecera-pie-migas-y-herramientas]] · ADR: [[ADR 005 - cabecera-pie-migas-y-herramientas]]
 
 Todo lo validado es WordPress local (lmd.local, Local en ejecución en :10011), no producción. Se siguió sobre el código actual de `Development` (decisión de la CEO: no restaurar 82ac2bd).
 

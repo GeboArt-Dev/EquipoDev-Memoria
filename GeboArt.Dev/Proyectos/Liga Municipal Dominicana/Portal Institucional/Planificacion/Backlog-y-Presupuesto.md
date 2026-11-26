@@ -11,7 +11,7 @@ tags: ["portal-institucional-lmd","planificacion","gobernanza-n3"]
 
 # Planificación Estratégica y Backlog: Portal Institucional LMD
 
-Índice: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Inicio]] · Notas de apoyo: [[Estimacion de Historias]] (product-owner) · [[Recursos y Presupuesto]] (account-lead) · Sistema: [[ADR-Hibrido]] · [[Matriz de Eventos de Medicion]] · Estructura: [[Narrativa-y-UX]] · Revelación: [[Perfil-Cliente]] · Decisiones: [[Decision - Aprobacion Revelacion 2026-11-19]] · [[Decision - Aprobacion Estructura 2026-11-19]] · [[Decision - Aprobacion ADR Sistema 2026-11-19]] · Bloqueo: [[Pendientes]]
+Índice: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Portal Institucional]] · Notas de apoyo: [[Estimacion de Historias]] (product-owner) · [[Recursos y Presupuesto]] (account-lead) · Sistema: [[ADR-Hibrido]] · [[Matriz de Eventos de Medicion]] · Estructura: [[Narrativa-y-UX]] · Revelación: [[Perfil-Cliente]] · Decisiones: [[Decision - Aprobacion Revelacion 2026-11-19]] · [[Decision - Aprobacion Estructura 2026-11-19]] · [[Decision - Aprobacion ADR Sistema 2026-11-19]] · Bloqueo: [[Pendientes]]
 
 Taxonomía: `[Seguro]` verificado en el vault o el código · `[Probable]` inferencia con alta confianza · `[Especulando]` hipótesis sin contrastar.
 

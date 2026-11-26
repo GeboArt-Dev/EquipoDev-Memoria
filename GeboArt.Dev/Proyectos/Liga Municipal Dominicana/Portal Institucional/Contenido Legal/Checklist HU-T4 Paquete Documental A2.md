@@ -7,7 +7,7 @@ estado: borrador para revisión de Jurídica
 ---
 # Checklist HU-T4: paquete documental de NORTIC A2:2023
 
-> **BORRADOR — requiere revisión de Jurídica LMD.** Estado al 2026-11-19. Índice: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Inicio]] · Fuente: [[Brechas - A2 2023 y B2 2017]] (G1 a G6, P2, C13, C14, S11, S12)
+> **BORRADOR — requiere revisión de Jurídica LMD.** Estado al 2026-11-19. Índice: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Portal Institucional]] · Fuente: [[Brechas - A2 2023 y B2 2017]] (G1 a G6, P2, C13, C14, S11, S12)
 
 Diagnóstico: de los documentos que la norma exige, **0 están aprobados y firmados**; 7 tienen borrador o esqueleto en esta carpeta, 4 siguen pendientes de redacción y 4 dependen de la institución. `[Seguro]` (matriz de brechas: G1 a G6 en "No verificable", sin rastro en el vault).
 

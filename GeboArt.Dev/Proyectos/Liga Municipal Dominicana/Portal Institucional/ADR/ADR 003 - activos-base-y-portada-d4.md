@@ -11,7 +11,7 @@ sprint: S4 a S6 (HU-14.3 y HU-18.4 en S8)
 ---
 # ADR 003 - Activos base (tokens, Poppins, sin Tailwind) y portada D4 con estilos de Actualidad
 
-Proyecto: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Inicio]] · Spec: [[Spec - activos-base-y-portada-d4]] · UX: [[UX - activos-base-y-portada-d4]] · Marco: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Sistema/ADR-Hibrido|ADR-Hibrido]] (DS-07, DS-08, DS-10; §2.3, §2.9, §2.11, §3.6) · Arte: [[Direccion de Arte - Big Idea]] §2-3 · Depende de: [[ADR 001 - frontera-padre-hijo-y-opciones-del-tema]], [[ADR 002 - integridad-de-datos-sellos-y-directorio]] · Índice: [[Indice de ADR P1 - Parte 1]]
+Proyecto: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Portal Institucional]] · Spec: [[Spec - activos-base-y-portada-d4]] · UX: [[UX - activos-base-y-portada-d4]] · Marco: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Sistema/ADR-Hibrido|ADR-Hibrido]] (DS-07, DS-08, DS-10; §2.3, §2.9, §2.11, §3.6) · Arte: [[Direccion de Arte - Big Idea]] §2-3 · Depende de: [[ADR 001 - frontera-padre-hijo-y-opciones-del-tema]], [[ADR 002 - integridad-de-datos-sellos-y-directorio]] · Índice: [[Indice de ADR P1 - Parte 1]]
 
 **Diagnóstico.** La portada depende de Tailwind Play CDN, que se carga bloqueante en el `<head>` y del que depende `home-portal.js`. Además usa tres familias por Google Fonts más Remix Icon como fuente y unos 8 dominios de terceros, y abre con un carrusel de relleno. Este ADR reconstruye la carga de CSS sobre handles propios y tokens, autoaloja Poppins y un sprite SVG, fija las dependencias de la OGTIC con SRI y rehace la portada en el orden D4. El bloque Actualidad se puede conmutar entre "destacada" y "carrusel" sin código.
 

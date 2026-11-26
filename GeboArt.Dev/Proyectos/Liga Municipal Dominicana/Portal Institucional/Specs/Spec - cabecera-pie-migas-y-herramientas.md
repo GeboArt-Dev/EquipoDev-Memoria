@@ -9,7 +9,7 @@ requiere_ux: sí (cabecera, pie, migas y barra de herramientas)
 ---
 # Spec - Cabecera, pie, migas y barra de herramientas (A2/B2)
 
-Proyecto: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Inicio]] · Índice: [[Indice de Specs P1]] · ADR de sistema: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Sistema/ADR-Hibrido|ADR-Hibrido]] (DS-01, DS-15; §2.2, §2.10) · UX: [[Narrativa-y-UX]] §4.2, §4.5, §5.1, §5.8 · Decisiones: [[Decision - Aprobacion Estructura 2026-11-19]] (D6, regla de logo provisional) · Marca: [[Solicitud a Comunicaciones - Marca Institucional]] · Datos: [[Datos Institucionales Oficiales]]
+Proyecto: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Portal Institucional]] · Índice: [[Indice de Specs P1]] · ADR de sistema: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Sistema/ADR-Hibrido|ADR-Hibrido]] (DS-01, DS-15; §2.2, §2.10) · UX: [[Narrativa-y-UX]] §4.2, §4.5, §5.1, §5.8 · Decisiones: [[Decision - Aprobacion Estructura 2026-11-19]] (D6, regla de logo provisional) · Marca: [[Solicitud a Comunicaciones - Marca Institucional]] · Datos: [[Datos Institucionales Oficiales]]
 
 ## 1. Objetivo
 - **Problema** `[Seguro]`: la cabecera y el pie no siguen el Kit SDD exigido por A2 (selector de idioma, enlaces `href="#"`, `info@ogtic.gob.do`, "Desarrollado por OGTIC", mensaje "No hay certificaciones registradas"); no existen migas de pan ni la barra de herramientas obligatoria (tamaño de texto, contraste, imprimir, PDF, correo).

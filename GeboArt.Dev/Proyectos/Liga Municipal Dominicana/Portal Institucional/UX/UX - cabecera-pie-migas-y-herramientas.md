@@ -7,7 +7,7 @@ estado: listo para ADR de feature
 ---
 # UX - Cabecera, pie, migas y barra de herramientas
 
-Proyecto: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Inicio]] · Spec: [[Spec - cabecera-pie-migas-y-herramientas]] · Base: [[Narrativa-y-UX]] §4.2, §4.5, §5.1, §5.8 · Tokens: [[Direccion de Arte - Big Idea]] §2-3, §5.1, §5.2 · Datos: [[Datos Institucionales Oficiales]] · Decisiones: [[Decision - Aprobacion Estructura 2026-11-19]] (D6, logo provisional) · Marca: [[Solicitud a Comunicaciones - Marca Institucional]]
+Proyecto: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Portal Institucional]] · Spec: [[Spec - cabecera-pie-migas-y-herramientas]] · Base: [[Narrativa-y-UX]] §4.2, §4.5, §5.1, §5.8 · Tokens: [[Direccion de Arte - Big Idea]] §2-3, §5.1, §5.2 · Datos: [[Datos Institucionales Oficiales]] · Decisiones: [[Decision - Aprobacion Estructura 2026-11-19]] (D6, logo provisional) · Marca: [[Solicitud a Comunicaciones - Marca Institucional]]
 
 Alcance: cabecera (Identificador Oficial, logo + nombre, buscador, enlaces de interés, menú) en móvil y escritorio, pie con acordeones, sellos y redes, migas de pan, barra de herramientas (imprimir, PDF, correo, tamaño de texto, alto contraste) y hoja de impresión. Se diseña con el **logo provisional** (trazo monocromo del repo) hasta HU-20.4.
 

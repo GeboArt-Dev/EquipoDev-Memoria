@@ -6,7 +6,7 @@ commits: [0b260eb, 78e0b92]
 ---
 # Fix - restaurar el diseño original de la portada
 
-Proyecto: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Inicio]] · Contexto: [[ADR 003 - activos-base-y-portada-d4]] · Arte: [[Direccion de Arte - Big Idea]]
+Proyecto: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Portal Institucional]] · Contexto: [[ADR 003 - activos-base-y-portada-d4]] · Arte: [[Direccion de Arte - Big Idea]]
 
 ## 1. Línea base usada (hallazgo importante)
 La rama `Production` (3b9eea2, v1.1.2) **no contiene** el diseño con Tailwind: es una portada Bootstrap/SDD (carrusel, destacadas, mapa, servicios, testimonio, noticias). El diseño que la CEO reconoce (Tailwind, "Stitch", D2) vive solo en `Development`: se creó en 7460d82 (v1.2.0) y llegó hasta 82ac2bd; el Sprint 5 lo retiró en 872b044. Se tomó como línea base **82ac2bd** (último estado con Tailwind) porque coincide con la queja (retiro de Tailwind, colores D2) y con los colores "retirados" del ADR 003. Si la CEO se refería a la portada Bootstrap de Production, hay que rehacer la comparación.

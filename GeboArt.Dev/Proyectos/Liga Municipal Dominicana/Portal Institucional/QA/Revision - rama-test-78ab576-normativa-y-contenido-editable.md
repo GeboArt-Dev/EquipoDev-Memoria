@@ -9,7 +9,7 @@ veredicto: APROBADO CON OBSERVACIONES
 ---
 # Revision - rama test-78ab576: normativa y contenido editable
 
-Proyecto: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Inicio]] · Entradas: [[Fix - adaptar-diseno-inicial-a-normativa-y-contenido-editable]], [[QA - rama-test-78ab576-normativa-y-contenido-editable]], [[Aprendizaje - inventario-diseno-inicial-78ab576]]
+Proyecto: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Portal Institucional]] · Entradas: [[Fix - adaptar-diseno-inicial-a-normativa-y-contenido-editable]], [[QA - rama-test-78ab576-normativa-y-contenido-editable]], [[Aprendizaje - inventario-diseno-inicial-78ab576]]
 
 Alcance: `git diff 58b2e4e..HEAD` (66 archivos, +5323/-1426). Revisión de solo lectura. Nota persistida por el orquestador a partir del informe del revisor.
 
@@ -149,3 +149,24 @@ Menores:
 Sugerencias: S-7 (valorar `noindex` en Gracias), S-8 (invalidar caché de adjuntos en `add_attachment`/`delete_attachment`).
 
 Abiertas: teléfono de la mesa de ayuda, D-8, D-10, O-2 a O-6, S-1 a S-6, y O-5 (revisar en producción plantillas asignadas con el nombre antiguo).
+
+## Revisión - token del actualizador
+Veredicto: **APROBADO CON OBSERVACIONES** (0 Bloqueantes, 0 Importantes, 3 Menores). Diff sin commit contra HEAD 56270c4 (5 archivos, +100/-70, más `tests/php/cases/token-actualizador-solo-constante.php`). Referencias: [[Fix - token-actualizador-solo-constante]], [[QA - token-actualizador-solo-constante]].
+
+Pruebas del revisor: `php -l` sin errores en `inc/theme-github-updater.php`, `functions.php`, `tests/php/support/child-directorio.php` y el caso nuevo. La suite PHP no se ejecutó (BD de Local apagada por indicación); el comportamiento en runtime se apoya en el informe de QA.
+
+Conforme:
+- `LMD_theme_github_get_auth_token()` solo lee `LMD_THEME_GITHUB_TOKEN` vía `lmd_get_secret()` (constante, nombre validado, `trim`) y exige `^[!-~]{8,512}$`; sin `get_option`, sin `GITHUB_TOKEN`, sin `getenv`.
+- Se elimina `define('LMD_THEME_GITHUB_TOKEN', '')`; ningún otro código usa la constante directamente.
+- `LMD_theme_github_should_attach_auth()` exige `https` y host exacto (`github.com`, `api.github.com`, `objects.githubusercontent.com`); la petición de release solo añade Bearer si el endpoint pasa ese control (cubre un endpoint redefinido a http u otro host).
+- El token nunca va en URL, salida ni logs; la pantalla solo muestra estado; formulario, `register_setting` y `LMD_theme_updates_license_value()` retirados.
+- Aviso solo con `manage_options`, en escritorio, Temas y la pantalla del actualizador, con `esc_html__` y sin el valor; la opción heredada no se borra.
+- Versión 2.1.1-dev coherente en `style.css`, `LMD_VERSION` y README (parche); README documenta el cambio.
+- Pruebas: BD simulada con `pre_option`, red simulada con `pre_http_request`, constante en proceso hijo, aserciones de no fuga en cabeceras y URL, ausencia de formulario y ajuste.
+
+Menores:
+- M-22 (`inc/theme-github-updater.php:247`): el filtro `http_request_args` añade el Bearer del tema a cualquier petición https a hosts de GitHub hecha por cualquier plugin. El destinatario es GitHub (sin fuga a terceros), pero conviene limitarlo a las URL del repositorio configurado (`/repos/<owner>/<repo>/`).
+- M-23 (`inc/theme-github-updater.php:217`): GitHub sirve ahora los assets desde `release-assets.githubusercontent.com`, que no está en la lista; en repositorio privado la descarga depende de la URL firmada de la redirección. Verificar con una release real antes de publicar; no afecta a la seguridad.
+- M-24 (`inc/theme-github-updater.php:121`): el texto del aviso va sin tildes ("opcion", "envia", "retirelo"); corregir en la cadena traducible.
+
+Sin menciones a herramientas de IA en el diff.

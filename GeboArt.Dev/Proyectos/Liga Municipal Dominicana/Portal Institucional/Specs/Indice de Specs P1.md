@@ -5,7 +5,7 @@ estado: Specs listas para UX y ADR (HU-PR1)
 ---
 # Índice de Specs P1: Portal Institucional LMD
 
-Proyecto: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Inicio]] · Plan: [[Estimacion de Historias]] · ADR de sistema: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Sistema/ADR-Hibrido|ADR-Hibrido]] · Autonomía: [[Decision - Autonomia de Ejecucion 2026-11-19]]
+Proyecto: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Portal Institucional]] · Plan: [[Estimacion de Historias]] · ADR de sistema: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Sistema/ADR-Hibrido|ADR-Hibrido]] · Autonomía: [[Decision - Autonomia de Ejecucion 2026-11-19]]
 
 Las 7 Specs cubren las épicas EP-10 a EP-20 (HU-PR1: máximo 7 notas). Las historias de la bolsa B (dueño y externos) y las de Nivel 3 (HU-T9, HU-16.4) aparecen solo como dependencias.
 

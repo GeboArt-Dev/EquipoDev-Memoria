@@ -11,7 +11,7 @@ sprint: S4 a S8
 ---
 # ADR 002 - Integridad de datos, sellos y directorio
 
-Proyecto: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Inicio]] · Spec: [[Spec - integridad-de-datos-sellos-y-directorio]] · UX: [[UX - integridad-de-datos-sellos-y-directorio]] · Marco: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Sistema/ADR-Hibrido|ADR-Hibrido]] (DS-03 a DS-06, DS-08, DS-09; §2.5 a §2.7, §2.13, §3.2 a §3.4, §3.8) · Depende de: [[ADR 001 - frontera-padre-hijo-y-opciones-del-tema]] · Índice: [[Indice de ADR P1 - Parte 1]] · Entorno: [[Decision - Entorno Aislado Local 2026-11-21]]
+Proyecto: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Portal Institucional]] · Spec: [[Spec - integridad-de-datos-sellos-y-directorio]] · UX: [[UX - integridad-de-datos-sellos-y-directorio]] · Marco: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Sistema/ADR-Hibrido|ADR-Hibrido]] (DS-03 a DS-06, DS-08, DS-09; §2.5 a §2.7, §2.13, §3.2 a §3.4, §3.8) · Depende de: [[ADR 001 - frontera-padre-hijo-y-opciones-del-tema]] · Índice: [[Indice de ADR P1 - Parte 1]] · Entorno: [[Decision - Entorno Aislado Local 2026-11-21]]
 
 **Diagnóstico.** El directorio publica fixtures como `data_source: origin` cuando METM cae, borra caché en cada petición y crea transients sin tope. Las cifras y los sellos se publican sin procedencia ni vigencia. Este ADR elimina el mock, acota la caché con un circuit breaker, normaliza los errores de `lmd/v1`, crea el CPT `lmd_indicador` con traza auditable y filtra los sellos por vigencia en cada render.
 

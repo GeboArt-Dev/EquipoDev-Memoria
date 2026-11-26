@@ -7,7 +7,7 @@ estado: borrador para revisión de Jurídica
 ---
 # Política de Contraseñas y MFA (esqueleto)
 
-> **BORRADOR — requiere revisión de Jurídica LMD.** Esqueleto según NORTIC A2:2023, apartado 5.05.o. No es texto final. Índice: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Inicio]] · Relacionados: [[Politica de Gestion de Portales Web]] · [[Checklist HU-T4 Paquete Documental A2]]
+> **BORRADOR — requiere revisión de Jurídica LMD.** Esqueleto según NORTIC A2:2023, apartado 5.05.o. No es texto final. Índice: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Portal Institucional]] · Relacionados: [[Politica de Gestion de Portales Web]] · [[Checklist HU-T4 Paquete Documental A2]]
 
 Requisito: cambio de credenciales por defecto, autenticación multifactor (MFA), mínimo de 8 caracteres combinados, gestor de contraseñas, mínimo privilegio, traspaso y acta de lectura `[Seguro]` (matriz de brechas, G4). El documento no afirma controles que no estén implementados: cada regla lleva su estado de implementación.
 

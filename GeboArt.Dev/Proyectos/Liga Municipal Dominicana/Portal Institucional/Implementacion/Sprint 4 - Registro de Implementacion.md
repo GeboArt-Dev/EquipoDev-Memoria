@@ -5,7 +5,7 @@ fecha: 2026-11-22
 ---
 # Sprint 4 - Registro de Implementación
 
-Proyecto: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Inicio]] · ADR: [[ADR 001 - frontera-padre-hijo-y-opciones-del-tema]] · Entorno: [[Decision - Entorno Aislado Local 2026-11-21]]
+Proyecto: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Portal Institucional]] · ADR: [[ADR 001 - frontera-padre-hijo-y-opciones-del-tema]] · Entorno: [[Decision - Entorno Aislado Local 2026-11-21]]
 
 Todo lo validado es comportamiento en WordPress local (lmd.local), **no** producción. Rama `Development`, sin push.
 

@@ -4,7 +4,7 @@ fecha: 2026-11-22
 ---
 # Decisión - Token de METM, esquema de autenticación y actualizador del tema
 
-Índice: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Inicio]] · Origen: [[Review - Sprint 4 ADR 001]] (condiciones para Production) · Pendientes: [[Pendientes]]
+Índice: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Portal Institucional]] · Origen: [[Review - Sprint 4 ADR 001]] (condiciones para Production) · Pendientes: [[Pendientes]]
 
 Respuestas del dueño (2026-11-22) a las condiciones operativas de Production:
 

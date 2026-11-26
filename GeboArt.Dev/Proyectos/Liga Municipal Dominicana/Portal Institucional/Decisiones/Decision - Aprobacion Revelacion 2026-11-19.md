@@ -4,7 +4,7 @@ fecha: 2026-11-19
 ---
 # Decisión - Aprobación de la Revelación (Perfil-Cliente v2.1)
 
-Índice: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Inicio]] · Perfil: [[Perfil-Cliente]]
+Índice: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Portal Institucional]] · Perfil: [[Perfil-Cliente]]
 
 **Aprobado por el dueño (responsable y punto focal):** plan Hibrido-360 orientado a recertificar NORTIC y orden A2:2023 + B2 → E1:2026 → A3 → A4.
 

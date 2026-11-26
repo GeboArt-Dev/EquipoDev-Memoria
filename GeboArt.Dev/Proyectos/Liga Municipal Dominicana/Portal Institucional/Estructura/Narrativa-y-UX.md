@@ -10,7 +10,7 @@ tags: ["portal-institucional-lmd","estructura","branding","ux"]
 
 # Estructura Estratégica y UX: Portal Institucional LMD
 
-Proyecto: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Inicio]] · Revelación: [[Perfil-Cliente]] · Decisión: [[Decision - Aprobacion Revelacion 2026-11-19]] · Fuentes de esta Estructura: [[Copy - UVP Voz y Pilares]] · [[Direccion de Arte - Big Idea]] · Norma: [[Brechas - A2 2023 y B2 2017]]
+Proyecto: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Portal Institucional]] · Revelación: [[Perfil-Cliente]] · Decisión: [[Decision - Aprobacion Revelacion 2026-11-19]] · Fuentes de esta Estructura: [[Copy - UVP Voz y Pilares]] · [[Direccion de Arte - Big Idea]] · Norma: [[Brechas - A2 2023 y B2 2017]]
 
 Taxonomía epistémica: `[Seguro]` verificado en código, norma o vault · `[Probable]` inferido con evidencia parcial · `[Especulando]` hipótesis.
 

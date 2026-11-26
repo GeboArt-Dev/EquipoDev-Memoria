@@ -7,7 +7,7 @@ estado: implementado en la rama, commits locales sin publicar
 ---
 # Fix - adaptar el diseño inicial a normativa y contenido editable
 
-Proyecto: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Inicio]] · Línea base: commit `58b2e4e` (diseño inicial) · Referencias: [[Aprendizaje - inventario-diseno-inicial-78ab576]], [[ADR 003 - activos-base-y-portada-d4]], [[ADR 005 - cabecera-pie-migas-y-herramientas]], [[Decision - Restaurar diseno original portada 2026-11-23]]
+Proyecto: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Portal Institucional]] · Línea base: commit `58b2e4e` (diseño inicial) · Referencias: [[Aprendizaje - inventario-diseno-inicial-78ab576]], [[ADR 003 - activos-base-y-portada-d4]], [[ADR 005 - cabecera-pie-migas-y-herramientas]], [[Decision - Restaurar diseno original portada 2026-11-23]]
 
 Instrucción de la CEO: mejorar lo que está, adaptarlo a normativa sin cambiar la estructura, que el contenido se edite desde el Dashboard y crear plantillas para las páginas que faltan. Sin spec ni ADR nuevos, sin bloques ni rediseño. La spec `Spec - portada-diseno-inicial-contenido-editable` (no aprobada) se usó solo como inventario de hallazgos.
 

@@ -7,7 +7,7 @@ estado: listo para ADR de feature
 ---
 # UX - Resultados de búsqueda con conteo y mapa del sitio
 
-Proyecto: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Inicio]] · Spec: [[Spec - seo-busqueda-y-mapa-del-sitio]] · Base: [[Narrativa-y-UX]] §2 (microcopy), §4.4, §5.5 · Tokens: [[Direccion de Arte - Big Idea]] §3 · Copy: [[Copy - UVP Voz y Pilares]]
+Proyecto: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Portal Institucional]] · Spec: [[Spec - seo-busqueda-y-mapa-del-sitio]] · Base: [[Narrativa-y-UX]] §2 (microcopy), §4.4, §5.5 · Tokens: [[Direccion de Arte - Big Idea]] §3 · Copy: [[Copy - UVP Voz y Pilares]]
 
 Alcance: página de resultados (`search.php`) con conteo total y por tipo, filtros, estados (consulta vacía, sin resultados, error) y paginación; página `/mapa-del-sitio/`. Metadatos, JSON-LD y `/sitemap.xml` no tienen interfaz (HU-15.1 y parte de HU-15.5): solo se fijan aquí los `<title>` visibles en la pestaña. El grupo "Directorio" queda fuera (P2, P-UX3): se retira del wireframe de [[Narrativa-y-UX]] §5.5.
 

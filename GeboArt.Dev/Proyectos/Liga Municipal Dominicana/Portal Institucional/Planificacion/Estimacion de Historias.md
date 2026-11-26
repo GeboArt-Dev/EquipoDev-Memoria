@@ -8,7 +8,7 @@ estado: propuesta para aprobacion del dueno
 
 # Estimación de Historias: Portal Institucional LMD
 
-Proyecto: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Inicio]] · ADR: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Sistema/ADR-Hibrido]] · Medición: [[Matriz de Eventos de Medicion]] · UX: [[Narrativa-y-UX]] · Perfil: [[Perfil-Cliente]] · Decisiones: [[Decision - Aprobacion Revelacion 2026-11-19]] · [[Decision - Aprobacion Estructura 2026-11-19]] · [[Decision - Aprobacion ADR Sistema 2026-11-19]]
+Proyecto: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Portal Institucional]] · ADR: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Sistema/ADR-Hibrido]] · Medición: [[Matriz de Eventos de Medicion]] · UX: [[Narrativa-y-UX]] · Perfil: [[Perfil-Cliente]] · Decisiones: [[Decision - Aprobacion Revelacion 2026-11-19]] · [[Decision - Aprobacion Estructura 2026-11-19]] · [[Decision - Aprobacion ADR Sistema 2026-11-19]]
 
 **Diagnóstico.** El ADR aprobado define 25 épicas y 20 criterios de aceptación. Lo que limita el calendario no es la capacidad de los agentes para escribir código, sino tres factores:
 - Las aprobaciones del dueño: Specs, UX y ADR de feature, además de cada acción de Nivel 3.

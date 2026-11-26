@@ -9,7 +9,7 @@ requiere_ux: sí (portada D4 y los dos estilos de Actualidad)
 ---
 # Spec - Activos base (tokens, Poppins, sin Tailwind) y portada D4 con estilos de noticias
 
-Proyecto: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Inicio]] · Índice: [[Indice de Specs P1]] · ADR de sistema: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Sistema/ADR-Hibrido|ADR-Hibrido]] (DS-07, DS-08, DS-10; §2.9, §2.11, §3.6) · UX: [[Narrativa-y-UX]] §5.2, §5.9 · Arte: [[Direccion de Arte - Big Idea]] · Decisiones: [[Decision - Aprobacion Estructura 2026-11-19]] (D1 a D5) · [[Decision - Aprobacion ADR Sistema 2026-11-19]] (Q2)
+Proyecto: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Portal Institucional]] · Índice: [[Indice de Specs P1]] · ADR de sistema: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Sistema/ADR-Hibrido|ADR-Hibrido]] (DS-07, DS-08, DS-10; §2.9, §2.11, §3.6) · UX: [[Narrativa-y-UX]] §5.2, §5.9 · Arte: [[Direccion de Arte - Big Idea]] · Decisiones: [[Decision - Aprobacion Estructura 2026-11-19]] (D1 a D5) · [[Decision - Aprobacion ADR Sistema 2026-11-19]] (Q2)
 
 ## 1. Objetivo
 - **Problema** `[Seguro]`: la portada depende de Tailwind por CDN (bloqueante y sin maquetación con JS desactivado), usa 4 familias tipográficas y unos 8 dominios de terceros, carga `official-header@latest` sin integridad, abre con un carrusel de relleno y cifras sin fuente, y no permite elegir el estilo del bloque de noticias.

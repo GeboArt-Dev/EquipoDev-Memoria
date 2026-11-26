@@ -4,7 +4,7 @@ fecha: 2026-11-19
 ---
 # Decisión - Compuerta Nivel 3 firmada y autonomía de ejecución
 
-Índice: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Inicio]] · Plan: [[Backlog-y-Presupuesto]] · Bloqueo: BLK-RESPIRA-PortalInstitucionalLMD-20261119
+Índice: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Portal Institucional]] · Plan: [[Backlog-y-Presupuesto]] · Bloqueo: BLK-RESPIRA-PortalInstitucionalLMD-20261119
 
 **Firmado por el dueño (2026-11-19):** compuerta de Planificación APROBADA y autonomía "Autónomo en Development".
 

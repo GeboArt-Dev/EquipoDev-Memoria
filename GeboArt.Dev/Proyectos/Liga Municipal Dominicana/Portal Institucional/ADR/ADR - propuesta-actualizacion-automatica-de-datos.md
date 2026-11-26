@@ -9,7 +9,7 @@ tipo: analisis-de-viabilidad
 ---
 # ADR - Propuesta de actualización automática de datos con respaldo manual
 
-Proyecto: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Inicio]] · Estado: **Propuesto** (no aprobado; numeración provisional 008, sin chocar con ADR 001 a 007) · Base: [[Fix - adaptar-diseno-inicial-a-normativa-y-contenido-editable]], [[Aprendizaje - inventario-diseno-inicial-78ab576]], [[Revision - rama-test-78ab576-normativa-y-contenido-editable]], [[ADR 002 - integridad-de-datos-sellos-y-directorio]], [[ADR 003 - activos-base-y-portada-d4]], [[ADR 004 - seguridad-pruebas-y-artefacto-de-release]], [[Decision - Token METM y Actualizador 2026-11-22]], [[Datos Institucionales Oficiales]]
+Proyecto: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Portal Institucional]] · Estado: **Propuesto** (no aprobado; numeración provisional 008, sin chocar con ADR 001 a 007) · Base: [[Fix - adaptar-diseno-inicial-a-normativa-y-contenido-editable]], [[Aprendizaje - inventario-diseno-inicial-78ab576]], [[Revision - rama-test-78ab576-normativa-y-contenido-editable]], [[ADR 002 - integridad-de-datos-sellos-y-directorio]], [[ADR 003 - activos-base-y-portada-d4]], [[ADR 004 - seguridad-pruebas-y-artefacto-de-release]], [[Decision - Token METM y Actualizador 2026-11-22]], [[Datos Institucionales Oficiales]]
 
 **Pedido de la CEO (literal):** "Basado en los bloques actuales, analiza si se puede actualizar la información automáticamente desde los portales oficiales y agregar la alternativa de la edición o modificación manual desde el backend."
 

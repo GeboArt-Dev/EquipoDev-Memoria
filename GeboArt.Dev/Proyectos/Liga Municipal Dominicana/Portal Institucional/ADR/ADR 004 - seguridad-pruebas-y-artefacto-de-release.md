@@ -10,7 +10,7 @@ sprint: S3 a S8
 ---
 # ADR 004 - Secretos, actualizador, pruebas y artefacto de release
 
-Proyecto: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Inicio]] · Spec: [[Spec - seguridad-pruebas-y-artefacto-de-release]] · UX: no aplica · Marco: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Sistema/ADR-Hibrido|ADR-Hibrido]] (DS-11, DS-12; §2.8, §2.12, §2.14) · Relacionados: [[ADR 001 - frontera-padre-hijo-y-opciones-del-tema]], [[ADR 002 - integridad-de-datos-sellos-y-directorio]], [[ADR 003 - activos-base-y-portada-d4]] · Índice: [[Indice de ADR P1 - Parte 1]] · Entorno: [[Decision - Entorno Aislado Local 2026-11-21]] · Autonomía: [[Decision - Autonomia de Ejecucion 2026-11-19]]
+Proyecto: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Portal Institucional]] · Spec: [[Spec - seguridad-pruebas-y-artefacto-de-release]] · UX: no aplica · Marco: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Sistema/ADR-Hibrido|ADR-Hibrido]] (DS-11, DS-12; §2.8, §2.12, §2.14) · Relacionados: [[ADR 001 - frontera-padre-hijo-y-opciones-del-tema]], [[ADR 002 - integridad-de-datos-sellos-y-directorio]], [[ADR 003 - activos-base-y-portada-d4]] · Índice: [[Indice de ADR P1 - Parte 1]] · Entorno: [[Decision - Entorno Aislado Local 2026-11-21]] · Autonomía: [[Decision - Autonomia de Ejecucion 2026-11-19]]
 
 **Diagnóstico.** Hay cuatro problemas de seguridad y de empaquetado en el código:
 - Dos secretos se leen de `wp_options`.

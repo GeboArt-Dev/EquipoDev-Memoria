@@ -7,7 +7,7 @@ fuente_norma: "[[NORTIC-A3-2018-1.pdf]] (NORTIC A3-2:2018, Guía de Uso del Port
 ---
 # Brechas - A3 2018
 
-Proyecto: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Inicio]] · Perfil: [[Perfil-Cliente]]
+Proyecto: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Portal Institucional]] · Perfil: [[Perfil-Cliente]]
 
 > **Alcance de versión.** Este análisis usa la **NORTIC A3-2:2018** (la guía de uso de datos.gob.do). La NORTIC A3:2014, que es la que tiene certificada la LMD, no está en el vault. No está confirmado contra qué versión evaluará OGTIC en la recertificación de 01/04/2027.
 

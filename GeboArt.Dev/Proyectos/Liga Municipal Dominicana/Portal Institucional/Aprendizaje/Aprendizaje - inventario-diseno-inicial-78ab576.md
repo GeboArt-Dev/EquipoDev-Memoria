@@ -3,7 +3,7 @@ tags: [portal-institucional-lmd, aprendizaje]
 ---
 # Inventario del diseno inicial (commit 58b2e4e)
 
-Origen: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Inicio]]. Rama `test-78ab576eca74bb38715e4aa9e5ca830e850d0840`, base `58b2e4e918714d8308bbab48740d3c46e1f28f0b` (2026-11-22, "docs(tema): README del panel Portal LMD, migracion y version 2.0.0-dev"). Solo lectura; sin secretos.
+Origen: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Portal Institucional]]. Rama `test-78ab576eca74bb38715e4aa9e5ca830e850d0840`, base `58b2e4e918714d8308bbab48740d3c46e1f28f0b` (2026-11-22, "docs(tema): README del panel Portal LMD, migracion y version 2.0.0-dev"). Solo lectura; sin secretos.
 
 ## Estructura
 - Padre `liga-municipal-dominicana` v2.0.0-dev: front-page.php, header/footer/page/single/archive/home/404, `inc/` (assets, home, customizer, options, post-types, patterns, shortcodes, theme-setup, directory-api, cli, upgrade, navwalker Bootstrap), `template-parts/` (banners, cards, certifications, components, footer, gallery, header, home), `assets/{css,js,img}`, `tests/`.

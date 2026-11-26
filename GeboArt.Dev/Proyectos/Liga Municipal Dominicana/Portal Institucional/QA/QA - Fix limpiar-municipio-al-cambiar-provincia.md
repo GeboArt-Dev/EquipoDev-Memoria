@@ -3,7 +3,7 @@ tags: [portal-institucional-lmd, qa, devfix]
 ---
 # QA - Fix limpiar municipio al cambiar provincia
 
-Proyecto: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Inicio]] | Fix: [[Fix - limpiar-municipio-al-cambiar-provincia]]
+Proyecto: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Portal Institucional]] | Fix: [[Fix - limpiar-municipio-al-cambiar-provincia]]
 
 | Criterio | Test asociado | Resultado |
 |---|---|---|

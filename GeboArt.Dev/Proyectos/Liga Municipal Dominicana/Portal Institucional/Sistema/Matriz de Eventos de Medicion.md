@@ -9,7 +9,7 @@ estado: ajustada a la decision del dueno 2026-11-19 (GA4 con Consent Mode v2); s
 
 # Matriz de Eventos de Medicion: Portal Institucional LMD
 
-Proyecto: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Inicio]] · Flujos y estados: [[Narrativa-y-UX]] · Diagnostico: [[Perfil-Cliente]] · Normas: [[Brechas - A2 2023 y B2 2017]] · Pilares y KPI: [[Copy - UVP Voz y Pilares]] · Decision: [[Decision - Aprobacion ADR Sistema 2026-11-19]] · ADR: [[ADR-Hibrido]]
+Proyecto: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Portal Institucional]] · Flujos y estados: [[Narrativa-y-UX]] · Diagnostico: [[Perfil-Cliente]] · Normas: [[Brechas - A2 2023 y B2 2017]] · Pilares y KPI: [[Copy - UVP Voz y Pilares]] · Decision: [[Decision - Aprobacion ADR Sistema 2026-11-19]] · ADR: [[ADR-Hibrido]]
 
 Taxonomia: `[Seguro]` verificado en codigo, norma o vault · `[Probable]` inferido · `[Especulando]` hipotesis.
 

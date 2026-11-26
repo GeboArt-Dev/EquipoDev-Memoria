@@ -7,7 +7,7 @@ estado: listo para ADR de feature
 ---
 # UX - Activos base y portada D4 con estilos de Actualidad
 
-Proyecto: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Inicio]] · Spec: [[Spec - activos-base-y-portada-d4]] · Base: [[Narrativa-y-UX]] §3, §5.2, §5.6, §5.9 · Tokens: [[Direccion de Arte - Big Idea]] §2-3, §5.3, §5.5 · Decisiones: [[Decision - Aprobacion Estructura 2026-11-19]] (D2 a D5) · [[Decision - Aprobacion ADR Sistema 2026-11-19]] (Q2) · ADR: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Sistema/ADR-Hibrido|ADR-Hibrido]] DS-07 (`portada.noticias.*`)
+Proyecto: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Portal Institucional]] · Spec: [[Spec - activos-base-y-portada-d4]] · Base: [[Narrativa-y-UX]] §3, §5.2, §5.6, §5.9 · Tokens: [[Direccion de Arte - Big Idea]] §2-3, §5.3, §5.5 · Decisiones: [[Decision - Aprobacion Estructura 2026-11-19]] (D2 a D5) · [[Decision - Aprobacion ADR Sistema 2026-11-19]] (Q2) · ADR: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Sistema/ADR-Hibrido|ADR-Hibrido]] DS-07 (`portada.noticias.*`)
 
 Alcance: portada en orden D4 (Territorio → Dato → Servicio → Rendición de cuentas → Actualidad) en móvil y escritorio, y los dos estilos del bloque de noticias (`destacada` por defecto, `carrusel`) conmutables en el Customizer, con sus estados vacío, sin JS y movimiento reducido. HU-13.x no requiere diseño nuevo: aplica los tokens aprobados. El directorio de la banda Territorio está en [[UX - integridad-de-datos-sellos-y-directorio]]; la barra de herramientas, en [[UX - cabecera-pie-migas-y-herramientas]].
 

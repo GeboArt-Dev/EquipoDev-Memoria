@@ -9,7 +9,7 @@ requiere_ux: no
 ---
 # Spec - Frontera padre/hijo y opciones del tema
 
-Proyecto: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Inicio]] · Índice: [[Indice de Specs P1]] · ADR de sistema: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Sistema/ADR-Hibrido|ADR-Hibrido]] (DS-01, DS-02) · Plan: [[Estimacion de Historias]] · Decisiones: [[Decision - Aprobacion Revelacion 2026-11-19]] (punto 4) · [[Decision - Autonomia de Ejecucion 2026-11-19]]
+Proyecto: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Portal Institucional]] · Índice: [[Indice de Specs P1]] · ADR de sistema: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Sistema/ADR-Hibrido|ADR-Hibrido]] (DS-01, DS-02) · Plan: [[Estimacion de Historias]] · Decisiones: [[Decision - Aprobacion Revelacion 2026-11-19]] (punto 4) · [[Decision - Autonomia de Ejecucion 2026-11-19]]
 
 ## 1. Objetivo
 - **Problema** `[Seguro]`: el padre depende de una ruta del hijo (`front-page.php:7`), el hijo duplica la cabecera y pierde los metadatos, `style.css` se carga dos veces y la hoja del padre no se carga nunca. Toda la configuración editorial vive en `theme_mods`, que se pierden al cambiar de tema activo (R1).

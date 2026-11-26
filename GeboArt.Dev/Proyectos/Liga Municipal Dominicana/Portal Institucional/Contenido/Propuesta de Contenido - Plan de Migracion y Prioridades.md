@@ -9,7 +9,7 @@ estado: borrador para aprobación del dueño
 
 # Propuesta de Contenido: Plan de migración y prioridades
 
-Índice: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Inicio]] · Inventario: [[Inventario de Paginas Internas]] · Arquitectura: [[Propuesta de Contenido - Arquitectura y Plantilla de Pagina Interna]] · Normas: [[Brechas - A2 2023 y B2 2017]] · Plan general: [[Backlog-y-Presupuesto]] · Documentos legales: [[Checklist HU-T4 Paquete Documental A2]]
+Índice: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Portal Institucional]] · Inventario: [[Inventario de Paginas Internas]] · Arquitectura: [[Propuesta de Contenido - Arquitectura y Plantilla de Pagina Interna]] · Normas: [[Brechas - A2 2023 y B2 2017]] · Plan general: [[Backlog-y-Presupuesto]] · Documentos legales: [[Checklist HU-T4 Paquete Documental A2]]
 
 Notas hermanas: [[Propuesta de Contenido - Sobre Nosotros]] · [[Propuesta de Contenido - Servicios]] · [[Propuesta de Contenido - Datos Abiertos, Noticias, Reportes y Contacto]]
 

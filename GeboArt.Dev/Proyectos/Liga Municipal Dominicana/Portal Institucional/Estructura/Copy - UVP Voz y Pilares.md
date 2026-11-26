@@ -9,7 +9,7 @@ estado: borrador para aprobación del dueño
 
 # Copy: UVP institucional, voz y pilares de contenido
 
-Perfil: [[Perfil-Cliente]] · Índice: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Inicio]] · Decisión: [[Decision - Aprobacion Revelacion 2026-11-19]]
+Perfil: [[Perfil-Cliente]] · Índice: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Portal Institucional]] · Decisión: [[Decision - Aprobacion Revelacion 2026-11-19]]
 
 Taxonomía: `[Seguro]` respaldado por el vault o por el texto normativo · `[Probable]` inferido · `[Especulando]` hipótesis.
 

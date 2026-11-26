@@ -9,7 +9,7 @@ requiere_ux: sí (resultados de búsqueda y mapa del sitio)
 ---
 # Spec - SEO, búsqueda con conteo, sitemap y JSON-LD
 
-Proyecto: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Inicio]] · Índice: [[Indice de Specs P1]] · ADR de sistema: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Sistema/ADR-Hibrido|ADR-Hibrido]] (DS-01; §2.10) · UX: [[Narrativa-y-UX]] §5.5 · Copy: [[Copy - UVP Voz y Pilares]] · Datos: [[Datos Institucionales Oficiales]]
+Proyecto: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Portal Institucional]] · Índice: [[Indice de Specs P1]] · ADR de sistema: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Sistema/ADR-Hibrido|ADR-Hibrido]] (DS-01; §2.10) · UX: [[Narrativa-y-UX]] §5.5 · Copy: [[Copy - UVP Voz y Pilares]] · Datos: [[Datos Institucionales Oficiales]]
 
 ## 1. Objetivo
 - **Problema** `[Seguro]`: con el hijo activo desaparecen la meta description, el Open Graph y el canonical, porque el hijo sustituye el `header.php` del padre. No hay JSON-LD institucional, la búsqueda no muestra conteo, no existe `/sitemap.xml` ni `/mapa-del-sitio/`.

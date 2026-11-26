@@ -7,7 +7,7 @@ fuente: "Rastreo de solo lectura de https://lmd.gob.do (REST /wp-json/wp/v2/page
 
 # Inventario de Paginas Internas: lmd.gob.do
 
-Proyecto: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Inicio]] · Matriz normativa: [[Brechas - A2 2023 y B2 2017]]
+Proyecto: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Portal Institucional]] · Matriz normativa: [[Brechas - A2 2023 y B2 2017]]
 
 Fecha de revision: 2026-11-19. Metodo: curl con User-Agent de navegador, 1 peticion por segundo, sin formularios ni escrituras. Etiquetas: `[Seguro]` observado directamente; `[Probable]` inferido.
 
