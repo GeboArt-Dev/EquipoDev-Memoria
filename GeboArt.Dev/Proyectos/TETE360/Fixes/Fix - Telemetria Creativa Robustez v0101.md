@@ -36,7 +36,25 @@ Parche SemVer 0.10.0 → 0.10.1. Alcance: 5 hallazgos importantes (I-1 a I-5). M
 - **RCA**: cambio no documentado cortaba la recursión en carpetas `Proyectos`, sólo revisando `Proyectos/Inicio.md`; además comparación de mayúsculas inconsistente en el filtro del Inicio raíz.
 - **Parche**: recursión restaurada; se permite sólo `Proyectos/<P>/Inicio.md` (opción `allowProjectIndex`), se detectan `Proyectos/Inicio.md` y niveles más profundos; comparación case-insensitive unificada.
 - **Test**: `I-5` (directorio temporal).
-- **Efecto observado**: la bóveda real contiene `Proyectos/Liga Municipal Dominicana/Portal Institucional/Inicio.md` (nivel cuenta/proyecto), ahora detectado como colisión por el test de bóveda real. Decisión pendiente del dueño: renombrar ese índice o ampliar la excepción a `Proyectos/<Cuenta>/<P>/Inicio.md`.
+- **Efecto observado**: la bóveda real contiene `Proyectos/Liga Municipal Dominicana/Portal Institucional/Inicio.md` (nivel cuenta/proyecto), ahora detectado como colisión por el test de bóveda real. **Decisión tomada**: el dueño eligió renombrar `Portal Institucional/Inicio.md` a `Portal Institucional.md` (hecho, 83 enlaces actualizados).
+
+## Vuelta 2 (review: CAMBIOS REQUERIDOS)
+### 1. [Bloqueante] I-1b: umbrales del usuario ignorados en candidatos
+- **RCA**: `buildHypothesisCandidates` no recibía `config`; `aggregateByKey(group, 'pair_key')` usaba DEFAULT_CONFIG para pares con varios creativos. Con `minImpressions: 10000` y 2x3000 imp, las filas eran MUESTRA_INSUFICIENTE pero el candidato salía ESCALAR [Seguro] promotable (rompe HU-05).
+- **Parche**: firma `buildHypothesisCandidates(evaluatedRows, byAngle = [], config = DEFAULT_CONFIG)`, `aggregateByKey(..., config)` y la llamada en `analyzeCreativeTelemetry` pasa `config`. No quedan otras llamadas sin config.
+- **Test**: `I-1b` (minImpressions 10000 -> MUESTRA_INSUFICIENTE, [Especulando], no promotable; control con umbral por defecto; targetRoas 10 no escala).
+### 2. [Importante] I-3b: punto de miles con `;`/tab
+- **RCA**: `"1.200"` se leía 1.2 y `"600.000"` 600 (falso ESCALAR por gasto 1.2).
+- **Parche**: en `parseCsv`, delimitador no-coma: `^[-+]?\$?\d{1,3}(\.\d{3})+(,\d+)?%?$` quita puntos y coma->punto; `^[-+]?\$?\d+,\d+%?$` coma->punto. Delimitador `,` sin cambios.
+- **Test**: `I-3b` (1.500.000, 1.200, 1.500,00, 600.000; fila c2 del escenario no es ESCALAR; tab; control con coma).
+### 3. [Menor] I-3c: filas con campos de más
+- **Parche**: `parseCsv` lanza `PARSE_ERROR` "Fila #N tiene X campos y la cabecera Y." Ningún fixture existente tenía campos de más.
+- **Test**: `I-3c`.
+### 4. [Menor] I-5b: Inicio.md raíz y mayúsculas
+- **Parche**: filtro por `path.resolve(p) !== path.resolve(rootInicio)`; la insensibilidad a mayúsculas queda sólo en el nombre base de `findFilesRecursive`.
+- **Test**: `I-5b` (directorio temporal; condicional según FS sensible a mayúsculas).
+- O-2 (negativos a 0) aceptado sin cambios.
+- **Resultado**: npm test 175/175 en verde, security:scan sin hallazgos (exit 0).
 
 ## Archivos
 `scripts/creative-telemetry.mjs`, `scripts/deconstruct-ad.mjs`, `scripts/memoria-accessibility.mjs`, `tests/creative-factory-phase2.test.mjs`, `package.json`, `README.md`, `CHANGELOG.md`.

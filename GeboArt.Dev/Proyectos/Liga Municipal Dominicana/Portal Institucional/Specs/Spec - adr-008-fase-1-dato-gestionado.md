@@ -176,3 +176,6 @@ Como ciudadano, quiero ver "Fuente: …, corte: …" bajo cada cifra. Queda pend
 6. **P6 y P8 del ADR** siguen abiertas y fuera de esta fase.
 
 Spec lista para aprobación del dueño.
+
+## Decisión del dueño (2026-11-26)
+- **DP-1 confirmada:** mientras no tengan fuente y fecha de corte, la portada oculta "98.4 %", el recuadro "DIGEIG Evaluado / A+" y los sellos de aval ("CUMPLIMIENTO 100%", "100% COBERTURA", "DIGEIG CERTIFICADO"). Ya no es provisional; cada dato conserva su ajuste "mostrar sin verificar" para revertirlo.
