@@ -32,3 +32,14 @@ Rama `Development`, sin commit. Versión del tema 2.1.0-dev a 2.1.1-dev (parche)
 
 ## Vuelta QA (2026-11-26): B-1 (Bajo)
 `LMD_theme_github_request_latest_release()` añadía `Authorization` al endpoint sin pasar por `LMD_theme_github_should_attach_auth()`; si `wp-config.php` redefinía el endpoint a http o a otro host, el token viajaba allí. Ahora solo se añade si `should_attach_auth()` acepta esa URL. Caso nuevo en `token-actualizador-solo-constante.php` (modo hijo `gh-endpoint`: endpoint http de otro host con la constante definida, sin `Authorization`). `php -l` limpio. La suite PHP NO se ejecutó en esta vuelta (BD de Local apagada; no se levantan servicios por regla del entorno): el caso nuevo está sin correr.
+
+## Vuelta del revisor (2026-11-26): M-22, M-23, M-24
+- M-22: `LMD_theme_github_should_attach_auth()` en `github.com` y `api.github.com` exige la ruta `/repos/<owner>/<repo>/` del repositorio del tema (y sus assets), sin `..`, `%2e` ni `%2f`; cualquier otra ruta de GitHub va sin Bearer. Aplica a la consulta de la release y al filtro `http_request_args`.
+- M-23: añadido `release-assets.githubusercontent.com` (junto a `objects.githubusercontent.com`, que admite cualquier ruta).
+- M-24: aviso con tildes (opción, envía, retírelo).
+- Casos: ampliados el de hosts/rutas (otro repositorio, `/user`, escapes, host nuevo, sufijo engañoso) y el del aviso (tildes). `php -l` limpio. La suite PHP no se ejecutó (BD de Local apagada; no se levantan servicios): los casos nuevos están sin correr.
+
+## Cierre (2026-11-26)
+- Suite PHP con el sitio LMD encendido (PHP 8.4.28, php.ini del sitio): **86 casos, 1671 aserciones, 0 fallos**. Condición de QA cumplida.
+- Commit local `4cf6e85` en `Development`, sin push.
+- Pendiente de TIC en producción: borrar la opción `LMD_github_token` y rotar ese token.
