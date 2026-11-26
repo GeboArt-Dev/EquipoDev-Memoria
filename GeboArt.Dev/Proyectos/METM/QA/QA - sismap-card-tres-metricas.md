@@ -44,3 +44,38 @@ README.md no modificado por indicación del orquestador.
 
 ## Veredicto: **APROBADO**
 Los criterios de la Ronda 4 se cumplen con datos reales: falsos positivos cerrados, alias correctos, Altamira #2 intacta, 0 filas SISMAP sin cruzar en ambos rankings (112/112 y 55/55), caché estática sin datos obsoletos y suite 100 % en verde. El Bug 1 (Jaibón homónimo, severidad Media) se reporta al dev como mejora no bloqueante porque la UI actual no lo expone; la entidad correcta es 2439 (Mao).
+
+---
+
+# Revisión v4.4.1 (commit 7524351): sincronización en segundo plano, razón de fallo, SSL solo local, reintento admin y estado "Datos no disponibles"
+Proyecto: [[METM]] · [[Proyectos/METM/Inicio]]
+
+Alcance: `class-sismap-service.php`, `card-sismap-ranking.php`, `tests/bootstrap.php`, `tests/test-sismap-service.php`, `tests/test-sismap-card.php`. Datos reales descargados con curl (TLS verificado, sin `-k`) en carpeta nueva del scratchpad: RankingConbinado tipo 17 (HTTP 200, 13.3 s, 112 filas) y tipo 16 (HTTP 200, 5.8 s, 55 filas). Scripts QA fuera del repo.
+
+## Verificación
+| Criterio | Test asociado | Resultado |
+|---|---|---|
+| 1. Página: timeout 8 s; si falla se programa UNA vez `metm_sismap_sync_single` por tipo; sin duplicados en visitas repetidas dentro del TTL de fallo | Unit `test_round8_timeouts_ssl_and_background_sync` (2 llamadas: 1 descarga, timeout 8, 1 evento `...|["ayuntamiento"]`); probe QA: 5 visitas a `get_ranking('junta')` = 1 petición HTTP y 1 evento | OK |
+| 2. Cron diario (`sync_all`) y evento (`sync_single`) con 30 s; sin `sslverify=false` en producción | Unit mismo test (`sync_single` = 30, `sync_all` = 30/30; producción sin clave `sslverify`) | OK |
+| 2b. `should_verify_ssl()`: solo local/development desactivan (constante o filtro); production y staging siempre verifican | Unit (production y staging con filtro=false => true; local por defecto true; local+filtro => false y llega a `wp_remote_get`); probe QA con constante `METM_SISMAP_INSECURE_SSL=true`: production true, staging true, local false, development false. La constante en local/development no tiene test unitario propio (cubierta por probe) | OK |
+| 3. `fail_sync` registra motivo sin datos sensibles; `FAIL_TTL=300` | Unit (`FAIL_TTL===300`, razón en transient y `error_log`); probe QA: mensaje con URL con credenciales y salto de línea => se trunca a 200 caracteres y sin saltos de línea; el HTML nunca se vuelca (solo códigos/mensajes cortos) | OK (ver Obs. A) |
+| 4. Reintento manual: nonce + `manage_options`; sin parámetro no hace nada; sin vía para anónimos; sin open redirect; enlace de admin bar solo para administradores | Unit `test_round8_manual_refresh` cubre `process_refresh_request` (sin parámetro / sin capability / sin nonce = false; admin+nonce = true y borra fallos, lock, reprograma 2 eventos). `maybe_handle_refresh` y `add_admin_bar_refresh` NO tienen unit test efectivo (el bootstrap no define `current_user_can`, así que salen por el guard). Verificado con probe QA con mocks: no admin = 0 nodos; admin = 1 nodo con nonce; nonce inválido o sin capability = no limpia fallos; admin+nonce = limpia y redirige solo a `remove_query_arg(...)` (relativo, vía `wp_safe_redirect`, sin parámetro de destino controlable) | OK (cobertura unitaria parcial, Obs. B) |
+| 5. Card: "Datos no disponibles temporalmente" (sin ranking del tipo) vs "En evaluación" (entidad fuera de ranking cargado); no muestra datos ajenos | Unit `test_fallback_and_no_data` (ranking cargado + entidad ausente => "En evaluación"; sin ranking y fallo HTTP => "Datos no disponibles", sin "En evaluación", conserva enlace al ranking); unit línea 735 (sin red); probe QA: ranking 17 cargado y 16 vacío => `has_ranking_data` true/false por tipo (no mezcla tipos) | OK |
+| 6. Sin regresión de matching ni valores reales | Script QA con datos reales (17 => 112 filas, 16 => 55): Altamira #2 = 91.35 / 87.40 / 95.30; Santiago #8, La Vega #19, Azua #21, San Juan #24, Bisonó #49; juntas: "El Rosario" = null, "El Rosario - San Juan de la Maguana" = #13, "El Limón" = null, "Canca la Reyna" = #1, "La Vega" = null | OK |
+| 7. `php -l` y suite completa; todo `test_*` invocado | `php -l` sin errores en los 5 archivos; `php -d zend.assertions=1 -d assert.exception=1 tests/run-tests.php` => "TODAS LAS PRUEBAS PASARON (100% OK)", exit 0. Los 22 `test_*` de `Test_METM_Sismap_Service` (más `test_strict_matching_real_names` invocado desde `test_ambiguous_matching`) y los 6 de `Test_METM_Sismap_Card` están en `run()` | OK |
+
+## Bugs encontrados
+Ninguno bloqueante ni de severidad Media/Alta.
+
+### Observaciones (no bloqueantes)
+A. Baja: `fail_sync` no depura URLs dentro del mensaje de `WP_Error`; solo trunca a 200 caracteres y quita caracteres de control. La URL consultada es constante y sin credenciales, por lo que hoy no hay fuga; una credencial solo aparecería si un proxy/cURL la incluyera en el mensaje. El motivo queda en transient y `error_log`, no se muestra al visitante. Sugerencia opcional: `preg_replace('#https?://[^\s/]*@#', 'https://***@', ...)`.
+B. Baja: tests sin cobertura efectiva de `maybe_handle_refresh` (nonce/capability vía `$_GET`) ni `add_admin_bar_refresh` (visibilidad solo admin), porque el bootstrap no define `current_user_can`, `wp_verify_nonce` ni `add_query_arg` y los guards retornan antes. El comportamiento se verificó con probe QA; conviene añadir mocks y 3 asserts (no admin = sin nodo, nonce inválido = sin efecto, admin+nonce = limpia).
+C. Baja: el mock `wp_next_scheduled` del bootstrap ignora hook/argumentos (solo mira `cron[$hook]`); el test de "una sola vez" se apoya en el transient de fallo, no en la guarda `wp_next_scheduled`. En WordPress real ambas guardas actúan (además de la deduplicación nativa de eventos únicos), por lo que no hay duplicados.
+D. Info: si el evento en segundo plano también falla, no se reprograma hasta la primera visita posterior a los 300 s (comportamiento esperado: ese intento de página vuelve a bloquear hasta 8 s una vez por tipo y TTL).
+E. Heredadas (Bug 1 Jaibón y Obs. A-F de la Revisión 4): sin cambios en esta revisión; el matching no se tocó.
+
+## Documentación
+README.md ya actualizado por el dev en el commit (v4.4.1); QA no lo modifica.
+
+## Veredicto Revisión v4.4.1: **APROBADO**
+Los 7 criterios se cumplen: 8 s en página con un único evento por tipo, 30 s en cron/evento, SSL verificado siempre en production/staging, motivo de fallo acotado, reintento admin protegido por nonce y capability sin open redirect, card con estados diferenciados, valores reales intactos (Altamira #2 91.35/87.40/95.30, 112 y 55 filas) y suite 100 % en verde.

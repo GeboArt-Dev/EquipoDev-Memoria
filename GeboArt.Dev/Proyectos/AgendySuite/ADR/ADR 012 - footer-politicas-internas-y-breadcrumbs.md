@@ -2,7 +2,7 @@
 tags: [AgendySuite, adr]
 proyecto: "[[AgendySuite]]"
 adr_numero: "012"
-estado: "Propuesto"
+estado: "Reemplazado parcialmente por ADR 013"
 fecha: "2026-11-25"
 autor: "architect"
 ---

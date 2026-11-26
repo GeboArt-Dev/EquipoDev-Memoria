@@ -100,3 +100,48 @@ Tests: `test_strict_matching_real_names` actualizado (La Vega/Santiago/Bisonó p
 - Resultado: 2439 resuelve a la fila #22 (por nombre exacto 'Jaibón (Pueblo Nuevo)'); 2435 resuelve a null.
 - Verificación con HTML real (RankingConbinado 17 y 16, curl TLS verificado, carpeta nueva) y las 394 entidades de local.sql: 112 de 158 ayuntamientos; juntas 55 de 235 (antes 56, por la duplicidad eliminada); 0 filas de SISMAP sin cruzar; sin filas con más de una entidad del sitio; Verón (Punta Cana), Las Lagunas - Moca, Palmarejo-Villa Linda, Estrecho y Don Juan Rodríguez-Barranca siguen resolviendo.
 - Tests: nuevo `test_round6_paren_qualifier_and_aliases` (invocado en `run()`): Jaibón (con y sin municipio conocido), Verón, Las Lagunas, Palmarejo, Villa Bisonó, alias Estrecho y Don Juan Rodríguez-Barranca, y get_entity_data para 2435/2439. Suite completa en verde.
+
+## Ronda 7: conversion Latin-1 y parentesis como alias (hallazgos code-reviewer MAYOR x2, MENOR)
+- Causa 1: en `normalize_name` el patron de conversion ISO-8859-1 a UTF-8 estaba escrito con literales UTF-8 y sin /u, por lo que solo cubria `\x80-\xC3` y `\xBF`; los bytes `\xE1 \xE9 \xED \xF1 \xF3 \xFA` no se convertian y el resultado era '' con Deprecated por `preg_replace(null)`.
+- Correccion: `preg_replace_callback('/[\x80-\xFF]/', ...)` con escapes ASCII (sin literales no-ASCII en el patron; cada byte Latin-1 pasa a su secuencia UTF-8, sin mbstring) y casts `(string)` en todos los `preg_replace` de `normalize_name`.
+- Causa 3: si la consulta casaba por alias, el parentesis de la fila contaba como alias ('Pueblo Nuevo' devolvia 'Jaibon (Pueblo Nuevo)'; 'Punta Cana' devolvia 'Veron (Punta Cana)'). Correccion: `parse_name_parts` excluye de `aliases` los segmentos presentes en `paren`.
+- Tests: se reemplazan los literales UTF-8 por `"Ban\xED"`, `"Ba\xF1o"`, `"Sab\xE1na"`, `"Pe\xF1a - Moca"` (con marcadores = 'pena | moca'); nuevos casos Pueblo Nuevo y Punta Cana = null, Jaibon (Pueblo Nuevo) #22 y Veron (Punta Cana) siguen resolviendo (dentro de `test_round6_paren_qualifier_and_aliases`, ya invocado en `run()`). Demostrado: con el patron anterior falla la asercion ISO-8859-1; sin la exclusion de alias falla 'Pueblo Nuevo no resuelve'; con ambas correcciones suite 100% verde.
+- Verificacion con HTML real (RankingConbinado 17 y 16 descargado con curl TLS verificado en carpeta nueva) y entidades de local.sql: 112/158 ayuntamientos y 55/235 juntas, 0 filas de SISMAP sin cruzar, sin filas con varias entidades; Altamira #2 91.35/87.40/95.30; 'Pueblo Nuevo' y 'Punta Cana' = null; Jaibon (Pueblo Nuevo) y Veron (Punta Cana) resuelven.
+
+
+## Ronda 8: card en "En evaluacion" en local (v4.4.1)
+
+**Sintoma:** ficha de entidad con Promedio General "En evaluacion", Gestion Interna/Servicios "—", sin puesto ni "Ver evidencias".
+
+**Evidencia (BD local, prefijo `rdmetm_`, solo lectura):**
+- `_transient_metm_sismap_fail_ayuntamiento` = `1` con timeout 1795655249 (puesto ~2 min antes de la consulta) y NO existe `_transient_metm_sismap_ranking_ayuntamientos`: la descarga fallo y nunca se cacheo el ranking.
+- `_transient_metm_sismap_ranking_juntas` es de formato antiguo (sin `schema_version`, contiene `RankingView`): se invalida al leerse.
+- `debug.log` y `logs/php/error.log` no contenian nada de SISMAP: el camino WP_Error/HTTP no registraba el motivo.
+
+**Causa raiz (medida con cURL bajo el php.ini real del sitio, PHP 8.2.36 de Local):** SSL funciona (bundle `wp-includes/certificates/ca-bundle.crt`, HTTP 200), pero SISMAP tarda en responder `RankingConbinado`: tipo 17 = 13.4 s a 15.7 s hasta el final (208 KB), tipo 16 = 6.0 s a 6.4 s. El timeout de pagina era 8 s, asi que el ranking de ayuntamientos NUNCA se descargaba; el fallo se cacheaba 15 min y no habia reintento util. Hipotesis SSL/CA descartada. Matching descartado: con el HTML real (112 ayuntamientos, 55 juntas) Altamira resuelve #2 (91.35/87.40/95.30), Santiago #8, Bani #4, Moca #5.
+
+**Correccion:**
+- Descarga en pagina 8 s; si falla, evento unico `metm_sismap_sync_single` (30 s) y cron diario con 30 s. `FAIL_TTL` 900 a 300.
+- Razon del fallo guardada en el transient y en `error_log`.
+- `should_verify_ssl()`: siempre verifica; solo en `local`/`development` se puede desactivar con `METM_SISMAP_INSECURE_SSL` o filtro `metm_sismap_sslverify`.
+- Reintento manual para administradores (barra de admin, nonce + `manage_options`).
+- Card: "Datos no disponibles temporalmente" si no hay ranking descargado; "En evaluacion" solo si el ranking existe y la entidad no figura.
+- Tests: `test_round8_*` (servicio) y caso de fallo en `test-sismap-card.php`. Version 4.4.1.
+
+**Para el dueno:** recargar con sesion de admin y pulsar "SISMAP: reintentar sincronizacion" en la barra superior; esperar ~30 s y recargar (WP-Cron necesita visitas).
+
+
+## Ronda 9: la pagina ya no descarga (v4.4.2)
+
+Hallazgos reviewer MAYOR + menores y QA.
+
+- MAYOR: sin cache, `get_ranking()` descargaba en la pagina con 8 s y SISMAP tarda 13-16 s (ayuntamientos) / ~6 s (juntas): un visitante esperaba ~8 s cada 5 min. Ahora la pagina NUNCA descarga: sin cache solo llama `schedule_background_sync()` (respeta `wp_next_scheduled`, el transient de fallo y el lock) y devuelve la estructura vacia al instante (card "Datos no disponibles temporalmente"). Descarga real: evento unico `metm_sismap_sync_single` (programado para "ya", se dispara en la siguiente visita via WP-Cron, timeout 30 s) y cron diario. Con `DISABLE_WP_CRON` hace falta cron del sistema (documentado en README).
+- `clear_failure_state()` ya no borra el lock activo; `sync_single()` toma el lock (`LOCK_TTL`+30 s) y lo libera en `finally`; no inicia si hay lock.
+- `unschedule_cron()` limpia tambien `CRON_SINGLE_HOOK` con `['ayuntamiento']` y `['junta']`.
+- `maybe_handle_refresh()` delega en `handle_refresh_request()` (testeable, sin exit). Tests reales: nonce invalido, sin `manage_options`, admin valido. Mocks en `tests/bootstrap.php` (`wp_verify_nonce`, `current_user_can`, `add_query_arg`, `wp_unslash`).
+- SSL: `should_verify_ssl()` delega en `resolve_ssl_verify(env, insecure, filter)` pura; test en subproceso PHP con la constante definida (production/staging true, local/development false).
+- Mock `wp_next_scheduled` considera hook+args de eventos unicos; el test afirma 0 peticiones HTTP en pagina y UN evento programado en lecturas repetidas.
+- `fail_sync()` reemplaza cualquier `esquema://...` (credenciales y query) por `[url]` antes de guardar y registrar.
+- Verificacion con HTML real (curl TLS verificado, 13.8 s tipo 17, 6.2 s tipo 16): Altamira #2 91.35/87.40/95.30; 112 ayuntamientos, 55 juntas.
+
+**Para el dueno:** la primera visita sin cache mostrara "Datos no disponibles temporalmente" hasta que el cron en segundo plano termine (~15-30 s tras la siguiente visita). Acelerar: sesion de admin, pulsar "SISMAP: reintentar sincronizacion" y recargar tras ~30 s.
