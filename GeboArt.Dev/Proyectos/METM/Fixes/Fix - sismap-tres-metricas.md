@@ -145,3 +145,24 @@ Hallazgos reviewer MAYOR + menores y QA.
 - Verificacion con HTML real (curl TLS verificado, 13.8 s tipo 17, 6.2 s tipo 16): Altamira #2 91.35/87.40/95.30; 112 ayuntamientos, 55 juntas.
 
 **Para el dueno:** la primera visita sin cache mostrara "Datos no disponibles temporalmente" hasta que el cron en segundo plano termine (~15-30 s tras la siguiente visita). Acelerar: sesion de admin, pulsar "SISMAP: reintentar sincronizacion" y recargar tras ~30 s.
+
+## Ronda 8: card en "En evaluacion" en local (v4.4.1)
+
+**Sintoma:** ficha de entidad con Promedio General "En evaluacion", Gestion Interna/Servicios "—", sin puesto ni "Ver evidencias".
+
+**Evidencia (BD local, prefijo `rdmetm_`, solo lectura):**
+- `_transient_metm_sismap_fail_ayuntamiento` = `1` con timeout 1795655249 (puesto ~2 min antes de la consulta) y NO existe `_transient_metm_sismap_ranking_ayuntamientos`: la descarga fallo y nunca se cacheo el ranking.
+- `_transient_metm_sismap_ranking_juntas` es de formato antiguo (sin `schema_version`, contiene `RankingView`): se invalida al leerse.
+- `debug.log` y `logs/php/error.log` no contenian nada de SISMAP: el camino WP_Error/HTTP no registraba el motivo.
+
+**Causa raiz (medida con cURL bajo el php.ini real del sitio, PHP 8.2.36 de Local):** SSL funciona (bundle `wp-includes/certificates/ca-bundle.crt`, HTTP 200), pero SISMAP tarda en responder `RankingConbinado`: tipo 17 = 13.4 s a 15.7 s hasta primer byte (208 KB), tipo 16 = 6.0 s a 6.4 s. El timeout de pagina era 8 s, asi que el ranking de ayuntamientos NUNCA se descargaba; el fallo se cacheaba 15 min y no habia reintento util. Hipotesis SSL/CA descartada; matching descartado: con el HTML real (112 ayuntamientos, 55 juntas) Altamira resuelve #2 (91.35/87.40/95.30), Santiago #8, Bani #4, Moca #5.
+
+**Correccion:**
+- Descarga en pagina 8 s; si falla, evento unico `metm_sismap_sync_single` (30 s) y cron diario con 30 s. `FAIL_TTL` 900 a 300.
+- Razon del fallo guardada en el transient y en `error_log`.
+- `should_verify_ssl()`: siempre verifica; solo en `local`/`development` se puede desactivar con `METM_SISMAP_INSECURE_SSL` o filtro `metm_sismap_sslverify`.
+- Reintento manual para administradores (barra de admin, nonce + `manage_options`).
+- Card: "Datos no disponibles temporalmente" si no hay ranking descargado; "En evaluacion" solo si el ranking existe y la entidad no figura.
+- Tests: `test_round8_*` (servicio) y caso de fallo en `test-sismap-card.php`. Version 4.4.1.
+
+**Para el dueno:** recargar con sesion de admin y pulsar "SISMAP: reintentar sincronizacion" en la barra superior; luego recargar 1-2 veces tras ~30 s (WP-Cron necesita visitas).
