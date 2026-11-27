@@ -81,6 +81,7 @@ Agencia boutique integral de **Marketing Estratégico, Branding, Automatización
 - [[QA - Fabrica Creativa Alto Volumen Fase 1|QA: Fábrica Creativa de Alto Volumen Fase 1 v0.9.0 (APROBADO)]]
 - [[QA - Fabrica Creativa Multimodal y Telemetria Fase 2|QA: Fábrica Creativa Multimodal y Telemetría Fase 2 v0.10.0 (APROBADO)]]
 - [[Review - Fabrica Creativa Multimodal y Telemetria Fase 2|Review: Fábrica Creativa Multimodal y Telemetría Fase 2 v0.10.0 (APROBADO, 5 importantes)]]
+- [[QA - Fabrica Produccion Audiovisual Fase 3|QA: Fábrica de Producción Audiovisual Fase 3 v0.11.0 (APROBADO)]]
 
 ---
 
