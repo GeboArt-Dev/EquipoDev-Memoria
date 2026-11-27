@@ -3,6 +3,7 @@ tipo: indice
 ambito: compartido
 estado: vigente
 fecha: 2026-10-26
+actualizado: 2026-11-27
 tags: [geboart-dev, indice]
 ---
 
@@ -19,6 +20,7 @@ Elegir un proyecto antes de consultar su estado o registrar decisiones.
 - [[METM|Municipalidad En Tus Manos]]
 - [[GeboArt.Dev/Proyectos/Office OpenClaw Server/Inicio|Office OpenClaw Server]]
 - [[GeboArt.Dev/Proyectos/SLS/SLS|Smart Logic Solutions (SLS)]]
+- [[GeboArt.Dev/Proyectos/tabulatum-system/Inicio|Tabulatum System]]
 - [[TETE360|Tête Creative Agency]]
 
 ## Organización
