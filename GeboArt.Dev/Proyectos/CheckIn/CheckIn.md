@@ -41,6 +41,7 @@ Sistema web especializado en el registro de entradas y salidas, cálculo de hora
 
 ## Diseños de Experiencia de Usuario (UX) y Dirección de Arte
 
+- [[GeboArt.Dev/Proyectos/CheckIn/UX/UX - Visualizacion-Grafica-Interactiva-Recharts|UX - Visualización Gráfica Interactiva con Recharts (/admin/reportes y Dashboard Ejecutivo)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/UX/UX - Modernizacion Interfaz Grafica|UX - Modernización Integral de Interfaz Gráfica, Bento Layouts y Calidad Visual]]
 - [[Design-System-FlyonUI-CheckIn|Design System y Guía de Dirección de Arte FlyonUI (CheckIn)]]
 - [[Design-System-Auth-SplitScreen|Design System y Dirección de Arte - Auth Split-Screen (Login & Register)]]
