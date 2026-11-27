@@ -5,8 +5,8 @@ tags:
 tipo: adr
 proyecto: CheckIn
 numero: "035"
-estado: propuesto
-aprobado_por: "Pendiente de aprobación del Dueño"
+estado: aprobado
+aprobado_por: "Aprobado por el Dueño"
 fecha: 2026-11-19
 p1_backlog: 1
 normativa_laboral: "Arts. 42, 47, 88 Ord. 11 y 12, 196 y 211 del Código de Trabajo de la República Dominicana (Ley 16-92); Jurisprudencia Laboral de la Suprema Corte de Justicia (SCJ); Principio de Inalterabilidad Salarial; Régimen Probatorio de Testigos Patronales"
@@ -16,7 +16,7 @@ spec_origen: "[[Spec - Regimen-Disciplinario-Progresivo-Amonestaciones]]"
 
 # ADR 035: Régimen Disciplinario Progresivo y Amonestaciones Escritas (Arts. 42 y 47 del Código de Trabajo RD)
 
-- **Estado**: Propuesto (en espera de autorización del Dueño)
+- **Estado**: Aprobado por el Dueño
 - **Fecha**: 2026-11-19
 - **Proyecto**: [[CheckIn]] · [[CheckIn|Inicio CheckIn]] · [[Pendientes|Backlog P1]]
 - **Dominio**: Cumplimiento Laboral Dominicano, Régimen Disciplinario Progresivo, Facultad Sancionadora Patronal (Art. 42 CT), Obligaciones y Prohibiciones del Trabajador (Art. 47 CT), Justificación de Despido (Art. 88 Ord. 11 y 12 CT), Prohibición de Multas Salariales (Arts. 196 y 211 CT), Fe Pública con Testigos Patronales ante Negativa de Firma, Compilación Vectorial PDFKit (Exactamente 1 Página Carta), Hash Criptográfico SHA-256 de No-Repudio, Primitivas Web Baseline (`<dialog>`, `@container`)
