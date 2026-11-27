@@ -16,6 +16,7 @@ Sistema web especializado en el registro de entradas y salidas, cálculo de hora
 
 ## Especificaciones Funcionales (Specs)
 
+- [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - Visualizacion-Grafica-Interactiva-Recharts|Spec - Visualización Gráfica Interactiva con Recharts (/admin/reportes y Dashboard) (P1 #13)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - Regimen-Disciplinario-Progresivo-Amonestaciones|Spec - Régimen Disciplinario Progresivo y Amonestaciones Escritas (Arts. 42 y 47 CT) (P1 #1)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - Estandarizacion-PWA-Modo-Quiosco-Fullscreen|Spec - Estandarización PWA Modo Quiosco Fullscreen (P1 #1)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - Certificado-Laboral-Salida-Art70|Spec - Certificado Laboral de Salida (Art. 70 CT) (P1 #1)]]
