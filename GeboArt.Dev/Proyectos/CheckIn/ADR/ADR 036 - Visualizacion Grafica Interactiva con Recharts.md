@@ -5,7 +5,8 @@ tags:
 tipo: adr
 proyecto: CheckIn
 numero: "036"
-estado: propuesto
+estado: aprobado
+aprobado_por: "Aprobado por el Dueño"
 propuesto_por: "Architect — Equipo-Dev / TÊTE 360"
 fecha: 2026-11-27
 p1_backlog: 13
@@ -17,7 +18,7 @@ ux_origen: "[[UX - Visualizacion-Grafica-Interactiva-Recharts]]"
 
 # ADR 036: Visualización Gráfica Interactiva con Recharts (/admin/reportes y Dashboard Ejecutivo)
 
-- **Estado**: Propuesto (Listo para Aprobación del Dueño)
+- **Estado**: Aprobado por el Dueño
 - **Fecha**: 2026-11-27
 - **Proyecto**: [[CheckIn]] · [[CheckIn|Inicio CheckIn]] · [[Pendientes|Backlog P1]]
 - **Dominio**: Business Intelligence Reactivo, Analítica de Asistencia y Puntualidad, Auditoría Financiera de Sobretiempo (Ley 16-92), Recharts ^2.15.4 en Next.js 16 App Router (React 19), Bento Grid Responsivo, WCAG 2.1 AA y Primitivas Web Baseline (`[HV-FE-001]`)
