@@ -20,8 +20,128 @@ veredicto: APROBADO
 
 ---
 
-## 1. Causa RaÃ"jh®Ö§qâ…&ö÷B6W6RæÇ—6—2Ò$4 ¤Â&VÆ—¦"WF–6–öæW2…EEÆ&2&¦Šíjw del servicio (`http://localhost:8080/`), Axum respondÃ­a con `HTTP 404 Not Found` con cuerpo vacÃ­p.
+## 1. Causa RaÃ­z (Root Cause Analysis - RCA)
+
+Al realizar peticiones HTTP a la raÃ­z del servicio (`http://localhost:8080/`), Axum respondÃ­a con `HTTP 404 Not Found` con cuerpo vacÃ­o debido a la inexistencia de un manejador de ruta asignado a `/`.
 
 ### Factores CrÃ­ticos Identificados:
-1. **Ausencia de ruta raÃ­z (`GEU /`)**: En `src/lib.rs:create_app`, el enrutador de Axum contenÃ­a `/health` y los prefijos anidados `/api/v1/auth`, `/api/v1/telemetry` y `/api/v1/admin`, pero carecÃ­a de una definiciÃ³n explÃ­cita para `/`.
-2. **Falta de metadatos del servicio**: Los clientes, orquestadores y desarrolladores no contabam¸½¸Õ¸ÁÕ¹Ñ¼‘”•¹ÑÉ…‘„¥¹™½Éµ…Ñ¥Ù¼Á…É„¥¹ÍÁ•¥½¹…ÈÙ•ÉÍ§Í¸‘”É•±•…Í”°•ÍÑ…‘¼½Á•É…Ñ¥Ù¼ä•¹±…•Ì„ÁÉ½‰•Ì‘”Í…±Õ€¡€½¡•…±Ñ¡€¤¼‘½Õµ•¹Ñ…§Í¸¸((´´´((ŒŒ€È¸A…É¡”Á±¥…‘¼€¡M½±Õ§"Í¸S¥¹¥„¤((ŒŒŒI•¥ÍÑÉ¼‘”IÕÑ„I‡µè•¸ÍÉŒ½±¥ˆ¹ÉÍ€)M”¥¹½ÉÁ½ËÌ•°µ…¹•©…‘½È…Ïµ¹É½¹¼Á…É„P€½€‘•Ù½±Ù¥•¹‘¼)Í½¹€½¸±½Ìµ•Ñ…‘…Ñ½Ì•Í•¹¥…±•Ì‘•°Í•ÉÙ¥¥¼É•ÍÕ•±Ñ½Ì•¸Ñ¥•µÁ¼‘”½µÁ¥±…§Í¸ä•©•Õ§Í¸è()ÉÕÍÐ)I½ÕÑ•Èèé¹•Ü ¤(€€€€¹É½ÕÑ” (€€€€€€€€ˆ¼ˆ°(€€€€€€€•Ð¡ñð…Íå¹Œì(€€€€€€€€€€€)Í½¸¡©Í½¸„¡ì(€€€€€€€€€€€€€€€€‰¹…µ”ˆè€‰Q…‰Õ±…ÑÕ´MåÍÑ•´ˆ°(€€€€€€€€€€€€€€€€‰Ù•ÉÍ¥½¸ˆè•¹Ø„ ‰I=}A-}YIM%=8ˆ¤°(€€€€€€€€€€€€€€€€‰ÍÑ…ÑÕÌˆè€‰ÉÕ¹¹¥¹œˆ°(€€€€€€€€€€€€€€€€‰¡•…±Ñ ˆè€ˆ½¡•…±Ñ ˆ°(€€€€€€€€€€€€€€€€‰‘½Õµ•¹Ñ…Ñ¥½¸ˆè€ˆ½‘½Ìˆ(€€€€€€€€€€€ô¤¤(€€€€€€€ô¤°(€€€€¤(€€€€¹É½ÕÑ” (€€€€€€€€ˆ½¡•…±Ñ ˆ°(€€€€€€€•Ð¡ñð…Íå¹Œì(€€€€€€€€€€€)Í½¸¡©Í½¸„‘ì€‰ÍåÍÑ•´ˆè€‰Q…‰Õ±…ÑÕ´MåÍÑ•´ˆ°€‰ÍÑ…ÑÕÌˆè€‰ÉÕ¹¹¥¹œˆô¤¤(€€€€€€€ô¤°(€€€€¤(€€€€¼¼€¸¸¸ÉÕÑ…Ì…¹¥‘…‘…Ì)€((´€¨©%¹å•§Í¸‘¥»…µ¥„‘”Ù•ÉÍ§Í¸¨¨èM”ÕÑ¥±¥é„±„µ…É¼•¹Ø„ ‰I=}A-}YIM%=8ˆ¥€°…É…¹Ñ¥é…¹‘¼Í¥¹É½¹¥é…§Í¸…ÕÑ½·…Ñ¥„½¸…É¼¹Ñ½µ±€¸(´€¨©AÉ•Í•ÉÙ…§Í¸‘”€½¡•…±Ñ¡€¨¨è°ÁÉ½‰”‘”Í…±ÕÁ…É„µ½¹¥Ñ½É•Ì‘”¥¹™É…•ÍÑÉÕÑÕÉ„Í”µ…¹ÑÕÙ¼¥¹Ñ…Ñ¼¸((´´´((ŒŒ€Ì¸Q•ÍÐ‘”I•É•Í§Í¸ÕÑ½µ…Ñ¥é…‘¼()M”¥¹½ÉÁ½ËÌ±„ÍÕ¥Ñ”‘”ÁÉÕ•‰…Ì‘”¥¹Ñ•É…§Í¸Ñ•ÍÑÌ½É½½Ñ}•¹‘Á½¥¹Ñ}Ñ•ÍÐ¹ÉÍ€½¸€ÈÁÉÕ•‰…Ì‘•Ñ•Éµ¥¹¥ÍÑ…Ìè()ÉÕÍÐ(mÑ½­¥¼èéÑ•ÍÑt)…Íå¹Œ™¸Ñ•ÍÑ}É½½Ñ}•¹‘Á½¥¹Ñ}É•ÑÕÉ¹Í|ÈÀÁ}½­}Ý¥Ñ¡}ÍåÍÑ•µ}µ•Ñ…‘…Ñ„ ¤ì(€€€±•Ð€¡™œ°Á½½°¤€ô½µµ½¸èéÍ•ÑÕÁ}Ñ•ÍÑ}‘ˆ ¤¹…Ý…¥Ðì(€€€±•Ð€¡±½}Ñà°}±½}Éà¤€ôµÁÍŒèé¡…¹¹•° ÄÀÀ¤ì(€€€±•Ð…ÁÀ€ôÉ•…Ñ•}…ÁÀ ™™œ°Á½½°¹±½¹” ¤°±½}Ñà¹±½¹” ¤¤ì((€€€±•ÐÉ•Ä€ôI•ÅÕ•ÍÐèé‰Õ¥±‘•È ¤(€€€€€€€€¹µ•Ñ¡½ ‰Pˆ¤(€€€€€€€€¹ÕÉ¤ ˆ¼ˆ¤(€€€€€€€€¹‰½‘ä¡	½‘äèé•µÁÑä ¤¤(€€€€€€€€¹Õ¹ÝÉ…À ¤ì((€€€±•ÐÉ•Ì€ô…ÁÀ¹±½¹” ¤¹½¹•Í¡½Ð¡É•Ä¤¹…Ý…¥Ð¹Õ¹ÝÉ…À ¤ì((€€€…ÍÍ•ÉÑ}•Ä„¡É•Ì¹ÍÑ…ÑÕÌ ¤°MÑ…ÑÕÍ½‘”èé=,¤ì(€€€…ÍÍ•ÉÑ}•Ä„ (€€€€€€€É•Ì¹¡•…‘•ÉÌ ¤¹•Ð ‰½¹Ñ•¹ÐµÑåÁ”ˆ¤¹Õ¹ÝÉ…À ¤°(€€€€€€€€‰…ÁÁ±¥…Ñ¥½¸½©Í½¸ˆ(€€€€¤ì((€€€±•Ð‰åÑ•Ì€ôÉ•Ì¹¥¹Ñ½}‰½‘ä ¤¹½±±•Ð ¤¹…Ý…¥Ð¹Õ¹ÝÉ…À ¤¹Ñ½}‰åÑ•Ì ¤ì(€€€±•Ð‰½‘äèY…±Õ”€ôÍ•É‘•}©Í½¸èé™É½µ}Í±¥” ™‰åÑ•Ì¤¹Õ¹ÝÉ…À ¤ì((€€€…ÍÍ•ÉÑ}•Ä„¡‰½‘ål‰¹…µ”‰t°€‰Q…‰Õ±…ÑÕ´MåÍÑ•´ˆ¤ì(€€€…ÍÍ•ÉÑ}•Ä„¡‰½‘ål‰Ù•ÉÍ¥½¸‰t°•¹Ø„ ‰I=}A-}YIM%=8ˆ¤¤ì(€€€…ÍÍ•ÉÑ}•Ä„¡‰½‘ål‰ÍÑ…ÑÕÌ‰t°€‰ÉÕ¹¹¥¹œˆ¤ì(€€€…ÍÍ•ÉÑ}•Ä„¡‰½‘ål‰¡•…±Ñ ‰t°€ˆ½¡•…±Ñ ˆ¤ì(€€€…ÍÍ•ÉÑ}•Ä„¡‰½‘ål‰‘½Õµ•¹Ñ…Ñ¥½¸‰t°€ˆ½‘½Ìˆ¤ì)ô((mÑ½­¥¼èéÑ•ÍÑt)…Íå¹Œ™¸Ñ•ÍÑ}¡•…±Ñ¡}•¹‘Á½¥¹Ñ}ÍÑ¥±±}½Á•É…Ñ¥½¹…° ¤ì(€€€±•Ð€¡™œ°Á½½°¤€ô½µµ½¸èéÍ•ÑÕÁ}Ñ•ÍÑ}‘ˆ ¤¹…Ý…¥Ðì(€€€±•Ð€¡±½}Ñà°}±½}Éà¤€ôµÁÍŒèé¡…¹¹•° ÄÀÀ¤ì(€€€±•Ð…ÁÀ€ôÉ•…Ñ•}…ÁÀ ™™œ°Á½½°¹±½¹” ¤°±½}Ñà¹±½¹” ¤¤ì((€€€±•ÐÉ•Ä€ôI•ÅÕ•ÍÐèé‰Õ¥±‘•È ¤(€€€€€€€€¹µ•Ñ¡½ ‰Pˆ¤(€€€€€€€€¹ÕÉ¤ ˆ½¡•…±Ñ ˆ¤(€€€€€€€€¹‰½‘ä¡	½‘äèé•µÁÑä ¤¤(€€€€€€€€¹Õ¹ÝÉ…À ¤ì((€€€±•ÐÉ•Ì€ô…ÁÀ¹±½¹” ¤¹½¹•Í¡½Ð¡É•Ä¤¹…Ý…¥Ð¹Õ¹ÝÉ…À ¤ì((€€€…ÍÍ•ÉÑ}•Ä„¡É•Ì¹ÍÑ…ÑÕÌ ¤°MÑ…ÑÕÍ½‘”èé=,¤ì((€€€±•Ð‰åÑ•Ì€ôÉ•Ì¹¥¹Ñ½}‰½‘ä ¤¹½±±•Ð ¤¹…Ý…¥Ð¹Õ¹ÝÉ…À ¤¹Ñ½}‰åÑ•Ì ¤ì(€€€±•Ð‰½‘äèY…±Õ”€ôÍ•É‘•}©Í½¸èé™É½µ}Í±¥” ™‰åÑ•Ì¤¹Õ¹ÝÉ…À ¤ì((€€€…ÍÍ•ÉÑ}•Ä„¡‰½‘ål‰ÍåÍÑ•´‰t°€‰Q…‰Õ±…ÑÕ´MåÍÑ•´ˆ¤ì(€€€…ÍÍ•ÉÑ}•Ä„¡‰½‘ål‰ÍÑ…ÑÕÌ‰t°€‰ÉÕ¹¹¥¹œˆ¤ì)ô)€((´´´((ŒŒ€Ð¸Y•É¥™¥…§Í¸‘”9¼µI•É•Í§Í¸ä½‰•ÉÑÕÉ„()1„•©•Õ§Í¸¥¹Ñ•É…°‘”…É¼Ñ•ÍÑ€½¹™¥É·Ì•°½ÉÉ•Ñ¼™Õ¹¥½¹…µ¥•¹Ñ¼‘”Ñ½‘„±„ÍÕ¥Ñ”‘”ÁÉÕ•‰…Ì‘•°ÁÉ½å•Ñ¼è()ðMÕ¥Ñ”ðQ•ÍÑÌðI•ÍÕ±Ñ…‘¼ð)ð€è´´´ð€è´´´èð€è´´´èð)ðÑ•ÍÑÌ½…‘µ¥¹}…ÕÑ¡}Ñ•ÍÐ¹ÉÌð€Ð¼Ðð€¨©AMMh¨¨)ðÑ•ÍÑÌ½É…•™Õ±}Í¡ÕÑ‘½Ý¹}Ñ•ÍÐ¹ÉÌð€Ä¼Äð€¨©AMMh¨¨)ðÑ•ÍÑÌ½Á½ÉÑ}½±±¥Í¥½¹}É•É•ÍÍ¥½¹}Ñ•ÍÐ¹ÉÌð€Ä¼Äð€¨©AMM¨¨ð)ðÑ•ÍÑÌ½É…Ñ•}±¥µ¥Ñ¥¹}Ñ•ÍÐ¹ÉÌð€È¼Èð€¨©AMM¨¨ð)ðÑ•ÍÑÌ½É½½Ñ}•¹‘Á½¥¹Ñ}Ñ•ÍÐ¹ÉÌð€È¼Èð€¨©AMM¨¨ð)ðÑ•ÍÑÌ½Ñ½­•¹}±¥™•å±•}Ñ•ÍÐ¹ÉÌð€Ì¼Ìð€¨©AMM¨¨ð)ð€¨©Q½Ñ…°•¹•É…°¨¨ð€¨¨ÄÌ¼ÄÌ¨¨ð€¨¨ÄÀÀ”ƒ%a%Q<¨¨ð((´´´((ŒŒ€Ô¸Y•É•‘¥Ñ¼¥¹…°‘”½‘”I•Ù¥•Ü((´€¨©!…±±…é½Ì	±½ÅÕ•…¹Ñ•Ì¨¨è€À¡…±±…é½Ì‰±½ÅÕ•…¹Ñ•Ì‘•Ñ•Ñ…‘½Ì¸(´€¨©M•ÕÉ¥‘…äI•¹‘¥µ¥•¹Ñ¼¨¨è!…¹‘±•È…Ïµ¹É½¹¼±¥Ù¥…¹¼•¸µ•µ½É¥„°Í¥¸…•Í½Ì„‰…Í”‘”‘…Ñ½Ì¥¹¹••Í…É¥½Ì°Í¥¸•áÁ½Í¥§Í¸‘”Í•É•Ñ½Ì¹¤Ù•Ñ½É•Ì‘”¥¹å•§Í¸¸(´€¨©Y•É•‘¥Ñ¼¨¨è€¨©1%MQ<AI5I¨¨(
+1. **Ausencia de ruta raÃ­z (`GET /`)**: En `src/lib.rs:create_app`, el enrutador de Axum exponÃ­a `/health` y los prefijos anidados `/api/v1/auth`, `/api/v1/telemetry` y `/api/v1/admin`, pero carecÃ­a de una definiciÃ³n para `/`.
+2. **Falta de metadatos del servicio**: Los clientes, orquestadores y desarrolladores no contaban con un punto de entrada informativo para inspeccionar versiÃ³n de release, estado operativo y enlaces a probes de salud (`/health`) o documentaciÃ³n.
+
+---
+
+## 2. Parche Aplicado (SoluciÃ³n TÃ©cnica)
+
+### Registro de Ruta RaÃ­z en `src/lib.rs`
+Se incorporÃ³ el manejador asÃ­ncrono para `GET /` devolviendo `Json` con los metadatos esenciales del servicio resueltos en tiempo de compilaciÃ³n y ejecuciÃ³n:
+
+```rust
+Router::new()
+    .route(
+        "/",
+        get(|| async {
+            Json(json!({
+                "name": "Tabulatum System",
+                "version": env!("CARGO_PKG_VERSION"),
+                "status": "running",
+                "health": "/health",
+                "documentation": "/docs"
+            }))
+        }),
+    )
+    .route(
+        "/health",
+        get(|| async {
+            Json(json!({ "system": "Tabulatum System", "status": "running" }))
+        }),
+    )
+    // ... rutas anidadas
+```
+
+- **InyecciÃ³n dinÃ¡mica de versiÃ³n**: Se utiliza la macro `env!("CARGO_PKG_VERSION")`, garantizando sincronizaciÃ³n automÃ¡tica con `Cargo.toml`.
+- **PreservaciÃ³n de `/health`**: El probe de salud para monitores de infraestructura se mantuvo intacto.
+
+---
+
+## 3. Test de RegresiÃ³n Automatizado
+
+Se incorporÃ³ la suite de pruebas de integraciÃ³n `tests/root_endpoint_test.rs` con 2 pruebas deterministas:
+
+```rust
+#[tokio::test]
+async fn test_root_endpoint_returns_200_ok_with_system_metadata() {
+    let (cfg, pool) = common::setup_test_db().await;
+    let (log_tx, _log_rx) = mpsc::channel(100);
+    let app = create_app(&cfg, pool.clone(), log_tx.clone());
+
+    let req = Request::builder()
+        .method("GET")
+        .uri("/")
+        .body(Body::empty())
+        .unwrap();
+
+    let res = app.clone().oneshot(req).await.unwrap();
+
+    assert_eq!(res.status(), StatusCode::OK);
+    assert_eq!(
+        res.headers().get("content-type").unwrap(),
+        "application/json"
+    );
+
+    let bytes = res.into_body().collect().await.unwrap().to_bytes();
+    let body: Value = serde_json::from_slice(&bytes).unwrap();
+
+    assert_eq!(body["name"], "Tabulatum System");
+    assert_eq!(body["version"], env!("CARGO_PKG_VERSION"));
+    assert_eq!(body["status"], "running");
+    assert_eq!(body["health"], "/health");
+    assert_eq!(body["documentation"], "/docs");
+}
+
+#[tokio::test]
+async fn test_health_endpoint_still_operational() {
+    let (cfg, pool) = common::setup_test_db().await;
+    let (log_tx, _log_rx) = mpsc::channel(100);
+    let app = create_app(&cfg, pool.clone(), log_tx.clone());
+
+    let req = Request::builder()
+        .method("GET")
+        .uri("/health")
+        .body(Body::empty())
+        .unwrap();
+
+    let res = app.clone().oneshot(req).await.unwrap();
+
+    assert_eq!(res.status(), StatusCode::OK);
+
+    let bytes = res.into_body().collect().await.unwrap().to_bytes();
+    let body: Value = serde_json::from_slice(&bytes).unwrap();
+
+    assert_eq!(body["system"], "Tabulatum System");
+    assert_eq!(body["status"], "running");
+}
+```
+
+---
+
+## 4. VerificaciÃ³n de No-RegresiÃ³n y Cobertura
+
+La ejecuciÃ³n integral de `cargo test` confirmÃ³ el correcto funcionamiento de toda la suite de pruebas del proyecto:
+
+| Suite | Tests | Resultado |
+| :--- | :---: | :---: |
+| `tests/admin_auth_test.rs` | 4/4 | **PASSED** |
+| `tests/graceful_shutdown_test.rs` | 1/1 | **PASSED** |
+| `tests/port_collision_regression_test.rs` | 1/1 | **PASSED** |
+| `tests/rate_limiting_test.rs` | 2/2 | **PASSED** |
+| `tests/root_endpoint_test.rs` | 2/2 | **PASSED** |
+| `tests/token_lifecycle_test.rs` | 3/3 | **PASSED** |
+| **Total General** | **13/13** | **100% Ã‰XITO** |
+
+---
+
+## 5. Veredicto Final de Code Review
+
+- **Hallazgos Bloqueantes**: 0 hallazgos bloqueantes detectados.
+- **Seguridad y Rendimiento**: Handler asÃ­ncrono en memoria sin I/O bloqueante, sin dependencias externas ni accesos a base de datos innecesarios, sin exposiciÃ³n de secretos ni vectores de inyecciÃ³n.
+- **Veredicto**: **LISTO PARA MERGE**
