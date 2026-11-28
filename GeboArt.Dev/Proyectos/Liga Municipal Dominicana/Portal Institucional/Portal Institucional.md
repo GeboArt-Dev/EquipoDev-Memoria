@@ -79,6 +79,7 @@ tags: [portal-institucional-lmd, inicio]
 - [[Sprint 4 - Registro de Implementacion]]
 - [[Sprint 5 - Registro de Implementacion]] (commits, decisiones y pendientes de S5; reconstruido 2026-11-23)
 - [[Sprint 6 - Registro de Implementacion]] (commits, decisiones, desviaciones N-1/N-2/N-3, las 13 menores y la clave de localStorage; 2026-11-23)
+- [[ADR 008 Fase 1 - Registro de Implementacion]] (backend-dev, rama Development sin commit: capa de dato gestionado solo manual, `lmd_dato()`, página "Fuentes de datos", 43 de 43 CA, 113 casos PHP en verde, versión 2.2.0-dev; pendiente de QA y revisión, 2026-11-27)
 
 ## Fixes
 - [[Fix - limpiar-municipio-al-cambiar-provincia]]
