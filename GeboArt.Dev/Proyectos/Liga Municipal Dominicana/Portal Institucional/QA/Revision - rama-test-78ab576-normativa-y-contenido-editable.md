@@ -170,3 +170,17 @@ Menores:
 - M-24 (`inc/theme-github-updater.php:121`): el texto del aviso va sin tildes ("opcion", "envia", "retirelo"); corregir en la cadena traducible.
 
 Sin menciones a herramientas de IA en el diff.
+
+## Revisión - ADR 008 Fase 1 (Development, diff 4cf6e85..working tree)
+Veredicto: **APROBADO CON OBSERVACIONES** (0 Bloqueantes, 0 Importantes). Revisión de solo lectura; nota persistida por el orquestador. `php -l` limpio en 9 PHP de producción y 5 de pruebas; suite 117 casos, 2403 aserciones, 0 fallos (solo local).
+
+### Conforme
+- Solo Fase 1: sin llamadas de red ni eventos WP-Cron.
+- DP-5: fuente, enlace y fecha con `edit_theme_options`; "mostrar sin verificar" con `manage_options`; guardias en actualización y en alta.
+- Enlace solo https sin credenciales; fecha de corte no futura al guardar ni al leer; "Fuentes de datos" escapada y sin formularios; sin SQL directo fuera de pruebas ni secretos.
+- `autoload = no` en las tres opciones; prefijos `lmd_`/`lmd-`; el hijo no sobrescribe las plantillas; pruebas restauran estado; CSS limitado a <=480 px; versión 2.2.0-dev coherente.
+
+### Menores
+- M-25: `inc/home-content.php:311-320` la clave `gestionado` del registro de campos no se usa.
+- M-26: `README.md:159` la fila de `lmd_dato_campo()` no indica que las etiquetas descriptivas (`stats_2_badge`, `stats_4_badge`) se devuelven siempre.
+- M-27: `assets/css/home-portal.css:2822` sin etiqueta, `span:last-child` aplica al icono (sin efecto visual); conviene una clase propia.

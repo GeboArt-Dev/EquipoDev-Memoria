@@ -5,7 +5,7 @@ rol: qa-engineer
 rama: Development
 base: 4cf6e85
 version: 2.2.0-dev
-veredicto: RECHAZADO
+veredicto: APROBADO (segunda ronda)
 ---
 # QA - adr-008-fase-1-dato-gestionado
 
@@ -107,3 +107,39 @@ No actualizado: la actualización se hace al aprobar la feature. El README del t
 
 ## Veredicto: **RECHAZADO**
 Motivo: CA-10.1 falla (B-1). Corregir B-1 (y, opcionalmente, B-2) y volver a QA; el caso `qa-adr-008-fase1-autoload-personalizador.php` debe quedar en verde.
+
+## Segunda ronda
+Fecha: 2026-11-27. Alcance: correcciones B-1 a B-4 del [[ADR 008 Fase 1 - Registro de Implementacion]] y regresión rápida. Sitio local `http://localhost:10011/` (lmd.local), PHP 8.4 CLI con el php.ini del sitio, Chrome sin interfaz por protocolo de depuración. Código sin commit en `Development`.
+
+| Criterio | Resultado | Evidencia |
+|---|---|---|
+| B-1 / CA-10.1: caso QA `qa-adr-008-fase1-autoload-personalizador` | OK | `run.php --grep="qa adr008"`: 1 caso, 8 aserciones, 0 fallos (2 guardados por opción, `autoload = off` en cada uno) |
+| B-1: prueba propia, 3 publicaciones por changeset | OK | `WP_Customize_Manager::save_changeset_post( status = publish )` 3 veces en `lmd_datos_manual_meta` (`fuente_url` x2, `fecha_corte`) y 3 en `lmd_datos_config` (`mostrar_sin_verificar` false/true/false): `autoload = off` tras las 6; `lmd_datos_estado` `off`; `update_option( …, true )` directo con cambio de valor también deja `off`. Changesets de prueba borrados (entradas 4811 antes y después) |
+| B-2: `add_option` sin capacidad (editor) | OK | `lmd_datos_config` con `sello_cumplimiento` visible y `lmd_datos_manual_meta` con fuente: ambas se crean como `a:0:{}`; sello sigue oculto y municipios con su valor por defecto. `update_option` del editor sobre un valor del admin: sin cambios |
+| B-4: fecha futura escrita en la BD | OK | Inserción directa `2099-01-01` en `municipios` y fecha de hoy en `distritos`: `lmd_dato('municipios')['verificado'] = false`, fecha leída vacía; "Fuentes de datos" (HTTP admin) muestra "Fuente Futura · Sin fecha · No", 0 apariciones de "2099" en la página y en la portada, resumen "1 de 6 datos verificados. 3 se publican sin verificar." |
+| B-3: sin desborde a 320, 375 y 480 px | OK | Portada real, estados por defecto y con los 6 verificados: `scrollWidth = clientWidth` en las 3 anchuras; rejilla de cifras en una columna (256/311/416 px); desborde interno de las tarjetas 0 px. Con el CSS de HEAD inyectado y los 6 verificados, a 375 px las tarjetas desbordan 23-83 px (confirma el defecto y su corrección) |
+| B-3: 768 y 1280 px idénticos a HEAD | OK | Huella de estilos calculados y cajas de todos los elementos de las secciones: CSS actual = CSS de HEAD a 768 y 1280 px en los estados por defecto y verificado (rejilla `340px 340px` y `286px x4`). Las capturas PNG no son deterministas entre cargas (carrusel y animaciones), por eso se comparó la huella de estilos, que sí repite |
+| B-3 / CA-8.1: con datos verificados las secciones siguen iguales a HEAD | OK | HTML de la portada con los 6 verificados (código actual, por HTTP y por render CLI) frente al render del tema padre de HEAD (`git archive`): 0 líneas de diferencia tras normalizar `ver=` y nonces |
+| Quitar `default` de `register_setting`: opción inexistente, vacía y corrupta | OK | Las 3 opciones con `''`, `a:0:{}`, serializado truncado, `abc`, entero y arreglo anidado con tipos erróneos: `lmd_dato()`, `lmd_datos_mostrar_sin_verificar()`, `lmd_datos_meta_leer()` y `lmd_datos_estado_leer()` idénticos a los de la opción inexistente en los 6 ids; `lmd_home_stats()` sin avisos; 0 avisos PHP con manejador propio |
+| Regresión: portada 200 sin avisos | OK | HTTP 200; 0 `Warning/Notice/Deprecated` en el HTML; log de PHP sin líneas nuevas salvo el aviso de arranque de `php_imagick.dll` del propio CLI |
+| Regresión: 0 peticiones remotas | OK | Render completo de la portada con `pre_http_request` interceptado, estados por defecto y verificado: 0 peticiones, 0 avisos |
+| Regresión: "Fuentes de datos" 200 admin / 403 editor | OK | `admin.php?page=lmd-fuentes-de-datos`: administrador 200 ("0 de 6 datos verificados. 4 se publican sin verificar."), editor 403 |
+| Suite completa | OK | 117 casos, 2403 aserciones, 0 fallos (corrida dos veces) |
+
+### Defectos
+Ninguno nuevo. B-1, B-2, B-3 y B-4 cerrados.
+
+Observación (sin severidad, no atribuible): en 1 de 13 cargas a 480 px se midió `scrollWidth` 491 durante la carga; no se reprodujo en 12 cargas posteriores ni afecta a la franja de cifras (desborde interno 0). Probable animación de entrada de otra sección.
+
+### Estado de la BD tras la segunda ronda
+Igual a la línea base: 1206 opciones sin transitorios (huella por opción idéntica), entradas 4811, postmeta 33009, 31 usuarios, `usermeta` con la misma huella (las 2 filas `session_tokens` de las sesiones temporales se restauraron desde el binlog con su `umeta_id` y valor originales), `theme_mods_*` restaurados, sin `lmd_datos_*` ni `lmd_home_content`. Única diferencia: la opción `cron`, reprogramada por el WP-Cron del sitio al recibir visitas HTTP (no por la capa: 0 eventos `lmd_datos_*`), y transitorios de caché.
+
+### No probado
+- Publicación con clic en el Personalizador en navegador (se probó la ruta `save_changeset_post` con estado `publish`, la misma que usa el botón).
+- Comparación píxel a píxel de capturas: no determinista por el carrusel; sustituida por huella de estilos calculados y cajas.
+- Producción, otros navegadores y lectores de pantalla.
+
+### README
+Actualizado `liga-municipal-dominicana/README.md`: sección "Nuevas Capacidades y Cambios (adr-008-fase-1-dato-gestionado)" y 8 filas en la referencia técnica.
+
+### Veredicto segunda ronda: **APROBADO**
