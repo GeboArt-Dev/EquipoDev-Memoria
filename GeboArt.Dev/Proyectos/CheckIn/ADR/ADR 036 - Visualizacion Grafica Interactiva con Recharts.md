@@ -397,13 +397,13 @@ Siguiendo el estándar de diseño corporativo y el pre-flight check de `Aprendiz
 - [x] **Tarea BE-4**: Verificar y aplicar migraciones de índices compuestos en `prisma/schema.prisma` si la telemetría lo exige (Verificado: índices `[companyId, occurredAt]`, `[companyId, type, occurredAt]` e `[companyId, date]` ya presentes).
 
 ### Tareas Asignadas a `frontend-dev`:
-- [ ] **Tarea FE-1**: Implementar el componente wrapper `src/components/analytics/chart-container.tsx` con soporte de `ResponsiveContainer`, dynamic import anti-hydration, gestión de tema claro/oscuro y tabla accesible `sr-only` (`[HV-FE-001]`).
-- [ ] **Tarea FE-2**: Crear el componente `src/components/analytics/kpi-sparkline.tsx` e integrarlo en las tarjetas Bento superiores del Dashboard y Centro de Reportes junto a los indicadores $+/-\%$.
-- [ ] **Tarea FE-3**: Implementar el componente `src/components/analytics/attendance-trend-chart.tsx` con selector de rango (7d, 14d, mes) y tooltip semántico enriquecido.
-- [ ] **Tarea FE-4**: Construir el componente `src/components/analytics/branch-performance-bar-chart.tsx` con selector segmentado reactivo `[Top 5 Mejores] [Top 5 Críticas] [Ver Todas]`.
-- [ ] **Tarea FE-5**: Desarrollar el componente `src/components/analytics/overtime-distribution-chart.tsx` con selector reactivo `[Horas Acumuladas]` vs `[Costo Proyectado (RD$)]`.
-- [ ] **Tarea FE-6**: Integrar y conectar las vistas completas en `src/app/admin/page.tsx` y `src/app/admin/reportes/reports-dashboard.tsx`, garantizando que la tabla tabular de colaboradores permanezca 100% operativa.
-- [ ] **Tarea FE-7**: Validar componentes con `npx modern-web-guidance@latest search "chart container"` y asegurar CLS = 0 con Skeletons proporcionales.
+- [x] **Tarea FE-1**: Implementar el componente wrapper `src/components/analytics/chart-container.tsx` con soporte de `ResponsiveContainer`, dynamic import anti-hydration, gestión de tema claro/oscuro y tabla accesible `sr-only` (`[HV-FE-001]`).
+- [x] **Tarea FE-2**: Crear el componente `src/components/analytics/kpi-sparkline.tsx` e integrarlo en las tarjetas Bento superiores del Dashboard y Centro de Reportes junto a los indicadores $+/-\%$.
+- [x] **Tarea FE-3**: Implementar el componente `src/components/analytics/attendance-trend-chart.tsx` con selector de rango (7d, 14d, mes) y tooltip semántico enriquecido.
+- [x] **Tarea FE-4**: Construir el componente `src/components/analytics/branch-performance-bar-chart.tsx` con selector segmentado reactivo `[Top 5 Mejores] [Top 5 Críticas] [Ver Todas]`.
+- [x] **Tarea FE-5**: Desarrollar el componente `src/components/analytics/overtime-distribution-chart.tsx` con selector reactivo `[Horas Acumuladas]` vs `[Costo Proyectado (RD$)]`.
+- [x] **Tarea FE-6**: Integrar y conectar las vistas completas en `src/app/admin/page.tsx` y `src/app/admin/reportes/reports-dashboard.tsx`, garantizando que la tabla tabular de colaboradores permanezca 100% operativa.
+- [x] **Tarea FE-7**: Validar componentes con `npx modern-web-guidance@latest search "chart container"` y asegurar CLS = 0 con Skeletons proporcionales.
 
 ### Tareas Asignadas a `qa-engineer`:
 - [ ] **Tarea QA-1**: Desarrollar la suite de pruebas unitarias `tests/domain/analytics-engine.test.ts` verificando la exactitud matemática de las horas suplementarias (35%), extraordinarias (100%) y el divisor legal 190.64.
