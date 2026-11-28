@@ -109,5 +109,6 @@ tags: [portal-institucional-lmd, inicio]
 - [[Revision - rama-test-78ab576-normativa-y-contenido-editable]] (code-reviewer: APROBADO CON OBSERVACIONES, 0 bloqueantes, 2 importantes, 8 menores; HEAD d43b20b; 2026-11-24)
 - [[QA - reverificacion-correcciones-portada-s6]] (qa-engineer: re-verificación de D-1 a D-6; RECHAZADO por D-8 nombre de cabecera 1,71:1 en alto contraste, D-9 botón de menú cortado a 320 px y D-10 href=# en shortcodes, 2026-11-23) | Segunda ronda: APROBADO (D-8, D-9, D-10 corregidos)
 - [[QA - token-actualizador-solo-constante]] (qa-engineer: token del actualizador solo por constante; APROBADO por revisión estática, suite PHP no ejecutada por BD apagada; B-1 baja, 2026-11-26)
+- [[QA - adr-008-fase-1-dato-gestionado]] (qa-engineer: ADR 008 Fase 1, capa de dato gestionado; RECHAZADO por CA-10.1: el Personalizador pasa `lmd_datos_manual_meta` y `lmd_datos_config` a autoload on desde el segundo guardado (B-1 media); B-2 baja guardia sin add_option; 42 de 43 CA OK, 113 casos dev en verde y caso de regresión QA en rojo, 2026-11-27)
 - [[Revision - portada-y-sprints-5-6]] (code-reviewer: cierre S5, HU-16.2, Sprint 6, fix de diseño y correcciones QA; APROBADO CON OBSERVACIONES, 0 bloqueantes, 4 importantes, 2026-11-23)
 - [[Aprendizaje - inventario-diseno-inicial-78ab576]] (inventario del diseno inicial de la rama test-78ab576, 2026-11-23)

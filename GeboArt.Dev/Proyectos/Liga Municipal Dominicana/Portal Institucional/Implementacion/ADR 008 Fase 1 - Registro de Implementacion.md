@@ -44,6 +44,16 @@ El tema hijo no sobrescribe ninguna de las tres secciones ni lee campos gobernad
 - El caso del Personalizador de la fase registraba `lmd_customize_register_portal()` y apilaba filtros `customize_sanitize_*`, lo que rompía un caso posterior del caso 12. Se quitó esa llamada (el panel no es necesario).
 - CA-10.3 comparaba `lmd_home_content` con el filtro `pre_option_*` aún activo; la comparación pasó a hacerse después de retirarlo.
 
+## Correcciones tras el rechazo de QA (2026-11-27)
+Informe: [[QA - adr-008-fase-1-dato-gestionado]].
+- **B-1** `inc/datos-admin.php`: los settings de fuente, enlace, fecha y "mostrar sin verificar" declaran `'autoload' => false`; además `inc/datos.php` fuerza `autoload = no` en `updated_option`, no solo en `added_option`.
+- **B-2** `inc/datos.php`: nueva guardia `lmd_datos_guardia_saneado()` en `sanitize_option_lmd_datos_manual_meta` y `sanitize_option_lmd_datos_config` (prioridad 20). Sin la capacidad, `add_option` y `update_option` conservan lo guardado (o un arreglo vacío si la opción no existía).
+- **Hallazgo al corregir B-2**: con `'default' => array()` en `register_setting`, `update_option()` sobre una opción guardada vacía se desviaba a `add_option()` (sin ganchos `update_option_*` y con la caché de la petición desfasada). Se quitó ese `default`; el código siempre pasa `array()` como valor por defecto a `get_option()`.
+- **B-4** `lmd_datos_meta_leer()` descarta al leer una fecha de corte posterior a hoy.
+- **B-3** `assets/css/home-portal.css`: solo hasta 480 px, una cifra por fila (`grid-template-columns: minmax(0, 1fr)`), `min-width: 0` en la tarjeta y etiqueta con ajuste de línea. El HTML no cambia, así que CA-8.1 sigue igual; 768 y 1280 px no se ven afectados.
+- Casos nuevos en `adr-008-fase1-dato-gestionado.php`: B-2 (`add_option` sin capacidad), B-4 (fecha futura y fecha de hoy) y B-3 (regla CSS limitada a 480 px). No se modificó el caso de QA `qa-adr-008-fase1-autoload-personalizador.php`.
+- **Validación incompleta**: la última corrida antes de quitar `default` dio 117 casos, 2403 aserciones y 1 fallo (el caso B-2, que reveló el hallazgo anterior; el caso de QA de autoload ya pasaba). Después el sitio Local se detuvo (sin mysqld ni nginx, "Error establishing a database connection") y no se levantaron servicios. Falta repetir la suite completa y comprobar la BD; el estado previo era que no existían las opciones `lmd_datos_*` ni `lmd_home_content`. `php -l` sin errores en los archivos tocados. No se verificó B-3 en navegador.
+
 ## Desviaciones y riesgos
 - El proyecto no tiene `Inicio.md`; el índice es [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Portal Institucional]] y la entrada se añadió ahí.
 - Las guardias de capacidad sobre las opciones solo actúan con usuario identificado; escrituras desde CLI o código sin usuario (id 0) no se bloquean, como el resto de opciones del tema.
