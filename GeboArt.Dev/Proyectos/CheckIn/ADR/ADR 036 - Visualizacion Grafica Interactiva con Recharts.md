@@ -391,10 +391,10 @@ Siguiendo el estándar de diseño corporativo y el pre-flight check de `Aprendiz
 ## 7. Plan de Implementación Técnica y Asignación de Roles
 
 ### Tareas Asignadas a `backend-dev`:
-- [ ] **Tarea BE-1**: Crear el motor de analítica pura `src/lib/domain/analytics-engine.ts` implementando las fórmulas legales dominicanas (Arts. 147, 158, 203 CT) y cálculo de VHN ($VHN = \text{salario} / 190.64$).
-- [ ] **Tarea BE-2**: Implementar la capa de consultas agregadas en base de datos `src/lib/analytics/analytics-queries.ts` con aislamiento por `session.companyId` y filtro de sucursal.
-- [ ] **Tarea BE-3**: Exponer las Server Actions seguras en `src/lib/analytics/analytics-actions.ts` (`getAttendanceTrendsAction`, `getBranchPerformanceAction`, `getOvertimeDistributionAction`, `getKpiSparklinesAction`) con validación Zod.
-- [ ] **Tarea BE-4**: Verificar y aplicar migraciones de índices compuestos en `prisma/schema.prisma` si la telemetría lo exige.
+- [x] **Tarea BE-1**: Crear el motor de analítica pura `src/lib/domain/analytics-engine.ts` implementando las fórmulas legales dominicanas (Arts. 147, 158, 203 CT) y cálculo de VHN ($VHN = \text{salario} / 190.64$).
+- [x] **Tarea BE-2**: Implementar la capa de consultas agregadas en base de datos `src/lib/analytics/analytics-queries.ts` con aislamiento por `session.companyId` y filtro de sucursal.
+- [x] **Tarea BE-3**: Exponer las Server Actions seguras en `src/lib/analytics/analytics-actions.ts` (`getAttendanceTrendsAction`, `getBranchPerformanceAction`, `getOvertimeDistributionAction`, `getKpiSparklinesAction`) con validación Zod.
+- [x] **Tarea BE-4**: Verificar y aplicar migraciones de índices compuestos en `prisma/schema.prisma` si la telemetría lo exige (Verificado: índices `[companyId, occurredAt]`, `[companyId, type, occurredAt]` e `[companyId, date]` ya presentes).
 
 ### Tareas Asignadas a `frontend-dev`:
 - [ ] **Tarea FE-1**: Implementar el componente wrapper `src/components/analytics/chart-container.tsx` con soporte de `ResponsiveContainer`, dynamic import anti-hydration, gestión de tema claro/oscuro y tabla accesible `sr-only` (`[HV-FE-001]`).
