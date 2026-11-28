@@ -19,6 +19,9 @@ El marcaje con selfie implementa captura frontal comprimida a WebP en cliente co
 La terminal de quiosco físico en `/kiosk` habilita marcaje compartido por código y PIN con visor de cámara continuo y temporizador determinista de 3,000 ms para purga automática de memoria. La estación se ancla a la sucursal mediante sesión criptográfica HttpOnly de 90 días con desvinculación protegida.
 La gestión de dispositivos y onboarding (ADR 013) implementa emparejamiento por QR con cuenta regresiva circular visible de 120 segundos y enrolamiento BYOD mobile-first con consentimiento Ley 172-13. El inventario en `/admin/dispositivos` permite supervisar y revocar quioscos o smartphones en tiempo real, mientras `/admin/empleados` facilita emitir invitaciones mágicas de enrolamiento.
 
+### 📦 Nuevas Capacidades y Cambios (devfix-prisma-init-login-resilience)
+Se implementa resiliencia contra fallos de inicialización y conexión de base de datos (`PrismaClientInitializationError`) en las Server Actions de autenticación `loginAdmin` y `loginEmployee`, retornando un mensaje amigable y preservando los valores ingresados. Se configura la fuente de datos explícita en `src/lib/db.ts` y se asegura la invocación de `redirect()` fuera de bloques `try/catch` para preservar el control de flujo nativo de Next.js.
+
 ### 📦 Nuevas Capacidades y Cambios (Régimen Disciplinario Progresivo y Amonestaciones Escritas - ADR 035)
 Se implementan el modal nativo `<dialog>` accesible `DisciplinaryModal` y el drawer `@container` `DisciplinaryNoticeDrawer` para la formalización asistida de amonestaciones y registro de acuse bajo los Arts. 42 y 47 del Código de Trabajo RD. La interfaz incorpora validación bloqueante anti-multas (Arts. 196 y 211 CT), registro de fe pública con dos testigos patronales ante negativa de firma según doctrina SCJ, y puntos de acceso directo en la ficha del colaborador bajo WCAG 2.1 AA.
 
@@ -82,9 +85,19 @@ El Marcaje con Selfie y Validación Facial Antisuplantación (ADR 011) erradica 
 ### 🔧 Referencia Técnica de Funciones y Hooks
 | Identificador | Ubicación | Descripción |
 |---|---|---|
+| `loginAdmin` | `src/app/login/actions.ts` | Server Action para login administrativo con envoltorio resiliente de excepciones de base de datos y redirección a `/admin`. |
+| `loginEmployee` | `src/app/login/actions.ts` | Server Action para login de colaboradores por código y PIN con manejo de fallos de conexión y redirección a `/marcar`. |
 | `DeviceOtpModal` | `src/app/admin/dispositivos/device-otp-modal.tsx` | Modal nativo `<dialog>` accesible para generación y cuenta regresiva de código OTP de quiosco (TTL 600s). |
 | `PairClient` | `src/app/pair/pair-client.tsx` | Vista unificada de enrolamiento con selector segmentado (QR o 6 casillas OTP con avance y pegado inteligente). |
 | `OnboardingWizardView` | `src/app/onboarding/[token]/page.tsx` | Wizard de onboarding de 4 pasos con OCR de Cédula Dominicana, compresión Canvas y validación Módulo 10 JCE. |
+| `generateKioskOtp` | `src/lib/devices/kiosk-otp.ts` | Genera código OTP de 6 dígitos criptoseguro con TTL de 10 min e invalida tokens previos de la sucursal. |
+| `verifyKioskOtp` | `src/lib/devices/kiosk-otp.ts` | Valida código OTP con tasa límite de 5 intentos fallidos y enrola el dispositivo KIOSK en la base de datos. |
+| `parseCedulaOcrText` | `src/lib/domain/ocr/cedula-ocr.ts` | Extrae y normaliza datos de identidad dominicana desde texto OCR evaluando el algoritmo Módulo 10 JCE. |
+| `processCedulaOcrImage` | `src/lib/domain/ocr/cedula-ocr.ts` | Procesa imagen en base64 de cédula extrayendo campos biográficos y validando su consistencia matemática. |
+| `TSS_2026` | `src/lib/domain/rd-rules.ts` | Tabla canónica de parámetros y topes de la Seguridad Social según Resolución CNSS/TSS 01-2025. |
+| `ISR_2026` | `src/lib/domain/rd-rules.ts` | Escala anual oficial de retención de Impuesto Sobre la Renta asalariados según Ley 11-92 (DGII). |
+| `calculateTss` | `src/lib/domain/payroll-engine.ts` | Calcula los aportes y retenciones de TSS aplicando topes legales según la periodicidad laboral. |
+| `calculateAnnualIsr` | `src/lib/domain/payroll-engine.ts` | Calcula el ISR anual acumulativo aplicando progresivamente los 4 tramos de la escala DGII. |
 | `getTssProbationStatus` | `src/lib/domain/payroll/tss-probation.ts` | Evalúa el estado del período de prueba de 90 días naturales y vigencia de la exención de TSS conforme al Art. 32 CT. |
 | `toggleEmployeeTssCotizacionAction` | `src/app/admin/empleados/actions.ts` | Server Action para formalizar la cotización TSS recalculando atómicamente nóminas abiertas e ignorando cerradas. |
 | `TssProbationBadge` | `src/components/payroll/tss-probation-badge.tsx` | Semáforo reactivo con CSS Container Queries para seguimiento del plazo de prueba y alerta crítica de vencimiento. |
@@ -147,6 +160,7 @@ El Marcaje con Selfie y Validación Facial Antisuplantación (ADR 011) erradica 
 | `DenseTable` | `src/components/ui/dense-table.tsx` | Contenedor de tabla de alta densidad con filas de 52px, avatares deterministas y tipografía tabular-nums. |
 | `DenseAvatar` | `src/components/ui/dense-table.tsx` | Avatar determinista con iniciales sobre fondo pastel que garantiza contraste accesible en listas masivas. |
 | `CollaboratorBreakdownDrawer` | `src/components/payroll/collaborator-breakdown-drawer.tsx` | Desglose individual de prenómina con horas ordinarias, extras (35%/100%), TSS (AFP 2.87%, SFS 3.04%) e ISR DGII. |
+| `WeekAuditDrawer` | `src/components/payroll/week-audit-drawer.tsx` | Drawer interactivo nativo `<dialog>` con container queries y tokens semánticos que audita la descomposición de semanas partidas ($W_1$ vs $W_2$) y certifica la identidad matemática de horas extras RD. |
 | `NotificationsDrawer` | `src/components/admin/notifications-drawer.tsx` | Panel lateral de alertas operativas en tiempo real para supervisión sin recarga del App Shell. |
 | `EmptyState` | `src/components/ui/empty-state.tsx` | Componente estándar para vistas sin datos con icono temático, descripción clara y llamada a la acción. |
 | `ErrorAlert` | `src/components/ui/error-alert.tsx` | Alerta accesible para el estado de error de interfaz con acción de reintento idempotente no destructiva. |
