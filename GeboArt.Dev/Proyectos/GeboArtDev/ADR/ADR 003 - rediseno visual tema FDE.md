@@ -70,7 +70,7 @@ Historias y entradas cubiertas:
 | UX §14 y §20 | Unos 55 iconos Lucide y 9 logos de stack; datos de `icono` y del CPT |
 | **UX §21 (1-10)** | Resueltos en §2.1-§2.10 |
 | UX §23 | P-1 a P-4 ya resueltos por la decisión del 2026-12-08 (puntos 9-12); P-5 (capturas) queda como dato pendiente del dueño, con el isotipo de reserva |
-| [[Decision - rediseno visual tema 2026-12-08]] 1-12 | Vinculante: WP 6.9, Lucide, Simple Icons verificado, sin agentes de IA, sin CDN y AA en 3 modos |
+| [[Decision - rediseno visual tema 2026-12-08]] 1-12 | Vinculante: WP 6.9, Lucide, Simple Icons verificado, restricciones de contenido del 2026-11-30, sin CDN y AA en 3 modos |
 
 Qué **no** cambia del ADR 002: tokens en `theme.json`, modos por `data-theme`, Plus Jakarta Sans autoalojada, Block Bindings, CPT `gad_proyecto`, plantillas, menús, operaciones (`swap`, `rollback`, `backup`, `smoke`), compuertas G1-G4, vuelta atrás y retirada de Elementor.
 
@@ -475,7 +475,7 @@ Los mide `budget.test.mjs` (gzip nivel 9) y, en navegador, `rendimiento.spec.mjs
 | `patterns.test.mjs` | Ampliar | 0 `wp:accordion` y 0 `wp:tabs`; cada carrusel con `metadata.name`; la portada tiene los ids de §5.5; 0 `<svg>` y 0 `style="` en los patrones; `<mark>` sin estilo en línea |
 | `recipes.test.mjs` | Actualizar | Receta nueva de la 168 (10 bandas); anclas requeridas de ADR 002 más las de §5.5 |
 | **`copy-v3.test.mjs`** (nuevo) | — | Fixture `<tools>/fixtures/copy-v3.json` con los H1, H2, precios, SLA, teléfono, CTA y textos de aviso de copy v3: deben aparecer literales en el marcado construido de cada página. Precio, SLA, teléfono y CTA **nunca** dentro de un `wp:details` |
-| `forbidden-strings.test.mjs` | Sin cambios | 0 coincidencias (incluye agentes de IA) |
+| `forbidden-strings.test.mjs` | Sin cambios | 0 coincidencias de las listas de ADR 002 §8.4 |
 | `ops.test.mjs` / `ops-flujos.test.mjs` | Ampliar | `drafts --actualizar` con `fetch` simulado: dry-run sin POST ni respaldo; aborta sin escribir si un borrador es `publish`, tiene otro slug, otro id, 0 o 2 resultados, está en 8104-8110 o en las publicadas, o fue editado (sin `--incluir-editados`); carga solo con `content`; respaldo antes del POST; verificación posterior; 401 detiene; `--restaurar` |
 | `php-escape.test.mjs` y `lint-php.mjs` | Sin cambios de regla | Cubren `inc/render.php` y `blocks/icono/render.php` |
 | Cabecera del tema | Ampliar `templates.test` o `revision.test` | `style.css` y `readme.txt` con `Requires at least: 6.9`, `Version`/`Stable tag` 1.1.0 iguales a `GAD_VERSION` |
@@ -516,9 +516,9 @@ Los mide `budget.test.mjs` (gzip nivel 9) y, en navegador, `rendimiento.spec.mjs
 | [Seguro] `drafts.mjs` actual los omite (H4) | Se añade `--actualizar` (§5.3) |
 | [Probable] Con Hello activo, el editor de bloques no conoce `geboartdev/icono` ni los estilos nuevos | **No se editan los borradores en el editor mientras Hello esté activo**; solo se revisan con `wp_theme_preview`. Se anota en el runbook |
 | [Seguro] Las URL de vista previa (`?page_id=<id>&preview=true&wp_theme_preview=geboartdev`) no cambian | El dueño reutiliza la lista de [[Implementacion - tema WordPress FDE]] |
-| Las 3 nuevas (8149-8151) y Sobre mí (8147) cambian de estructura | Recetas actualizadas en F18 |
+| Las 3 nuevas (8149-8151) y Sobre mí (8147) cambian de estructura | Recetas actualizadas en F20 |
 
-Secuencia: F11-F20 y Q5 en verde → **G1** (subir 1.1.0) → `drafts.mjs --actualizar --backup <fecha>` (dry-run, salida en la nota de implementación) → **G1c** (OK del dueño sobre ese dry-run) → `--confirm` → verificación → Q6 → **G1b'**.
+Secuencia: F11-F21 y Q5 en verde → **G1** (subir 1.1.0) → `drafts.mjs --actualizar --backup <fecha>` (dry-run, salida en la nota de implementación) → **G1c** (OK del dueño sobre ese dry-run) → `--confirm` → verificación → Q6 → **G1b'**.
 
 ---
 
@@ -602,7 +602,7 @@ Orden estricto; cada tarea cierra con evidencia en la nota de implementación o 
 
 **I. Contenido**
 - Texto visible literal de copy v3 (`copy-v3.test`) y detalle literal de la v2.3.
-- 0 cadenas prohibidas, incluidas las menciones a agentes de IA.
+- 0 cadenas prohibidas (listas de ADR 002 §8.4).
 - Precios 700/600/650 iguales en el texto y en los enlaces de WhatsApp.
 - Aviso de emergencias idéntico en todas sus apariciones (una sola parte).
 

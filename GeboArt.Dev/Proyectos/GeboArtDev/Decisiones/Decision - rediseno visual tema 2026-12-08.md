@@ -25,3 +25,7 @@ Encargo del dueño, tras ver la vista previa G1b: "Mucho texto, poco atractivo�
 10. Dos botones naranjas en la primera pantalla (cabecera y hero, mismo destino): aceptado.
 11. Sticky de los pilares: se quita en la portada y se queda solo en FDE. Aceptado.
 12. Rótulos de los diagramas D1 y D7: se usa el texto literal de la v3. Si hay que acortar algo, se toma del propio copy, sin inventar.
+
+## ADR 003 (2026-12-08)
+13. El orquestador da por **aprobado el ADR 003 para la implementación local**, con la orden expresa del dueño ("investiguen… luego implementen"). Eso incluye las dos dependencias de desarrollo (`lucide-static`, `simple-icons`, versión fija, $0) y la retirada del canvas `topologia.js`, que es reversible. Se le informa al dueño, que puede revertir cualquier punto.
+14. Siguen en manos del dueño, de forma explícita: subir el zip 1.1.0 sin activarlo (G1) y reescribir los borradores 8144-8151 (G1c, nueva), tras ver el dry-run. Nada se escribe en producción sin su OK.
