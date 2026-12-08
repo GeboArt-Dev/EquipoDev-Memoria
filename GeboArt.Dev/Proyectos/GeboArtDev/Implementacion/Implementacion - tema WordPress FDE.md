@@ -103,3 +103,36 @@ Exportado de forma vectorial desde el PDF del manual con `pdftocairo` (poppler) 
 - Datos del dueño: correos y enlace de agenda en Ajustes (vacíos, por tanto ocultos; M2), metas de Yoast del copy §6 y URLs de las fichas de proyecto.
 - Legales 801, 820 y 1129: conversión manual a bloques (1 clic por página, sin receta); debe quedar en el runbook de G2 (M7).
 - Compuertas G1 a G4 en manos del dueño.
+
+## G1b - borradores en producción (2026-12-08)
+
+Autorizado por el dueño. Antes: tema `geboartdev` 1.0.0 inactivo y `hello-elementor` 3.5.2 activo (REST). Se ejecutó `drafts.mjs` en dry-run y luego con `--confirm`: 8 páginas nuevas, todas `draft`, sin `template`. No se tocó nada más (publicadas, 8104-8110, menús, `page_for_posts`, opciones, tema activo). Sin commit ni push.
+
+| Id | Slug | Estado | Anónimo `/?page_id=<id>` |
+|---|---|---|---|
+| 8144 | tema-borrador-inicio | draft | 404 |
+| 8145 | tema-borrador-portafolio | draft | 404 |
+| 8146 | tema-borrador-contratar | draft | 404 |
+| 8147 | tema-borrador-sobre-mi | draft | 404 |
+| 8148 | tema-borrador-servicios | draft | 404 |
+| 8149 | tema-borrador-como-trabajo | draft | 404 |
+| 8150 | tema-borrador-forward-deployed-engineer | draft | 404 |
+| 8151 | tema-borrador-para-agencias | draft | 404 |
+
+Verificación posterior por REST (`context=edit`): los 8 con `status=draft` y slug `tema-borrador-*`; el tema activo sigue siendo `hello-elementor`. La plantilla (`page-portafolio`, `page-contratar`) se asigna al activar (G2). `smoke.mjs` no tiene `--preview`; la lista se generó a mano con el formato de 9.2.
+
+### URL de vista previa (requieren sesión de administrador)
+
+| Pantalla | URL |
+|---|---|
+| Inicio | https://geboartdev.com/?page_id=8144&preview=true&wp_theme_preview=geboartdev |
+| Proyectos | https://geboartdev.com/?page_id=8145&preview=true&wp_theme_preview=geboartdev |
+| Contratar | https://geboartdev.com/?page_id=8146&preview=true&wp_theme_preview=geboartdev |
+| Sobre mí | https://geboartdev.com/?page_id=8147&preview=true&wp_theme_preview=geboartdev |
+| Servicios | https://geboartdev.com/?page_id=8148&preview=true&wp_theme_preview=geboartdev |
+| Cómo trabajo | https://geboartdev.com/?page_id=8149&preview=true&wp_theme_preview=geboartdev |
+| Forward Deployed Engineer | https://geboartdev.com/?page_id=8150&preview=true&wp_theme_preview=geboartdev |
+| Para agencias | https://geboartdev.com/?page_id=8151&preview=true&wp_theme_preview=geboartdev |
+| Blog | https://geboartdev.com/blog/?wp_theme_preview=geboartdev |
+| 404 | https://geboartdev.com/esta-pagina-no-existe-gad/?wp_theme_preview=geboartdev |
+| Entrada | https://geboartdev.com/filtracion-de-datos-personales-de-usuarios-de-eu-academy/?wp_theme_preview=geboartdev |
