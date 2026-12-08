@@ -275,6 +275,7 @@ Sistema web especializado en el registro de entradas y salidas, cálculo de hora
 - CR 0.2.4: [[GeboArt.Dev/Proyectos/CheckIn/Code-Review/CR - devfix-feriados-i4-i5|CR - Devfix v0.2.4 feriados I-4 e I-5 (APROBADO ronda 1; I-6 e I-7 para el dueño)]]
 - CR 0.2.5: [[GeboArt.Dev/Proyectos/CheckIn/Code-Review/CR - devfix-ajuste-feriados-daily-y-redondeo-0-2-5|CR - Devfix v0.2.5 (APROBADO ronda 1; redondeo I-NP-7 conforme)]]
 - CR 0.3.1: [[GeboArt.Dev/Proyectos/CheckIn/Code-Review/CR - Release-0-3-1|CR - Release 0.3.1 (ronda 2: CAMBIOS REQUERIDOS, 2 bloqueantes de seguridad en seed; ronda 3: LISTO PARA MERGE, m-5 a m-8 pendientes)]]
+- CR 0.3.2: [[GeboArt.Dev/Proyectos/CheckIn/Code-Review/CR - devfix-ui-overflow-movil-y-copy-tour|CR - Devfix v0.3.2 desborde móvil y copy de tours (LISTO PARA MERGE; M-1 y M-2 recomendados)]]
 - Spec plantillas de documentos legales: contrato indefinido y consentimiento Ley 172-13 (2026-11-12, **pendiente de aprobación del dueño**): [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - plantillas-documentos-legales-contrato-consentimiento|Spec]]
 - ADR 021 plantillas de documentos legales: contrato individual por tiempo indefinido y consentimiento Ley 172-13 (2026-11-12, **propuesto, pendiente de aprobación del dueño**): [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 021 - Plantillas de Documentos Legales (Contrato Individual y Consentimiento Ley 172-13)|ADR 021]]
 - Legal, cláusulas aprobadas TERCERA variable y OCTAVA A/B (2026-11-12): [[GeboArt.Dev/Proyectos/CheckIn/Legal/Legal - clausulas-aprobadas-tercera-y-octava|Cláusulas]]
@@ -282,3 +283,4 @@ Sistema web especializado en el registro de entradas y salidas, cálculo de hora
 - Etapa 3A QA (v0.3.0, 2026-11-12, **RECHAZADO**: CA-3.1.3, CA-3.6.1 y CA-3.6.2): [[GeboArt.Dev/Proyectos/CheckIn/QA/QA - etapa-3a-novedades-contratos-sucursales|QA Etapa 3A]]
 - Verificación release 0.3.1 (2026-12-08; ronda 1: **RECHAZADO** por build; ronda 2: APROBADO; ronda 3: **APROBADO**): [[GeboArt.Dev/Proyectos/CheckIn/QA/QA - Verificacion-Release-0-3-1|QA Verificación Release 0.3.1]]
 - QA UI/UX en navegador release 0.3.1 (2026-12-08, **APROBADO con observaciones** U-1 a U-6): [[GeboArt.Dev/Proyectos/CheckIn/QA/QA - UI-Navegador-Release-0-3-1|QA UI Navegador 0.3.1]]
+- QA 0.3.2 devfix desborde móvil y copy de tours (2026-12-08, **APROBADO**): [[GeboArt.Dev/Proyectos/CheckIn/QA/QA - devfix-ui-overflow-movil-y-copy-tour|QA devfix v0.3.2]]
