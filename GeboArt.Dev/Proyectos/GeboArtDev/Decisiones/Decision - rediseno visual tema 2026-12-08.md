@@ -19,3 +19,9 @@ Encargo del dueño, tras ver la vista previa G1b: "Mucho texto, poco atractivo�
    - Veracode: se muestra una línea visible y el aviso va en el acordeón;
    - índice de anclas: solo en las páginas largas (Servicios y FDE).
 8. Siguen vigentes las restricciones del 2026-11-30: no se mencionan agentes de IA, no hay testimonios ni cifras inventadas, no hay CDN y se cumple AA en los 3 modos.
+
+## Preguntas abiertas de la UX (§23), resueltas por defecto por el orquestador
+9. "Cómo trabajo": sin índice de anclas (se aplica 7.4).
+10. Dos botones naranjas en la primera pantalla (cabecera y hero, mismo destino): aceptado.
+11. Sticky de los pilares: se quita en la portada y se queda solo en FDE. Aceptado.
+12. Rótulos de los diagramas D1 y D7: se usa el texto literal de la v3. Si hay que acortar algo, se toma del propio copy, sin inventar.

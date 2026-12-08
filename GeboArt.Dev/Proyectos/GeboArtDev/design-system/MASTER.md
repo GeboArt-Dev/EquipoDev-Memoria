@@ -1,15 +1,31 @@
 ---
 tipo: design-system
 proyecto: GeboArtDev
-estado: borrador-para-aprobacion
-fecha: 2026-11-30
+estado: vigente-v1.1
+version: 1.1
+fecha: 2026-12-08
+fecha_v1_0: 2026-11-30
 autor: ux-designer
 tags: [GeboArtDev, design-system]
 ---
 
 # Design system MASTER: GeboArt.Dev (tema WordPress FDE)
 
-Proyecto: [[Proyectos/GeboArtDev/GeboArtDev]] · UX: [[UX - tema WordPress FDE]] · Spec: [[Spec - tema WordPress FDE]] · Decisión: [[Decision - tema WordPress Stitch 2026-11-30]]
+Proyecto: [[Proyectos/GeboArtDev/GeboArtDev]] · UX: [[UX - tema WordPress FDE]] y [[UX - rediseno visual tema FDE]] · Spec: [[Spec - tema WordPress FDE]] · Decisiones: [[Decision - tema WordPress Stitch 2026-11-30]] y [[Decision - rediseno visual tema 2026-12-08]] · Dirección de arte: [[Direccion de arte - rediseno visual tema FDE]]
+
+## Nota de versión
+
+**Versión 1.1 (2026-12-08): rediseño visual "Evidencia a la vista".** Aprobada por la decisión del 2026-12-08 (puntos 1 y 5).
+- Nuevo: tamaños tipográficos `statement`, `lead` y `cifra` (§3.2).
+- Nuevo: bandas de fondo por modo (`banda-base`, `banda-superficie` y `banda-marca`) y el color contextual del panel plano (§2.4).
+- Nuevo: regla de uso del acento naranja 60-30-10 con sus prohibiciones (§2.5) y las razones de contraste de todos los pares nuevos en los 3 modos (§2.6).
+- Nuevo: padding de sección por densidad (`seccion-aire`, `seccion-modular` y `seccion-detalle`) (§4.1).
+- Cambia: los enlaces de texto dejan de ser naranjas (pasan a `text` con flecha y subrayado). `accent-text` se reserva para el énfasis, la numeración, el motivo "/" y los errores (§2.5).
+- Cambia: iconografía con Lucide en un sprite autoalojado y trazo de 1,5 px; logos de stack de Simple Icons (§10).
+- Se retira: la cinta animada de tecnologías y su botón de pausa (§8). La sustituye una fila estática.
+- Sin cambios: primitivas de color, tokens semánticos de §2.2, `display-*` y el resto de la escala, radios, sombras, z-index y logo.
+
+**Versión 1.0 (2026-11-30):** tokens del manual para los 3 modos con contraste AA, escala, espaciado, radios, sombras, z-index, movimiento, logo e iconografía.
 
 Fuente única de tokens del tema (atributo `data-theme`, decisión 6 del 2026-11-30; sustituye a `data-mode`). Orden de autoridad: **1) Manual de Marca GeboArt.Dev®** (`Logo GeboArt.Dev/Manual de Marca/Manual de Marca GeboArt.Dev.pdf`, 18 páginas), **2) `gebaortdev_design_system.md`** (Stitch), **3) los colores de los 3 modos del HTML de Stitch**, formalizados por la decisión del 2026-11-30. Cada token indica su origen: `[Manual]`, `[DS]` (design system de Stitch), `[Stitch-modo]` (HTML de Stitch, aprobado como token por la decisión) o `[Derivado]` (calculado a partir del manual, con su justificación).
 
@@ -75,17 +91,17 @@ Selector: `html[data-theme="oscuro|medio|claro"]`. Modo por defecto: el que conf
 | `--gad-color-accent` | `flush-orange` #FF7B00 | `flush-orange` #FF7B00 | `flush-orange` #FF7B00 | Relleno del CTA principal, punto del eyebrow, detalles decorativos |
 | `--gad-color-on-accent` | `ink` #031217 | `ink` #031217 | `ink` #031217 | Texto sobre el CTA naranja |
 | `--gad-color-accent-hover` | #FF9433 | #FF9433 | #FF9433 | Hover del CTA |
-| `--gad-color-accent-text` | `flush-orange` #FF7B00 | `flush-orange-300` #FFB066 | `flush-orange-ink` #A84F00 | Texto naranja: eyebrows de casos, numeración de pasos, enlaces, mensajes de error |
+| `--gad-color-accent-text` | `flush-orange` #FF7B00 | `flush-orange-300` #FFB066 | `flush-orange-ink` #A84F00 | Texto naranja: énfasis del H1, numeración de pasos, motivo "/" del eyebrow, cifras, mensajes de error. **Desde v1.1, ya no se usa para enlaces** (§2.5) |
 | `--gad-color-brand` | `orient` #006884 | `orient` #006884 | `orient` #006884 | Relleno de marca (botón de marca, banda CTA) |
 | `--gad-color-on-brand` | `white` | `white` | `white` | Texto sobre Orient o Blue Stone |
 | `--gad-color-border-subtle` | `rgba(61,139,163,.28)` (orient-400) | `rgba(255,255,255,.18)` | `rgba(0,104,132,.18)` (orient) | Líneas decorativas, divisores, borde de tarjetas (no exige 3:1) |
-| `--gad-color-border-strong` | `orient-400` #3D8BA3 | `orient-200` #CBE0E8 | `slate-ink` #2B5968 | Borde de inputs, checkboxes y controles que dependen del borde (exige 3:1) |
-| `--gad-color-focus` | `flush-orange` #FF7B00 | `paper` #F8FAFC | `blue-stone` #005468 | Anillo de foco |
+| `--gad-color-border-strong` | `orient-400` #3D8BA3 | `orient-200` #CBE0E8 | `slate-ink` #2B5968 | Borde de inputs, checkboxes, controles que dependen del borde y trazos de diagrama (exige 3:1) |
+| `--gad-color-focus` | `flush-orange` #FF7B00 | `paper` #F8FAFC | `blue-stone` #005468 | Anillo de foco (sobre la banda marca, `paper` en los 3 modos: §2.4) |
 | `--gad-color-selected-bg` | `flush-orange` #FF7B00 | `paper` #F8FAFC | `orient` #006884 | Opción activa del selector de modo, chip de filtro activo |
 | `--gad-color-selected-text` | `ink` #031217 | `orient-800` #003B4A | `white` | Texto de la opción activa |
 | `--gad-color-scrim` | `rgba(3,18,23,.72)` | `rgba(3,18,23,.72)` | `rgba(3,18,23,.72)` | Fondo detrás de modales y menú móvil |
 | `--gad-color-header` | `rgba(3,18,23,.90)` | `rgba(0,59,74,.90)` | `rgba(243,248,250,.92)` | Cabecera fija con scroll (con `backdrop-filter: blur(12px)`) |
-| `--gad-gradient-brand` | `linear-gradient(135deg, #006884, #005468)` | igual | igual | Banda CTA final y pie (degradado de la portada del manual) |
+| `--gad-gradient-brand` | `linear-gradient(135deg, #006884, #005468)` | igual | igual | Banda marca, celda de marca, CTA final y pie (degradado de la portada del manual) |
 | `--gad-color-success-border` | `orient-400` | `orient-200` | `orient` | Borde del mensaje de éxito (con icono ✓ y texto) |
 | `--gad-color-error` | = `accent-text` | = `accent-text` | = `accent-text` | Texto y borde de error (con icono y prefijo "Error:") |
 
@@ -163,6 +179,67 @@ Fórmula WCAG 2.x: luminancia relativa sRGB y razón (L1 + 0,05) / (L2 + 0,05). 
 
 Estados deshabilitados: exentos de contraste (WCAG 1.4.3), pero se marcan con `aria-disabled`/`disabled`, opacidad 0,5 y cursor `not-allowed`; nunca se usa solo el color.
 
+### 2.4 Bandas de fondo por modo (v1.1)
+
+Cada sección de página va dentro de una banda a sangre. Las bandas **no crean colores nuevos**: son usos con nombre de tokens existentes.
+
+| Token de banda | Oscuro | Medio | Claro | Uso |
+|---|---|---|---|---|
+| `--gad-banda-base` | `bg` #031217 | `bg` #003B4A | `bg` #F3F8FA | Secciones de aire y de detalle; hero |
+| `--gad-banda-superficie` | `surface` #07242E | `surface` #005468 | `surface` #FFFFFF + borde superior e inferior `border-subtle` | Secciones modulares (bento, oferta, encaje) |
+| `--gad-banda-marca` | `gradient-brand` | igual | igual | Proceso y CTA final; también la **celda de marca** dentro de otra banda. Máximo 3 momentos de marca por página |
+| `--gad-color-panel` (contextual) | sobre banda base: `surface` · sobre banda superficie: `bg` | sobre base: `surface` · sobre superficie: `bg` | sobre base: `surface` (+ `shadow-sm`) · sobre superficie: `control` | Fondo de diagramas, terminal y marcos (panel plano con retícula de 32 px) |
+
+Reglas:
+1. Nunca dos bandas seguidas con el mismo fondo.
+2. Sobre `banda-marca` solo van: texto `white` o `paper`, botón primario naranja con texto `ink`, botón secundario con borde y texto blancos y foco `paper`.
+3. La retícula del panel plano usa `border-subtle` (en claro, `rgba(0,104,132,.10)`) cada 32 px. El brillo decorativo es Orient al 16 % y ningún texto queda por debajo de 4,5:1 contra el tono más claro del brillo (en oscuro, la mezcla #032028 da unos 16:1 con `text`).
+
+### 2.5 Uso del acento naranja (v1.1)
+
+**Regla 60-30-10 por pantalla:** 60 % `banda-base`, 30 % `banda-superficie`, `banda-marca` y paneles, y 10 % acento.
+
+| Uso permitido | Token | Notas |
+|---|---|---|
+| CTA principal (relleno) | `accent` + `on-accent` | **Uno por pantalla.** Los CTA de tarjeta pasan a botón secundario o enlace con flecha |
+| Énfasis del H1 ("preparada para crecer.") | `accent-text` | Texto grande |
+| Numeración de pasos y cifras (`cifra`) | `accent-text` | Fuera de la banda marca |
+| Motivo "/" del eyebrow y punto de estado | `accent` (decorativo) o `accent-text` (si tiene significado) | El punto del logo siempre es #FF7B00 |
+| Borde de aviso de emergencias y borde superior de "Es para ti si" | `accent-text` | Gráfico ≥ 3:1 |
+| Punto de "resultado" en diagramas | `accent-text` | En claro #A84F00 (4,78 sobre el panel) |
+| Errores | `accent-text` | Con icono y prefijo "Error:" |
+
+| Prohibido | Motivo |
+|---|---|
+| Naranja como texto o trazo sobre `banda-marca` | #FF7B00 / #006884 = 2,44:1 y / #005468 = 3,28:1 |
+| #FF7B00 como gráfico con significado en el modo claro | 2,43:1 sobre `bg`; se usa `accent-text` |
+| Texto naranja sobre `control` en el modo medio | 3,52:1 |
+| Enlaces de texto en naranja | Diluye el acento; desde v1.1, los enlaces van en `text` con flecha "→" y subrayado al pasar el puntero o con foco |
+| Más de un botón naranja en la misma banda | Compiten entre sí; la excepción es el primer viewport (cabecera + hero, mismo destino) |
+
+### 2.6 Contraste de los pares nuevos de v1.1
+
+Todos los valores se calculan con las luminancias de §2.3. El hover del botón secundario sobre la banda marca (blanco al 12 % sobre #006884 = #1F7A93, luminancia 0,1633) es el único color resultante nuevo.
+
+| Par | Oscuro | Medio | Claro | Resultado |
+|---|---|---|---|---|
+| `text` / panel sobre banda base | 15,43 | 8,13 | 19,04 | AA |
+| `text` / panel sobre banda superficie | 18,20 | 11,64 | 16,41 | AA |
+| `text-muted` / panel sobre banda base | 11,81 | 6,23 | 7,69 | AA |
+| `text-muted` / panel sobre banda superficie | 13,94 | 8,91 | 6,63 | AA |
+| `accent-text` (cifra, punto) / banda base | 7,33 | 6,76 | 5,19 | AA |
+| `accent-text` / banda superficie | 6,22 | 4,72 | 5,55 | AA |
+| `accent-text` / panel sobre banda superficie | 7,33 | 6,76 | 4,78 | AA |
+| `border-strong` (trazo de diagrama) / panel sobre banda base | 4,17 | 6,23 | 7,69 | ≥ 3 |
+| `border-strong` / panel sobre banda superficie | 4,92 | 8,91 | 6,63 | ≥ 3 |
+| `white` / banda marca (inicio · fin) | 6,34 · 8,51 | igual | igual | AA |
+| `paper` / banda marca (inicio · fin) | 6,06 · 8,13 | igual | igual | AA |
+| Foco `paper` / banda marca (inicio) | 6,06 | igual | igual | ≥ 3 |
+| `white` / hover del secundario en banda marca (#1F7A93) | 4,92 | igual | igual | AA |
+| `on-accent` / CTA naranja sobre banda marca | 7,33 | igual | igual | AA (el borde del botón frente al degradado, 2,44, no aplica: se identifica por su texto) |
+| `text-muted` (primer tramo del H1) / banda base | 13,94 | 8,91 | 7,18 | AA incluso como texto normal |
+| Referencia prohibida: #FF7B00 / banda marca | 2,44 · 3,28 | igual | igual | Falla: prohibido (§2.5) |
+
 ---
 
 ## 3. Tipografía
@@ -172,7 +249,7 @@ Estados deshabilitados: exentos de contraste (WCAG 1.4.3), pero se marcan con `a
 | Token | Valor | Origen |
 |---|---|---|
 | `--gad-font-sans` | `"Gilroy", "Plus Jakarta Sans", ui-sans-serif, system-ui, "Segoe UI", Roboto, Arial, sans-serif` | [Manual] Gilroy. Plus Jakarta Sans es el sustituto que fija el DS de Stitch |
-| `--gad-font-mono` | `ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace` | [Derivado] Fuente del sistema (0 KB). Solo para eyebrows técnicos, etiquetas y `code`/`pre` del blog |
+| `--gad-font-mono` | `ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace` | [Derivado] Fuente del sistema (0 KB). Solo para eyebrows técnicos, etiquetas, terminal y `code`/`pre` del blog |
 
 **Se retiran del DS de Stitch:** Instrument Serif (las palabras en cursiva serif como "producción real.") y JetBrains Mono. El manual define una sola familia. El énfasis editorial pasa a **Gilroy Medium Italic** + `--gad-color-accent-text` (en títulos grandes, donde el acento cumple también como texto grande). [Pregunta abierta P-2 si el dueño quiere conservar Instrument Serif como excepción].
 
@@ -183,29 +260,45 @@ Estados deshabilitados: exentos de contraste (WCAG 1.4.3), pero se marcan con `a
 
 Nota: el texto corrido del propio manual parece estar compuesto en Poppins y los títulos en Gilroy [Probable, por la forma de las letras]. El manual solo nombra Gilroy, y esa es la regla.
 
-### 3.2 Escala (15 estilos del DS, con familia del manual)
+### 3.2 Escala (15 estilos del DS + 3 nuevos de v1.1)
 
 | Token | Tamaño / interlínea | Peso | Tracking | Uso |
 |---|---|---|---|---|
-| `display-lg` | 72 / 78 px | 500 | -1.5 px | H1 de portada (≥ 768 px) |
+| `display-lg` | 72 / 78 px | 500 | -1.5 px | H1 de portada (≥ 768 px). En v1.1 el H1 combina 500 y 700 en línea (`strong`), sin cambiar el token |
 | `display-lg-mobile` | 32 / 36 px | 500 | -0.75 px | H1 de portada (< 768 px) |
 | `display-md` | 60 / 66 px | 500 | -1.2 px | H2 del CTA final |
 | `display-md-mobile` | 30 / 34 px | 500 | -0.6 px | idem móvil |
-| `headline-lg` | 48 / 54 px | 600 | -0.8 px | H1 de páginas interiores y H2 de secciones |
+| `headline-lg` | 48 / 54 px | 600 | -0.8 px | H1 de páginas interiores y H2 de secciones (máximo 20ch y `text-wrap: balance`) |
 | `headline-lg-mobile` | 28 / 34 px | 600 | -0.5 px | idem móvil |
 | `headline-md` | 36 / 42 px | 600 | -0.5 px | H2 de páginas y de la entrada |
 | `headline-md-mobile` | 24 / 30 px | 600 | -0.3 px | idem móvil, H3 de tarjetas |
 | `emphasis` (antes `editorial-serif`) | 72 / 78 px | 500 italic | -1.0 px | Palabra destacada dentro de un H1/H2 (hereda tamaño del título) |
 | `emphasis-mobile` | 32 / 36 px | 500 italic | -0.5 px | idem móvil |
-| `body-lg` | 16 / 26 px | 400 | 0 | Cuerpo general y contenido del blog |
-| `body-md` | 14 / 22 px | 400 | 0 | Texto de tarjetas, pie, metadatos |
-| `label-md` | 14 / 20 px | 500 | 0 | Botones, enlaces del menú, etiquetas de formulario |
-| `mono-sm` | 12 / 16 px | 500 | 0.5 px, mayúsculas | Eyebrows técnicos, chips de stack. **Nunca para información esencial larga** |
-| `mono-md` | 14 / 20 px | 400 | 0 | `code` y `pre` del blog |
+| **`statement`** (v1.1) | **48 / 54 px** | **600** | **-0.02 em** | Frases ancla: cierre del Problema, última fila de D1, frase de Sobre mí, cita de la entrada. Máximo 28ch |
+| **`statement-mobile`** (v1.1) | **28 / 34 px** | 600 | -0.02 em | idem (< 768 px) |
+| **`lead`** (v1.1) | **20 / 30 px** | **400** (600 en promesas) | 0 | Apoyo de sección, subtítulo del hero, promesa de pilar y resultado de paquete. **Color `text`, no `text-muted`.** Sustituye a la clase `gad-lead` gris de 14-16 px |
+| **`lead-mobile`** (v1.1) | **18 / 28 px** | 400 | 0 | idem (< 768 px) |
+| **`cifra`** (v1.1) | **64 / 64 px** | **700** | -0.02 em, `font-variant-numeric: tabular-nums` | 45 %, precios (US$700…), "+10 años". Color `accent-text` sobre banda base o superficie; `white` sobre banda marca |
+| **`cifra-mobile`** (v1.1) | **44 / 44 px** | 700 | igual | idem (< 768 px) |
+| `body-lg` | 16 / 26 px | 400 | 0 | Cuerpo general, texto de tarjeta (v1.1: el texto de tarjeta sube de 14 a 16) y contenido del blog |
+| `body-md` | 14 / 22 px | 400 | 0 | Pie, metadatos, notas |
+| `label-md` | 14 / 20 px | 500 | 0 | Botones, enlaces del menú, etiquetas de formulario, precio en texto ("Precio fijo tras…") |
+| `mono-sm` | 12 / 16 px | 500 | 0.5 px, mayúsculas | Eyebrows técnicos, rótulos "Ejemplo ilustrativo". **Nunca para información esencial larga** |
+| `mono-md` | 14 / 20 px | 400 | 0 | `code`, `pre` y terminal |
 
 Extras propuestos (requieren aprobación del dueño, H-02): `prose-lg` 18/30 px peso 400 para el cuerpo de las entradas del blog en ≥ 1024 px (lectura larga) y `label-sm` 12/16 px peso 500 sin mayúsculas para microcopy bajo botones. Si no se aprueban, se usa `body-lg` y `body-md`.
 
-Reglas: un solo H1 por página; tamaño mínimo de texto 12 px y solo en `mono-sm`; texto de párrafo ≥ 14 px; ancho de lectura máximo 72ch; cambio a tokens `-mobile` por debajo de 768 px (H-10). En CSS se recomienda `clamp()` entre el token móvil y el de escritorio para evitar saltos (ej.: H1 `clamp(2rem, 1.2rem + 4vw, 4.5rem)`), manteniendo los valores extremos del token.
+Reglas: un solo H1 por página; tamaño mínimo de texto 12 px y solo en `mono-sm`; texto de párrafo ≥ 14 px; ancho de lectura máximo 72ch; cambio a tokens `-mobile` por debajo de 768 px (H-10). En CSS se recomienda `clamp()` entre el token móvil y el de escritorio para evitar saltos (ej.: H1 `clamp(2rem, 1.2rem + 4vw, 4.5rem)`), manteniendo los valores extremos del token. En `theme.json`, los 3 tokens nuevos van como presets `fluid` con `min` = móvil y `max` = escritorio.
+
+### 3.3 Capas de escaneo (v1.1)
+
+| Capa | Token | Presupuesto |
+|---|---|---|
+| 1. Titular | `headline-lg` o `display-*` | ≤ 8 palabras (salvo el H1 ancla) |
+| 2. Apoyo | `lead` | ≤ 20 palabras |
+| 3. Ancla | `cifra`, `statement`, icono o diagrama | 1 por banda como mínimo |
+| 4. Ítems | `body-lg` con el título en negrita | 3 a 6 ítems de ≤ 12 palabras |
+| 5. Detalle | `body-lg` dentro de `details` o acordeón | Texto literal de la v2.3; nunca precio, SLA, teléfono ni CTA |
 
 ---
 
@@ -215,14 +308,24 @@ Reglas: un solo H1 por página; tamaño mínimo de texto 12 px y solo en `mono-s
 |---|---|---|
 | `gutter-xs` | 4 px | Separación icono-texto mínima |
 | `gutter-sm` | 8 px | Chips, separación entre botones apilados |
-| `gutter-md` | 16 px | Padding de inputs, separación de párrafos |
-| `gutter-lg` | 24 px | Padding de tarjetas, gap de rejillas |
-| `gutter-xl` | 32 px | Padding de tarjetas grandes |
-| `section-gap` | 64 px | Gap entre columnas de casos |
-| `section-pad-y` | 96 px (móvil 64 px) | Padding vertical de sección |
+| `gutter-md` | 16 px | Padding de inputs, separación de párrafos, gap del bento |
+| `gutter-lg` | 24 px | Padding de tarjetas en móvil, gap de rejillas |
+| `gutter-xl` | 32 px | Padding de tarjetas y celdas |
+| `section-gap` | 64 px | Gap entre columnas de casos y entre las 2 secciones de una misma banda |
+| `section-pad-y` | 96 px (móvil 64 px) | Padding vertical de sección (v1.0; en v1.1 lo sustituyen los 3 tokens de §4.1 y queda como alias de `seccion-aire`) |
 | `page-margin` | 24 px (móvil 16 px en < 390 px opcional) | Margen lateral |
 
-Constantes de layout: contenedor `1280px` · prosa `72ch` (≈ 720 px) · cabecera `80px` (móvil `64px`) · `scroll-padding-top: 96px` para que las anclas y el foco no queden bajo la cabecera fija. Breakpoints: `sm 640` · `md 768` · `lg 1024` · `xl 1280`. Rejilla: 1 columna móvil → 2 columnas en `md` → 12 columnas en `lg` (casos 6/6, contratar 5/7, pie 4 columnas).
+Constantes de layout: contenedor `1280px` · prosa `72ch` (≈ 720 px) · cabecera `80px` (móvil `64px`) · `scroll-padding-top: 96px` para que las anclas y el foco no queden bajo la cabecera fija (+44 px cuando hay barra de anclas en móvil). Breakpoints: `sm 640` · `md 768` · `lg 1024` · `xl 1280`. Rejilla: 1 columna móvil → 2 columnas en `md` → 12 columnas en `lg` (casos 6/6, contratar 5/7, pie 4 columnas). Puntos de control de diseño: 360, 768, 1280 y 1440.
+
+### 4.1 Padding de sección por densidad (v1.1)
+
+| Token | Escritorio | Móvil | Uso |
+|---|---|---|---|
+| `seccion-aire` | 96 px | 56 px | Hero, Proceso, CTA final (bandas de "respiración") |
+| `seccion-modular` | 72 px | 48 px | Bento, rejillas de tarjetas, oferta |
+| `seccion-detalle` | 56 px | 40 px | Acordeones, listas, FAQ |
+
+Se publican como `spacingSizes` de theme.json (seleccionables en el padding del Grupo). Objetivo asociado: portada ≤ 7.000 px en escritorio y ≤ 12.000 px en móvil (ver [[UX - rediseno visual tema FDE]] §0).
 
 ## 5. Radios [DS]
 
@@ -231,8 +334,8 @@ Constantes de layout: contenedor `1280px` · prosa `72ch` (≈ 720 px) · cabece
 | `sm` | 6 px | Chips de stack, `code` en línea |
 | `DEFAULT` | 12 px | Acordeón FAQ, inputs, botones de opción |
 | `md` | 16 px | Tarjetas de datos, tabla |
-| `lg` | 24 px | Tarjetas de casos, paneles, modal |
-| `full` | 9999 px | Botones CTA, pills, selector de modo |
+| `lg` | 24 px | Tarjetas, celdas de bento, paneles, modal |
+| `full` | 9999 px | Botones CTA, pills, chips, selector de modo |
 
 ## 6. Sombras y elevación
 
@@ -249,7 +352,7 @@ En los modos oscuro y medio la profundidad se marca con superficies y bordes fin
 | Token | Valor | Uso |
 |---|---|---|
 | `--gad-z-base` | 0 | Contenido |
-| `--gad-z-decor` | -1 | Canvas de topología y degradados |
+| `--gad-z-decor` | -1 | Canvas de topología, retícula y degradados |
 | `--gad-z-raised` | 10 | Tarjetas con hover |
 | `--gad-z-header` | 40 | Cabecera fija |
 | `--gad-z-mobile-nav` | 45 | Panel del menú móvil |
@@ -264,10 +367,12 @@ Valores bajos a propósito: los widgets de terceros (Chatway, Pojo Accessibility
 | Token | Duración | Curva | Uso |
 |---|---|---|---|
 | `fade-in-up` | 1000 ms, delay 0 | `cubic-bezier(0.16, 1, 0.3, 1)` | Entrada de secciones bajo el primer viewport (desplazamiento 40 px) |
-| `accordion-toggle` | 300 ms | `cubic-bezier(0.2, 0, 0, 1)` | FAQ (`grid-template-rows 0fr→1fr`, icono + gira 45°) |
+| `accordion-toggle` | 300 ms | `cubic-bezier(0.2, 0, 0, 1)` | FAQ y "Ver más" (`grid-template-rows 0fr→1fr`, icono + gira 45°) |
 | `state-change` | 150 ms | `ease-out` | Hover, foco, cambio de modo, chips |
 
-Reglas: el contenido es visible por defecto y la animación de entrada solo se activa si hay JS (clase `js` en `<html>`) y no hay `prefers-reduced-motion: reduce`; el hero no se anima (LCP). La cinta de tecnologías y el canvas tienen botón de pausa y se detienen con reduced motion, al perder el foco de la pestaña y fuera de pantalla. Con `prefers-reduced-motion: reduce`: todas las duraciones a 0,01 ms, cinta estática (lista en línea con wrap), canvas sustituido por un fondo estático, `scroll-behavior: auto`.
+Reglas: el contenido es visible por defecto y la animación de entrada solo se activa si hay JS (clase `js` en `<html>`) y no hay `prefers-reduced-motion: reduce`; el hero no se anima (LCP). Con `prefers-reduced-motion: reduce`: todas las duraciones a 0,01 ms, canvas sustituido por un fondo estático, `scroll-behavior: auto`.
+
+**v1.1:** se retira la cinta animada de tecnologías (pasa a una fila estática con wrap, sin botón de pausa). Las animaciones ligadas al scroll (líneas de tiempo, barras de D1 y capa activa de D3) solo existen dentro de `@supports (animation-timeline: view())` y se desactivan con `reduce` (estado final visible). Máximo 1-2 animaciones activas por pantalla. Propuesta pendiente de validar al medir: reducir `fade-in-up` a 16 px y 500 ms (dirección de arte §5.4).
 
 ---
 
@@ -293,20 +398,24 @@ Reglas: el contenido es visible por defecto y la animación de entrada solo se a
 | Sobre `--gad-gradient-brand` | Horizontal blanco (15) | idem | idem |
 | Favicon / icono del sitio | Mínima expresión color (08) sobre fondo Orient o blanco, 512×512 | — | — |
 | Imagen Open Graph por defecto | Original blanco sobre degradado (serie 02) | — | — |
+| Reserva de marco de proyecto sin captura (v1.1) | Isotipo blanco (13) | Isotipo blanco (13) | Isotipo color (05) |
 
 - Entrega: **SVG recortado al contenido**, exportado del `.ai`/`.pdf`, subido a la Biblioteca de medios (variante fondo oscuro y variante fondo claro, H-02). PNG de respaldo solo para OG y favicon.
 - `alt="GeboArt.Dev"` y enlace a la portada (no a `#about` como en Stitch).
-- **Área de respeto (propuesta, el manual no la define):** alrededor del logotipo, un espacio libre igual al diámetro del punto naranja × 2 (≈ la altura de la "e"). **Tamaño mínimo (propuesta):** logotipo horizontal 120 px de ancho en pantalla; isotipo 32 px de alto; miniatura 16 px (favicon). En cabecera: 28 px de alto en escritorio y 24 px en móvil (≈ 186-216 px de ancho, igual que Stitch).
-- Prohibido (manual 2.3): recolorear, aplicar opacidad (incluido el `group-hover:scale` y transparencias de Stitch sobre el logo: se retira el escalado), deformar, alterar el espaciado, recortar, cambiar la tipografía del logotipo. El punto naranja siempre `#FF7B00`, también en el modo claro (es gráfico, no texto: no aplica 1.4.3).
+- **Área de respeto (decisión 8 del 2026-11-30):** alrededor del logotipo, un espacio libre igual al diámetro del punto naranja × 2 (≈ la altura de la "e"). **Tamaño mínimo:** logotipo horizontal 120 px de ancho en pantalla; isotipo 32 px de alto; miniatura 16 px (favicon). En cabecera: 28 px de alto en escritorio y 24 px en móvil (≈ 186-216 px de ancho, igual que Stitch).
+- Prohibido (manual 2.3): recolorear, aplicar opacidad (incluido el `group-hover:scale` y transparencias de Stitch sobre el logo: se retira el escalado), deformar, alterar el espaciado, recortar, cambiar la tipografía del logotipo. El punto naranja siempre `#FF7B00`, también en el modo claro (es gráfico, no texto: no aplica 1.4.3). El isotipo **no** se usa como marca de agua ni sobre la retícula o los brillos (v1.1).
 - Sobre fotografía: blanco o negro según la luminosidad del fondo (manual 2.2).
 
 ## 10. Iconografía
 
-- Estilo: trazo lineal (outline), `stroke-width` 1.6-1.75, extremos redondeados, 24×24 de caja, el mismo que dibuja Stitch a mano. Recomendación para el arquitecto: **Lucide** (licencia ISC) como fuente de los SVG, servidos como sprite o en línea, sin librería en tiempo de ejecución.
-- Tamaños: 16 px en chips y cinta, 20 px en botones, 24 px en navegación y modales. Color `currentColor`.
-- Iconos decorativos con `aria-hidden="true"`; botones solo de icono con `aria-label` en español (menú, cerrar, pausar cinta).
-- Prohibidos los emojis como iconos y el carácter "●" como único indicador (se sustituye por un círculo SVG decorativo junto al texto).
-- Las "lógicas" del isotipo (punto, slash, `<>`) pueden usarse como motivos gráficos decorativos (eyebrow con "/" o "<>"), nunca deformando el logo.
+- **Set (v1.1, decisión 5 del 2026-12-08):** **Lucide** (licencia ISC; algunos iconos derivados de Feather son MIT), sin mezclar con otro set. La licencia está en `assets/icons/LICENSE`.
+- **Entrega:** un **sprite SVG autoalojado** (`assets/icons/sprite.svg`) con solo los iconos usados (unos 55; lista en [[UX - rediseno visual tema FDE]] §14), referenciado con `<use href>`. Sin librería en tiempo de ejecución ni CDN. Hay que fijar la versión de Lucide, porque cambian nombres entre versiones.
+- **Estilo:** trazo de 1,5 px (v1.1; antes 1,6-1,75), extremos redondeados, caja de 24×24 y `currentColor`.
+- **Tamaños:** 16 px en chips, 20 px en botones y en línea, 24 px en tarjetas, navegación y modales, y 32-40 px dentro de un círculo `control` de 48-56 px en las rejillas de icono + título.
+- Iconos decorativos con `aria-hidden="true"`; botones solo de icono con `aria-label` en español (menú, cerrar).
+- Prohibidos los emojis como iconos y el carácter "●" como único indicador (se acompaña siempre de texto).
+- Las "lógicas" del isotipo (punto, slash, `<>`) pueden usarse como motivos gráficos decorativos (eyebrow con "/", motivo "<>" del CTA final), nunca deformando el logo.
+- **Logos de stack (v1.1):** Simple Icons (CC0), en un segundo sprite `assets/icons/stack.svg`, monocromos en `text-muted` a 20 px y siempre con el nombre en texto. Uso nominativo, sin sugerir patrocinio; se verifica la licencia y la guía de marca de cada tecnología antes de publicar.
 
 ---
 
@@ -355,17 +464,28 @@ html[data-theme="claro"] {
   --gad-color-brand:var(--gad-orient); --gad-color-on-brand:var(--gad-white);
   --gad-gradient-brand:linear-gradient(135deg,var(--gad-orient),var(--gad-blue-stone));
   --gad-color-scrim:rgba(3,18,23,.72);
+  /* v1.1: bandas (alias de tokens existentes) */
+  --gad-banda-base:var(--gad-color-bg);
+  --gad-banda-superficie:var(--gad-color-surface);
+  --gad-banda-marca:var(--gad-gradient-brand);
 }
+/* v1.1: panel plano contextual */
+.is-style-banda-base       { --gad-color-panel:var(--gad-color-surface); }
+.is-style-banda-superficie { --gad-color-panel:var(--gad-color-bg); }
+html[data-theme="claro"] .is-style-banda-superficie { --gad-color-panel:var(--gad-color-control); }
+/* v1.1: sobre banda marca, foco paper en los 3 modos */
+.is-style-banda-marca, .is-style-celda-marca { --gad-color-focus:var(--gad-paper); }
 ```
 
 ### 11.2 theme.json (correspondencia)
 
 - `settings.color.palette`: una entrada por token semántico, con `color: "var(--gad-color-…)"`, para que los bloques del editor cambien con el modo. Slugs: `bg`, `surface`, `control`, `text`, `text-muted`, `accent`, `on-accent`, `accent-text`, `brand`, `on-brand`, `border-subtle`, `border-strong`. Desactivar `custom`, `customGradient` y `defaultPalette` para que el editor no permita colores fuera del sistema.
 - `settings.color.gradients`: `brand` → `var(--gad-gradient-brand)`.
-- `settings.typography.fontFamilies`: `sans` (Gilroy o Plus Jakarta Sans con `fontFace` de archivos locales `file:./assets/fonts/…woff2`) y `mono` (pila del sistema). `fontSizes`: los 15 estilos como presets con `fluid` min/max = token móvil / escritorio. Desactivar `customFontSize`.
-- `settings.spacing.spacingSizes`: los 8 tokens de la sección 4. `settings.layout`: `contentSize: 72ch`, `wideSize: 1280px`.
+- `settings.typography.fontFamilies`: `sans` (Gilroy o Plus Jakarta Sans con `fontFace` de archivos locales `file:./assets/fonts/…woff2`) y `mono` (pila del sistema). `fontSizes`: los 15 estilos como presets con `fluid` min/max = token móvil / escritorio. **v1.1:** se añaden `statement` (`fluid` 28 → 48 px), `lead` (18 → 20 px) y `cifra` (44 → 64 px). Desactivar `customFontSize`.
+- `settings.spacing.spacingSizes`: los 8 tokens de la sección 4. **v1.1:** se añaden `seccion-aire` (56 → 96 px), `seccion-modular` (48 → 72 px) y `seccion-detalle` (40 → 56 px) con `clamp()`. `settings.layout`: `contentSize: 72ch`, `wideSize: 1280px`.
 - `settings.custom`: `radius` (sm, default, md, lg, full), `shadow` (sm, md, lg; en `styles` por modo vía CSS), `z` y `motion` (duraciones y curvas) → se publican como `--wp--custom--…`.
 - Los 3 modos no existen en theme.json: se resuelven con el bloque CSS de 11.1 sobre `html[data-theme]`.
+- **v1.1:** las bandas se aplican como estilos de bloque del Grupo (`is-style-banda-base`, `-superficie` y `-marca`); la lista completa de estilos nuevos está en [[UX - rediseno visual tema FDE]] §21 y la decide el arquitecto.
 
 ---
 
@@ -378,5 +498,14 @@ Comandos `search.py` (ui-ux-pro-max) de esta sesión, sin datos privados en las 
 - `--domain ux "reduced motion marquee animation"`, `"modal focus trap keyboard"`, `"dark mode color scheme"` → reglas de reduced motion, máximo 1-2 animaciones por vista, foco visible, foco no oculto bajo elementos fijos (`scroll-padding-top`), color nunca como única señal.
 - Fallback sin coincidencia (tras reintento): selector de modo/tema (`"theme switcher dark light toggle"`, `"dark mode preference"`), iconos (`"outline icon set"`), acordeón (`"accordion faq"`). Se aplica el criterio WAI-ARIA estándar documentado en el UX.
 - `--stack wordpress` no existe en el buscador; no hay guía de stack WordPress.
+
+**v1.1 (2026-12-08):**
+- `"bento grid landing" --domain landing` → Bento Grid Showcase (alta densidad sin desorden, apilado en móvil, estado final legible con reduced motion). Base de las celdas y de §2.4.
+- `"accordion progressive disclosure" --domain ux` → Heading Line Balance (`max-inline-size: 20ch; text-wrap: balance`). Aplicado a `headline-lg`.
+- `"horizontal scroll snap carousel" --domain ux` y `"sticky scroll sections" --domain ux` → sin scroll de página horizontal, reduced motion sin scroll-jacking, padding igual a la altura de la cabecera.
+- `"dark technical minimal" --domain style` → Minimalism & Swiss Style (contraste 4,5, teclado, foco visible, reduced motion). Confirma un solo acento.
+- `"statement large type scale" --domain typography` → Bebas Neue / Inter por CDN: **descartado** (manda la familia única autoalojada).
+- Fallback sin coincidencia (tras reintento): `"outline line icons svg"` y `"lucide icons"` (icons), `"accordion expand collapse"` y `"accordion"` (ux), `"timeline steps process"` (ux). Se aplican la decisión 5 (Lucide) y el patrón WAI-ARIA.
+- Contraste: los pares nuevos de §2.6 se calculan con las luminancias de §2.3. El único tono resultante nuevo es #1F7A93 (luminancia 0,1633), del hover del secundario sobre la banda marca.
 
 [[Proyectos/GeboArtDev/GeboArtDev]]
