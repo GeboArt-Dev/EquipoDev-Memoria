@@ -90,3 +90,5 @@ Rutas adaptadas el 2026-10-26. Los estados de entrega siguen siendo los indicado
 - [[Proyectos/Equipo-Dev/Aprendizaje/Aprendizaje - Jobs sin checkout y gh CLI|Aprendizaje - Jobs sin checkout y gh CLI]]
 
 [[Proyectos|Todos los proyectos]] · [[GeboArt.Dev/Estructura de proyectos|Estructura común]]
+- [[Proyectos/Equipo-Dev/QA/QA - Release Notes Writer|QA - Release Notes Writer]]
+- [[Proyectos/Equipo-Dev/QA/Review - Release Notes Writer|Review - Release Notes Writer]]

@@ -3,7 +3,7 @@ tipo: adr
 proyecto: Smart Logic Solutions
 feature: bot-whatsapp-coordinacion-entrega
 fecha: 2026-12-08
-estado: PROPUESTO (técnico; 1 confirmación del dueño en §8)
+estado: PROPUESTO (técnico; D-B9-1 decidida por el dueño el 08/12/2026, diseño en §BSUID)
 tags: [Smart Logic Solutions, adr]
 ---
 
@@ -28,7 +28,7 @@ Proyecto: [[Proyectos/Smart Logic Solutions/Inicio]] · ADR: [[GeboArt.Dev/Proye
 | 3 | La comprobación del margen va antes de reservar | **Se acepta la del dev y se añade una 2.ª comprobación** con el reloj real justo antes del HTTP. Si falla, se libra la reserva con el SP nuevo `sp_SLS_WA_Orden_Liberar_Reserva` | 019 + C# B9 |
 | 4 | `AVISOS_LIBRES_RUTAS` como máscara de bits | **Se acepta** (decisión 37). Queda como contrato: bit `ruta − 1`, solo válido si `AVISOS_LIBRES_FECHA = hoy`. Sin cambio en la 018/019 | Solo pruebas |
 | 5 | HU-19 sin conectar | **Cambiar la 019 (conjunto 8 del contexto) y el C# (B11).** Agrupa la orden que llega primero al envío; los candidatos se buscan por `fn_SLS_WA_TelefonoE164(FACTURA_DELIVERY.CELULAR)`; espera de agrupación de 60 s para T1 | 019 + C# B11 |
-| 6 | Envío solo por BSUID | **Fuera del alcance de v2.5.0** (recomendación; lo confirma el dueño, §8) | — |
+| 6 | Envío solo por BSUID | ~~Fuera del alcance de v2.5.0~~ → **Dentro de v2.5.0 (D-B9-1, dueño, 08/12/2026).** Relación teléfono ↔ BSUID y envío por `recipient` cuando no hay teléfono. Ver **§BSUID** | 018 + 019 + C# B10/B12 |
 
 ---
 
@@ -114,12 +114,13 @@ Se acepta la decisión 37 y queda como contrato. `TINYINT`; el bit `(ruta − 1)
 4. Un pin vale para todo el grupo (§7.3). Eso lo resuelve B10 con `SLS_WA_MENSAJE_FACTURA` del `context.id`; con el paso 3.6 de arriba, la tabla queda completa.
 5. Una orden que entra después de que el grupo ya recibió su plantilla de hoy sigue la regla actual: B13 si la ventana está abierta (§7.4); si no, E38 `AGRUPADA` y siguiente día hábil.
 
-### 3.6 Punto 6: solo BSUID
+### 3.6 Punto 6: solo BSUID — **sustituido por §BSUID (D-B9-1)**
+
+> El dueño decidió el 08/12/2026 incluirlo en v2.5.0. La recomendación de abajo queda solo como antecedente; lo vigente está en **§BSUID**.
 
 - [Seguro] T1–T3 siempre salen hacia `FACTURA_DELIVERY.CELULAR`: `DatosRequeridos` exige un celular válido y sin él la orden queda en `DATOS_INCOMPLETOS`. El BSUID solo hace falta para contestar a un entrante sin `from`/`wa_id`.
 - [Probable] Ese caso se resuelve hoy con el celular de la conversación o de la factura, que existe en todas las órdenes coordinables.
-- [Especulando] Cuándo empezará Meta a quitar el teléfono de los entrantes de forma habitual (nombres de usuario) no está verificado para RD.
-- **Recomendación:** dejarlo **fuera del alcance de v2.5.0**. Si un entrante llega sin teléfono y la conversación tampoco tiene uno, no se envía la respuesta y se registra E13 con la etiqueta `SIN_TELEFONO` (sin cambio de esquema: `SLS_WA_CONVERSACION.BSUID` ya existe). Se revisará cuando Meta documente el envío por BSUID para la Cloud API v27+. Se apunta en `Pendientes.md` del proyecto.
+- ~~Recomendación: dejarlo fuera del alcance de v2.5.0 (E13 `SIN_TELEFONO`).~~
 
 ---
 
@@ -212,8 +213,8 @@ HAVING COUNT(*) > 0
 
 Se ajustan las pruebas de `BotMigracion019Tests`:
 - la línea 122 debe buscar `'FALLIDA_REINTENTABLE'` e `INTENTOS + 1` en lugar de `ERROR_CODIGO = 131026`;
-- la línea 169 pasa a `Enumerable.Range(1, 26)`;
-- se añade el SP 44 a la lista;
+- la línea 169 pasa a `Enumerable.Range(1, 26)` (con §BSUID, `Enumerable.Range(1, 34)`);
+- se añade el SP 44 a la lista (con §BSUID, 46);
 - prueba nueva: `Liberar_Reserva` solo borra el celular-día con `MENSAJE_ID IS NULL`.
 
 ### 4.4 C# de B9 (`ProcesadorOrden`, `ConstructorPlan`, adaptadores)
@@ -293,10 +294,219 @@ Se ajustan las pruebas de `BotMigracion019Tests`:
 - [Especulando] Un comercio con muchas facturas del mismo celular en un día (más de 20) superaría el tope de la reserva. Las que sobran pasan al día siguiente con E38 `AGRUPADA`.
 - Al entrar en `development`, la 018/019 cambian su hash en `Migraciones_Historial` (decisión 31). No afecta, porque no están aplicadas.
 
-## 8. Decisión del dueño (1)
+## 8. Decisión del dueño (1) — **RESUELTA**
 
-| # | Decisión | Recomendación |
+| # | Decisión | Resultado |
 |---|---|---|
-| **D-B9-1** | Enviar y responder solo por BSUID, sin teléfono | **Fuera del alcance de v2.5.0.** Un entrante sin teléfono y sin teléfono en la conversación no recibe respuesta (E13 `SIN_TELEFONO`). Se revisa cuando Meta documente el envío por BSUID. Se anota en `Pendientes.md` |
+| **D-B9-1** | Enviar y responder solo por BSUID, sin teléfono | **Decidida el 08/12/2026** (dueño: "Inclúyelo ahora y guardar la relación de teléfono que tenemos y el código interno de Meta"). Entra en v2.5.0. Diseño en **§BSUID** |
 
-Todo lo demás (puntos 1–5) es técnico y queda decidido en este anexo. Para el coordinador: este anexo **no** cambia ningún texto aprobado del ADR. Detalla §8.4, §8.2 #5, §5.3 y §7.3 dentro de lo que ya dicen.
+Todo lo demás (puntos 1–5) es técnico y queda decidido en este anexo. Para el coordinador: este anexo **no** cambia ningún texto aprobado del ADR. Detalla §8.4, §8.2 #5, §5.3 y §7.3 dentro de lo que ya dicen. §BSUID detalla §9.5–§9.7, §10.1, §10.3 ("destino `to` o `recipient`"), §12 y §13.9 del ADR.
+
+---
+
+## §BSUID. Relación teléfono ↔ BSUID y envío por `recipient` (D-B9-1)
+
+> **Diagnóstico:** la 018/019 ya tienen columnas `BSUID` en la bandeja, la conversación, las bajas y los mensajes, pero **no hay ninguna relación persistente entre el celular y el BSUID** que sobreviva a una factura, la columna mide `VARCHAR(100)` (Meta admite hasta ~131 caracteres) y `EnviadorLibreWhatsApp` descarta cualquier envío sin teléfono (AdaptadoresBot.cs:217–218). La solución mínima es **una tabla nueva `SLS_WA_CONTACTO_META`** en la 018, **2 SP nuevos** y **4 SP ajustados** en la 019, aprender la relación desde los **`statuses`** (llegan tras cada T1 enviada al celular) y desde los **entrantes**, y un tipo puro **`DestinoWhatsApp`** que elige `to` (teléfono, preferido) o `recipient` (BSUID, solo si no hay teléfono). Sin 020.
+
+### B.0 Hechos de Meta (verificados el 08/12/2026)
+
+| # | Hecho | Certeza | Fuente |
+|---|---|---|---|
+| M1 | El BSUID identifica a un usuario **dentro de un portafolio de negocio** (otro negocio ve otro BSUID). En los webhooks llega como `contacts[].user_id`, `messages[].from_user_id` y `statuses[].recipient_user_id` | [Seguro] | [Business-scoped user IDs](https://developers.facebook.com/documentation/business-messaging/whatsapp/business-scoped-user-ids/) |
+| M2 | Si el teléfono no viene, **falta `wa_id`** (y `from` / `recipient_id`) y solo queda el BSUID en `user_id` | [Seguro] | Ídem M1 |
+| M3 | Envío: se sustituye `to` por **`recipient`** con el BSUID. Se admite teléfono, BSUID o ambos. Sin `to` ni `recipient` → error **100** | [Seguro] | [Service messages](https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/send-messages) · [Get started](https://developers.facebook.com/documentation/business-messaging/whatsapp/get-started) |
+| M4 | Plantillas: se pueden enviar por BSUID **salvo las de autenticación** (error **131062**; también plantillas con `bid_spec`). Las del bot son UTILITY → admitidas | [Seguro] | [Service messages](https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/send-messages) · [Send marketing messages](https://developers.facebook.com/documentation/business-messaging/whatsapp/marketing-messages/send-marketing-messages.md) |
+| M5 | Meta **recomienda enviar al teléfono cuando se tiene**, para seguir recibiendo el teléfono en los webhooks | [Seguro] | Ídem M4 (marketing) |
+| M6 | El teléfono solo se omite para usuarios que **adoptaron nombre de usuario**, y sigue llegando si el negocio le escribió o llamó a ese número en los **últimos 30 días** o si está en su libreta de contactos | [Probable] (Meta lo dice para llamadas; el criterio de 30 días viene de guías de terceros) | [User-initiated calls](https://developers.facebook.com/documentation/business-messaging/whatsapp/calling/user-initiated-calls.md) · [dualhook](https://dualhook.com/docs/contacts-bsuid-webhooks) · [Alibaba Cloud](https://www.alibabacloud.com/help/en/chatapp/use-cases/whatsapp-bsuid-integration-guide-tutorial) |
+| M7 | Formato: `CC.` + hasta 128 alfanuméricos (ej. `US.13491208655302741918`); el BSUID padre (`parent_user_id`) lleva `CC.ENT.` y solo llega si se activa | [Probable] | [Meta changelog](https://developers.facebook.com/documentation/business-messaging/whatsapp/changelog) · [CM.com](https://developers.cm.com/messaging/docs/whatsapp-business-scoped-user-ids) |
+| M8 | **El BSUID cambia si el usuario cambia de número.** Meta avisa con un mensaje de sistema `system.type = user_changed_user_id` en el campo `messages`, con el BSUID anterior y el nuevo, **sin teléfono**. `user_id_update` **no** es un campo suscribible | [Seguro] tipo y campo · [Probable] nombres exactos de las propiedades (`user_id`, `previous_user_id`) | [System messages webhook](https://developers.secure.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messages/system) · [Changelog](https://developers.facebook.com/documentation/business-messaging/whatsapp/changelog) |
+| M9 | Calendario: el BSUID llega en los webhooks desde ~abril de 2026; el envío por BSUID, desde ~mayo–julio de 2026; la omisión del teléfono, por oleadas desde ~julio de 2026. Las fuentes no coinciden | [Especulando] | [Medium](https://medium.com/@matthias_20536/meta-bsuid-is-live-in-whatsapp-cloud-api-what-to-change-in-your-webhooks-and-crm-9b6dc69058dd) · [useinvent](https://www.useinvent.com/blog/whatsapp-usernames-explained-what-businesses-need-to-know) · [gallabox](https://gallabox.com/blog/whatsapp-bsuid-business-guide-prepare-before-may-2026) |
+
+**Consecuencia para SLS** [Probable]: el bot **siempre escribe primero al celular de la factura** (T1). Por M6, durante los 30 días siguientes el teléfono seguirá llegando en las respuestas. El entrante solo con BSUID será raro: respuestas tardías (encuesta o menú pasados 30 días) o un cliente que escribe por su cuenta con nombre de usuario. Aun así, el `statuses` de cada T1 trae `recipient_id` + `recipient_user_id`, así que **la relación se aprende antes de que el cliente conteste**.
+
+### B.1 Tabla de relación (018, nueva)
+
+[Seguro] Ninguna tabla existente sirve: `SLS_WA_CONVERSACION` es **1 fila por factura** (se crea tras el primer contacto y no enlaza órdenes futuras), `SLS_WA_BAJA` solo guarda bajas y `SLS_WA_ENTRANTE` se purga a los 8 días. Por eso se crea una tabla nueva en la **018** (editada en su sitio) y las columnas `BSUID` existentes se mantienen como copia por factura/mensaje.
+
+```sql
+-- Contrato (ilustrativo, 018): relacion entre el celular E.164 y el BSUID de Meta
+CREATE TABLE dbo.SLS_WA_CONTACTO_META (
+    ID               BIGINT IDENTITY(1,1) NOT NULL CONSTRAINT PK_SLS_WA_CONTACTO_META PRIMARY KEY,
+    BSUID            VARCHAR(150) NOT NULL,          -- CC. + hasta 128 (M7), con holgura
+    TELEFONO_E164    VARCHAR(20)  NULL,              -- NULL si Meta aun no lo ha enviado nunca con el BSUID
+    WA_ID            VARCHAR(20)  NULL,              -- wa_id / recipient_id tal cual (solo digitos)
+    ORIGEN           VARCHAR(12)  NOT NULL,          -- ENTRANTE | ESTADO | CAMBIO_ID
+    VIGENTE          BIT          NOT NULL CONSTRAINT DF_SLS_WA_CONTACTO_META_VIG DEFAULT (1),
+    REEMPLAZADO_POR  VARCHAR(150) NULL,              -- BSUID nuevo tras user_changed_user_id
+    PRIMERA_VEZ_UTC  DATETIME2(3) NOT NULL CONSTRAINT DF_SLS_WA_CONTACTO_META_PRI DEFAULT (SYSUTCDATETIME()),
+    ULTIMA_VEZ_UTC   DATETIME2(3) NOT NULL CONSTRAINT DF_SLS_WA_CONTACTO_META_ULT DEFAULT (SYSUTCDATETIME()),
+    CONSTRAINT UQ_SLS_WA_CONTACTO_META_BSUID UNIQUE (BSUID)
+);
+CREATE INDEX IX_SLS_WA_CONTACTO_META_TELEFONO ON dbo.SLS_WA_CONTACTO_META (TELEFONO_E164, VIGENTE, ULTIMA_VEZ_UTC) INCLUDE (BSUID);
+CREATE INDEX IX_SLS_WA_CONTACTO_META_ULTIMA ON dbo.SLS_WA_CONTACTO_META (ULTIMA_VEZ_UTC);
+```
+
+**Reglas de unicidad y cambios:**
+- **1 fila por BSUID** (`UNIQUE`, sin filtro: `BSUID` es `NOT NULL`). [Probable] Un BSUID corresponde a un solo número, porque Meta lo regenera si cambia el número (M8).
+- **Un teléfono puede tener varios BSUID en el tiempo** (el cliente cambió de número y otra persona heredó el suyo, o un cambio de BSUID). Solo uno es `VIGENTE = 1` por teléfono: **el último visto con ese teléfono**. Al registrar (BSUID B, teléfono P), las otras filas con `TELEFONO_E164 = P` pasan a `VIGENTE = 0`.
+- **BSUID que llega con otro teléfono** distinto del guardado (no debería ocurrir): se actualiza el teléfono, se aplica la regla anterior y se emite `Trace` WARN **sin datos** (`"CONTACTO_META: cambio de telefono de un BSUID"`).
+- **`user_changed_user_id`** (M8): la fila anterior pasa a `VIGENTE = 0` y `REEMPLAZADO_POR = nuevo`; se inserta o actualiza la fila nueva **copiando el teléfono de la anterior**, con `ORIGEN = 'CAMBIO_ID'`. Se propaga a `SLS_WA_CONVERSACION.BSUID` y a `SLS_WA_BAJA` (B.3).
+- La tabla solo la escriben SP del bot (no el trigger): se podrían usar índices filtrados, pero no hacen falta.
+
+**Otros cambios de la 018:**
+
+| # | Objeto | Cambio |
+|---|---|---|
+| 018-B1 | `SLS_WA_CONTACTO_META` | Crear (contrato de arriba). Añadir al `down` (`DROP TABLE IF EXISTS`, antes de las demás tablas del bot) |
+| 018-B2 | `SLS_WA_ENTRANTE.BSUID`, `SLS_WA_BAJA.BSUID`, `SLS_WA_CONVERSACION.BSUID`, `SLS_WhatsApp_Mensajes.Bsuid` | `VARCHAR(100)` → **`VARCHAR(150)`** (M7). Los índices `UX_SLS_WA_BAJA_BSUID` e `IX_SLS_WA_CONVERSACION_BSUID` no cambian (se crean en el mismo `CREATE TABLE`) |
+| 018-B3 | `BotMigracion018Tests` | Tabla nueva, `UQ` por BSUID, los 2 índices y las 4 columnas de 150 |
+
+### B.2 Webhook y bandeja (B10/B12)
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant META as Meta
+    participant WH as WhatsAppWebhookController
+    participant DB as SP del bot
+    participant W as ProcesadorEntrada
+    META->>WH: statuses[] (recipient_id + recipient_user_id)
+    WH->>DB: sp_SLS_WA_Contacto_Registrar(BSUID, tel, ESTADO) inline e idempotente
+    META->>WH: messages[] + contacts[] (wa_id? + user_id)
+    WH->>DB: sp_SLS_WA_Entrante_Registrar(wamid, remitente = from o contacts.wa_id, bsuid = from_user_id o contacts.user_id)
+    W->>DB: sp_SLS_WA_Contacto_Registrar(BSUID, tel?, ENTRANTE) → TELEFONO_E164 vigente
+    W->>DB: sp_SLS_WA_Factura_Resolver(context.id, BSUID, tel o tel de la relación)
+    alt system.type = user_changed_user_id
+        W->>DB: sp_SLS_WA_Contacto_Cambiar_Id(anterior, nuevo) y PROCESADO sin decisión
+    end
+```
+
+**Qué se guarda y cuándo:**
+1. **`statuses`** (inline en el webhook, ya es idempotente por `wamid` + estado): si trae `recipient_user_id`, `Contacto_Registrar(bsuid, TelefonoE164.Normalizar(recipient_id), recipient_id, 'ESTADO')`. Con `recipient_id` ausente se registra solo el BSUID (o se actualiza `ULTIMA_VEZ_UTC`). Es la fuente principal: cada T1/T2/T3 al celular deja la relación hecha.
+2. **`messages`** (en el worker, no inline, para que el webhook siga siendo rápido): `Entrante_Registrar` recibe `Remitente = from ?? contacts[i].wa_id` y `Bsuid = from_user_id ?? contacts[i].user_id` (el `contacts[i]` cuyo `wa_id` o `user_id` coincide con el mensaje). En `ProcesadorEntrada`, **antes** de resolver, si hay BSUID: `Contacto_Registrar(bsuid, telefono, waId, 'ENTRANTE')`, que devuelve el `TELEFONO_E164` vigente del BSUID.
+3. **`system` con `user_changed_user_id`:** `Contacto_Cambiar_Id(anterior, nuevo)`; la bandeja lo marca `PROCESADO` sin pasar por `MaquinaBot` (sin respuesta y sin evento de orden).
+4. `parent_user_id` y `username` **no se guardan** (no se usan; minimización de datos).
+
+**Cómo se asocia un mensaje que llega solo con BSUID** (§10.1 del ADR, ampliado):
+`context.id` → BSUID en `SLS_WA_CONVERSACION` → **teléfono** = `from`/`wa_id` o, si falta, **`SLS_WA_CONTACTO_META.TELEFONO_E164` del BSUID** → órdenes activas del teléfono. `Factura_Resolver` devuelve el teléfono que usó (`TELEFONO_E164`), y `ProcesadorEntrada` lo usa para la anotación, las bajas y la respuesta.
+- Si se resuelve la factura (casi siempre por `context.id`) pero no hay teléfono en ninguna parte: se **abre o actualiza la conversación por BSUID** (`Factura_Anotar` con `@Bsuid` y `@TelefonoE164 = NULL`), y la respuesta sale por `recipient` (B.3).
+- Si no se resuelve ninguna factura: prioridad 0 del §10.3 (WARN sin datos, sin respuesta), como hoy. No se crea conversación sin factura.
+
+### B.3 Envío (B8/B9/B11)
+
+**Regla de destino** (`DestinoWhatsApp.Elegir(telefonoE164, bsuid)`, pura):
+
+| Caso | Destino | Campo JSON |
+|---|---|---|
+| Teléfono E.164 válido | Teléfono | `to` (solo dígitos, como hoy) |
+| Sin teléfono y BSUID válido (`^[A-Z]{2}\.[A-Za-z0-9]{1,128}$`) | BSUID | `recipient` (sin `to`) |
+| Ninguno | — | Sin HTTP; `ResultadoEnvioLibre { Exito = false }` y E06 con `error = "SIN_DESTINO"` |
+
+- **Nunca se envían `to` y `recipient` a la vez.** [Probable] Meta lo admite (M3), pero un BSUID viejo con un teléfono nuevo podría dar un error sin necesidad. M5 recomienda el teléfono.
+- **T1–T3 y `nps_post_delivery`: siempre por teléfono** (el celular de la factura; `DatosRequeridos` no cambia). El BSUID solo se usa en las **respuestas libres** (B1–B13, M9–M13) a un entrante sin teléfono. [Seguro] Si algún día se mandara una plantilla por BSUID, las del bot son UTILITY y no les afecta el 131062 (M4); hoy no hay ese camino.
+- El BSUID nunca se envía como `parent_user_id`/padre.
+
+**Cambios de código:**
+
+| # | Archivo | Cambio |
+|---|---|---|
+| E1 | `CapaEntidad/WhatsApp_DTOs.cs` (salida) | En las 4 peticiones (`Template`, `Text`, `LocationRequest`, `Buttons`): `[JsonProperty("to", NullValueHandling = Ignore)] To` y nueva `[JsonProperty("recipient", NullValueHandling = Ignore)] Recipient` |
+| E2 | `CapaEntidad/WhatsApp_DTOs.cs` (entrada) | `MetaContact.UserId` (`user_id`); `MetaStatus.RecipientUserId` (`recipient_user_id`); `MetaMessage.System` (`system`: `Type`, `UserId`, `PreviousUserId` [Probable: nombres a confirmar en Q2 con un payload real]) |
+| E3 | `CapaNegocio/WhatsAppBot/DestinoWhatsApp.cs` (nueva, pura) | `sealed class DestinoWhatsApp { string Telefono; string Bsuid; bool EsBsuid; static DestinoWhatsApp Elegir(string telefonoE164, string bsuid); string Enmascarado() }` |
+| E4 | `CapaNegocio/WhatsAppBot/Bsuid.cs` (nueva, pura) | `static bool EsValido(string)`; `static string Enmascarar(string)` → `"US.***"` (solo el prefijo de país) |
+| E5 | `ConstructorMensajesBot` (`SolicitudPlantilla.cs`) | `Plantilla`, `SolicitudUbicacion`, `Botones` y uno nuevo `Texto` reciben `DestinoWhatsApp`; `ValidarDestino` rellena `To` **o** `Recipient` |
+| E6 | `WhatsAppClientService` | Sobrecargas `EnviarSolicitudUbicacionAsync/EnviarBotonesAsync/EnviarTextoDirectoAsync(DestinoWhatsApp, ...)`; las de `string celular` delegan con `DestinoWhatsApp.Elegir(celular, null)` (compatibilidad). `EnviarHttpAsync` recibe `destino.Enmascarado()` para el log. `IntentarGuardarMensajeOutboundAsync`: `DestinatarioTelefono = destino.Telefono` (NULL si es BSUID) |
+| E7 | `EnviadorLibreWhatsApp.EnviarAsync` | Quitar la salida temprana sin teléfono (AdaptadoresBot.cs:217–218) y usar `DestinoWhatsApp.Elegir(telefonoE164, bsuid)` |
+| E8 | `ProcesadorEntrada.ProcesarAsync` | (a) `Contacto_Registrar` antes de resolver; `telefono = TelefonoDe(msg) ?? contacto.TelefonoE164 ?? resueltas.TelefonoE164`. (b) Rama `system/user_changed_user_id` → `CambiarIdContactoAsync` y salida sin decisión. (c) `RegistrarMensaje` INBOUND con `Remitente = telefono` (no `msg.From` crudo). (d) `UltimoPinCelularAsync` solo con teléfono, como hoy |
+| E9 | `IRepositorioEntrada` / `RepositorioBot` / `CD_WhatsAppBot` / `LlamadasBot` | `Task<BotContactoMeta> RegistrarContactoAsync(string bsuid, string telefonoE164, string waId, string origen)`; `Task CambiarIdContactoAsync(string bsuidAnterior, string bsuidNuevo)`; `BotFacturaResuelta.TelefonoE164`; `BotContactoMeta { Bsuid, TelefonoE164, Vigente }` en `CapaEntidad/WhatsAppBot_DTOs.cs` |
+| E10 | `WhatsAppWebhookController` (B10/B12) | `Entrante_Registrar` con `Remitente`/`Bsuid` de E2 (`contacts`); en `statuses`, `Contacto_Registrar(..., 'ESTADO')` inline cuando hay `recipient_user_id` |
+| E11 | `ProcesadorOrden` | **Sin cambio de destino** (plantillas por teléfono). `ResolverTelefono` sigue tomando `p.Bsuid` de la conversación, solo para bajas y el registro |
+
+**Idempotencia y agrupación:**
+- [Seguro] La idempotencia de entrada es por `wamid` en `SLS_WA_ENTRANTE` y la de los eventos, por `CLAVE_IDEMP` con `wamid`: **sin cambios**. `Contacto_Registrar` es un *upsert* (repetirlo solo mueve `ULTIMA_VEZ_UTC`); `Contacto_Cambiar_Id` es repetible.
+- [Seguro] `SLS_WA_CELULAR_DIA`, la reserva y `AgrupadorCelular` siguen **por `TELEFONO_E164`**: solo las plantillas cuentan como "1 por celular y día" y siempre salen por teléfono. No se añade el BSUID a ninguna clave de agrupación.
+- Bajas: una baja que llega con BSUID y con teléfono resuelto por la relación se guarda con **los dos** (`Baja_Registrar` ya lo admite). Para cubrir una baja antigua guardada solo con BSUID, `Baja_Consultar` y el conjunto 5 de `Orden_Contexto` miran también los BSUID relacionados con el teléfono (B.5, 019-B4).
+
+### B.4 Privacidad
+
+- [Seguro] El BSUID es un **dato personal** (identifica a una persona ante el negocio). Mismo trato que el teléfono:
+  - **Retención de 90 días** (`RETENCION_DIAS`): `sp_SLS_WA_Purga` **borra** las filas de `SLS_WA_CONTACTO_META` con `ULTIMA_VEZ_UTC < corte`; vacía `SLS_WhatsApp_Mensajes.Bsuid` junto con el cuerpo; y pone `SLS_WA_CONVERSACION.BSUID = NULL` en las órdenes cerradas, con la misma condición que las coordenadas. `SLS_WA_ENTRANTE` ya se borra a los 8 días.
+  - **Excepción ya aprobada:** `SLS_WA_BAJA` no se purga (§9.7 del ADR): el BSUID de una baja se conserva para respetarla.
+- **Nada en logs:** ni BSUID, ni teléfono, ni `wa_id` en `Trace`, en `ERROR_TEXTO` ni en `DATOS_JSON` de los eventos. Se usa `Bsuid.Enmascarar` (`"DO.***"`). El JSON completo del mensaje solo vive en `MENSAJE_JSON`/`PayloadJson`, que ya se purgan.
+- La relación **no se muestra en ninguna pantalla** en v2.5.0 (sin contrato HTTP nuevo). Si un día se muestra, solo a usuarios internos.
+
+### B.5 Cambios exactos en la 019 (editar en su sitio)
+
+| # | SP | Cambio |
+|---|---|---|
+| 019-B1 | **NUEVO** `sp_SLS_WA_Contacto_Registrar` | Firma: `@Bsuid VARCHAR(150), @TelefonoE164 VARCHAR(20) = NULL, @WaId VARCHAR(20) = NULL, @Origen VARCHAR(12), @VistoUtc DATETIME2(3) = NULL`. Validación: `THROW 51204, N'VALIDACION:contacto'` si `@Bsuid` es NULL, no cumple `LIKE '[A-Z][A-Z].%'` o `@Origen NOT IN ('ENTRANTE','ESTADO')`. Patrón `@propia`/`SAVE TRAN` con `UPDLOCK, HOLDLOCK`: upsert por BSUID (`TELEFONO_E164 = ISNULL(@TelefonoE164, TELEFONO_E164)`, `WA_ID = ISNULL(...)`, `VIGENTE = 1`, `ULTIMA_VEZ_UTC = @VistoUtc o ahora`); si `@TelefonoE164` no es NULL: `UPDATE ... SET VIGENTE = 0 WHERE TELEFONO_E164 = @TelefonoE164 AND BSUID <> @Bsuid`. Salida: `BSUID, TELEFONO_E164, VIGENTE` |
+| 019-B2 | **NUEVO** `sp_SLS_WA_Contacto_Cambiar_Id` | Firma: `@BsuidAnterior VARCHAR(150), @BsuidNuevo VARCHAR(150), @VistoUtc DATETIME2(3) = NULL`. Validación 51204 `VALIDACION:contacto` (nulos o iguales). Efecto en una transacción: anterior → `VIGENTE = 0, REEMPLAZADO_POR = @BsuidNuevo`; upsert del nuevo con el teléfono del anterior y `ORIGEN = 'CAMBIO_ID'`; `UPDATE SLS_WA_CONVERSACION SET BSUID = @BsuidNuevo WHERE BSUID = @BsuidAnterior`; `INSERT SLS_WA_BAJA (TELEFONO_E164, BSUID, ALCANCE, MOTIVO)` con `MOTIVO = 'CAMBIO_ID'` por cada baja del anterior que no exista ya para el nuevo. Repetible. Salida: `BSUID, TELEFONO_E164` |
+| 019-B3 | `sp_SLS_WA_Factura_Resolver` | `@Bsuid VARCHAR(150)`. Paso nuevo **entre el BSUID y el teléfono**: `IF @TelefonoE164 IS NULL AND @Bsuid IS NOT NULL SELECT @TelefonoE164 = TELEFONO_E164 FROM dbo.SLS_WA_CONTACTO_META WHERE BSUID = @Bsuid`. Salida: se añade **`TELEFONO_E164`** (el usado) al final de las columnas actuales |
+| 019-B4 | `sp_SLS_WA_Baja_Consultar` y conjunto 5 de `sp_SLS_WA_Orden_Contexto` | Además de lo actual: `OR BSUID IN (SELECT BSUID FROM dbo.SLS_WA_CONTACTO_META WHERE TELEFONO_E164 = @TelefonoE164)` y `OR TELEFONO_E164 = (SELECT TELEFONO_E164 FROM dbo.SLS_WA_CONTACTO_META WHERE BSUID = @Bsuid)` (sin cambio de columnas) |
+| 019-B5 | `sp_SLS_WA_Purga` | `DELETE TOP (5000) FROM dbo.SLS_WA_CONTACTO_META WHERE ULTIMA_VEZ_UTC < @corte`; añadir `Bsuid = NULL` al `UPDATE` de `SLS_WhatsApp_Mensajes` (y `Bsuid IS NOT NULL` a su condición); añadir `BSUID = NULL` al `UPDATE` de coordenadas de la conversación (condición `UBICACION_LAT IS NOT NULL OR BSUID IS NOT NULL`). Salida: nueva columna **`CONTACTOS_BORRADOS`** al final |
+| 019-B6 | Todos los `@Bsuid` | `VARCHAR(100)` → **`VARCHAR(150)`** en `Entrante_Registrar`, `Mensaje_Registrar`, `Factura_Anotar`, `Factura_Resolver`, `Baja_Registrar`, `Baja_Consultar`, `Preferencia_Marketing_Aplicar`, `Orden_Contexto` |
+| 019-B7 | `down` | `DROP PROCEDURE IF EXISTS` de los 2 nuevos. `ProcedimientosBot019`: **44 → 46** |
+
+**Casos SQL nuevos** (`019_whatsapp_bot_procedimientos_casos.sql`, ASCII sin BOM, `BEGIN TRAN`/`ROLLBACK`):
+
+| Caso | Escenario | Esperado |
+|---|---|---|
+| C27 | `Contacto_Registrar('DO.111', '18095550101', 'ESTADO')` dos veces | 1 fila; `PRIMERA_VEZ_UTC` no cambia; `ULTIMA_VEZ_UTC` avanza |
+| C28 | `Contacto_Registrar('DO.111', NULL, 'ENTRANTE')` tras C27 | Conserva el teléfono; salida con `TELEFONO_E164 = '18095550101'` |
+| C29 | Mismo teléfono con `DO.222` | `DO.222` `VIGENTE = 1`; `DO.111` `VIGENTE = 0` |
+| C30 | `Contacto_Cambiar_Id('DO.111', 'DO.333')` con una baja `TODO` de `DO.111` y una conversación con `DO.111` | `DO.333` con el teléfono de `DO.111`, `ORIGEN = 'CAMBIO_ID'`; baja copiada; conversación con `DO.333`; repetir no cambia nada |
+| C31 | `Factura_Resolver(NULL, 'DO.111', NULL)` con la relación de C27, una orden activa con conversación por teléfono y sin BSUID en la conversación | Devuelve la orden con `ORIGEN = 'TELEFONO'` y `TELEFONO_E164 = '18095550101'` |
+| C32 | `Baja_Consultar('18095550101', NULL)` con una baja guardada solo con `DO.111` relacionado | Devuelve `TODO` |
+| C33 | `Contacto_Registrar` con `@Bsuid = 'xx'` u `@Origen = 'OTRO'` | Error 51204 |
+| C34 | `Purga` con una fila de `ULTIMA_VEZ_UTC` de hace 91 días y otra de hace 10 | Borra 1; `CONTACTOS_BORRADOS = 1`; `Bsuid` vaciado en los mensajes viejos |
+
+`BotMigracion019Tests`: `Enumerable.Range(1, 34)`; los 2 SP nuevos en la lista; comprobar que ningún `@Bsuid` queda en `VARCHAR(100)` (regex sobre el `up`).
+
+### B.6 Pruebas C# (Q1, sin red ni base)
+
+1. `DestinoWhatsApp.Elegir("18095550101", "DO.1")` → teléfono; JSON con `to` y **sin** `recipient`.
+2. `Elegir(null, "DO.1")` → BSUID; JSON con `recipient` y **sin** `to` (las 4 peticiones: texto, botones, solicitud de ubicación, plantilla).
+3. `Elegir(null, null)` y `Elegir(null, "invalido")` → null; `EnviadorLibreWhatsApp` devuelve `Exito = false` **sin** llamar al HTTP (doble de `WhatsAppClientService`).
+4. `Bsuid.EsValido`: `DO.123`, `US.ENT.1` (false: el padre no se usa para enviar), 129 caracteres (false), `null` (false).
+5. `Bsuid.Enmascarar("DO.13491208655302741918")` → `"DO.***"`; el log de `EnviarHttpAsync` con destino BSUID no contiene el BSUID (captura del `TraceListener`).
+6. Deserialización: `contacts[].user_id`, `statuses[].recipient_user_id` y `system.type = user_changed_user_id` con sus BSUID (payload de ejemplo en `Tests/WhatsAppBot/Fixtures`).
+7. `ProcesadorEntrada` con un entrante sin `from` ni `wa_id` y con `from_user_id`; la relación devuelve el teléfono → resuelve por teléfono, anota la conversación con teléfono y BSUID, y responde por **`to`**.
+8. Mismo caso sin teléfono en la relación y con `context.id` válido → anota la conversación con BSUID y teléfono NULL y responde por **`recipient`**.
+9. Mismo caso sin `context.id` y sin relación → 0 órdenes, WARN sin BSUID en el texto y sin HTTP.
+10. `system/user_changed_user_id` → `CambiarIdContactoAsync` una vez, 0 decisiones, 0 envíos; reprocesar la bandeja no vuelve a llamar (idempotencia por `wamid`).
+11. BAJA de un entrante solo con BSUID y teléfono resuelto por la relación → `RegistrarBajaAsync(telefono, bsuid, "TODO", ...)` con los dos.
+12. `ProcesadorOrden`: T1 con `Conversacion.Bsuid` informado → la plantilla sale por **`to`** (regresión: nunca por BSUID).
+13. `IntentarGuardarMensajeOutboundAsync` con destino BSUID → `DestinatarioTelefono = NULL` y `Bsuid` informado.
+
+### B.7 Plan para `backend-dev` (orden)
+
+1. **018:** B1–B3 (tabla, columnas de 150, pruebas de la 018).
+2. **019:** B1–B7 + casos C27–C34 + ajustes de `BotMigracion019Tests`.
+3. **Entidades y datos:** E1, E2, E9 (`LlamadasBot`, `CD_WhatsAppBot`, DTO `BotContactoMeta`).
+4. **Negocio puro:** E3, E4, E5 + pruebas 1–6.
+5. **Servicio y adaptador:** E6, E7 + pruebas 3, 5 y 13.
+6. **Entrada (B10) y webhook (B12):** E8, E10 + pruebas 7–11.
+7. **Regresión de órdenes:** prueba 12.
+8. `qa-engineer`: Q2 con un payload real de `statuses` del número de pruebas para confirmar `recipient_user_id` y, si aparece, el de `user_changed_user_id`; README y novedades (la novedad visible es solo interna: "el bot reconoce a clientes que usan nombre de usuario en WhatsApp").
+
+### B.8 Alternativas descartadas
+
+| Tema | Elegida | Descartada (motivo) |
+|---|---|---|
+| Dónde guardar la relación | Tabla nueva `SLS_WA_CONTACTO_META` | Solo `SLS_WA_CONVERSACION.BSUID`: es por factura, no enlaza una orden nueva con un BSUID ya conocido y no recibe los `statuses` antes del primer entrante. Columna en `SLS_WA_ORDEN`: la escribe el trigger y es por factura |
+| Clave | `UNIQUE (BSUID)` + `VIGENTE` por teléfono | `UNIQUE (TELEFONO_E164)`: rompe con números reasignados y con el cambio de BSUID. PK compuesta (teléfono, BSUID): permite el mismo BSUID con 2 teléfonos, que Meta no produce |
+| Destino del envío | Teléfono si existe; `recipient` solo sin teléfono | Siempre BSUID: Meta recomienda el teléfono (M5) y el celular-día y la agrupación son por teléfono. Ambos campos: riesgo de error si el BSUID quedó viejo |
+| Aprender la relación | `statuses` (inline) + entrantes (worker) | Solo entrantes: la relación faltaría justo cuando el primer entrante llega sin teléfono |
+| `user_changed_user_id` | Mensaje de sistema en `messages` | Suscribirse a `user_id_update`: según el changelog de Meta no es un campo suscribible (M8) |
+
+### B.9 Riesgos y consecuencias
+
+- [Seguro] **Positivo:** el bot contesta a clientes con nombre de usuario aunque Meta oculte el teléfono; las bajas siguen vigentes aunque el cliente cambie de BSUID; ninguna regla de agrupación ni de tope cambia.
+- [Probable] **Negativo:** 1 escritura más por cada `status` con `recipient_user_id` (unas 3 por mensaje). Es un *upsert* por clave única; el volumen del bot es bajo.
+- [Probable] Los nombres exactos de las propiedades de `user_changed_user_id` pueden no coincidir con los del DTO; si no se deserializa, el mensaje queda como tipo desconocido (E13) y la relación se corrige con el siguiente `status`. Se confirma en Q2.
+- [Especulando] El calendario de Meta para RD no está publicado (M9). El diseño no depende de una fecha: funciona igual con o sin teléfono.
+- [Seguro] Al ampliar a `VARCHAR(150)` no se toca ninguna base aplicada (018/019 sin aplicar).
+
+### B.10 Decisiones pendientes del dueño
+
+Ninguna. D-B9-1 cubre el alcance. La regla "teléfono primero, BSUID solo sin teléfono" es técnica y sigue la recomendación de Meta (M5). Solo queda una verificación operativa en Q2 (payload real).
