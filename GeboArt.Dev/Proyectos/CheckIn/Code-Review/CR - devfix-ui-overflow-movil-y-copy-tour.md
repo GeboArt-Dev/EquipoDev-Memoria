@@ -57,3 +57,39 @@ Fecha: 2026-12-08. Rama: `development` (diff sin commit).
 
 ## Veredicto
 **LISTO PARA MERGE.** Se recomienda corregir M-1 antes de cerrar la 0.3.2 y planificar M-2 y m-3.
+
+## Ronda 2
+
+Fecha: 2026-12-08. Alcance: cierre de M-1, M-2, m-3 y m-4 (ver la sección «Ronda 2 - Hallazgos de Code Review» del Fix).
+
+### Verificación ejecutada
+- `vitest` sobre los 5 archivos afectados: 68/68 en verde (`tour-catalog` tiene 20 casos, 11 de ellos del `it.each`).
+- Inspección con `git diff` y `grep`: ningún `overflow-x-auto` que contenga una tabla o un `sr-only` queda sin `relative`. Los 7 restantes son tiras de pestañas o de filtros.
+- Verificación del orquestador en el navegador a 375 px: con `overflow-x-clip` desactivado (simulación de iOS 15), docW = 375 en turnos, colaboradores, sucursales, reportes y cortes.
+
+### Estado de los hallazgos de la ronda 1
+- **M-1, cerrado:**
+  - El enlace `corte-export-btn` muestra «PDF» desde `sm` y conserva el `aria-label`, que incluye el texto visible (WCAG 2.5.3).
+  - El paso 2 de Cortes describe lo que se ve, también en móvil.
+- **M-2, cerrado:**
+  - Lleva `relative` en los 16 scrollers del CR y en 4 más (`week-grid`, `audit-diff-dialog`, `disciplinary-modal`, `week-audit-drawer`).
+  - Ya no depende de `overflow: clip`.
+- **m-3 y m-4, cerrados**, con las limitaciones que recogen m-5 y m-6.
+- **m-1 y m-2 (Topbar):** siguen abiertos, fuera de alcance.
+
+### ¿El `relative` reancla elementos posicionados?
+No. Revisado archivo por archivo:
+- `week-grid`: la etiqueta de arrastre se ancla a la celda, que ya era `relative`. Los `th` sticky no cambian.
+- `dgt-deadline-badge`: el tooltip se ancla al propio badge (`group relative`), y ya lo recortaba su scroller.
+- `audit-diff-dialog`, `disciplinary-modal` y `week-audit-drawer`: los `sr-only` pasan a anclarse a la tabla, sin efecto visible.
+- `relative` sin `z-index` no crea un contexto de apilamiento, y el spotlight del tour es `fixed` dentro de un portal.
+
+### Hallazgos
+- Bloqueantes: ninguno.
+- Mayor: ninguno.
+- Menor:
+  - **m-5** `tests/qa-admin-overflow-movil.test.ts:25`: la guarda solo detecta `overflow-x-auto`. Solución: regex `/\boverflow(-x)?-(auto|scroll)\b/` y `relative` en `bulk-preview-table.tsx:35` (hoy inocuo porque está dentro de un `<dialog>`).
+  - **m-6** `tour-catalog.test.ts:72-75`: compara la etiqueta a nivel de archivo, no del elemento con `data-tour`. Puede dar falsos positivos si la etiqueta aparece en otro punto del mismo archivo.
+
+### Veredicto ronda 2
+**LISTO PARA MERGE.** M-1 y M-2 quedan cerrados en la causa raíz. m-5 y m-6 son mejoras de robustez de los tests.

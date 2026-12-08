@@ -18,6 +18,9 @@ Sitio evaluado: https://geboartdev.com/. Proyecto creado para la prueba consulti
 
 - [[Decision - aprobacion estrategia FDE 2026-11-28]]: el dueño aprueba la UVP FDE; SEO/SEM pasan a secundarios; se mantiene el blog; precios de la web vigentes
 - [[GeboArt.Dev/Proyectos/GeboArtDev/Copy/Copy - sitio FDE|Copy - sitio FDE (2026-11-28, borrador para revisión del dueño)]]: portada, servicios, sobre mí, contratar, página FDE, metadatos, A/B y erratas
+- [[GeboArt.Dev/Proyectos/GeboArtDev/Copy/Copy - sitio FDE v3 condensado|Copy - sitio FDE v3 condensado (2026-12-08)]]: presentación condensada y escaneable del copy v2.3 (mismo mensaje, -40/-60 % de texto visible)
+- [[GeboArt.Dev/Proyectos/GeboArtDev/Creativo/Direccion de arte - rediseno visual tema FDE|Dirección de arte - rediseño visual tema FDE (2026-12-08)]]: concepto "Evidencia a la vista", patrón por sección, bandas de color, Lucide y diagramas propios
+- [[Decision - rediseno visual tema 2026-12-08]]: valores por defecto del rediseño visual (concepto, copy v3, WP 6.9, Lucide)
 - [[GeboArt.Dev/Proyectos/GeboArtDev/UX/UX - rediseno sitio FDE|UX - rediseño sitio FDE (2026-11-28, borrador para aprobación)]]: Big Idea "Estado de producción: verificado", sistema de diseño para Elementor Free, wireframes de las 10 secciones, plantillas, servicios secundarios, convivencia con el blog y checklist de accesibilidad y CWV
 - [[Decision - aprobacion copy y diseno FDE 2026-11-28]]: copy aprobado; se mantiene el diseño actual con mejoras; marca solo GeboArt.Dev; borradores primero
 - [[GeboArt.Dev/Proyectos/GeboArtDev/ADR/ADR 001 - implementacion reposicionamiento FDE|ADR 001 - implementación reposicionamiento FDE (2026-11-29, pendiente de aprobación)]]: REST nativa de Elementor + mu-plugin puente temporal (Yoast, refresh CSS y purga atec/LiteSpeed), borradores con swap en sitio conservando id y slug, script Node de edición por id con validaciones, respaldos fuera del repo, compuertas G0-G3

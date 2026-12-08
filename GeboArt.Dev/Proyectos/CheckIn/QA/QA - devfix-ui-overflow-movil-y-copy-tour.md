@@ -47,3 +47,26 @@ Ninguno bloqueante. Observaciones menores no bloqueantes:
 
 ## Veredicto
 **APROBADO**
+
+## Ronda 2 (2026-12-08) - verificación de M-1, M-2, m-3 y m-4
+
+Índice: [[GeboArt.Dev/Proyectos/CheckIn/CheckIn]]. Fix: [[GeboArt.Dev/Proyectos/CheckIn/Fixes/Fix - devfix-ui-overflow-movil-y-copy-tour|Fix v0.3.2]].
+
+| # | Comprobación | Evidencia | Resultado |
+|---|---|---|---|
+| 1 | `npx tsc --noEmit` | exit 0 | OK |
+| 1 | `npm test` | exit 0; 2.955 passed / 43 skipped (198 archivos); Flight 5/5 | OK |
+| 1 | `npm run build` | exit 0 | OK |
+| 2 | eslint vs HEAD (27 archivos, versiones HEAD extraídas con `git show` a `.qa-tmp/` con las mismas rutas; temporal borrado) | Errores: 9 en el árbol actual y 9 en HEAD, mismos archivos y mismos conteos (employee-file-view 1, sirla-dashboard 3, disciplinary-modal 4, week-audit-drawer 1). Warnings idénticos salvo `tour-catalog.test.ts` (2 en HEAD, 0 ahora). Ningún archivo supera a HEAD: los 9 errores son preexistentes | OK |
+| 3 | Diff de los 20 archivos con `relative` | Exactamente 20 líneas `-/+` con `overflow-x-auto`; en cada una solo se antepone `relative` (sin otros cambios). Los 3 cambios restantes de clase son los acordados: layout (`relative`, `overflow-x-clip`), topbar y enlace PDF | OK |
+| 3 | `relative` no reancla absolutos/sticky | `week-grid` `th` sticky: el scroller ya era su caja de scroll, `position: relative` no la altera; el `span absolute` de las celdas se ancla a su propio `td relative` (:226). Iconos `Search absolute` de colaboradores, sucursales, turnos, nómina, auditoría y SIRLA tienen su `div relative` propio y están fuera del scroller. Tooltip de `DgtDeadlineBadge` se ancla a su propio `span.relative` (`group relative`) dentro de la `td`; el recorte por `overflow` ya existía. Sticky de `audit-diff-dialog` y drawers: scroller propio, sin cambio. Los `fixed`/diálogos no dependen del bloque contenedor del scroller | OK |
+| 4 | El test estructural falla sin `relative` | Se ejecutó la misma heurística de `offenders()` sobre `src` de HEAD (extraído con `git archive` a la carpeta de scratchpad, fuera del repo): devuelve exactamente los 20 scrollers; sobre el árbol actual devuelve 0. Quitar `relative` de cualquiera de ellos lo haría aparecer en `offenders()` y fallar `toEqual([])`. Límite conocido (no bloqueante): la ventana de 40 líneas y el requisito de `relative` en la misma línea; los 7 scrollers restantes sin `relative` son barras de pestañas/chips sin tabla ni `sr-only` | OK |
+| 5 | M-1 texto «PDF» desde `sm` | `daily-cut-table.tsx:255` `<span aria-hidden="true" className="hidden text-xs font-semibold sm:inline">PDF</span>`; el `<a>` pasa a `sm:w-auto sm:px-2.5` (`size-9` en móvil); `aria-label` «Descargar PDF del corte de …» (:251) y `title` intactos; el texto es `aria-hidden`, sin duplicar el nombre accesible. Test `tour-catalog.test.ts:82-87` fija `sm:inline">PDF<` | OK |
+| 5 | Paso 2 del tour de Cortes | `tour-catalog.ts:189` «Pulsa el icono de descarga (PDF) en la fila del corte…», `targetSelector` `corte-export-btn` presente en el `<a>` (:247); el test comprueba «icono de descarga (PDF)». Coincide con lo visible (icono + «PDF» desde `sm`; solo icono en móvil) | OK |
+| m-3 | Test estructural recorre `src/**/*.tsx` | `qa-admin-overflow-movil.test.ts` en verde; layout y Topbar por conjuntos de clases | OK |
+| m-4 | Botones citados entre «» (11) parametrizados | En verde dentro de `npm test`; el paso de Cortes ya no cita botón literal y tiene caso propio | OK |
+
+Observaciones no bloqueantes: no se pudo ver «PDF» en pantalla por falta de cortes en la BD local; verificado en código y tests. El orquestador confirmó en navegador (375 px, `overflow-x-clip` desactivado) docW 375 y scroll interno de la tabla de turnos, lo que valida la causa raíz.
+
+## Veredicto Ronda 2
+**APROBADO**

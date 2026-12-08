@@ -22,3 +22,11 @@ tags: [CheckIn, fix]
 
 ## Pendiente
 Verificación visual en navegador a 375 px por el dueño.
+
+## Ronda 2 - Hallazgos de Code Review
+Nota: [[GeboArt.Dev/Proyectos/CheckIn/Code-Review/CR - devfix-ui-overflow-movil-y-copy-tour|CR devfix v0.3.2]].
+- **M-1:** el enlace de descarga del corte (`daily-cut-table.tsx`) muestra el texto visible «PDF» desde `sm` (conserva `aria-label`), y el paso 2 del tour de Cortes dice «Pulsa el icono de descarga (PDF) en la fila del corte…».
+- **M-2:** `relative` añadido a los 20 `div.overflow-x-auto` que contienen tablas (los 16 del CR más `week-grid`, `audit-diff-dialog`, `disciplinary-modal` y `week-audit-drawer`). Es la causa raíz y no depende de `overflow: clip` (iOS 15); `overflow-x-clip` del layout se mantiene como red de seguridad.
+- **m-3:** `tests/qa-admin-overflow-movil.test.ts` recorre `src/**/*.tsx` y falla si un `overflow-x-auto` con `<table` o `sr-only` en las 40 líneas siguientes no es `relative`; el layout y el Topbar se comprueban como conjuntos de clases.
+- **m-4:** `tour-catalog.test.ts` parametriza todos los botones citados entre «» (11) y verifica que aparecen literales en el archivo que lleva el `data-tour` del paso; caso adicional para Cortes.
+- Fuera de alcance por instrucción: m-1 y m-2 del Topbar.

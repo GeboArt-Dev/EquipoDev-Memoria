@@ -1,0 +1,21 @@
+---
+tags: [GeboArtDev, decision]
+---
+# Decisión: rediseño visual del tema (2026-12-08)
+
+Proyecto: [[Proyectos/GeboArtDev/GeboArtDev]] · [[Direccion de arte - rediseno visual tema FDE]] · [[Copy - sitio FDE v3 condensado]]
+
+Encargo del dueño, tras ver la vista previa G1b: "Mucho texto, poco atractivo… investiguen sobre los mejores patrones de diseño y estilos, luego implementen". El dueño autorizó la implementación, así que el orquestador fija estos valores por defecto. Cualquiera se puede revertir si el dueño lo pide:
+
+1. Se aprueba el concepto "Evidencia a la vista" y los 3 tamaños tipográficos nuevos (`statement`, `lead`, `cifra`).
+2. Se aprueba el copy v3 condensado. El texto completo de la v2.3 se conserva en acordeones. Precio, SLA, teléfono y CTA quedan siempre visibles.
+3. Se aceptan los 2 cambios de posición del copy: el apoyo del hero baja a la sección FDE y la línea común de Proyectos se agrupa.
+4. **WordPress mínimo: 6.9** (producción tiene 7.1.5). Se puede usar el bloque Acordeón del núcleo. Pestañas solo si existe en 7.1.
+5. Iconos: Lucide (ISC), en un sprite autoalojado. Logos del stack: Simple Icons (CC0), con uso nominativo, monocromos y sin sugerir patrocinio. Antes se verifica la licencia.
+6. Capturas de proyectos: hasta que el dueño las aporte, marcos de navegador con la imagen real si ya existe en Medios, o el isotipo sin contenido ficticio.
+7. Decisiones del copywriter:
+   - set de iconos: Lucide;
+   - escenarios y proyectos: el detalle queda cerrado por defecto;
+   - Veracode: se muestra una línea visible y el aviso va en el acordeón;
+   - índice de anclas: solo en las páginas largas (Servicios y FDE).
+8. Siguen vigentes las restricciones del 2026-11-30: no se mencionan agentes de IA, no hay testimonios ni cifras inventadas, no hay CDN y se cumple AA en los 3 modos.
