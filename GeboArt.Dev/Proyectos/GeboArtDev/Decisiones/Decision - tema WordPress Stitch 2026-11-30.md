@@ -39,3 +39,5 @@ Esta decisión **sustituye el punto 2 (diseño)** de [[Decision - aprobacion cop
 
 ## PHP mínimo (2026-12-01)
 10. **Versión mínima de PHP del tema: 8.2.35** (`Requires PHP: 8.2.35`), por decisión del dueño. Sustituye el 8.1 del ADR 002 y deja resuelto M8 de [[Review - tema WordPress FDE]]. Las pruebas de integración en Playground pasan a PHP 8.2.
+11. **2026-12-08:** el dueño confirma que el servidor tiene PHP 8.2.35 o superior (Salud del sitio). M8 queda cerrado y G1 (subir el zip sin activar) queda habilitado.
+12. **2026-12-08, incidencia:** al subir el zip (G1), el tema `geboartdev` quedó **activo** en producción, cuando lo previsto era dejarlo inactivo. Fue sin respaldo de hosting y sin swap de páginas. La REST lo muestra `active` y la portada y el blog sirven `themes/geboartdev`. Acción: el dueño reactiva Hello Elementor (Apariencia > Temas) y purga la caché, y después se verifica por la REST. Lección: subir con el aviso explícito de no activar y verificar el estado justo después.
