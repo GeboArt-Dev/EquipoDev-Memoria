@@ -82,3 +82,21 @@ Elecciones de `backend-dev` en `ProcesadorOrden`, `ProcesadorEncuesta` y los ada
 
 
 > **08/12/2026:** las decisiones 39, 40 y 41 quedan **sustituidas** por [[ADR 005 - Anexo B9 ajustes 019 y agrupacion]] (reintento temporal con FALLIDA_REINTENTABLE, reanudación tras error de plantilla y margen con Liberar_Reserva).
+
+Elecciones de `backend-dev` en los ajustes del anexo B9 y en B11 (08/12/2026):
+
+| # | Tema | Eleccion | Motivo |
+|---|---|---|---|
+| 49 | Casos 019 con `FALLIDA_REINTENTABLE` | C7 pasa a reutilizar un paso `FALLIDA_REINTENTABLE`; `#rs` gana la columna `INTENTOS`; C20 apaga `XACT_ABORT` mientras prueba el error 51204 (con `ON` la transaccion queda condenada); C25 comprueba el predicado del conjunto 8 con un SELECT espejo y ejecuta el SP (no se puede capturar un conjunto multiple) | `INSERT ... EXEC` solo admite un conjunto |
+| 50 | C26 (alerta `ENVIO_FALLIDO`) | Antes de insertar el T1 `FALLIDA` pasa a `ENVIADA` los T1 `FALLIDA`/`INCIERTA` de los casos previos, dentro de la transaccion que se revierte | Que el conteo "1 orden" no dependa de lo que dejaron C7 y C18 |
+| 51 | Encuesta y reintento de la misma pasada | `OpcionesProcesadorOrden.ReintentosTemporales = 0` (ordenes); la encuesta usa `ReintentosEncuesta = 1` | La encuesta no reserva pasos: su reintento en la pasada sigue siendo valido y sus pruebas no cambian |
+| 52 | `BotReserva.Intentos` | `byte?` (NULL en las salidas tempranas); si falta o es 0 el procesador usa 1 | Coincide con `TINYINT` del SP y evita conversiones de Dapper |
+| 53 | Proxima revision tras un cierre por error | T1 sin plazo: `NULL` (la alerta lo muestra); T2/T3 o T1 con plazo: la del planificador o `+REINTENTO_MIN` si no hay | Cumple anexo 3.2 sin dejar la orden sin revision en la recoordinacion |
+| 54 | Error 131026 en el envio | Paso `FALLIDA_REINTENTABLE` + `SIN_WHATSAPP`, sin proxima revision (como antes); al completar datos el paso se reserva de nuevo | Anexo C4 |
+| 55 | `statuses.failed` (C8) | Clase pura `ReglasEstadoMensaje` (estado del paso, `PlantillasDelta = -1` con 131026, pausa de plantilla) para que la use B12; no se cablea porque el webhook esta pendiente | El webhook (B12) aun no aplica estados con el procesador del bot |
+| 56 | `BotOrdenOtra.CreadaUtc` del anexo | El DTO real se llama `BotOtraOrden`; se le agregan `CreadaUtc` y `FacturaEmpresa` | Nombre del anexo distinto del codigo |
+| 57 | Agrupacion HU-19 | `CoordinadorGrupoCelular.FormarAsync(LiderGrupo, paso)` evalua hasta 19 candidatos del conjunto 8 con `EvaluarCandidato` pura; el grupo se forma despues del margen y antes de la reserva; si el paso del lider es posterior, envia el del grupo y el lider recibe E38 `AGRUPADA`; el reintento por `PASO_NO_DISPONIBLE` reduce el grupo al lider sin marcar a los demas; la clave de agrupacion esta en `ClaveAgrupacion(telefono, bsuid)` (hoy solo el telefono) | Anexo 3.5 y mensaje del coordinador sobre el BSUID |
+| 58 | Espera de agrupacion | En `EnviarPlantillaAsync`: T1 de una orden `NUEVA` con `CREADA_UTC` de menos de 60 s no envia, anula la ruta del plan y revisa en `CREADA_UTC + 60 s` | Anexo C5a; `AgrupacionEsperaSeg` en las opciones |
+| 59 | `BotDespachador` | Referencia a `System.Web` en CapaNegocio; `Iniciar()` hace `RegisterObject` y encola un solo bucle (tick de 30 s con `Despertar()` por semaforo) y arranca `KeepAliveService`; `Stop` lo detiene con su ping de relevo; el tick (`TickAsync`) es lo que se prueba. Applock en `CD_BotWorker` con conexion dedicada; la guarda compara `DB_NAME()` con `WhatsApp_Bot_BaseDatosEsperada` y sin esa clave no corre | El anexo no fija el detalle; `QueueBackgroundWorkItem` por tick ataria cada tick al apagado de IIS |
+| 60 | Bandeja y encuestas con el bot apagado | Con `WhatsApp_Bot_Activo = false` no se procesan entrantes ni encuestas; las ordenes se reclaman igual (transiciones sin envio) | ADR 8.1: solo el interruptor impide responder |
+| 61 | Avisos `ESTADO_RUTA` y publicacion | `AvisosEstadoRuta` es un delegado vacio y `INotificadorListas` solo una interfaz; `ProcesadorOrden.Avisar` ya publica los avisos de las ordenes del grupo con cambio de estado | El hub SignalR (B17) queda fuera de esta tanda |

@@ -59,3 +59,15 @@ Modificados: `src/rules/AGENTS.md` y `src/rules/GEMINI.md` (sección 5), `src/ma
 - `npm run harness:sync` (escribe en los directorios del usuario) y la validación con lista privada real del vault (`escanear` sobre ambos repos): son tareas de QA (Q2, Q3, Q4).
 - La métrica de ≥ 90 % de notas válidas al primer intento y la prueba con 5 lectores.
 - El puntero del submódulo de TÊTE 360 no se actualiza hasta que haya commit en Equipo-Dev; los tests de TÊTE 360 leen el skill del árbol de trabajo del submódulo.
+
+## Correcciones tras review (2026-12-08)
+
+Origen: [[Proyectos/Equipo-Dev/QA/Review - Release Notes Writer|Review - Release Notes Writer]] (CAMBIOS REQUERIDOS). Sin commits, push ni tags.
+
+- I-01: `config-proyecto.mjs` (`leerNota`) hace `lstat` del archivo; enlace simbólico o archivo no normal lanza `ErrorConfig(4)`, `ENOENT` devuelve null. Test con `fs.symlinkSync` sobre un vault temporal (con `skip` si faltan privilegios) para `Config` y `Terminos privados`.
+- I-02: el paso "Validate User Release Note" de TÊTE 360 comprueba que existe el CLI y, si no, falla con `::error::` que pide actualizar el submódulo a Equipo-Dev >= 0.10.0. Test de contrato actualizado.
+- M-01: la regex de stack trace acepta viñeta opcional; aserción de `tests/release-notes.qa.test.mjs` actualizada y test nuevo.
+- M-02: `references/regla-editorial.md` documenta `permitidos` (vault) y `--permitir` (CI) para falsos positivos de marcas; bundle `plugins/` regenerado, `check:marketplace` sincronizado.
+- No tocados por instrucción: I-03, B-01 (puntero del submódulo) y `codesign.pfx`.
+
+Resultados: Equipo-Dev 180 tests, 173 pasan, 0 fallan, 7 omitidos previos. TÊTE 360 208 de 208. `security:scan` código 0. Validador `--ci` sobre `v0.10.0.md` y `v0.12.0.md`: válida.

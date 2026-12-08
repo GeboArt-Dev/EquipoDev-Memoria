@@ -2,7 +2,7 @@
 tipo: review
 proyecto: "Equipo-Dev"
 fecha: 2026-12-08
-veredicto: CAMBIOS REQUERIDOS
+veredicto: APROBADO (re-revisión 2026-12-08)
 tags: [equipo-dev, review]
 ---
 
@@ -40,3 +40,28 @@ tags: [equipo-dev, review]
 
 ## Veredicto
 **CAMBIOS REQUERIDOS.** Equipo-Dev 0.10.0 está listo para merge. TÊTE 360 0.12.0 se fusiona solo después de resolver B-01 (y se recomienda I-02). Se recomienda corregir I-01 antes del tag de Equipo-Dev v0.10.0.
+
+## Re-revisión (2026-12-08)
+
+Origen: "Correcciones tras review (2026-12-08)" en [[Proyectos/Equipo-Dev/Implementacion/Implementacion - Release Notes Writer|Implementacion - Release Notes Writer]]. Revisión de solo lectura.
+
+### Verificación ejecutada
+- Equipo-Dev `npm test`: 180 / 173 pasan / 0 fallan / 7 omitidos (los mismos de antes; el test de enlaces simbólicos se ejecutó, no se omitió). `npm run check:marketplace`: sincronizado.
+- TÊTE 360 `npm test`: 208 / 208. `npm run security:scan`: código 0.
+- Sonda repetida en vault temporal: un enlace simbólico en `Terminos privados - Release Notes P.md` se rechaza con `ErrorConfig(4)`; `- at Orders.Process (OrderService.cs:42)` se etiqueta como `stack-trace`.
+
+### Estado de los hallazgos
+| Id | Estado | Evidencia |
+|---|---|---|
+| I-01 | Resuelto | `config-proyecto.mjs` `leerNota`: `lstat` + rechazo de enlace simbólico o archivo no normal (código 4), `ENOENT` → null; tests en `tests/release-notes.test.mjs:374-395` (Config, Terminos privados, junction) |
+| I-02 | Resuelto | TETE360 `.github/workflows/release.yml:81-85`: comprobación `[ -f "$CLI" ]` con `::error::` y solo variables de `env:` |
+| M-01 | Resuelto | `nota-usuario.mjs:51` acepta viñeta opcional; aserción de QA actualizada |
+| M-02 | Resuelto | `references/regla-editorial.md:45` documenta `permitidos` y `--permitir`; bundle regenerado |
+| B-01 | Pendiente (decisión del dueño) | Commit, tag y release de Equipo-Dev v0.10.0 → puntero del submódulo → merge de TÊTE 360 |
+| I-03 | Pendiente (decisión del dueño, previo) | `release.yml:48-49` interpola `inputs` en `run:` |
+| codesign.pfx | Pendiente (decisión del dueño, ajeno) | Añadir `*.pfx` a `.gitignore` o sacarlo del árbol |
+
+0 hallazgos bloqueantes detectados en el código de la feature.
+
+### Veredicto de la re-revisión
+**APROBADO** para el código. Equipo-Dev 0.10.0: listo para merge. TÊTE 360 0.12.0: merge condicionado a B-01 (orden de entrega del ADR 011), no a cambios de código.
