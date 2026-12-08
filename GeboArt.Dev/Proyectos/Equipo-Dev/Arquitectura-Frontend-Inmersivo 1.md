@@ -5,7 +5,7 @@ estado: aprobado
 fecha: 2026-11-03
 autor: "Architect (Equipo-Dev / Tête Creative Agency)"
 tags: [equipodev, arquitectura, frontend, inmersivo, gsap, threejs, r3f, motion, lenis, tailwind]
-referencia: "[[Equipo-Dev]]"
+referencia: "[[Proyectos/Equipo-Dev/Inicio]]"
 ---
 
 # Directriz y Arquitectura Técnica: Estándar Frontend para Sitios Web y Landing Pages Inmersivas de Alto Impacto
@@ -13,7 +13,7 @@ referencia: "[[Equipo-Dev]]"
 - **Estado**: Aprobado como Estándar Oficial de Ingeniería
 - **Fecha**: 2026-11-03
 - **Autor**: Architect · Equipo-Dev / Tête Creative Agency
-- **Referencia**: `[[Equipo-Dev]]`
+- **Referencia**: `[[Proyectos/Equipo-Dev/Inicio]]`
 - **Destinatarios**: `frontend-dev`, `ux-designer`, `qa-engineer`, `product-owner`, `code-reviewer`
 
 ---

@@ -20,7 +20,7 @@ ux_origen: "[[UX - Visualizacion-Grafica-Interactiva-Recharts]]"
 
 - **Estado**: Aprobado por el Dueño
 - **Fecha**: 2026-11-27
-- **Proyecto**: [[CheckIn]] · [[CheckIn|Inicio CheckIn]] · [[Pendientes|Backlog P1]]
+- **Proyecto**: [[CheckIn]] · [[CheckIn|Inicio CheckIn]] · [[GeboArt.Dev/Proyectos/Smart Logic Solutions/Pendientes|Backlog P1]]
 - **Dominio**: Business Intelligence Reactivo, Analítica de Asistencia y Puntualidad, Auditoría Financiera de Sobretiempo (Ley 16-92), Recharts ^2.15.4 en Next.js 16 App Router (React 19), Bento Grid Responsivo, WCAG 2.1 AA y Primitivas Web Baseline (`[HV-FE-001]`)
 - **Especificación Funcional**: [[Spec - Visualizacion-Grafica-Interactiva-Recharts]]
 - **Especificación UX**: [[UX - Visualizacion-Grafica-Interactiva-Recharts]]

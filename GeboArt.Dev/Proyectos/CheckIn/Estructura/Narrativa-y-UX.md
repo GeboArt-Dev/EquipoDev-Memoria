@@ -4,7 +4,7 @@ proyecto: CheckIn
 etapa_respira: Estructura
 estado: completado
 fecha: 2026-11-08
-referencia_revelacion: "[[GeboArt.Dev/Proyectos/SLS/Perfil-Cliente]]"
+referencia_revelacion: "[[GeboArt.Dev/Proyectos/Smart Logic Solutions/Perfil-Cliente]]"
 tags:
   - CheckIn
   - estructura
@@ -187,7 +187,7 @@ La transición del "control burocrático" a la "conexión fluida". El proceso de
 ---
 
 ## Trazabilidad y Memoria Colectiva
-- Diagnóstico de Revelación: [[GeboArt.Dev/Proyectos/SLS/Perfil-Cliente]]
+- Diagnóstico de Revelación: [[GeboArt.Dev/Proyectos/Smart Logic Solutions/Perfil-Cliente]]
 - Flujos UX y Wireframes Completos: [[Estructura/UX-Flujos-y-Wireframes]]
 - Dirección de Arte y Design Tokens: [[Estructura/Direccion-Arte-Tokens]]
 - Narrativa de Marca y Microcopy: [[Estructura/Narrativa-y-Microcopy]]

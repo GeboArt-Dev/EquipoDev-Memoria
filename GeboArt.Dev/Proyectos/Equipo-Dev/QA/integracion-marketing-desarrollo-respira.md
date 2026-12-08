@@ -4,7 +4,7 @@ proyecto: "Equipo-Dev"
 estado: aprobado
 fecha: 2026-10-29
 tags: [equipo-dev, qa, marketing, respira, gobernanza]
-referencia: [[Equipo-Dev]]
+referencia: [[Proyectos/Equipo-Dev/Inicio]]
 ---
 
 # QA: Integración Metodología RESPIRA® y Operación Unificada Marketing + Desarrollo

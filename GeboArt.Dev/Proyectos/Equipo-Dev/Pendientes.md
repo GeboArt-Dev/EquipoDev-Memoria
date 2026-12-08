@@ -19,4 +19,4 @@ adaptado: 2026-10-29
 - [x] Resolver error de validación de ruta en Codex (`CODEX_PATH_UNSAFE: equipo-dev-team-report/SKILL.md`). (Completado: normalización de nombres heredados y actualización limpia con 12 skills en `.agents/skills`).
 - [x] Corregir carpetas de override de plataforma (`dev-report`) y suite completa de tests automatizados (80/80 superados).
 
-[[Equipo Dev|Inicio del proyecto]]
+[[Proyectos/Equipo-Dev/Inicio|Inicio del proyecto]]

@@ -1,16 +1,20 @@
 ---
 tipo: estructura
-proyecto: "Portal Institucional LMD"
-etapa_respira: "Estructura"
-estado: "completado"
-fecha: "2026-11-19"
-referencia_revelacion: "[[Perfil-Cliente]]"
-tags: ["portal-institucional-lmd","estructura","branding","ux"]
+proyecto: Portal Institucional LMD
+etapa_respira: Estructura
+estado: completado
+fecha: 2026-11-19
+referencia_revelacion: "[[GeboArt.Dev/Proyectos/Smart Logic Solutions/Perfil-Cliente]]"
+tags:
+  - portal-institucional-lmd
+  - estructura
+  - branding
+  - ux
 ---
 
 # Estructura Estratégica y UX: Portal Institucional LMD
 
-Proyecto: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Portal Institucional]] · Revelación: [[Perfil-Cliente]] · Decisión: [[Decision - Aprobacion Revelacion 2026-11-19]] · Fuentes de esta Estructura: [[Copy - UVP Voz y Pilares]] · [[Direccion de Arte - Big Idea]] · Norma: [[Brechas - A2 2023 y B2 2017]]
+Proyecto: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Portal Institucional]] · Revelación: [[GeboArt.Dev/Proyectos/Smart Logic Solutions/Perfil-Cliente]] · Decisión: [[Decision - Aprobacion Revelacion 2026-11-19]] · Fuentes de esta Estructura: [[Copy - UVP Voz y Pilares]] · [[Direccion de Arte - Big Idea]] · Norma: [[Brechas - A2 2023 y B2 2017]]
 
 Taxonomía epistémica: `[Seguro]` verificado en código, norma o vault · `[Probable]` inferido con evidencia parcial · `[Especulando]` hipótesis.
 
@@ -24,7 +28,7 @@ Taxonomía epistémica: `[Seguro]` verificado en código, norma o vault · `[Pro
 
 Síntesis de [[Copy - UVP Voz y Pilares]] §1.
 
-**Problema de partida.** El valor de un portal de gobierno es su veracidad, y hoy la desmienten el relleno ficticio, las cifras sin respaldo ("98.4%", "100%", "A+") y un sello A2 vencido en la home ([[Perfil-Cliente]] 2.1) `[Seguro]`. El posicionamiento, por tanto, no se apoya en adjetivos sino en una **regla editorial comprobable: sin fuente y fecha, no se publica**.
+**Problema de partida.** El valor de un portal de gobierno es su veracidad, y hoy la desmienten el relleno ficticio, las cifras sin respaldo ("98.4%", "100%", "A+") y un sello A2 vencido en la home ([[GeboArt.Dev/Proyectos/Smart Logic Solutions/Perfil-Cliente]] 2.1) `[Seguro]`. El posicionamiento, por tanto, no se apoya en adjetivos sino en una **regla editorial comprobable: sin fuente y fecha, no se publica**.
 
 **Posicionamiento.** `lmd.gob.do` es el portal de la Liga Municipal Dominicana donde quien necesita información municipal la encuentra con procedencia y fecha de corte, y puede consultar, verificar y contactar a los gobiernos locales sin intermediarios.
 

@@ -1,16 +1,23 @@
 ---
 tipo: narrativa-ux
-proyecto: "Municipalidad En Tus Manos"
-etapa_respira: "Estructura"
-estado: "completado"
-fecha: "2026-11-18"
-referencia_revelacion: "[[Perfil-Cliente]]"
-tags: ["Municipalidad-En-Tus-Manos", "METM", "LMD", "estructura", "narrativa-ux", "uso-de-recursos", "infraestructura-peatonal"]
+proyecto: Municipalidad En Tus Manos
+etapa_respira: Estructura
+estado: completado
+fecha: 2026-11-18
+referencia_revelacion: "[[GeboArt.Dev/Proyectos/Smart Logic Solutions/Perfil-Cliente]]"
+tags:
+  - Municipalidad-En-Tus-Manos
+  - METM
+  - LMD
+  - estructura
+  - narrativa-ux
+  - uso-de-recursos
+  - infraestructura-peatonal
 ---
 
 # Estructura Estratégica y UX: Municipalidad En Tus Manos (METM) — Homologación de Modales de USO DE RECURSOS y Ficha Imprimible de Infraestructura Peatonal
 
-> **Nota Madre**: [[Municipalidad En Tus Manos]] | **Cliente**: [[LMD]] | **Diagnóstico Base**: [[Perfil-Cliente]]
+> **Nota Madre**: [[Municipalidad En Tus Manos]] | **Cliente**: [[LMD]] | **Diagnóstico Base**: [[GeboArt.Dev/Proyectos/Smart Logic Solutions/Perfil-Cliente]]
 
 ---
 
@@ -18,7 +25,7 @@ tags: ["Municipalidad-En-Tus-Manos", "METM", "LMD", "estructura", "narrativa-ux"
 
 - **`[Seguro]` Propuesta de Valor Única (UVP) Ciudadana**:
   > **«Cada peso transferido = obra, equipo o capacidad auditable por el ciudadano en segundos, tanto en pantalla móvil como en documento oficial impreso.»**
-- **`[Seguro]` Diagnóstico de Brecha Resuelta**: En la Etapa R ([[Perfil-Cliente]]) se comprobó que mientras el bloque *Infraestructura Peatonal* ofrecía una experiencia moderna y estructurada, los otros 7 bloques modales de **USO DE RECURSOS** (*Aceras y Contenes*, *Inversión en Servicios*, *Obras de Infraestructura MMF*, *Programa de Asfalto*, *Capacitación ICAM*, *Asistencias y Asesorías* y *Reconocimientos o Incentivos*, más su plantilla gemela *PPM*) operaban con layouts legacy fragmentados (márgenes negativos de `-175px` y `-125px`, popovers absolutos intrusivos, carruseles de 1 ítem sin totalizadores y evidencias ocultas por `hide('fast')`), mientras que *Infraestructura Peatonal* perdía el 75% de su información al imprimir debido a paneles `.ip-pc` colapsados con `height: 0px`.
+- **`[Seguro]` Diagnóstico de Brecha Resuelta**: En la Etapa R ([[GeboArt.Dev/Proyectos/Smart Logic Solutions/Perfil-Cliente]]) se comprobó que mientras el bloque *Infraestructura Peatonal* ofrecía una experiencia moderna y estructurada, los otros 7 bloques modales de **USO DE RECURSOS** (*Aceras y Contenes*, *Inversión en Servicios*, *Obras de Infraestructura MMF*, *Programa de Asfalto*, *Capacitación ICAM*, *Asistencias y Asesorías* y *Reconocimientos o Incentivos*, más su plantilla gemela *PPM*) operaban con layouts legacy fragmentados (márgenes negativos de `-175px` y `-125px`, popovers absolutos intrusivos, carruseles de 1 ítem sin totalizadores y evidencias ocultas por `hide('fast')`), mientras que *Infraestructura Peatonal* perdía el 75% de su información al imprimir debido a paneles `.ip-pc` colapsados con `height: 0px`.
 - **`[Seguro]` Posicionamiento Institucional**: Consolidar el portal **Municipalidad En Tus Manos (METM)** de la **Liga Municipal Dominicana (LMD)** como el estándar nacional de gobierno abierto y rendición de cuentas municipal en República Dominicana, donde cualquier ciudadano, periodista, regidor o auditor puede inspeccionar el uso de los recursos públicos sin fricción técnica.
 
 ---

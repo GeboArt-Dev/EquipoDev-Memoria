@@ -11,7 +11,7 @@ tags: ["portal-institucional-lmd","planificacion","gobernanza-n3"]
 
 # Planificación Estratégica y Backlog: Portal Institucional LMD
 
-Índice: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Portal Institucional]] · Notas de apoyo: [[Estimacion de Historias]] (product-owner) · [[Recursos y Presupuesto]] (account-lead) · Sistema: [[ADR-Hibrido]] · [[Matriz de Eventos de Medicion]] · Estructura: [[Narrativa-y-UX]] · Revelación: [[Perfil-Cliente]] · Decisiones: [[Decision - Aprobacion Revelacion 2026-11-19]] · [[Decision - Aprobacion Estructura 2026-11-19]] · [[Decision - Aprobacion ADR Sistema 2026-11-19]] · Bloqueo: [[Pendientes]]
+Índice: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Portal Institucional]] · Notas de apoyo: [[Estimacion de Historias]] (product-owner) · [[Recursos y Presupuesto]] (account-lead) · Sistema: [[ADR-Hibrido]] · [[Matriz de Eventos de Medicion]] · Estructura: [[Narrativa-y-UX]] · Revelación: [[GeboArt.Dev/Proyectos/Smart Logic Solutions/Perfil-Cliente]] · Decisiones: [[Decision - Aprobacion Revelacion 2026-11-19]] · [[Decision - Aprobacion Estructura 2026-11-19]] · [[Decision - Aprobacion ADR Sistema 2026-11-19]] · Bloqueo: [[GeboArt.Dev/Proyectos/Smart Logic Solutions/Pendientes]]
 
 Taxonomía: `[Seguro]` verificado en el vault o el código · `[Probable]` inferencia con alta confianza · `[Especulando]` hipótesis sin contrastar.
 
@@ -160,7 +160,7 @@ Altos: RC1 (`/transparencia` dentro de A2, fase Joomla no planificada), RC3 (pé
 
 ## 4. Compuerta de Aprobación de la CEO (Gobernanza Nivel 3)
 
-**Bloqueo:** `BLK-RESPIRA-PortalInstitucionalLMD-20261119` · **Estado: esperando aprobación** · Registrado en [[Pendientes]].
+**Bloqueo:** `BLK-RESPIRA-PortalInstitucionalLMD-20261119` · **Estado: esperando aprobación** · Registrado en [[GeboArt.Dev/Proyectos/Smart Logic Solutions/Pendientes]].
 
 La decisión de esta compuerta **la firma el dueño/CEO**. Este documento no la da por aprobada; ningún agente puede aprobarla en su nombre.
 

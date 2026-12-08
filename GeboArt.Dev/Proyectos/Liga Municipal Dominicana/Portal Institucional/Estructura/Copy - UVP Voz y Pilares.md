@@ -9,7 +9,7 @@ estado: borrador para aprobación del dueño
 
 # Copy: UVP institucional, voz y pilares de contenido
 
-Perfil: [[Perfil-Cliente]] · Índice: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Portal Institucional]] · Decisión: [[Decision - Aprobacion Revelacion 2026-11-19]]
+Perfil: [[GeboArt.Dev/Proyectos/Smart Logic Solutions/Perfil-Cliente]] · Índice: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Portal Institucional]] · Decisión: [[Decision - Aprobacion Revelacion 2026-11-19]]
 
 Taxonomía: `[Seguro]` respaldado por el vault o por el texto normativo · `[Probable]` inferido · `[Especulando]` hipótesis.
 
@@ -297,4 +297,4 @@ Regla técnica asociada (para backend-dev): si no hay red ni caché, responder c
 6. Verificación manual del estado de A2, E1 y A3 en OGTIC antes de mostrar cualquier sello o afirmación.
 7. Línea base: sin analítica no hay metas numéricas; fijarlas tras 90 días.
 
-Ninguna cifra de este documento proviene de una fuente no citada en [[Perfil-Cliente]] o de las normas A2:2023 y B2:2017.
+Ninguna cifra de este documento proviene de una fuente no citada en [[GeboArt.Dev/Proyectos/Smart Logic Solutions/Perfil-Cliente]] o de las normas A2:2023 y B2:2017.

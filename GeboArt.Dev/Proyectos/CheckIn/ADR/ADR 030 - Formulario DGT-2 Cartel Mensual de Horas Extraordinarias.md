@@ -18,7 +18,7 @@ spec_origen: "[[Spec - Formulario-DGT-2-Horas-Extras]]"
 
 - **Estado**: Propuesto (en espera de autorización del Dueño)
 - **Fecha**: 2026-11-18
-- **Proyecto**: [[CheckIn]] · [[CheckIn|Inicio CheckIn]] · [[Pendientes|Backlog P1]]
+- **Proyecto**: [[CheckIn]] · [[CheckIn|Inicio CheckIn]] · [[GeboArt.Dev/Proyectos/Smart Logic Solutions/Pendientes|Backlog P1]]
 - **Dominio**: Cumplimiento Laboral Dominicano, Horas Suplementarias y Extraordinarias, Formulario DGT-2, Portal SIRLA (MT), Sanitización CSV RFC 4180, Generación Vectorial PDF con Hash SHA-256
 - **Especificación Funcional**: [[Spec - Formulario-DGT-2-Horas-Extras]]
 

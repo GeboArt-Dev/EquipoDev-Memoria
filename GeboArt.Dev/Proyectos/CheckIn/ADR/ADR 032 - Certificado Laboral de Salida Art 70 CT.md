@@ -18,7 +18,7 @@ spec_origen: "[[Spec - Certificado-Laboral-Salida-Art70]]"
 
 - **Estado**: Propuesto (en espera de autorización del Dueño)
 - **Fecha**: 2026-11-18
-- **Proyecto**: [[CheckIn]] · [[CheckIn|Inicio CheckIn]] · [[Pendientes|Backlog P1]]
+- **Proyecto**: [[CheckIn]] · [[CheckIn|Inicio CheckIn]] · [[GeboArt.Dev/Proyectos/Smart Logic Solutions/Pendientes|Backlog P1]]
 - **Dominio**: Cumplimiento Laboral Dominicano, Desvinculación y Terminación de Contratos, Ministerio de Trabajo RD (DGT), Pureza Fáctica de Certificaciones Laborales, Generación Vectorial PDF (PDFKit), Hash SHA-256 de Integridad, Primitivas Baseline Web (`<dialog>`, `@container`)
 - **Especificación Funcional**: [[Spec - Certificado-Laboral-Salida-Art70]]
 

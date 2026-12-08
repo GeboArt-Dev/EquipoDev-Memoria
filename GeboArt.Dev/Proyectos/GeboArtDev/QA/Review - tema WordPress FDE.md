@@ -1,0 +1,102 @@
+---
+tipo: review
+proyecto: GeboArtDev
+fecha: 2026-12-01
+autor: code-reviewer
+tema: geboartdev 1.0.0
+adr: ADR 002
+compuerta: G1
+tags: [GeboArtDev, review]
+---
+
+# Review - tema WordPress FDE (`geboartdev` 1.0.0)
+
+Proyecto: [[Proyectos/GeboArtDev/GeboArtDev]] · [[ADR 002 - tema WordPress FDE]] · [[Decision - tema WordPress Stitch 2026-11-30]] · [[Implementacion - tema WordPress FDE]] · [[QA - tema WordPress FDE]]
+
+## Veredicto: **APROBADO para G1** (subir el zip sin activar)
+- 0 Bloqueantes.
+- Los Importantes I1-I7 se cierran antes de G1b o de G2, según se indica en cada uno.
+- No se fusiona en `Production` hasta después de G2 (ADR 9.1).
+
+## Ejecución
+| Comando | Resultado |
+|---|---|
+| `lint:php` | 69 archivos, 0 errores |
+| `npm test` (unit + qa) | 265/265 |
+| Integración | Vale la de la Re-QA (110/110) |
+| Zip frente al árbol del tema | Idéntico, salvo `gilroy/LEEME.txt`, que se excluye a propósito |
+
+## Importantes
+- **I1** `inc/cache.php:27`: la purga de atec no hace nada al guardar desde el editor de bloques o la REST, porque `\ATEC_WPCA\Tools` no está cargada fuera de wp-admin. Solución: si atec está activo, hacer `require_once` de `atec-wpca-pcache-tools.php` antes de llamarla. Prueba en G1b: guardar por REST y comprobar `X-Cache` en una petición anónima. *(antes de G2)*
+- **I2** `parts/header.html:4` y `parts/footer.html:1`: falta `"templateLock":"contentOnly"`. El `<dialog>` repartido en bloques HTML es frágil. Añadir el bloqueo y un test. *(antes de G1b)*
+- **I3** `ops/smoke.mjs:8`: comprueba las 3 páginas nuevas, que tras un rollback dan 404, y omite las legales, las categorías, 20 entradas y la búsqueda. Separar `RUTAS_BASE` de `RUTAS_NUEVAS`. *(antes de G2)*
+- **I4** `ops/rollback.mjs:12,35`: las páginas nuevas solo vuelven a borrador si se pasa `--nuevas`. Tomar los ids de `nuevas.json` (lo escribe swap) o abortar sin ellos, y actualizar el runbook 9.4. *(antes de G2)*
+- **I5** `ops/drafts.mjs:18`: envía `template` con Hello activo, lo que da 400, y no evita duplicados. Crear los borradores sin `template` y saltar los slugs `tema-borrador-*` que ya existan. *(antes de G1b)*
+- **I6** `tests/unit/ops.test.mjs`: solo se prueban las funciones puras. Exportar `main(argv,{fetchImpl,env})` en cada script y probar los flujos (dry-run sin `fetch`, rollback con verificación, smoke). Faltan `rollback.spec.mjs` en Playground con Hello+Elementor+HFE y el simulacro E1 cronometrado (≤10 min). *(antes de G2)*
+- **I7**: el trabajo está en la rama `Production`. El ADR 9.1 exige `feature/tema-geboartdev`. *(antes del primer commit)*
+
+## Menores
+- **M1** `ops/lib.mjs:79`: restaurar `_elementor_edit_mode` desde el respaldo y verificar `template` y `meta` en `rollback.mjs:30`.
+- **M2** `ops/swap.mjs:35`: con `--blog`, enviar solo la meta, sin `'x'.repeat(20)`.
+- **M3** `inc/bindings.php:86`: falta `registerBlockBindingsSource` en el editor (desviación no declarada).
+- **M4** `inc/cpt-proyecto.php:58`: la taxonomía necesita `rewrite:false`, `query_var:false` y `publicly_queryable:false`.
+- **M5** `inc/cache.php:37`: purgar también al despublicar (`transition_post_status`).
+- **M6** `inc/assets.php:39`: `topologia.js` se carga en todas las URL. Cargarlo solo en la portada.
+- **M7**: hay cadenas que no se pueden traducir (bindings, theme.js, editor.js, setup, menú, ajustes; "Pie navegacion" sin tilde). Envolverlas con `__()`/`wp.i18n` o quitar `translation-ready`.
+- **M8** `style.css:10`: `Requires PHP: 8.1`. Verificar la versión de PHP del servidor (Salud del sitio) **antes de G1**.
+- **M9**: `og-default.png` y `site-icon-512.png` no se usan en el tema. Sacarlos o documentarlos.
+- **M10** `playground/seed.php:5`: añadir una guarda CLI. Confirmar que `/tools/theme/package.json` devuelve 403 en LiteSpeed.
+- **M11**: excluir `tools/theme/screenshots/` (9,4 MB) del repo.
+- **M12** `scripts/build-zip.mjs:17`: `'C:\\Windows'`.
+- **M13** `assets/js/theme.js:122`: falta manejar `popstate` en el filtro de proyectos.
+
+## Verificaciones conformes (resumen)
+- **Escape completo:** bloques, bindings y `%telefono%`.
+- **Ajustes:** `manage_options`, nonce, `sanitize_callback` estricto y REST con `additionalProperties:false`.
+- **Entradas:** única entrada externa (`?tipo=`) saneada. Sin `eval` ni `include` dinámico. Comprobación de `ABSPATH`.
+- **CPT:** no público y con 404.
+- **Purga de caché:** solo con usuario autenticado.
+- **ADR 002:** `theme.json` como fuente única, modo sin parpadeo (242 B), 0 CDN/jQuery y presupuestos cumplidos.
+- **Scripts ops:** dry-run por defecto y `--confirm` para escribir. La contraseña se redacta y nunca se escribe `_elementor_data`.
+- **Repo:** sin secretos ni Gilroy. README en 1.0.0.
+
+## Desviaciones
+Las 1, 2, 3, 5, 7 y 8 son razonables. La 4 solo es válida con I2. La 6 se acepta con la reserva M13. La no declarada es M3.
+
+## Condiciones
+- **G1:** se puede subir ya, una vez comprobado M8.
+- **Antes de G1b:** I2 e I5.
+- **Antes de G2:** I1, I3, I4, I6 (con E1 ≤10 min) e I7.
+- Después se hace una nueva revisión solo de los cambios.
+
+## Re-review (2026-12-01)
+
+### Veredicto: **APROBADO** (0 Bloqueantes). Antes de G2 se cierra N1 (runbook 9.4).
+
+### Ejecución
+| Comando | Resultado |
+|---|---|
+| `npm --prefix tools/theme run lint:php` | 69 archivos, 0 errores (PHP 8.2.36) |
+| `npm --prefix tools/theme test` (unit + qa) | 290/290 |
+| Zip frente al tema (`diff -rq`) | Idéntico salvo `gilroy/LEEME.txt`. 150 entradas. Sin `tools/`, `mu-e1`, `seed*`, `screenshots/`, `.mjs`, `package*`, `.env` |
+| `git check-ignore` | `tools/theme/{screenshots,dist,node_modules,test-results}` y `tools/fde/` ignorados |
+| Integración | No se repitió; vale la de la revisión 3 (129/129, E1 de 6,9 min) |
+
+### Estado I/M
+- **Resueltos:** I1 (falta comprobar `X-Cache` en G1b), I2, I3, I5, I6, I7 y M1-M13.
+- **M8:** el dueño confirma PHP ≥ 8.2.35 en el servidor. Coherente en `style.css:10`, `readme.txt:4` y `README.md:117`.
+- **M10:** el dueño confirma el 403 en LiteSpeed.
+- **I4 parcial:** el código está bien (`rollback.mjs:19-20,41-46`, `swap.mjs:28-30`); falta el runbook (N1).
+- **Seguridad E1:** `mu-e1.php` solo existe en el sistema de archivos virtual de Playground (`scripts/playground.mjs:28`). Los `seed*.php` requieren `/wordpress/wp-load.php`, que solo existe en Playground. `tools/theme/.htaccess` tiene `Require all denied`.
+
+### Hallazgos nuevos
+- **N1 [Importante, antes de G2]** ADR 002 §9.4, fila 2-5: documentar que el rollback necesita `nuevas.json` (o `--sin-nuevas`) y que pone `page_for_posts=0` antes de restaurar la meta de 5730. Ese orden no se invierte a mano.
+- **N2 [Menor]** `ops/rollback.mjs:20` y `swap.mjs:23`: validar los ids de `nuevas.json` (enteros > 0 y que no sean páginas publicadas) y `--date` con `^\d{4}-\d{2}-\d{2}$`.
+- **N3 [Menor]** `ops/rollback.mjs:46`: releer la 5730 y comprobar `_elementor_edit_mode`.
+- **N4 [Menor]** `playground/mu-e1.php`: añadir una guarda que compare el host exacto (127.0.0.1 o localhost).
+- **N5 [Menor]** `playground/seed.php:8` y `seed-e1.php:8`: comparar el host exacto con `wp_parse_url` en vez de `strpos`.
+
+### Condiciones
+- **G1:** el dueño confirma PHP ≥ 8.2.35 (M8) y el 403 de `tools/` (M10).
+- **G1b:** comprobar `X-Cache` (I1).
+- **Antes de G2:** N1 obligatorio. N2-N5 recomendables.

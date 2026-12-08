@@ -18,7 +18,7 @@ spec_origen: "[[Spec - Regimen-Disciplinario-Progresivo-Amonestaciones]]"
 
 - **Estado**: Aprobado por el Dueño
 - **Fecha**: 2026-11-19
-- **Proyecto**: [[CheckIn]] · [[CheckIn|Inicio CheckIn]] · [[Pendientes|Backlog P1]]
+- **Proyecto**: [[CheckIn]] · [[CheckIn|Inicio CheckIn]] · [[GeboArt.Dev/Proyectos/Smart Logic Solutions/Pendientes|Backlog P1]]
 - **Dominio**: Cumplimiento Laboral Dominicano, Régimen Disciplinario Progresivo, Facultad Sancionadora Patronal (Art. 42 CT), Obligaciones y Prohibiciones del Trabajador (Art. 47 CT), Justificación de Despido (Art. 88 Ord. 11 y 12 CT), Prohibición de Multas Salariales (Arts. 196 y 211 CT), Fe Pública con Testigos Patronales ante Negativa de Firma, Compilación Vectorial PDFKit (Exactamente 1 Página Carta), Hash Criptográfico SHA-256 de No-Repudio, Primitivas Web Baseline (`<dialog>`, `@container`)
 - **Especificación Funcional**: [[Spec - Regimen-Disciplinario-Progresivo-Amonestaciones]]
 

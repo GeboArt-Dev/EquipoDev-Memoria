@@ -12,7 +12,7 @@ tags: ["CheckIn", "planificacion", "presupuesto", "roi", "viabilidad-comercial",
 
 # Presupuesto Operativo, Asignación de Recursos y Viabilidad Comercial (Etapa P) — CheckIn
 
-Enlace al proyecto: [[CheckIn]] · [[GeboArt.Dev/Proyectos/CheckIn/CheckIn|Inicio]] · [[Sistema/ADR-Hibrido]] · [[Estructura/Narrativa-y-UX]] · [[GeboArt.Dev/Proyectos/SLS/Perfil-Cliente]]  
+Enlace al proyecto: [[CheckIn]] · [[GeboArt.Dev/Proyectos/CheckIn/CheckIn|Inicio]] · [[Sistema/ADR-Hibrido]] · [[Estructura/Narrativa-y-UX]] · [[GeboArt.Dev/Proyectos/Smart Logic Solutions/Perfil-Cliente]]  
 Estado: Formalizado y validado para gobernanza de cuenta  
 Fecha: 2026-11-08  
 Responsable: Director de Gestión de Cuentas (Account Lead) — Tête Creative Agency  

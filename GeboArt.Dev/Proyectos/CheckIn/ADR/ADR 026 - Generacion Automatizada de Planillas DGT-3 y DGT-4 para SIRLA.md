@@ -18,7 +18,7 @@ spec_origen: "[[Spec - Planillas-DGT-3-y-DGT-4-SIRLA]]"
 
 - **Estado**: Propuesto (en espera de autorización del Dueño)
 - **Fecha**: 2026-11-18
-- **Proyecto**: [[CheckIn]] · [[CheckIn|Inicio CheckIn]] · [[Pendientes|Backlog P0]]
+- **Proyecto**: [[CheckIn]] · [[CheckIn|Inicio CheckIn]] · [[GeboArt.Dev/Proyectos/Smart Logic Solutions/Pendientes|Backlog P0]]
 - **Dominio**: Cumplimiento Laboral Dominicano, Planillas Ministeriales DGT-3 / DGT-4, Portal SIRLA (MT), Validación Pre-vuelo (Módulo 10 JCE), Sanitización CSV RFC 4180, Resúmenes Ejecutivos en PDF con Hash SHA-256
 - **Especificación Funcional**: [[Spec - Planillas-DGT-3-y-DGT-4-SIRLA]]
 

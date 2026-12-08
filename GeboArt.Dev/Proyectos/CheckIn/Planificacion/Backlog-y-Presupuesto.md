@@ -13,7 +13,7 @@ tags: ["CheckIn", "planificacion", "gobernanza-n3", "colaboradores", "onboarding
 
 # Planificación Estratégica y Backlog: CheckIn
 
-Enlace al proyecto: [[CheckIn]] · [[Inicio]] · [[Sistema/ADR-Hibrido]] · [[Estructura/Narrativa-y-UX]] · [[GeboArt.Dev/Proyectos/SLS/Perfil-Cliente]]  
+Enlace al proyecto: [[CheckIn]] · [[Inicio]] · [[Sistema/ADR-Hibrido]] · [[Estructura/Narrativa-y-UX]] · [[GeboArt.Dev/Proyectos/Smart Logic Solutions/Perfil-Cliente]]  
 Estado: APROBADO POR LA CEO (Gobernanza Nivel 3)  
 Bloqueo ID: `BLK-RESPIRA-CheckIn-20261108`  
 Fecha: 2026-11-08  
@@ -106,5 +106,5 @@ De acuerdo con el Protocolo Global de Gobernanza TÊTE 360, la Etapa P activa un
 - Presupuesto y Viabilidad Financiera: [[Planificacion/Presupuesto-y-Viabilidad]]
 - Decisión de Arquitectura: [[Sistema/ADR-Hibrido]]
 - Diagnóstico de Estructura: [[Estructura/Narrativa-y-UX]]
-- Perfil del Cliente: [[GeboArt.Dev/Proyectos/SLS/Perfil-Cliente]]
+- Perfil del Cliente: [[GeboArt.Dev/Proyectos/Smart Logic Solutions/Perfil-Cliente]]
 - Índice Maestro: [[Inicio]]

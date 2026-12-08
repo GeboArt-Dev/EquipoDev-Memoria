@@ -19,3 +19,4 @@ tags: [proyectos, indice]
 - [[Inicio|← Inicio de la Bóveda]]
 
 - **[[GeboArt.Dev/Proyectos/CheckIn/Inicio|CheckIn]]** — Asistencia, turnos y pre-nómina para pymes dominicanas.
+- **[[GeboArt.Dev/Proyectos/Smart Logic Solutions/Inicio|Smart Logic Solutions]]** — Logística, entregas y liquidaciones de SLS.

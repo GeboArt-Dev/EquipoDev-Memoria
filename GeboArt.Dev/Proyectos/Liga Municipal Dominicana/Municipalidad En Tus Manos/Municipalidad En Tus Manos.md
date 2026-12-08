@@ -14,14 +14,14 @@ fecha: 2026-11-18
 Nota índice del proyecto **Municipalidad En Tus Manos** (municipalidadentusmanos.gob.do), perteneciente a [[LMD]].
 
 ## 🧭 Ciclo Estratégico RESPIRA® (v4.3.42 — Completado)
-- [[Perfil-Cliente|Etapa R — Revelación: Diagnóstico 360° y Perfil del Cliente (Modales USO DE RECURSOS + Impresión Infraestructura Peatonal)]]
+- [[GeboArt.Dev/Proyectos/Liga Municipal Dominicana/Municipalidad En Tus Manos/Perfil-Cliente|Etapa R — Revelación: Diagnóstico 360° y Perfil del Cliente (Modales USO DE RECURSOS + Impresión Infraestructura Peatonal)]]
 - [[Estructura/Narrativa-y-UX|Etapa E — Estructura: Narrativa de Transparencia, 4 Arquetipos UX Mobile-First (.metm-tm-*) y Ficha Imprimible Peatonal]]
 - [[Sistema/ADR-Hibrido|Etapa S — Sistema: ADR Híbrido de Sistema Visual .metm-tm-*, Contratos ACF y Motor de Impresión Determinista]]
 - [[Planificacion/Backlog-y-Presupuesto|Etapa P — Planificación: Backlog Consolidado y Compuerta Aprobada (BLK-RESPIRA-METM-20261118)]]
 - [[Implementacion/Certificado-Doble-QA|Etapa I — Implementación: Certificado de Doble QA Vinculante (18/18 PASS, CA-01 a CA-04, LISTO PARA MERGE)]]
 - [[Resultados/Reporte-Telemetria-Dual|Etapa R — Resultados: Reporte de Telemetría Dual y Despliegue Beta v4.3.42 (HTTP 200 OK)]]
 - [[Aprendizajes/Hipotesis-Validadas|Etapa A — Alineación: Hipótesis Validadas (Impresión Determinista de Acordeones y Arquetipos .metm-tm-*)]]
-- [[Pendientes|Panel de Pendientes y Gobernanza del Proyecto]]
+- [[GeboArt.Dev/Proyectos/Liga Municipal Dominicana/Municipalidad En Tus Manos/Pendientes|Panel de Pendientes y Gobernanza del Proyecto]]
 
 ## 🖥️ Infraestructura de Servidor Asociada
 - [[../Servidor/Servidor - srvadm01 (LMD)|Servidor de Producción LMD — srvadm01.lmd.gob.do (62.151.177.101)]]

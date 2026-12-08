@@ -17,7 +17,7 @@ spec_origen: "[[Spec - Auto-Onboarding-OCR-Cedula-y-OTP-Quiosco]]"
 
 - **Estado**: Propuesto (en espera de autorización del Dueño)
 - **Fecha**: 2026-11-18
-- **Proyecto**: [[CheckIn]] · [[CheckIn|Inicio CheckIn]] · [[Pendientes|Backlog P0]]
+- **Proyecto**: [[CheckIn]] · [[CheckIn|Inicio CheckIn]] · [[GeboArt.Dev/Proyectos/Smart Logic Solutions/Pendientes|Backlog P0]]
 - **Dominio**: Onboarding de Colaboradores, OCR de Cédula Dominicana, Algoritmo Módulo 10 JCE, Enrolamiento Físico de Quioscos, Autenticación OTP Criptográfica, Baseline Web Standards
 - **Referencia Normativa**: Ley 172-13 (Protección de Datos Personales de RD), Algoritmo Oficial de Verificación de Cédula de Identidad y Electoral JCE (Módulo 10), Ley 16-92 (Código de Trabajo)
 

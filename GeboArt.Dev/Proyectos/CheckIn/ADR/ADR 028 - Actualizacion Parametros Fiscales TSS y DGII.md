@@ -16,7 +16,7 @@ referencia: "[[CheckIn]]"
 
 - **Estado**: Propuesto (en espera de autorización del Dueño)
 - **Fecha**: 2026-11-18
-- **Proyecto**: [[CheckIn]] · [[CheckIn|Inicio CheckIn]] · [[Pendientes|Backlog P0]]
+- **Proyecto**: [[CheckIn]] · [[CheckIn|Inicio CheckIn]] · [[GeboArt.Dev/Proyectos/Smart Logic Solutions/Pendientes|Backlog P0]]
 - **Dominio**: Motor Fiscal y de Seguridad Social RD, Ley 87-01, Resolución 01-2025 TSS/CNSS, Escala Salarial DGII Ley 11-92, Topes Cotizables (AFP, SFS, SRL, INFOTEP), Funciones Puras Deterministas in-memory
 - **Referencia Normativa**: Resolución CNSS/TSS 01-2025, Art. 192 y 193 Ley 87-01, Ley 11-92 Art. 296
 

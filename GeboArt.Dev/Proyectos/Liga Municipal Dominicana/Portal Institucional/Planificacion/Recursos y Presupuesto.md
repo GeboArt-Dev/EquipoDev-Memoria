@@ -11,11 +11,11 @@ tags: [portal-institucional-lmd, planificacion, presupuesto]
 
 # Recursos y Presupuesto: Portal Institucional LMD
 
-Índice: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Portal Institucional]] · Cuenta: [[LMD]] · Revelación: [[Perfil-Cliente]] · Sistema: [[ADR-Hibrido]] · Decisiones: [[Decision - Aprobacion Revelacion 2026-11-19]] · [[Decision - Aprobacion Estructura 2026-11-19]] · [[Decision - Aprobacion ADR Sistema 2026-11-19]]
+Índice: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Portal Institucional]] · Cuenta: [[LMD]] · Revelación: [[GeboArt.Dev/Proyectos/Smart Logic Solutions/Perfil-Cliente]] · Sistema: [[ADR-Hibrido]] · Decisiones: [[Decision - Aprobacion Revelacion 2026-11-19]] · [[Decision - Aprobacion Estructura 2026-11-19]] · [[Decision - Aprobacion ADR Sistema 2026-11-19]]
 
 Taxonomía: `[Seguro]` verificado en el vault o en el código · `[Probable]` inferido con evidencia parcial · `[Especulando]` hipótesis sin evidencia.
 
-**Diagnóstico:** el presupuesto, los honorarios, el contrato y el alcance económico del Portal Institucional no están documentados en ninguna parte del vault, y sin ellos no se puede fijar un plan económico ni comprometer fechas con costo. `[Seguro]` ([[Perfil-Cliente]] §2.4 y §5.3, "Pendientes de la cuenta" punto 1).
+**Diagnóstico:** el presupuesto, los honorarios, el contrato y el alcance económico del Portal Institucional no están documentados en ninguna parte del vault, y sin ellos no se puede fijar un plan económico ni comprometer fechas con costo. `[Seguro]` ([[GeboArt.Dev/Proyectos/Smart Logic Solutions/Perfil-Cliente]] §2.4 y §5.3, "Pendientes de la cuenta" punto 1).
 
 ## 1. Lo que se sabe y lo que no se sabe
 
@@ -25,11 +25,11 @@ Taxonomía: `[Seguro]` verificado en el vault o en el código · `[Probable]` in
 |---|---|---|
 | Meta: recertificar NORTIC (orden A2:2023 + B2, E1:2026, renovación A3, A4 al final) | `[Seguro]` | [[Decision - Aprobacion Revelacion 2026-11-19]] |
 | Alcance técnico: `lmd.gob.do` (WordPress, temas padre e hijo). `/transparencia` (Joomla) fuera por ahora | `[Seguro]` | Ídem |
-| Responsable y punto focal: el dueño | `[Seguro]` | [[Perfil-Cliente]] |
+| Responsable y punto focal: el dueño | `[Seguro]` | [[GeboArt.Dev/Proyectos/Smart Logic Solutions/Perfil-Cliente]] |
 | Plan Hibrido-360 aprobado; ADR Híbrido aprobado el 2026-11-19 | `[Seguro]` | Decisiones del 2026-11-19 |
 | Analítica: GA4 con Consent Mode v2 y banner de cookies obligatorio. Sin alojamiento propio. Sustituye la recomendación de Matomo | `[Seguro]` | [[Decision - Aprobacion ADR Sistema 2026-11-19]] |
-| Hitos objetivo (hoy `[Especulando]`): P0 cierra 2026-12-31; P1 y solicitud A2+B2 el 2027-02-28; solicitud A3 a más tardar 2027-03-01; E1 2027-03-31; P2 desde 2027-04 | `[Especulando]` | [[Perfil-Cliente]] §5 |
-| Plazo duro: la A3-2014 vence el 01/04/2027 | `[Seguro]` según el dueño; estado por verificar a mano en OGTIC | [[Perfil-Cliente]] §1 |
+| Hitos objetivo (hoy `[Especulando]`): P0 cierra 2026-12-31; P1 y solicitud A2+B2 el 2027-02-28; solicitud A3 a más tardar 2027-03-01; E1 2027-03-31; P2 desde 2027-04 | `[Especulando]` | [[GeboArt.Dev/Proyectos/Smart Logic Solutions/Perfil-Cliente]] §5 |
+| Plazo duro: la A3-2014 vence el 01/04/2027 | `[Seguro]` según el dueño; estado por verificar a mano en OGTIC | [[GeboArt.Dev/Proyectos/Smart Logic Solutions/Perfil-Cliente]] §1 |
 | Hosting existente: servidor de producción srvadm01 de la LMD | `[Seguro]` en el índice de cuenta | [[LMD]] |
 | Costo de licencias del ADR: fuentes Poppins (SIL OFL), Bootstrap 5.2.1 (MIT) y Kit SDD de OGTIC, todos sin costo de licencia declarado | `[Probable]` | [[ADR-Hibrido]] §2.3 |
 
@@ -53,7 +53,7 @@ Columnas: horas estimadas (H), tarifa, costo estimado, costo aprobado, observaci
 
 | # | Rubro | Alcance de referencia (vault) | Horas | Tarifa | Costo estimado | Costo aprobado | Obs. |
 |---|---|---|---|---|---|---|---|
-| 1 | Desarrollo ola P0 (sin código: configuración, contenido, documentos) | P0-1 a P0-6 de [[Perfil-Cliente]] §5.1 | | | | | |
+| 1 | Desarrollo ola P0 (sin código: configuración, contenido, documentos) | P0-1 a P0-6 de [[GeboArt.Dev/Proyectos/Smart Logic Solutions/Perfil-Cliente]] §5.1 | | | | | |
 | 2 | Desarrollo ola P1 (código: EP-10 a EP-20) | Frontera padre/hijo, integridad, directorio, activos, portada D4, SEO, seguridad, medición, cabecera y pie ([[ADR-Hibrido]] §6) | | | | | |
 | 3 | Desarrollo ola P2 (EP-30 a EP-37) | OpenAPI, boletín, dataset, saneamiento, A4 | | | | | |
 | 4 | QA (EP-18: PHPUnit, tests node, axe, validador HTML, Lighthouse CI) | Requiere entorno aislado autorizado | | | | | |
@@ -138,7 +138,7 @@ Dependencias críticas de recursos: el logo oficial bloquea EP-20; Jurídica blo
 
 ## 6. Estimación de presupuesto_total_usd
 
-`presupuesto_total_usd: 0.00` con la nota **no documentado**. No se encontró ninguna cifra de presupuesto, honorarios ni contrato del Portal Institucional en el vault: revisados [[Perfil-Cliente]], [[ADR-Hibrido]], las tres notas de `Decisiones/`, [[LMD]], `Municipalidad En Tus Manos\Cuenta\Memoria-Cuenta-LMD-Integracion-M2M.md` y [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Portal Institucional|Portal Institucional]].
+`presupuesto_total_usd: 0.00` con la nota **no documentado**. No se encontró ninguna cifra de presupuesto, honorarios ni contrato del Portal Institucional en el vault: revisados [[GeboArt.Dev/Proyectos/Smart Logic Solutions/Perfil-Cliente]], [[ADR-Hibrido]], las tres notas de `Decisiones/`, [[LMD]], `Municipalidad En Tus Manos\Cuenta\Memoria-Cuenta-LMD-Integracion-M2M.md` y [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Portal Institucional|Portal Institucional]].
 
 Nota de segregación de cuentas: el único presupuesto documentado en el vault (`Municipalidad En Tus Manos\Planificacion\Backlog-y-Presupuesto.md`, `presupuesto_total_usd: 0.00` con costo de infraestructura y licencias `$0.00 USD` para METM) pertenece a otro proyecto y **no se extrapola** al Portal Institucional.
 

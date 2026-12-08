@@ -4,12 +4,12 @@ proyecto: "Equipo-Dev"
 estado: borrador
 fecha: 2026-10-29
 tags: [equipo-dev, marketing, spec, respira, gobernanza]
-referencia: [[Equipo-Dev]]
+referencia: [[Proyectos/Equipo-Dev/Inicio]]
 ---
 
 # Spec - Integración de Metodología RESPIRA® y Operación Unificada Marketing + Desarrollo de Software
 
-[[Equipo-Dev]] · [[Tete-Creative-Agency]]
+[[Proyectos/Equipo-Dev/Inicio]] · [[Tete-Creative-Agency]]
 
 ## 1. Diagnóstico y Visión de Agencia Híbrida
 

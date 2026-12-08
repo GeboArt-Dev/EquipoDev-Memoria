@@ -18,7 +18,7 @@ spec_origen: "[[Spec - Gestion-de-Puestos-y-Documentacion-Adjunta]]"
 
 - **Estado**: Propuesto (en espera de autorización del Dueño)
 - **Fecha**: 2026-11-18
-- **Proyecto**: [[CheckIn]] · [[CheckIn|Inicio CheckIn]] · [[Pendientes|Backlog P0]]
+- **Proyecto**: [[CheckIn]] · [[CheckIn|Inicio CheckIn]] · [[GeboArt.Dev/Proyectos/Smart Logic Solutions/Pendientes|Backlog P0]]
 - **Dominio**: Estructura Organizacional, Gestión de Puestos (Job Positions), Repositorio Documental Operativo, Streaming Seguro Multi-Tenant, Auditoría Laboral
 - **Especificación Funcional**: [[Spec - Gestion-de-Puestos-y-Documentacion-Adjunta]]
 

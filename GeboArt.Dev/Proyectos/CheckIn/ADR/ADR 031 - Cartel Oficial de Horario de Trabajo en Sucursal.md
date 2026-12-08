@@ -18,7 +18,7 @@ spec_origen: "[[Spec - Cartel-Oficial-Horario-Sucursal-Art159]]"
 
 - **Estado**: Propuesto (en espera de autorización del Dueño)
 - **Fecha**: 2026-11-18
-- **Proyecto**: [[CheckIn]] · [[CheckIn|Inicio CheckIn]] · [[Pendientes|Backlog P1]]
+- **Proyecto**: [[CheckIn]] · [[CheckIn|Inicio CheckIn]] · [[GeboArt.Dev/Proyectos/Smart Logic Solutions/Pendientes|Backlog P1]]
 - **Dominio**: Cumplimiento Laboral Dominicano, Derecho Colectivo e Inspección del Trabajo, Ministerio de Trabajo RD (DGT), Generación Vectorial PDF de Doble Ejemplar (PDFKit), Hash SHA-256 de Integridad, Primitivas Baseline Web (`<dialog>`)
 - **Especificación Funcional**: [[Spec - Cartel-Oficial-Horario-Sucursal-Art159]]
 

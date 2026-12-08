@@ -16,7 +16,7 @@ normativa_laboral: "N/A (Infraestructura de Datos y Resiliencia del Sistema)"
 
 - **Estado**: Propuesto (En pase a revisión de Dueño y Equipo-Dev)
 - **Fecha**: 2026-11-28
-- **Proyecto**: [[CheckIn]] · [[CheckIn|Inicio CheckIn]] · [[Pendientes|Backlog Técnico]]
+- **Proyecto**: [[CheckIn]] · [[CheckIn|Inicio CheckIn]] · [[GeboArt.Dev/Proyectos/Smart Logic Solutions/Pendientes|Backlog Técnico]]
 - **Dominio**: Resiliencia de Infraestructura, PostgreSQL 16+, Next.js 16 App Router Server Startup Hooks (`src/instrumentation.ts`), Prisma ORM 6+, Advisory Locking Distribuido, Migraciones Programáticas Desatendidas y Zero-Touch Onboarding
 - **Referencia del Sistema**: [[CheckIn]]
 
@@ -288,6 +288,6 @@ Cabeceras: `Accept: application/json`
 ## 9. Enlaces y Trazabilidad
 
 - Documento de Inicio: [[CheckIn]]
-- Backlog de Tareas: [[Pendientes]]
+- Backlog de Tareas: [[GeboArt.Dev/Proyectos/Smart Logic Solutions/Pendientes]]
 - Módulo de Conexión Prisma: `src/lib/db.ts`
 - Hook de Inicio Next.js: `src/instrumentation.ts`

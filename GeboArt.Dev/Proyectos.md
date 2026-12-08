@@ -14,12 +14,12 @@ Elegir un proyecto antes de consultar su estado o registrar decisiones.
 ## Proyectos
 
 - [[AsDB|AgendyDB]]
-- [[Equipo Dev|Equipo-Dev]]
+- [[Proyectos/Equipo-Dev/Inicio|Equipo-Dev]]
 - [[EDM|EquipoDev-Memoria]]
 - [[KOC|Kelor Original Clothing]]
 - [[METM|Municipalidad En Tus Manos]]
 - [[GeboArt.Dev/Proyectos/Office OpenClaw Server/Inicio|Office OpenClaw Server]]
-- [[GeboArt.Dev/Proyectos/SLS/SLS|Smart Logic Solutions (SLS)]]
+- [[SLS|Smart Logic Solutions (SLS)]]
 - [[GeboArt.Dev/Proyectos/tabulatum-system/Inicio|Tabulatum System]]
 - [[TETE360|Tête Creative Agency]]
 

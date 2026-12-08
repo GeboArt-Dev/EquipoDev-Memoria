@@ -18,7 +18,7 @@ spec_origen: "[[Spec - Comunicaciones-Terminacion-DGT-48h]]"
 
 - **Estado**: Propuesto (en espera de autorización del Dueño)
 - **Fecha**: 2026-11-18
-- **Proyecto**: [[CheckIn]] · [[CheckIn|Inicio CheckIn]] · [[Pendientes|Backlog P0]]
+- **Proyecto**: [[CheckIn]] · [[CheckIn|Inicio CheckIn]] · [[GeboArt.Dev/Proyectos/Smart Logic Solutions/Pendientes|Backlog P0]]
 - **Dominio**: Terminación Laboral, Derecho Procesal Laboral Dominicano, Notificaciones Ministeriales DGT, Generación Vectorial de Cartas Oficiales en PDF, Cálculo de Plazos Fatales Hábiles
 - **Especificación Funcional**: [[Spec - Comunicaciones-Terminacion-DGT-48h]]
 

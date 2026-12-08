@@ -18,7 +18,7 @@ spec_origen: "[[Spec - Semanas-Partidas-Horas-Extras]]"
 
 - **Estado**: Propuesto (en espera de autorización del Dueño)
 - **Fecha**: 2026-11-18
-- **Proyecto**: [[CheckIn]] · [[CheckIn|Inicio CheckIn]] · [[Pendientes|Backlog Maestro]]
+- **Proyecto**: [[CheckIn]] · [[CheckIn|Inicio CheckIn]] · [[GeboArt.Dev/Proyectos/Smart Logic Solutions/Pendientes|Backlog Maestro]]
 - **Dominio**: Motor de Nómina y Liquidación Salarial RD, Horas Suplementarias y Extraordinarias, Cómputo Semanal Continuo Lunes-Domingo, Atribución Cronológica Pro-Rata, Inmutabilidad Contable, Auditoría Ministerial DGT
 - **Especificación Funcional**: [[Spec - Semanas-Partidas-Horas-Extras]]
 

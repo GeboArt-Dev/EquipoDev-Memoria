@@ -87,6 +87,7 @@ Sistema web especializado en el registro de entradas y salidas, cálculo de hora
 
 ## Certificaciones de Calidad (QA)
 
+- [[GeboArt.Dev/Proyectos/CheckIn/QA/QA - devfix-guided-tour-interactividad-turnos|QA - Interactividad del Tour Guiado, Filas Turnos y Seed Demo (devfix, APROBADO)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/QA/QA - Cartel-Oficial-Horario-Sucursal-Art159|QA - Cartel Oficial de Horario de Trabajo en Sucursal (ADR 031, APROBADO)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/QA/QA - Formulario-DGT-2-Horas-Extras|QA - Formulario DGT-2 Cartel Mensual de Horas Extraordinarias (ADR 030, APROBADO)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/QA/QA - Auto-Onboarding-OCR-Cedula-y-OTP-Quiosco|QA - Auto-Onboarding OCR Cédula JCE y Enrolamiento OTP Quiosco (ADR 029, APROBADO)]]
@@ -135,6 +136,7 @@ Sistema web especializado en el registro de entradas y salidas, cálculo de hora
 - [[GeboArt.Dev/Proyectos/CheckIn/Code-Review/CR - auth-split-screen-payoneer|Code Review - Autenticación Split-Screen Estilo Payoneer y Registro Autónomo (ADR 017)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Code-Review/CR - rediseno-visual-flyonui|Code Review - Rediseño Integral de UI y Dashboard Estilo FlyonUI (ADR 016)]]
 
+- [[GeboArt.Dev/Proyectos/CheckIn/Fixes/Fix - devfix-guided-tour-interactividad-turnos|Fix 0.3.1 - Interactividad del Tour Guiado, filas clicables en /admin/turnos y seed demo mínimo]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Fixes/Fix - regresion-cta-vinculacion-qr|Fix - Remediación y Auditoría: Regresión de Botones CTA en Vinculación QR (/pair)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Fixes/Fix - tema-oscuro-dashboard|Fix - Remediación y Auditoría: Tema Oscuro en App Shell y Dashboard (/admin)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Fixes/Fix - auth-viewport-adaptive-scaling|Fix - Remediación y Auditoría: Escalado Adaptativo Vertical en Autenticación (/login y /registro)]]
@@ -236,7 +238,7 @@ Sistema web especializado en el registro de entradas y salidas, cálculo de hora
 - [[GeboArt.Dev/Proyectos/CheckIn/Implementacion/Certificado-Doble-QA|Certificado de Doble QA e Implementación (Etapa I)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Resultados/Reporte-Telemetria-Dual|Reporte de Telemetría Dual (Etapa R - Resultados)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Aprendizajes/Hipotesis-Validadas|Aprendizajes e Hipótesis Validadas (Etapa A - Alineación)]]
-- [[Pendientes|Pendientes]]
+-[[GeboArt.Dev/Proyectos/CheckIn/Pendientes|Pendientes]]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Revelacion/Diagnostico-Estrategia|Diagnostico-Estrategia]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Revelacion/Diagnostico-Analitica|Diagnostico-Analitica]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Revelacion/Diagnostico-Cuenta|Diagnostico-Cuenta]]
@@ -271,8 +273,11 @@ Sistema web especializado en el registro de entradas y salidas, cálculo de hora
 - [[GeboArt.Dev/Proyectos/CheckIn/Legal/Lega - Ratificación de Calculos|Legal - Ratificación de cálculos (prorrateo §4.6 y factores)]]
 - CR 0.2.4: [[GeboArt.Dev/Proyectos/CheckIn/Code-Review/CR - devfix-feriados-i4-i5|CR - Devfix v0.2.4 feriados I-4 e I-5 (APROBADO ronda 1; I-6 e I-7 para el dueño)]]
 - CR 0.2.5: [[GeboArt.Dev/Proyectos/CheckIn/Code-Review/CR - devfix-ajuste-feriados-daily-y-redondeo-0-2-5|CR - Devfix v0.2.5 (APROBADO ronda 1; redondeo I-NP-7 conforme)]]
+- CR 0.3.1: [[GeboArt.Dev/Proyectos/CheckIn/Code-Review/CR - Release-0-3-1|CR - Release 0.3.1 (ronda 2: CAMBIOS REQUERIDOS, 2 bloqueantes de seguridad en seed; ronda 3: LISTO PARA MERGE, m-5 a m-8 pendientes)]]
 - Spec plantillas de documentos legales: contrato indefinido y consentimiento Ley 172-13 (2026-11-12, **pendiente de aprobación del dueño**): [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - plantillas-documentos-legales-contrato-consentimiento|Spec]]
 - ADR 021 plantillas de documentos legales: contrato individual por tiempo indefinido y consentimiento Ley 172-13 (2026-11-12, **propuesto, pendiente de aprobación del dueño**): [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 021 - Plantillas de Documentos Legales (Contrato Individual y Consentimiento Ley 172-13)|ADR 021]]
 - Legal, cláusulas aprobadas TERCERA variable y OCTAVA A/B (2026-11-12): [[GeboArt.Dev/Proyectos/CheckIn/Legal/Legal - clausulas-aprobadas-tercera-y-octava|Cláusulas]]
 - Etapa 3A frontend (F1 a F12, v0.3.0, sin commit): [[GeboArt.Dev/Proyectos/CheckIn/Implementacion/Dev - etapa-3a-frontend|Dev frontend 3A]]
 - Etapa 3A QA (v0.3.0, 2026-11-12, **RECHAZADO**: CA-3.1.3, CA-3.6.1 y CA-3.6.2): [[GeboArt.Dev/Proyectos/CheckIn/QA/QA - etapa-3a-novedades-contratos-sucursales|QA Etapa 3A]]
+- Verificación release 0.3.1 (2026-12-08; ronda 1: **RECHAZADO** por build; ronda 2: APROBADO; ronda 3: **APROBADO**): [[GeboArt.Dev/Proyectos/CheckIn/QA/QA - Verificacion-Release-0-3-1|QA Verificación Release 0.3.1]]
+- QA UI/UX en navegador release 0.3.1 (2026-12-08, **APROBADO con observaciones** U-1 a U-6): [[GeboArt.Dev/Proyectos/CheckIn/QA/QA - UI-Navegador-Release-0-3-1|QA UI Navegador 0.3.1]]

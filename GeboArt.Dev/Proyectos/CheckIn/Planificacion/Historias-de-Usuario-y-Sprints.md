@@ -6,7 +6,7 @@ estado: propuesto
 fecha: 2026-11-08
 referencia_sistema: "[[Sistema/ADR-Hibrido]]"
 referencia_estructura: "[[Estructura/Narrativa-y-UX]]"
-referencia_revelacion: "[[GeboArt.Dev/Proyectos/SLS/Perfil-Cliente]]"
+referencia_revelacion: "[[GeboArt.Dev/Proyectos/Smart Logic Solutions/Perfil-Cliente]]"
 tags:
   - CheckIn
   - planificacion
@@ -18,7 +18,7 @@ tags:
 
 # Backlog Integral de Historias de Usuario Técnicas y Secuenciación de Sprints — CheckIn
 
-Enlace al proyecto: [[CheckIn]] · [[GeboArt.Dev/Proyectos/CheckIn/CheckIn|Inicio]] · [[Sistema/ADR-Hibrido]] · [[Estructura/Narrativa-y-UX]] · [[GeboArt.Dev/Proyectos/SLS/Perfil-Cliente]]  
+Enlace al proyecto: [[CheckIn]] · [[GeboArt.Dev/Proyectos/CheckIn/CheckIn|Inicio]] · [[Sistema/ADR-Hibrido]] · [[Estructura/Narrativa-y-UX]] · [[GeboArt.Dev/Proyectos/Smart Logic Solutions/Perfil-Cliente]]  
 Estado: Propuesto para aprobación del dueño  
 Fecha: 2026-11-08  
 Autor: Product Owner TÊTE 360  

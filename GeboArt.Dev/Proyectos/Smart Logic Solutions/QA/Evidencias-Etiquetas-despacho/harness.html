@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Harness QA etiquetas de despacho</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Mismo orden que el sitio: bootstrap + site, luego CSS de la etiqueta con ?v= (hrefCss() lo reutiliza en el iframe) -->
+<link href="/Content/bootstrap.css" rel="stylesheet">
+<link href="/Content/Site.css" rel="stylesheet">
+<link href="/Content/Layout.css" rel="stylesheet">
+<link href="/CSS/Etiqueta_Despacho.css?v=qa" rel="stylesheet">
+</head>
+<body>
+<button id="disparador" type="button" class="btn btn-primary m-3">Imprimir etiqueta (disparador)</button>
+<div id="contenedor-Etiqueta-Imprimir"></div>
+
+<script src="/Scripts/jquery-3.7.1.js"></script>
+<script src="/Scripts/bootstrap.bundle.js"></script>
+<script src="/Scripts/fontawesome/all.js"></script>
+<script src="/Scripts/qrcode.min.js"></script>
+<script>
+    // Stubs minimos con la misma semantica que Global.cargarFormularioDinamico / formatTelefono (Js/Global.js 183 y 318)
+    const API_URLS = { etiqueta_despacho: { modal: '_Etiqueta_Despacho' }, vistas: { Parcial: '/vista/Parcial' } };
+    const Global = {
+        cargarFormularioDinamico: function (nombreVista, contenedorSelector, carpeta, callback) {
+            if ($(contenedorSelector).children().length > 0) { if (callback) callback(); return; }
+            $.ajax({ url: API_URLS.vistas.Parcial, type: 'GET', data: { nombreVista: nombreVista, carpeta: carpeta },
+                success: function (html) { $(contenedorSelector).html(html); if (callback) callback(); } });
+        },
+        formatTelefono: function (data) {
+            if (!data) return '';
+            let valor = data.toString().replace(/\D/g, '').trim();
+            if (valor.length === 10) return valor.replace(/^(\d{3})(\d{3})(\d{4})$/, '$1-$2-$3');
+            if (valor.length === 11 && valor.startsWith('1')) return valor.substring(1).replace(/^(\d{3})(\d{3})(\d{4})$/, '$1-$2-$3');
+            return data;
+        },
+        notificar_error: function (t, m) { window.__error = t + ': ' + m; }
+    };
+
+    // Captura del documento de impresion: el listener 'load' propio se registra antes que el del modulo
+    const crear = document.createElement.bind(document);
+    document.createElement = function (tag) {
+        const el = crear(tag);
+        if (String(tag).toLowerCase() === 'iframe') {
+            el.addEventListener('load', function () {
+                const w = el.contentWindow;
+                w.print = function () {
+                    const html = '<!DOCTYPE html>' + w.document.documentElement.outerHTML;
+                    fetch('/__print', { method: 'POST', body: html }).then(function () { window.__capturado = html; });
+                };
+            });
+        }
+        return el;
+    };
+    window.__abrir = function (tipo, fuente) { document.getElementById('disparador').focus(); EtiquetaDespacho.Abrir(tipo, fuente); };
+</script>
+<script src="/Js/Etiquetas/Etiqueta_Despacho_Modelo.js?v=qa"></script>
+<script src="/Js/Etiquetas/Etiqueta_Despacho.js?v=qa"></script>
+</body>
+</html>

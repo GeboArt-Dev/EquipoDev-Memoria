@@ -30,7 +30,7 @@ Se ordena por cuánto reduce el riesgo de no conformidad A2 por unidad de esfuer
 3. **Evidencia que audita OGTIC** (marco legal, organigrama descargable, mapa del sitio, política de privacidad y términos).
 4. **Calidad y mantenimiento** (reportes, datos abiertos, FAQ, taxonomía, redirecciones).
 
-Fecha crítica: la A3 vence el 2027-04-01; no tocar las URL de `/transparencia/` ni los recursos que datos.gob.do enlaza `[Seguro]` ([[Perfil-Cliente]]).
+Fecha crítica: la A3 vence el 2027-04-01; no tocar las URL de `/transparencia/` ni los recursos que datos.gob.do enlaza `[Seguro]` ([[GeboArt.Dev/Proyectos/Smart Logic Solutions/Perfil-Cliente]]).
 
 ---
 

@@ -4,7 +4,7 @@ proyecto: "Equipo-Dev"
 estado: aprobado
 fecha: 2026-10-29
 tags: [equipo-dev, adr, marketing, respira, gobernanza]
-referencia: [[Equipo-Dev]]
+referencia: [[Proyectos/Equipo-Dev/Inicio]]
 ---
 
 # ADR 009: Arquitectura del Motor Híbrido Unificado Marketing + Desarrollo de Software bajo Metodología RESPIRA®
@@ -12,7 +12,7 @@ referencia: [[Equipo-Dev]]
 - **Estado**: Aprobado por el Dueño (2026-10-29)
 - **Fecha**: 2026-10-29 (Actualizado y Aprobado con directriz de despliegue por fases)
 - **Organización**: GeboArt.Dev · Tête Creative Agency
-- **Proyecto**: [[Equipo-Dev]]
+- **Proyecto**: [[Proyectos/Equipo-Dev/Inicio]]
 - **Decisión Clave**: Integración técnica y operacional de los 9 agentes de Marketing (Tête Team) y los 7 agentes de Desarrollo de Software (Equipo-Dev) bajo el marco metodológico rector **RESPIRA®**, gobernado por el **AI COO (`operations-director`)** como articulador central, con contratos formales de handoff en la bóveda de Obsidian (`D:\EquipoDev-Memoria`) y señalización persistente de compuertas Nivel 3 en `Pendientes.md`. La interacción con modelos IA opera de forma global y directa mediante las interfaces de terceros existentes en la fase actual de Obsidian, postergando la segregación estricta de API keys por cuenta (`~/.equipo-dev/accounts/<account_id>/credentials.json`) para la fase de desarrollo de la interfaz gráfica propietaria. En la fase actual en Obsidian **no se programa código backend ni frontend para la agencia**; los desarrolladores se activan exclusivamente para programar proyectos de software de clientes o para la futura plataforma web propietaria.
 
 ---

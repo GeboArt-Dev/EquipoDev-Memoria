@@ -1,0 +1,3584 @@
+[
+ {
+  "nombre": "chrome-3x4-dom-cod-parcial",
+  "tam": "3x4",
+  "caso": "dom-cod-parcial",
+  "medicion": {
+   "textoFuera": [],
+   "fuera": [],
+   "recortados": [],
+   "clamps": {
+    "etq-zona": {
+     "lineas": 1,
+     "truncado": false
+    },
+    "etq-dest": {
+     "lineas": 1,
+     "truncado": false
+    },
+    "etq-dir": {
+     "lineas": 1,
+     "truncado": false
+    },
+    "etq-cont": {
+     "lineas": 1,
+     "truncado": false
+    },
+    "etq-notas": {
+     "lineas": 1,
+     "truncado": false
+    }
+   },
+   "pagos": 1,
+   "visiblesPago": [
+    "COD"
+   ],
+   "hojaPx": [
+    288,
+    383
+   ],
+   "escala": "matrix(1, 0, 0, 1, 0, 0)",
+   "aviso": "",
+   "desbordeMarco": false,
+   "desbordeDatos": false,
+   "pagoDentro": true,
+   "montoPt": 14.000024999999999,
+   "textoPt": [
+    7.5,
+    7.5,
+    7.5
+   ],
+   "logos": [
+    {
+     "vis": true,
+     "ok": true,
+     "w": 113
+    },
+    {
+     "vis": true,
+     "ok": true,
+     "w": 68
+    }
+   ],
+   "scrollModal": false,
+   "scrollBody": false,
+   "botones": "Imprimir 3x4",
+   "qrMm": 0.3
+  },
+  "guardado": "3x4",
+  "capturaImpresion": true,
+  "pdf": {
+   "paginas": 1,
+   "ancho": 216,
+   "alto": 288,
+   "esperadoAncho": 216,
+   "esperadoAlto": 288
+  },
+  "impresion": {
+   "textoFuera": [],
+   "fuera": [],
+   "recortados": [],
+   "clamps": {
+    "etq-zona": {
+     "lineas": 1,
+     "truncado": false
+    },
+    "etq-dest": {
+     "lineas": 1,
+     "truncado": false
+    },
+    "etq-dir": {
+     "lineas": 1,
+     "truncado": false
+    },
+    "etq-cont": {
+     "lineas": 1,
+     "truncado": false
+    },
+    "etq-notas": {
+     "lineas": 1,
+     "truncado": false
+    }
+   },
+   "pagos": 1,
+   "visiblesPago": [
+    "COD"
+   ],
+   "hojaPx": [
+    288,
+    383
+   ],
+   "escala": "none",
+   "aviso": "",
+   "desbordeMarco": false,
+   "desbordeDatos": false,
+   "pagoDentro": true,
+   "montoPt": 14.000024999999999,
+   "textoPt": [
+    7.5,
+    7.5,
+    7.5
+   ],
+   "logos": [
+    {
+     "vis": true,
+     "ok": true,
+     "w": 113
+    },
+    {
+     "vis": true,
+     "ok": true,
+     "w": 68
+    }
+   ],
+   "scrollModal": false,
+   "scrollBody": false,
+   "botones": "",
+   "qrMm": 0.3
+  }
+ },
+ {
+  "nombre": "chrome-3x4-dom-pagada",
+  "tam": "3x4",
+  "caso": "dom-pagada",
+  "medicion": {
+   "textoFuera": [],
+   "fuera": [],
+   "recortados": [],
+   "clamps": {
+    "etq-zona": {
+     "lineas": 1,
+     "truncado": false
+    },
+    "etq-dest": {
+     "lineas": 1,
+     "truncado": false
+    },
+    "etq-dir": {
+     "lineas": 1,
+     "truncado": false
+    },
+    "etq-cont": {
+     "lineas": 1,
+     "truncado": false
+    },
+    "etq-notas": {
+     "lineas": 1,
+     "truncado": false
+    }
+   },
+   "pagos": 1,
+   "visiblesPago": [
+    "PAGADA"
+   ],
+   "hojaPx": [
+    288,
+    383
+   ],
+   "escala": "matrix(1, 0, 0, 1, 0, 0)",
+   "aviso": "",
+   "desbordeMarco": false,
+   "desbordeDatos": false,
+   "pagoDentro": true,
+   "montoPt": null,
+   "textoPt": [
+    7.5,
+    7.5,
+    7.5
+   ],
+   "logos": [
+    {
+     "vis": true,
+     "ok": true,
+     "w": 113
+    },
+    {
+     "vis": true,
+     "ok": true,
+     "w": 68
+    }
+   ],
+   "scrollModal": false,
+   "scrollBody": false,
+   "botones": "Imprimir 3x4",
+   "qrMm": 0.3
+  },
+  "guardado": "3x4",
+  "capturaImpresion": true,
+  "pdf": {
+   "paginas": 1,
+   "ancho": 216,
+   "alto": 288,
+   "esperadoAncho": 216,
+   "esperadoAlto": 288
+  },
+  "impresion": {
+   "textoFuera": [],
+   "fuera": [],
+   "recortados": [],
+   "clamps": {
+    "etq-zona": {
+     "lineas": 1,
+     "truncado": false
+    },
+    "etq-dest": {
+     "lineas": 1,
+     "truncado": false
+    },
+    "etq-dir": {
+     "lineas": 1,
+     "truncado": false
+    },
+    "etq-cont": {
+     "lineas": 1,
+     "truncado": false
+    },
+    "etq-notas": {
+     "lineas": 1,
+     "truncado": false
+    }
+   },
+   "pagos": 1,
+   "visiblesPago": [
+    "PAGADA"
+   ],
+   "hojaPx": [
+    288,
+    383
+   ],
+   "escala": "none",
+   "aviso": "",
+   "desbordeMarco": false,
+   "desbordeDatos": false,
+   "pagoDentro": true,
+   "montoPt": null,
+   "textoPt": [
+    7.5,
+    7.5,
+    7.5
+   ],
+   "logos": [
+    {
+     "vis": true,
+     "ok": true,
+     "w": 113
+    },
+    {
+     "vis": true,
+     "ok": true,
+     "w": 68
+    }
+   ],
+   "scrollModal": false,
+   "scrollBody": false,
+   "botones": "",
+   "qrMm": 0.3
+  }
+ },
+ {
+  "nombre": "chrome-3x4-nacional",
+  "tam": "3x4",
+  "caso": "nacional",
+  "medicion": {
+   "textoFuera": [],
+   "fuera": [],
+   "recortados": [],
+   "clamps": {
+    "etq-zona": {
+     "lineas": 1,
+     "truncado": false
+    },
+    "etq-dest": {
+     "lineas": 1,
+     "truncado": false
+    },
+    "etq-dir": {
+     "lineas": 1,
+     "truncado": false
+    },
+    "etq-cont": {
+     "lineas": 1,
+     "truncado": false
+    }
+   },
+   "pagos": 0,
+   "visiblesPago": [
+    "COD"
+   ],
+   "hojaPx": [
+    288,
+    383
+   ],
+   "escala": "matrix(1, 0, 0, 1, 0, 0)",
+   "aviso": "",
+   "desbordeMarco": false,
+   "desbordeDatos": false,
+   "pagoDentro": null,
+   "montoPt": null,
+   "textoPt": [
+    7.5,
+    7.5
+   ],
+   "logos": [
+    {
+     "vis": true,
+     "ok": true,
+     "w": 113
+    },
+    {
+     "vis": true,
+     "ok": true,
+     "w": 68
+    }
+   ],
+   "scrollModal": false,
+   "scrollBody": false,
+   "botones": "Imprimir 3x4",
+   "qrMm": 0.3
+  },
+  "guardado": "3x4",
+  "capturaImpresion": true,
+  "pdf": {
+   "paginas": 1,
+   "ancho": 216,
+   "alto": 288,
+   "esperadoAncho": 216,
+   "esperadoAlto": 288
+  },
+  "impresion": {
+   "textoFuera": [],
+   "fuera": [],
+   "recortados": [],
+   "clamps": {
+    "etq-zona": {
+     "lineas": 1,
+     "truncado": false
+    },
+    "etq-dest": {
+     "lineas": 1,
+     "truncado": false
+    },
+    "etq-dir": {
+     "lineas": 1,
+     "truncado": false
+    },
+    "etq-cont": {
+     "lineas": 1,
+     "truncado": false
+    }
+   },
+   "pagos": 0,
+   "visiblesPago": [
+    "COD"
+   ],
+   "hojaPx": [
+    288,
+    383
+   ],
+   "escala": "none",
+   "aviso": "",
+   "desbordeMarco": false,
+   "desbordeDatos": false,
+   "pagoDentro": null,
+   "montoPt": null,
+   "textoPt": [
+    7.5,
+    7.5
+   ],
+   "logos": [
+    {
+     "vis": true,
+     "ok": true,
+     "w": 113
+    },
+    {
+     "vis": true,
+     "ok": true,
+     "w": 68
+    }
+   ],
+   "scrollModal": false,
+   "scrollBody": false,
+   "botones": "",
+   "qrMm": 0.3
+  }
+ },
+ {
+  "nombre": "chrome-3x4-dom-max-cod",
+  "tam": "3x4",
+  "caso": "dom-max-cod",
+  "medicion": {
+   "textoFuera": [],
+   "fuera": [],
+   "recortados": [],
+   "clamps": {
+    "etq-zona": {
+     "lineas": 1,
+     "truncado": true
+    },
+    "etq-dest": {
+     "lineas": 1,
+     "truncado": true
+    },
+    "etq-dir": {
+     "lineas": 2,
+     "truncado": true
+    },
+    "etq-cont": {
+     "lineas": 1,
+     "truncado": true
+    },
+    "etq-notas": {
+     "lineas": 2,
+     "truncado": true
+    }
+   },
+   "pagos": 1,
+   "visiblesPago": [
+    "COD"
+   ],
+   "hojaPx": [
+    288,
+    383
+   ],
+   "escala": "matrix(1, 0, 0, 1, 0, 0)",
+   "aviso": "",
+   "desbordeMarco": false,
+   "desbordeDatos": false,
+   "pagoDentro": true,
+   "montoPt": 14.000024999999999,
+   "textoPt": [
+    7.5,
+    7.5,
+    7.5
+   ],
+   "logos": [
+    {
+     "vis": true,
+     "ok": true,
+     "w": 113
+    },
+    {
+     "vis": true,
+     "ok": true,
+     "w": 68
+    }
+   ],
+   "scrollModal": false,
+   "scrollBody": false,
+   "botones": "Imprimir 3x4",
+   "qrMm": 0.3
+  },
+  "guardado": "3x4",
+  "capturaImpresion": true,
+  "pdf": {
+   "paginas": 1,
+   "ancho": 216,
+   "alto": 288,
+   "esperadoAncho": 216,
+   "esperadoAlto": 288
+  },
+  "impresion": {
+   "textoFuera": [],
+   "fuera": [],
+   "recortados": [],
+   "clamps": {
+    "etq-zona": {
+     "lineas": 1,
+     "truncado": true
+    },
+    "etq-dest": {
+     "lineas": 1,
+     "truncado": true
+    },
+    "etq-dir": {
+     "lineas": 2,
+     "truncado": true
+    },
+    "etq-cont": {
+     "lineas": 1,
+     "truncado": true
+    },
+    "etq-notas": {
+     "lineas": 2,
+     "truncado": true
+    }
+   },
+   "pagos": 1,
+   "visiblesPago": [
+    "COD"
+   ],
+   "hojaPx": [
+    288,
+    383
+   ],
+   "escala": "none",
+   "aviso": "",
+   "desbordeMarco": false,
+   "desbordeDatos": false,
+   "pagoDentro": true,
+   "montoPt": 14.000024999999999,
+   "textoPt": [
+    7.5,
+    7.5,
+    7.5
+   ],
+   "logos": [
+    {
+     "vis": true,
+     "ok": true,
+     "w": 113
+    },
+    {
+     "vis": true,
+     "ok": true,
+     "w": 68
+    }
+   ],
+   "scrollModal": false,
+   "scrollBody": false,
+   "botones": "",
+   "qrMm": 0.3
+  }
+ },
+ {
+  "nombre": "chrome-3x4-dom-max-pagada",
+  "tam": "3x4",
+  "caso": "dom-max-pagada",
+  "medicion": {
+   "textoFuera": [],
+   "fuera": [],
+   "recortados": [],
+   "clamps": {
+    "etq-zona": {
+     "lineas": 1,
+     "truncado": true
+    },
+    "etq-dest": {
+     "lineas": 1,
+     "truncado": true
+    },
+    "etq-dir": {
+     "lineas": 2,
+     "truncado": true
+    },
+    "etq-cont": {
+     "lineas": 1,
+     "truncado": true
+    },
+    "etq-notas": {
+     "lineas": 2,
+     "truncado": true
+    }
+   },
+   "pagos": 1,
+   "visiblesPago": [
+    "PAGADA"
+   ],
+   "hojaPx": [
+    288,
+    383
+   ],
+   "escala": "matrix(1, 0, 0, 1, 0, 0)",
+   "aviso": "",
+   "desbordeMarco": false,
+   "desbordeDatos": false,
+   "pagoDentro": true,
+   "montoPt": null,
+   "textoPt": [
+    7.5,
+    7.5,
+    7.5
+   ],
+   "logos": [
+    {
+     "vis": true,
+     "ok": true,
+     "w": 113
+    },
+    {
+     "vis": true,
+     "ok": true,
+     "w": 68
+    }
+   ],
+   "scrollModal": false,
+   "scrollBody": false,
+   "botones": "Imprimir 3x4",
+   "qrMm": 0.3
+  },
+  "guardado": "3x4",
+  "capturaImpresion": true,
+  "pdf": {
+   "paginas": 1,
+   "ancho": 216,
+   "alto": 288,
+   "esperadoAncho": 216,
+   "esperadoAlto": 288
+  },
+  "impresion": {
+   "textoFuera": [],
+   "fuera": [],
+   "recortados": [],
+   "clamps": {
+    "etq-zona": {
+     "lineas": 1,
+     "truncado": true
+    },
+    "etq-dest": {
+     "lineas": 1,
+     "truncado": true
+    },
+    "etq-dir": {
+     "lineas": 2,
+     "truncado": true
+    },
+    "etq-cont": {
+     "lineas": 1,
+     "truncado": true
+    },
+    "etq-notas": {
+     "lineas": 2,
+     "truncado": true
+    }
+   },
+   "pagos": 1,
+   "visiblesPago": [
+    "PAGADA"
+   ],
+   "hojaPx": [
+    288,
+    383
+   ],
+   "escala": "none",
+   "aviso": "",
+   "desbordeMarco": false,
+   "desbordeDatos": false,
+   "pagoDentro": true,
+   "montoPt": null,
+   "textoPt": [
+    7.5,
+    7.5,
+    7.5
+   ],
+   "logos": [
+    {
+     "vis": true,
+     "ok": true,
+     "w": 113
+    },
+    {
+     "vis": true,
+     "ok": true,
+     "w": 68
+    }
+   ],
+   "scrollModal": false,
+   "scrollBody": false,
+   "botones": "",
+   "qrMm": 0.3
+  }
+ },
+ {
+  "nombre": "chrome-3x4-nac-max",
+  "tam": "3x4",
+  "caso": "nac-max",
+  "medicion": {
+   "textoFuera": [],
+   "fuera": [],
+   "recortados": [],
+   "clamps": {
+    "etq-zona": {
+     "lineas": 1,
+     "truncado": true
+    },
+    "etq-dest": {
+     "lineas": 1,
+     "truncado": true
+    },
+    "etq-dir": {
+     "lineas": 2,
+     "truncado": true
+    },
+    "etq-cont": {
+     "lineas": 1,
+     "truncado": true
+    }
+   },
+   "pagos": 0,
+   "visiblesPago": [
+    "COD"
+   ],
+   "hojaPx": [
+    288,
+    383
+   ],
+   "escala": "matrix(1, 0, 0, 1, 0, 0)",
+   "aviso": "",
+   "desbordeMarco": false,
+   "desbordeDatos": false,
+   "pagoDentro": null,
+   "montoPt": null,
+   "textoPt": [
+    7.5,
+    7.5
+   ],
+   "logos": [
+    {
+     "vis": true,
+     "ok": true,
+     "w": 113
+    },
+    {
+     "vis": true,
+     "ok": true,
+     "w": 68
+    }
+   ],
+   "scrollModal": false,
+   "scrollBody": false,
+   "botones": "Imprimir 3x4",
+   "qrMm": 0.3
+  },
+  "guardado": "3x4",
+  "capturaImpresion": true,
+  "pdf": {
+   "paginas": 1,
+   "ancho": 216,
+   "alto": 288,
+   "esperadoAncho": 216,
+   "esperadoAlto": 288
+  },
+  "impresion": {
+   "textoFuera": [],
+   "fuera": [],
+   "recortados": [],
+   "clamps": {
+    "etq-zona": {
+     "lineas": 1,
+     "truncado": true
+    },
+    "etq-dest": {
+     "lineas": 1,
+     "truncado": true
+    },
+    "etq-dir": {
+     "lineas": 2,
+     "truncado": true
+    },
+    "etq-cont": {
+     "lineas": 1,
+     "truncado": true
+    }
+   },
+   "pagos": 0,
+   "visiblesPago": [
+    "COD"
+   ],
+   "hojaPx": [
+    288,
+    383
+   ],
+   "escala": "none",
+   "aviso": "",
+   "desbordeMarco": false,
+   "desbordeDatos": false,
+   "pagoDentro": null,
+   "montoPt": null,
+   "textoPt": [
+    7.5,
+    7.5
+   ],
+   "logos": [
+    {
+     "vis": true,
+     "ok": true,
+     "w": 113
+    },
+    {
+     "vis": true,
+     "ok": true,
+     "w": 68
+    }
+   ],
+   "scrollModal": false,
+   "scrollBody": false,
+   "botones": "",
+   "qrMm": 0.3
+  }
+ },
+ {
+  "nombre": "chrome-3x4-dom-max-sinespacios",
+  "tam": "3x4",
+  "caso": "dom-max-sinespacios",
+  "medicion": {
+   "textoFuera": [],
+   "fuera": [],
+   "recortados": [],
+   "clamps": {
+    "etq-zona": {
+     "lineas": 1,
+     "truncado": true
+    },
+    "etq-dest": {
+     "lineas": 1,
+     "truncado": true
+    },
+    "etq-dir": {
+     "lineas": 2,
+     "truncado": true
+    },
+    "etq-cont": {
+     "lineas": 1,
+     "truncado": true
+    },
+    "etq-notas": {
+     "lineas": 2,
+     "truncado": true
+    }
+   },
+   "pagos": 1,
+   "visiblesPago": [
+    "COD"
+   ],
+   "hojaPx": [
+    288,
+    383
+   ],
+   "escala": "matrix(1, 0, 0, 1, 0, 0)",
+   "aviso": "",
+   "desbordeMarco": false,
+   "desbordeDatos": false,
+   "pagoDentro": true,
+   "montoPt": 14.000024999999999,
+   "textoPt": [
+    7.5,
+    7.5,
+    7.5
+   ],
+   "logos": [
+    {
+     "vis": true,
+     "ok": true,
+     "w": 113
+    },
+    {
+     "vis": true,
+     "ok": true,
+     "w": 68
+    }
+   ],
+   "scrollModal": false,
+   "scrollBody": false,
+   "botones": "Imprimir 3x4",
+   "qrMm": 0.3
+  },
+  "guardado": "3x4",
+  "capturaImpresion": true,
+  "pdf": {
+   "paginas": 1,
+   "ancho": 216,
+   "alto": 288,
+   "esperadoAncho": 216,
+   "esperadoAlto": 288
+  },
+  "impresion": {
+   "textoFuera": [],
+   "fuera": [],
+   "recortados": [],
+   "clamps": {
+    "etq-zona": {
+     "lineas": 1,
+     "truncado": true
+    },
+    "etq-dest": {
+     "lineas": 1,
+     "truncado": true
+    },
+    "etq-dir": {
+     "lineas": 2,
+     "truncado": true
+    },
+    "etq-cont": {
+     "lineas": 1,
+     "truncado": true
+    },
+    "etq-notas": {
+     "lineas": 2,
+     "truncado": true
+    }
+   },
+   "pagos": 1,
+   "visiblesPago": [
+    "COD"
+   ],
+   "hojaPx": [
+    288,
+    383
+   ],
+   "escala": "none",
+   "aviso": "",
+   "desbordeMarco": false,
+   "desbordeDatos": false,
+   "pagoDentro": true,
+   "montoPt": 14.000024999999999,
+   "textoPt": [
+    7.5,
+    7.5,
+    7.5
+   ],
+   "logos": [
+    {
+     "vis": true,
+     "ok": true,
+     "w": 113
+    },
+    {
+     "vis": true,
+     "ok": true,
+     "w": 68
+    }
+   ],
+   "scrollModal": false,
+   "scrollBody": false,
+   "botones": "",
+   "qrMm": 0.3
+  }
+ },
+ {
+  "nombre": "chrome-3x4-dom-monto-6cifras",
+  "tam": "3x4",
+  "caso": "dom-monto-6cifras",
+  "medicion": {
+   "textoFuera": [],
+   "fuera": [],
+   "recortados": [],
+   "clamps": {
+    "etq-zona": {
+     "lineas": 1,
+     "truncado": false
+    },
+    "etq-dest": {
+     "lineas": 1,
+     "truncado": false
+    },
+    "etq-dir": {
+     "lineas": 1,
+     "truncado": false
+    },
+    "etq-cont": {
+     "lineas": 1,
+     "truncado": false
+    },
+    "etq-notas": {
+     "lineas": 1,
+     "truncado": false
+    }
+   },
+   "pagos": 1,
+   "visiblesPago": [
+    "COD"
+   ],
+   "hojaPx": [
+    288,
+    383
+   ],
+   "escala": "matrix(1, 0, 0, 1, 0, 0)",
+   "aviso": "",
+   "desbordeMarco": false,
+   "desbordeDatos": false,
+   "pagoDentro": true,
+   "montoPt": 14.000024999999999,
+   "textoPt": [
+    7.5,
+    7.5,
+    7.5
+   ],
+   "logos": [
+    {
+     "vis": true,
+     "ok": true,
+     "w": 113
+    },
+    {
+     "vis": true,
+     "ok": true,
+     "w": 68
+    }
+   ],
+   "scrollModal": false,
+   "scrollBody": false,
+   "botones": "Imprimir 3x4",
+   "qrMm": 0.3
+  },
+  "guardado": "3x4",
+  "capturaImpresion": true,
+  "pdf": {
+   "paginas": 1,
+   "ancho": 216,
+   "alto": 288,
+   "esperadoAncho": 216,
+   "esperadoAlto": 288
+  },
+  "impresion": {
+   "textoFuera": [],
+   "fuera": [],
+   "recortados": [],
+   "clamps": {
+    "etq-zona": {
+     "lineas": 1,
+     "truncado": false
+    },
+    "etq-dest": {
+     "lineas": 1,
+     "truncado": false
+    },
+    "etq-dir": {
+     "lineas": 1,
+     "truncado": false
+    },
+    "etq-cont": {
+     "lineas": 1,
+     "truncado": false
+    },
+    "etq-notas": {
+     "lineas": 1,
+     "truncado": false
+    }
+   },
+   "pagos": 1,
+   "visiblesPago": [
+    "COD"
+   ],
+   "hojaPx": [
+    288,
+    383
+   ],
+   "escala": "none",
+   "aviso": "",
+   "desbordeMarco": false,
+   "desbordeDatos": false,
+   "pagoDentro": true,
+   "montoPt": 14.000024999999999,
+   "textoPt": [
+    7.5,
+    7.5,
+    7.5
+   ],
+   "logos": [
+    {
+     "vis": true,
+     "ok": true,
+     "w": 113
+    },
+    {
+     "vis": true,
+     "ok": true,
+     "w": 68
+    }
+   ],
+   "scrollModal": false,
+   "scrollBody": false,
+   "botones": "",
+   "qrMm": 0.3
+  }
+ },
+ {
+  "nombre": "chrome-3x4-dom-minimo",
+  "tam": "3x4",
+  "caso": "dom-minimo",
+  "medicion": {
+   "textoFuera": [],
+   "fuera": [],
+   "recortados": [],
+   "clamps": {
+    "etq-dest": {
+     "lineas": 1,
+     "truncado": false
+    },
+    "etq-dir": {
+     "lineas": 1,
+     "truncado": false
+    }
+   },
+   "pagos": 1,
+   "visiblesPago": [
+    "COD"
+   ],
+   "hojaPx": [
+    288,
+    383
+   ],
+   "escala": "matrix(1, 0, 0, 1, 0, 0)",
+   "aviso": "",
+   "desbordeMarco": false,
+   "desbordeDatos": false,
+   "pagoDentro": true,
+   "montoPt": 14.000024999999999,
+   "textoPt": [
+    7.5
+   ],
+   "logos": [
+    {
+     "vis": false,
+     "ok": false,
+     "w": 0
+    },
+    {
+     "vis": true,
+     "ok": true,
+     "w": 68
+    }
+   ],
+   "scrollModal": false,
+   "scrollBody": false,
+   "botones": "Imprimir 3x4",
+   "qrMm": 0.3
+  },
+  "guardado": "3x4",
+  "capturaImpresion": true,
+  "pdf": {
+   "paginas": 1,
+   "ancho": 216,
+   "alto": 288,
+   "esperadoAncho": 216,
+   "esperadoAlto": 288
+  },
+  "impresion": {
+   "textoFuera": [],
+   "fuera": [],
+   "recortados": [],
+   "clamps": {
+    "etq-dest": {
+     "lineas": 1,
+     "truncado": false
+    },
+    "etq-dir": {
+     "lineas": 1,
+     "truncado": false
+    }
+   },
+   "pagos": 1,
+   "visiblesPago": [
+    "COD"
+   ],
+   "hojaPx": [
+    288,
+    383
+   ],
+   "escala": "none",
+   "aviso": "",
+   "desbordeMarco": false,
+   "desbordeDatos": false,
+   "pagoDentro": true,
+   "montoPt": 14.000024999999999,
+   "textoPt": [
+    7.5
+   ],
+   "logos": [
+    {
+     "vis": false,
+     "ok": false,
+     "w": 0
+    },
+    {
+     "vis": true,
+     "ok": true,
+     "w": 68
+    }
+   ],
+   "scrollModal": false,
+   "scrollBody": false,
+   "botones": "",
+   "qrMm": 0.3
+  }
+ },
+ {
+  "nombre": "chrome-4x4-dom-cod-parcial",
+  "tam": "4x4",
+  "caso": "dom-cod-parcial",
+  "medicion": {
+   "textoFuera": [],
+   "fuera": [],
+   "recortados": [],
+   "clamps": {
+    "etq-zona": {
+     "lineas": 1,
+     "truncado": true
+    },
+    "etq-dest": {
+     "lineas": 1,
+     "truncado": false
+    },
+    "etq-dir": {
+     "lineas": 1,
+     "truncado": false
+    },
+    "etq-cont": {
+     "lineas": 1,
+     "truncado": false
+    },
+    "etq-notas": {
+     "lineas": 1,
+     "truncado": false
+    }
+   },
+   "pagos": 1,
+   "visiblesPago": [
+    "COD"
+   ],
+   "hojaPx": [
+    384,
+    383
+   ],
+   "escala": "matrix(1, 0, 0, 1, 0, 0)",
+   "aviso": "",
+   "desbordeMarco": false,
+   "desbordeDatos": false,
+   "pagoDentro": true,
+   "montoPt": 15.999975000000001,
+   "textoPt": [
+    8.5,
+    8,
+    8
+   ],
+   "logos": [
+    {
+     "vis": true,
+     "ok": true,
+     "w": 121
+    },
+    {
+     "vis": true,
+     "ok": true,
+     "w": 91
+    }
+   ],
+   "scrollModal": false,
+   "scrollBody": false,
+   "botones": "Imprimir 4x4",
+   "qrMm": 0.2
+  },
+  "guardado": "4x4",
+  "capturaImpresion": true,
+  "pdf": {
+   "paginas": 1,
+   "ancho": 288,
+   "alto": 288,
+   "esperadoAncho": 288,
+   "esperadoAlto": 288
+  },
+  "impresion": {
+   "textoFuera": [],
+   "fuera": [],
+   "recortados": [],
+   "clamps": {
+    "etq-zona": {
+     "lineas": 1,
+     "truncado": true
+    },
+    "etq-dest": {
+     "lineas": 1,
+     "truncado": false
+    },
+    "etq-dir": {
+     "lineas": 1,
+     "truncado": false
+    },
+    "etq-cont": {
+     "lineas": 1,
+     "truncado": false
+    },
+    "etq-notas": {
+     "lineas": 1,
+     "truncado": false
+    }
+   },
+   "pagos": 1,
+   "visiblesPago": [
+    "COD"
+   ],
+   "hojaPx": [
+    384,
+    383
+   ],
+   "escala": "none",
+   "aviso": "",
+   "desbordeMarco": false,
+   "desbordeDatos": false,
+   "pagoDentro": true,
+   "montoPt": 15.999975000000001,
+   "textoPt": [
+    8.5,
+    8,
+    8
+   ],
+   "logos": [
+    {
+     "vis": true,
+     "ok": true,
+     "w": 121
+    },
+    {
+     "vis": true,
+     "ok": true,
+     "w": 91
+    }
+   ],
+   "scrollModal": false,
+   "scrollBody": false,
+   "botones": "",
+   "qrMm": 0.2
+  }
+ },
+ {
+  "nombre": "chrome-4x4-dom-pagada",
+  "tam": "4x4",
+  "caso": "dom-pagada",
+  "medicion": {
+   "textoFuera": [],
+   "fuera": [],
+   "recortados": [],
+   "clamps": {
+    "etq-zona": {
+     "lineas": 1,
+     "truncado": true
+    },
+    "etq-dest": {
+     "lineas": 1,
+     "truncado": false
+    },
+    "etq-dir": {
+     "lineas": 1,
+     "truncado": false
+    },
+    "etq-cont": {
+     "lineas": 1,
+     "truncado": false
+    },
+    "etq-notas": {
+     "lineas": 1,
+     "truncado": false
+    }
+   },
+   "pagos": 1,
+   "visiblesPago": [
+    "PAGADA"
+   ],
+   "hojaPx": [
+    384,
+    383
+   ],
+   "escala": "matrix(1, 0, 0, 1, 0, 0)",
+   "aviso": "",
+   "desbordeMarco": false,
+   "desbordeDatos": false,
+   "pagoDentro": true,
+   "montoPt": null,
+   "textoPt": [
+    8.5,
+    8,
+    8
+   ],
+   "logos": [
+    {
+     "vis": true,
+     "ok": true,
+     "w": 121
+    },
+    {
+     "vis": true,
+     "ok": true,
+     "w": 91
+    }
+   ],
+   "scrollModal": false,
+   "scrollBody": false,
+   "botones": "Imprimir 4x4",
+   "qrMm": 0.2
+  },
+  "guardado": "4x4",
+  "capturaImpresion": true,
+  "pdf": {
+   "paginas": 1,
+   "ancho": 288,
+   "alto": 288,
+   "esperadoAncho": 288,
+   "esperadoAlto": 288
+  },
+  "impresion": {
+   "textoFuera": [],
+   "fuera": [],
+   "recortados": [],
+   "clamps": {
+    "etq-zona": {
+     "lineas": 1,
+     "truncado": true
+    },
+    "etq-dest": {
+     "lineas": 1,
+     "truncado": false
+    },
+    "etq-dir": {
+     "lineas": 1,
+     "truncado": false
+    },
+    "etq-cont": {
+     "lineas": 1,
+     "truncado": false
+    },
+    "etq-notas": {
+     "lineas": 1,
+     "truncado": false
+    }
+   },
+   "pagos": 1,
+   "visiblesPago": [
+    "PAGADA"
+   ],
+   "hojaPx": [
+    384,
+    383
+   ],
+   "escala": "none",
+   "aviso": "",
+   "desbordeMarco": false,
+   "desbordeDatos": false,
+   "pagoDentro": true,
+   "montoPt": null,
+   "textoPt": [
+    8.5,
+    8,
+    8
+   ],
+   "logos": [
+    {
+     "vis": true,
+     "ok": true,
+     "w": 121
+    },
+    {
+     "vis": true,
+     "ok": true,
+     "w": 91
+    }
+   ],
+   "scrollModal": false,
+   "scrollBody": false,
+   "botones": "",
+   "qrMm": 0.2
+  }
+ },
+ {
+  "nombre": "chrome-4x4-nacional",
+  "tam": "4x4",
+  "caso": "nacional",
+  "medicion": {
+   "textoFuera": [],
+   "fuera": [],
+   "recortados": [],
+   "clamps": {
+    "etq-zona": {
+     "lineas": 1,
+     "truncado": true
+    },
+    "etq-dest": {
+     "lineas": 1,
+     "truncado": false
+    },
+    "etq-dir": {
+     "lineas": 1,
+     "truncado": false
+    },
+    "etq-cont": {
+     "lineas": 1,
+     "truncado": false
+    }
+   },
+   "pagos": 0,
+   "visiblesPago": [
+    "COD"
+   ],
+   "hojaPx": [
+    384,
+    383
+   ],
+   "escala": "matrix(1, 0, 0, 1, 0, 0)",
+   "aviso": "",
+   "desbordeMarco": false,
+   "desbordeDatos": false,
+   "pagoDentro": null,
+   "montoPt": null,
+   "textoPt": [
+    8.5,
+    8
+   ],
+   "logos": [
+    {
+     "vis": true,
+     "ok": true,
+     "w": 121
+    },
+    {
+     "vis": true,
+     "ok": true,
+     "w": 91
+    }
+   ],
+   "scrollModal": false,
+   "scrollBody": false,
+   "botones": "Imprimir 4x4",
+   "qrMm": 0.2
+  },
+  "guardado": "4x4",
+  "capturaImpresion": true,
+  "pdf": {
+   "paginas": 1,
+   "ancho": 288,
+   "alto": 288,
+   "esperadoAncho": 288,
+   "esperadoAlto": 288
+  },
+  "impresion": {
+   "textoFuera": [],
+   "fuera": [],
+   "recortados": [],
+   "clamps": {
+    "etq-zona": {
+     "lineas": 1,
+     "truncado": true
+    },
+    "etq-dest": {
+     "lineas": 1,
+     "truncado": false
+    },
+    "etq-dir": {
+     "lineas": 1,
+     "truncado": false
+    },
+    "etq-cont": {
+     "lineas": 1,
+     "truncado": false
+    }
+   },
+   "pagos": 0,
+   "visiblesPago": [
+    "COD"
+   ],
+   "hojaPx": [
+    384,
+    383
+   ],
+   "escala": "none",
+   "aviso": "",
+   "desbordeMarco": false,
+   "desbordeDatos": false,
+   "pagoDentro": null,
+   "montoPt": null,
+   "textoPt": [
+    8.5,
+    8
+   ],
+   "logos": [
+    {
+     "vis": true,
+     "ok": true,
+     "w": 121
+    },
+    {
+     "vis": true,
+     "ok": true,
+     "w": 91
+    }
+   ],
+   "scrollModal": false,
+   "scrollBody": false,
+   "botones": "",
+   "qrMm": 0.2
+  }
+ },
+ {
+  "nombre": "chrome-4x4-dom-max-cod",
+  "tam": "4x4",
+  "caso": "dom-max-cod",
+  "medicion": {
+   "textoFuera": [],
+   "fuera": [],
+   "recortados": [],
+   "clamps": {
+    "etq-zona": {
+     "lineas": 1,
+     "truncado": true
+    },
+    "etq-dest": {
+     "lineas": 1,
+     "truncado": true
+    },
+    "etq-dir": {
+     "lineas": 2,
+     "truncado": true
+    },
+    "etq-cont": {
+     "lineas": 2,
+     "truncado": false
+    },
+    "etq-notas": {
+     "lineas": 2,
+     "truncado": true
+    }
+   },
+   "pagos": 1,
+   "visiblesPago": [
+    "COD"
+   ],
+   "hojaPx": [
+    384,
+    383
+   ],
+   "escala": "matrix(1, 0, 0, 1, 0, 0)",
+   "aviso": "",
+   "desbordeMarco": false,
+   "desbordeDatos": false,
+   "pagoDentro": true,
+   "montoPt": 15.999975000000001,
+   "textoPt": [
+    8.5,
+    8,
+    8
+   ],
+   "logos": [
+    {
+     "vis": true,
+     "ok": true,
+     "w": 121
+    },
+    {
+     "vis": true,
+     "ok": true,
+     "w": 91
+    }
+   ],
+   "scrollModal": false,
+   "scrollBody": false,
+   "botones": "Imprimir 4x4",
+   "qrMm": 0.2
+  },
+  "guardado": "4x4",
+  "capturaImpresion": true,
+  "pdf": {
+   "paginas": 1,
+   "ancho": 288,
+   "alto": 288,
+   "esperadoAncho": 288,
+   "esperadoAlto": 288
+  },
+  "impresion": {
+   "textoFuera": [],
+   "fuera": [],
+   "recortados": [],
+   "clamps": {
+    "etq-zona": {
+     "lineas": 1,
+     "truncado": true
+    },
+    "etq-dest": {
+     "lineas": 1,
+     "truncado": true
+    },
+    "etq-dir": {
+     "lineas": 2,
+     "truncado": true
+    },
+    "etq-cont": {
+     "lineas": 2,
+     "truncado": false
+    },
+    "etq-notas": {
+     "lineas": 2,
+     "truncado": true
+    }
+   },
+   "pagos": 1,
+   "visiblesPago": [
+    "COD"
+   ],
+   "hojaPx": [
+    384,
+    383
+   ],
+   "escala": "none",
+   "aviso": "",
+   "desbordeMarco": false,
+   "desbordeDatos": false,
+   "pagoDentro": true,
+   "montoPt": 15.999975000000001,
+   "textoPt": [
+    8.5,
+    8,
+    8
+   ],
+   "logos": [
+    {
+     "vis": true,
+     "ok": true,
+     "w": 121
+    },
+    {
+     "vis": true,
+     "ok": true,
+     "w": 91
+    }
+   ],
+   "scrollModal": false,
+   "scrollBody": false,
+   "botones": "",
+   "qrMm": 0.2
+  }
+ },
+ {
+  "nombre": "chrome-4x4-dom-max-pagada",
+  "tam": "4x4",
+  "caso": "dom-max-pagada",
+  "medicion": {
+   "textoFuera": [],
+   "fuera": [],
+   "recortados": [],
+   "clamps": {
+    "etq-zona": {
+     "lineas": 1,
+     "truncado": true
+    },
+    "etq-dest": {
+     "lineas": 1,
+     "truncado": true
+    },
+    "etq-dir": {
+     "lineas": 2,
+     "truncado": true
+    },
+    "etq-cont": {
+     "lineas": 2,
+     "truncado": false
+    },
+    "etq-notas": {
+     "lineas": 2,
+     "truncado": true
+    }
+   },
+   "pagos": 1,
+   "visiblesPago": [
+    "PAGADA"
+   ],
+   "hojaPx": [
+    384,
+    383
+   ],
+   "escala": "matrix(1, 0, 0, 1, 0, 0)",
+   "aviso": "",
+   "desbordeMarco": false,
+   "desbordeDatos": false,
+   "pagoDentro": true,
+   "montoPt": null,
+   "textoPt": [
+    8.5,
+    8,
+    8
+   ],
+   "logos": [
+    {
+     "vis": true,
+     "ok": true,
+     "w": 121
+    },
+    {
+     "vis": true,
+     "ok": true,
+     "w": 91
+    }
+   ],
+   "scrollModal": false,
+   "scrollBody": false,
+   "botones": "Imprimir 4x4",
+   "qrMm": 0.2
+  },
+  "guardado": "4x4",
+  "capturaImpresion": true,
+  "pdf": {
+   "paginas": 1,
+   "ancho": 288,
+   "alto": 288,
+   "esperadoAncho": 288,
+   "esperadoAlto": 288
+  },
+  "impresion": {
+   "textoFuera": [],
+   "fuera": [],
+   "recortados": [],
+   "clamps": {
+    "etq-zona": {
+     "lineas": 1,
+     "truncado": true
+    },
+    "etq-dest": {
+     "lineas": 1,
+     "truncado": true
+    },
+    "etq-dir": {
+     "lineas": 2,
+     "truncado": true
+    },
+    "etq-cont": {
+     "lineas": 2,
+     "truncado": false
+    },
+    "etq-notas": {
+     "lineas": 2,
+     "truncado": true
+    }
+   },
+   "pagos": 1,
+   "visiblesPago": [
+    "PAGADA"
+   ],
+   "hojaPx": [
+    384,
+    383
+   ],
+   "escala": "none",
+   "aviso": "",
+   "desbordeMarco": false,
+   "desbordeDatos": false,
+   "pagoDentro": true,
+   "montoPt": null,
+   "textoPt": [
+    8.5,
+    8,
+    8
+   ],
+   "logos": [
+    {
+     "vis": true,
+     "ok": true,
+     "w": 121
+    },
+    {
+     "vis": true,
+     "ok": true,
+     "w": 91
+    }
+   ],
+   "scrollModal": false,
+   "scrollBody": false,
+   "botones": "",
+   "qrMm": 0.2
+  }
+ },
+ {
+  "nombre": "chrome-4x4-nac-max",
+  "tam": "4x4",
+  "caso": "nac-max",
+  "medicion": {
+   "textoFuera": [],
+   "fuera": [],
+   "recortados": [],
+   "clamps": {
+    "etq-zona": {
+     "lineas": 1,
+     "truncado": true
+    },
+    "etq-dest": {
+     "lineas": 1,
+     "truncado": true
+    },
+    "etq-dir": {
+     "lineas": 2,
+     "truncado": true
+    },
+    "etq-cont": {
+     "lineas": 2,
+     "truncado": false
+    }
+   },
+   "pagos": 0,
+   "visiblesPago": [
+    "COD"
+   ],
+   "hojaPx": [
+    384,
+    383
+   ],
+   "escala": "matrix(1, 0, 0, 1, 0, 0)",
+   "aviso": "",
+   "desbordeMarco": false,
+   "desbordeDatos": false,
+   "pagoDentro": null,
+   "montoPt": null,
+   "textoPt": [
+    8.5,
+    8
+   ],
+   "logos": [
+    {
+     "vis": true,
+     "ok": true,
+     "w": 121
+    },
+    {
+     "vis": true,
+     "ok": true,
+     "w": 91
+    }
+   ],
+   "scrollModal": false,
+   "scrollBody": false,
+   "botones": "Imprimir 4x4",
+   "qrMm": 0.2
+  },
+  "guardado": "4x4",
+  "capturaImpresion": true,
+  "pdf": {
+   "paginas": 1,
+   "ancho": 288,
+   "alto": 288,
+   "esperadoAncho": 288,
+   "esperadoAlto": 288
+  },
+  "impresion": {
+   "textoFuera": [],
+   "fuera": [],
+   "recortados": [],
+   "clamps": {
+    "etq-zona": {
+     "lineas": 1,
+     "truncado": true
+    },
+    "etq-dest": {
+     "lineas": 1,
+     "truncado": true
+    },
+    "etq-dir": {
+     "lineas": 2,
+     "truncado": true
+    },
+    "etq-cont": {
+     "lineas": 2,
+     "truncado": false
+    }
+   },
+   "pagos": 0,
+   "visiblesPago": [
+    "COD"
+   ],
+   "hojaPx": [
+    384,
+    383
+   ],
+   "escala": "none",
+   "aviso": "",
+   "desbordeMarco": false,
+   "desbordeDatos": false,
+   "pagoDentro": null,
+   "montoPt": null,
+   "textoPt": [
+    8.5,
+    8
+   ],
+   "logos": [
+    {
+     "vis": true,
+     "ok": true,
+     "w": 121
+    },
+    {
+     "vis": true,
+     "ok": true,
+     "w": 91
+    }
+   ],
+   "scrollModal": false,
+   "scrollBody": false,
+   "botones": "",
+   "qrMm": 0.2
+  }
+ },
+ {
+  "nombre": "chrome-4x4-dom-max-sinespacios",
+  "tam": "4x4",
+  "caso": "dom-max-sinespacios",
+  "medicion": {
+   "textoFuera": [],
+   "fuera": [],
+   "recortados": [],
+   "clamps": {
+    "etq-zona": {
+     "lineas": 1,
+     "truncado": true
+    },
+    "etq-dest": {
+     "lineas": 1,
+     "truncado": true
+    },
+    "etq-dir": {
+     "lineas": 2,
+     "truncado": true
+    },
+    "etq-cont": {
+     "lineas": 2,
+     "truncado": true
+    },
+    "etq-notas": {
+     "lineas": 2,
+     "truncado": true
+    }
+   },
+   "pagos": 1,
+   "visiblesPago": [
+    "COD"
+   ],
+   "hojaPx": [
+    384,
+    383
+   ],
+   "escala": "matrix(1, 0, 0, 1, 0, 0)",
+   "aviso": "",
+   "desbordeMarco": false,
+   "desbordeDatos": false,
+   "pagoDentro": true,
+   "montoPt": 15.999975000000001,
+   "textoPt": [
+    8.5,
+    8,
+    8
+   ],
+   "logos": [
+    {
+     "vis": true,
+     "ok": true,
+     "w": 121
+    },
+    {
+     "vis": true,
+     "ok": true,
+     "w": 91
+    }
+   ],
+   "scrollModal": false,
+   "scrollBody": false,
+   "botones": "Imprimir 4x4",
+   "qrMm": 0.2
+  },
+  "guardado": "4x4",
+  "capturaImpresion": true,
+  "pdf": {
+   "paginas": 1,
+   "ancho": 288,
+   "alto": 288,
+   "esperadoAncho": 288,
+   "esperadoAlto": 288
+  },
+  "impresion": {
+   "textoFuera": [],
+   "fuera": [],
+   "recortados": [],
+   "clamps": {
+    "etq-zona": {
+     "lineas": 1,
+     "truncado": true
+    },
+    "etq-dest": {
+     "lineas": 1,
+     "truncado": true
+    },
+    "etq-dir": {
+     "lineas": 2,
+     "truncado": true
+    },
+    "etq-cont": {
+     "lineas": 2,
+     "truncado": true
+    },
+    "etq-notas": {
+     "lineas": 2,
+     "truncado": true
+    }
+   },
+   "pagos": 1,
+   "visiblesPago": [
+    "COD"
+   ],
+   "hojaPx": [
+    384,
+    383
+   ],
+   "escala": "none",
+   "aviso": "",
+   "desbordeMarco": false,
+   "desbordeDatos": false,
+   "pagoDentro": true,
+   "montoPt": 15.999975000000001,
+   "textoPt": [
+    8.5,
+    8,
+    8
+   ],
+   "logos": [
+    {
+     "vis": true,
+     "ok": true,
+     "w": 121
+    },
+    {
+     "vis": true,
+     "ok": true,
+     "w": 91
+    }
+   ],
+   "scrollModal": false,
+   "scrollBody": false,
+   "botones": "",
+   "qrMm": 0.2
+  }
+ },
+ {
+  "nombre": "chrome-4x4-dom-monto-6cifras",
+  "tam": "4x4",
+  "caso": "dom-monto-6cifras",
+  "medicion": {
+   "textoFuera": [],
+   "fuera": [],
+   "recortados": [],
+   "clamps": {
+    "etq-zona": {
+     "lineas": 1,
+     "truncado": true
+    },
+    "etq-dest": {
+     "lineas": 1,
+     "truncado": false
+    },
+    "etq-dir": {
+     "lineas": 1,
+     "truncado": false
+    },
+    "etq-cont": {
+     "lineas": 1,
+     "truncado": false
+    },
+    "etq-notas": {
+     "lineas": 1,
+     "truncado": false
+    }
+   },
+   "pagos": 1,
+   "visiblesPago": [
+    "COD"
+   ],
+   "hojaPx": [
+    384,
+    383
+   ],
+   "escala": "matrix(1, 0, 0, 1, 0, 0)",
+   "aviso": "",
+   "desbordeMarco": false,
+   "desbordeDatos": false,
+   "pagoDentro": true,
+   "montoPt": 15.999975000000001,
+   "textoPt": [
+    8.5,
+    8,
+    8
+   ],
+   "logos": [
+    {
+     "vis": true,
+     "ok": true,
+     "w": 121
+    },
+    {
+     "vis": true,
+     "ok": true,
+     "w": 91
+    }
+   ],
+   "scrollModal": false,
+   "scrollBody": false,
+   "botones": "Imprimir 4x4",
+   "qrMm": 0.2
+  },
+  "guardado": "4x4",
+  "capturaImpresion": true,
+  "pdf": {
+   "paginas": 1,
+   "ancho": 288,
+   "alto": 288,
+   "esperadoAncho": 288,
+   "esperadoAlto": 288
+  },
+  "impresion": {
+   "textoFuera": [],
+   "fuera": [],
+   "recortados": [],
+   "clamps": {
+    "etq-zona": {
+     "lineas": 1,
+     "truncado": true
+    },
+    "etq-dest": {
+     "lineas": 1,
+     "truncado": false
+    },
+    "etq-dir": {
+     "lineas": 1,
+     "truncado": false
+    },
+    "etq-cont": {
+     "lineas": 1,
+     "truncado": false
+    },
+    "etq-notas": {
+     "lineas": 1,
+     "truncado": false
+    }
+   },
+   "pagos": 1,
+   "visiblesPago": [
+    "COD"
+   ],
+   "hojaPx": [
+    384,
+    383
+   ],
+   "escala": "none",
+   "aviso": "",
+   "desbordeMarco": false,
+   "desbordeDatos": false,
+   "pagoDentro": true,
+   "montoPt": 15.999975000000001,
+   "textoPt": [
+    8.5,
+    8,
+    8
+   ],
+   "logos": [
+    {
+     "vis": true,
+     "ok": true,
+     "w": 121
+    },
+    {
+     "vis": true,
+     "ok": true,
+     "w": 91
+    }
+   ],
+   "scrollModal": false,
+   "scrollBody": false,
+   "botones": "",
+   "qrMm": 0.2
+  }
+ },
+ {
+  "nombre": "chrome-4x4-dom-minimo",
+  "tam": "4x4",
+  "caso": "dom-minimo",
+  "medicion": {
+   "textoFuera": [],
+   "fuera": [],
+   "recortados": [],
+   "clamps": {
+    "etq-dest": {
+     "lineas": 1,
+     "truncado": false
+    },
+    "etq-dir": {
+     "lineas": 1,
+     "truncado": false
+    }
+   },
+   "pagos": 1,
+   "visiblesPago": [
+    "COD"
+   ],
+   "hojaPx": [
+    384,
+    383
+   ],
+   "escala": "matrix(1, 0, 0, 1, 0, 0)",
+   "aviso": "",
+   "desbordeMarco": false,
+   "desbordeDatos": false,
+   "pagoDentro": true,
+   "montoPt": 15.999975000000001,
+   "textoPt": [
+    8.5
+   ],
+   "logos": [
+    {
+     "vis": false,
+     "ok": false,
+     "w": 0
+    },
+    {
+     "vis": true,
+     "ok": true,
+     "w": 91
+    }
+   ],
+   "scrollModal": false,
+   "scrollBody": false,
+   "botones": "Imprimir 4x4",
+   "qrMm": 0.2
+  },
+  "guardado": "4x4",
+  "capturaImpresion": true,
+  "pdf": {
+   "paginas": 1,
+   "ancho": 288,
+   "alto": 288,
+   "esperadoAncho": 288,
+   "esperadoAlto": 288
+  },
+  "impresion": {
+   "textoFuera": [],
+   "fuera": [],
+   "recortados": [],
+   "clamps": {
+    "etq-dest": {
+     "lineas": 1,
+     "truncado": false
+    },
+    "etq-dir": {
+     "lineas": 1,
+     "truncado": false
+    }
+   },
+   "pagos": 1,
+   "visiblesPago": [
+    "COD"
+   ],
+   "hojaPx": [
+    384,
+    383
+   ],
+   "escala": "none",
+   "aviso": "",
+   "desbordeMarco": false,
+   "desbordeDatos": false,
+   "pagoDentro": true,
+   "montoPt": 15.999975000000001,
+   "textoPt": [
+    8.5
+   ],
+   "logos": [
+    {
+     "vis": false,
+     "ok": false,
+     "w": 0
+    },
+    {
+     "vis": true,
+     "ok": true,
+     "w": 91
+    }
+   ],
+   "scrollModal": false,
+   "scrollBody": false,
+   "botones": "",
+   "qrMm": 0.2
+  }
+ },
+ {
+  "nombre": "chrome-4x6-dom-cod-parcial",
+  "tam": "4x6",
+  "caso": "dom-cod-parcial",
+  "medicion": {
+   "textoFuera": [],
+   "fuera": [],
+   "recortados": [],
+   "clamps": {
+    "etq-zona": {
+     "lineas": 1,
+     "truncado": true
+    },
+    "etq-dest": {
+     "lineas": 1,
+     "truncado": true
+    },
+    "etq-dir": {
+     "lineas": 1,
+     "truncado": false
+    },
+    "etq-cont": {
+     "lineas": 1,
+     "truncado": false
+    },
+    "etq-notas": {
+     "lineas": 1,
+     "truncado": false
+    }
+   },
+   "pagos": 1,
+   "visiblesPago": [
+    "COD"
+   ],
+   "hojaPx": [
+    280,
+    419
+   ],
+   "escala": "matrix(0.729103, 0, 0, 0.729103, 0, 0)",
+   "aviso": "",
+   "desbordeMarco": false,
+   "desbordeDatos": false,
+   "pagoDentro": true,
+   "montoPt": 20.000025,
+   "textoPt": [
+    10,
+    9,
+    9
+   ],
+   "logos": [
+    {
+     "vis": true,
+     "ok": true,
+     "w": 105
+    },
+    {
+     "vis": true,
+     "ok": true,
+     "w": 83
+    }
+   ],
+   "scrollModal": false,
+   "scrollBody": false,
+   "botones": "Imprimir 4x6",
+   "qrMm": 0.3
+  },
+  "guardado": "4x6",
+  "capturaImpresion": true,
+  "pdf": {
+   "paginas": 1,
+   "ancho": 288,
+   "alto": 432,
+   "esperadoAncho": 288,
+   "esperadoAlto": 432
+  },
+  "impresion": {
+   "textoFuera": [],
+   "fuera": [],
+   "recortados": [],
+   "clamps": {
+    "etq-zona": {
+     "lineas": 1,
+     "truncado": true
+    },
+    "etq-dest": {
+     "lineas": 1,
+     "truncado": true
+    },
+    "etq-dir": {
+     "lineas": 1,
+     "truncado": false
+    },
+    "etq-cont": {
+     "lineas": 1,
+     "truncado": false
+    },
+    "etq-notas": {
+     "lineas": 1,
+     "truncado": false
+    }
+   },
+   "pagos": 1,
+   "visiblesPago": [
+    "COD"
+   ],
+   "hojaPx": [
+    384,
+    575
+   ],
+   "escala": "none",
+   "aviso": "",
+   "desbordeMarco": false,
+   "desbordeDatos": false,
+   "pagoDentro": true,
+   "montoPt": 20.000025,
+   "textoPt": [
+    10,
+    9,
+    9
+   ],
+   "logos": [
+    {
+     "vis": true,
+     "ok": true,
+     "w": 144
+    },
+    {
+     "vis": true,
+     "ok": true,
+     "w": 113
+    }
+   ],
+   "scrollModal": false,
+   "scrollBody": false,
+   "botones": "",
+   "qrMm": 0.3
+  }
+ },
+ {
+  "nombre": "chrome-4x6-dom-pagada",
+  "tam": "4x6",
+  "caso": "dom-pagada",
+  "medicion": {
+   "textoFuera": [],
+   "fuera": [],
+   "recortados": [],
+   "clamps": {
+    "etq-zona": {
+     "lineas": 1,
+     "truncado": true
+    },
+    "etq-dest": {
+     "lineas": 1,
+     "truncado": true
+    },
+    "etq-dir": {
+     "lineas": 1,
+     "truncado": false
+    },
+    "etq-cont": {
+     "lineas": 1,
+     "truncado": false
+    },
+    "etq-notas": {
+     "lineas": 1,
+     "truncado": false
+    }
+   },
+   "pagos": 1,
+   "visiblesPago": [
+    "PAGADA"
+   ],
+   "hojaPx": [
+    280,
+    419
+   ],
+   "escala": "matrix(0.729103, 0, 0, 0.729103, 0, 0)",
+   "aviso": "",
+   "desbordeMarco": false,
+   "desbordeDatos": false,
+   "pagoDentro": true,
+   "montoPt": null,
+   "textoPt": [
+    10,
+    9,
+    9
+   ],
+   "logos": [
+    {
+     "vis": true,
+     "ok": true,
+     "w": 105
+    },
+    {
+     "vis": true,
+     "ok": true,
+     "w": 83
+    }
+   ],
+   "scrollModal": false,
+   "scrollBody": false,
+   "botones": "Imprimir 4x6",
+   "qrMm": 0.3
+  },
+  "guardado": "4x6",
+  "capturaImpresion": true,
+  "pdf": {
+   "paginas": 1,
+   "ancho": 288,
+   "alto": 432,
+   "esperadoAncho": 288,
+   "esperadoAlto": 432
+  },
+  "impresion": {
+   "textoFuera": [],
+   "fuera": [],
+   "recortados": [],
+   "clamps": {
+    "etq-zona": {
+     "lineas": 1,
+     "truncado": true
+    },
+    "etq-dest": {
+     "lineas": 1,
+     "truncado": true
+    },
+    "etq-dir": {
+     "lineas": 1,
+     "truncado": false
+    },
+    "etq-cont": {
+     "lineas": 1,
+     "truncado": false
+    },
+    "etq-notas": {
+     "lineas": 1,
+     "truncado": false
+    }
+   },
+   "pagos": 1,
+   "visiblesPago": [
+    "PAGADA"
+   ],
+   "hojaPx": [
+    384,
+    575
+   ],
+   "escala": "none",
+   "aviso": "",
+   "desbordeMarco": false,
+   "desbordeDatos": false,
+   "pagoDentro": true,
+   "montoPt": null,
+   "textoPt": [
+    10,
+    9,
+    9
+   ],
+   "logos": [
+    {
+     "vis": true,
+     "ok": true,
+     "w": 144
+    },
+    {
+     "vis": true,
+     "ok": true,
+     "w": 113
+    }
+   ],
+   "scrollModal": false,
+   "scrollBody": false,
+   "botones": "",
+   "qrMm": 0.3
+  }
+ },
+ {
+  "nombre": "chrome-4x6-nacional",
+  "tam": "4x6",
+  "caso": "nacional",
+  "medicion": {
+   "textoFuera": [],
+   "fuera": [],
+   "recortados": [],
+   "clamps": {
+    "etq-zona": {
+     "lineas": 1,
+     "truncado": true
+    },
+    "etq-dest": {
+     "lineas": 1,
+     "truncado": true
+    },
+    "etq-dir": {
+     "lineas": 1,
+     "truncado": false
+    },
+    "etq-cont": {
+     "lineas": 1,
+     "truncado": false
+    }
+   },
+   "pagos": 0,
+   "visiblesPago": [
+    "COD"
+   ],
+   "hojaPx": [
+    280,
+    419
+   ],
+   "escala": "matrix(0.729103, 0, 0, 0.729103, 0, 0)",
+   "aviso": "",
+   "desbordeMarco": false,
+   "desbordeDatos": false,
+   "pagoDentro": null,
+   "montoPt": null,
+   "textoPt": [
+    10,
+    9
+   ],
+   "logos": [
+    {
+     "vis": true,
+     "ok": true,
+     "w": 105
+    },
+    {
+     "vis": true,
+     "ok": true,
+     "w": 83
+    }
+   ],
+   "scrollModal": false,
+   "scrollBody": false,
+   "botones": "Imprimir 4x6",
+   "qrMm": 0.3
+  },
+  "guardado": "4x6",
+  "capturaImpresion": true,
+  "pdf": {
+   "paginas": 1,
+   "ancho": 288,
+   "alto": 432,
+   "esperadoAncho": 288,
+   "esperadoAlto": 432
+  },
+  "impresion": {
+   "textoFuera": [],
+   "fuera": [],
+   "recortados": [],
+   "clamps": {
+    "etq-zona": {
+     "lineas": 1,
+     "truncado": true
+    },
+    "etq-dest": {
+     "lineas": 1,
+     "truncado": true
+    },
+    "etq-dir": {
+     "lineas": 1,
+     "truncado": false
+    },
+    "etq-cont": {
+     "lineas": 1,
+     "truncado": false
+    }
+   },
+   "pagos": 0,
+   "visiblesPago": [
+    "COD"
+   ],
+   "hojaPx": [
+    384,
+    575
+   ],
+   "escala": "none",
+   "aviso": "",
+   "desbordeMarco": false,
+   "desbordeDatos": false,
+   "pagoDentro": null,
+   "montoPt": null,
+   "textoPt": [
+    10,
+    9
+   ],
+   "logos": [
+    {
+     "vis": true,
+     "ok": true,
+     "w": 144
+    },
+    {
+     "vis": true,
+     "ok": true,
+     "w": 113
+    }
+   ],
+   "scrollModal": false,
+   "scrollBody": false,
+   "botones": "",
+   "qrMm": 0.3
+  }
+ },
+ {
+  "nombre": "chrome-4x6-dom-max-cod",
+  "tam": "4x6",
+  "caso": "dom-max-cod",
+  "medicion": {
+   "textoFuera": [],
+   "fuera": [],
+   "recortados": [],
+   "clamps": {
+    "etq-zona": {
+     "lineas": 2,
+     "truncado": true
+    },
+    "etq-dest": {
+     "lineas": 2,
+     "truncado": true
+    },
+    "etq-dir": {
+     "lineas": 3,
+     "truncado": true
+    },
+    "etq-cont": {
+     "lineas": 2,
+     "truncado": true
+    },
+    "etq-notas": {
+     "lineas": 3,
+     "truncado": true
+    }
+   },
+   "pagos": 1,
+   "visiblesPago": [
+    "COD"
+   ],
+   "hojaPx": [
+    280,
+    419
+   ],
+   "escala": "matrix(0.729103, 0, 0, 0.729103, 0, 0)",
+   "aviso": "",
+   "desbordeMarco": false,
+   "desbordeDatos": false,
+   "pagoDentro": true,
+   "montoPt": 15.500024999999999,
+   "textoPt": [
+    10,
+    9,
+    9
+   ],
+   "logos": [
+    {
+     "vis": true,
+     "ok": true,
+     "w": 105
+    },
+    {
+     "vis": true,
+     "ok": true,
+     "w": 83
+    }
+   ],
+   "scrollModal": false,
+   "scrollBody": false,
+   "botones": "Imprimir 4x6",
+   "qrMm": 0.3
+  },
+  "guardado": "4x6",
+  "capturaImpresion": true,
+  "pdf": {
+   "paginas": 1,
+   "ancho": 288,
+   "alto": 432,
+   "esperadoAncho": 288,
+   "esperadoAlto": 432
+  },
+  "impresion": {
+   "textoFuera": [],
+   "fuera": [],
+   "recortados": [],
+   "clamps": {
+    "etq-zona": {
+     "lineas": 2,
+     "truncado": true
+    },
+    "etq-dest": {
+     "lineas": 2,
+     "truncado": true
+    },
+    "etq-dir": {
+     "lineas": 3,
+     "truncado": true
+    },
+    "etq-cont": {
+     "lineas": 2,
+     "truncado": true
+    },
+    "etq-notas": {
+     "lineas": 3,
+     "truncado": true
+    }
+   },
+   "pagos": 1,
+   "visiblesPago": [
+    "COD"
+   ],
+   "hojaPx": [
+    384,
+    575
+   ],
+   "escala": "none",
+   "aviso": "",
+   "desbordeMarco": false,
+   "desbordeDatos": false,
+   "pagoDentro": true,
+   "montoPt": 15.500024999999999,
+   "textoPt": [
+    10,
+    9,
+    9
+   ],
+   "logos": [
+    {
+     "vis": true,
+     "ok": true,
+     "w": 144
+    },
+    {
+     "vis": true,
+     "ok": true,
+     "w": 113
+    }
+   ],
+   "scrollModal": false,
+   "scrollBody": false,
+   "botones": "",
+   "qrMm": 0.3
+  }
+ },
+ {
+  "nombre": "chrome-4x6-dom-max-pagada",
+  "tam": "4x6",
+  "caso": "dom-max-pagada",
+  "medicion": {
+   "textoFuera": [],
+   "fuera": [],
+   "recortados": [],
+   "clamps": {
+    "etq-zona": {
+     "lineas": 2,
+     "truncado": true
+    },
+    "etq-dest": {
+     "lineas": 2,
+     "truncado": true
+    },
+    "etq-dir": {
+     "lineas": 3,
+     "truncado": true
+    },
+    "etq-cont": {
+     "lineas": 2,
+     "truncado": true
+    },
+    "etq-notas": {
+     "lineas": 3,
+     "truncado": true
+    }
+   },
+   "pagos": 1,
+   "visiblesPago": [
+    "PAGADA"
+   ],
+   "hojaPx": [
+    280,
+    419
+   ],
+   "escala": "matrix(0.729103, 0, 0, 0.729103, 0, 0)",
+   "aviso": "",
+   "desbordeMarco": false,
+   "desbordeDatos": false,
+   "pagoDentro": true,
+   "montoPt": null,
+   "textoPt": [
+    10,
+    9,
+    9
+   ],
+   "logos": [
+    {
+     "vis": true,
+     "ok": true,
+     "w": 105
+    },
+    {
+     "vis": true,
+     "ok": true,
+     "w": 83
+    }
+   ],
+   "scrollModal": false,
+   "scrollBody": false,
+   "botones": "Imprimir 4x6",
+   "qrMm": 0.3
+  },
+  "guardado": "4x6",
+  "capturaImpresion": true,
+  "pdf": {
+   "paginas": 1,
+   "ancho": 288,
+   "alto": 432,
+   "esperadoAncho": 288,
+   "esperadoAlto": 432
+  },
+  "impresion": {
+   "textoFuera": [],
+   "fuera": [],
+   "recortados": [],
+   "clamps": {
+    "etq-zona": {
+     "lineas": 2,
+     "truncado": true
+    },
+    "etq-dest": {
+     "lineas": 2,
+     "truncado": true
+    },
+    "etq-dir": {
+     "lineas": 3,
+     "truncado": true
+    },
+    "etq-cont": {
+     "lineas": 2,
+     "truncado": true
+    },
+    "etq-notas": {
+     "lineas": 3,
+     "truncado": true
+    }
+   },
+   "pagos": 1,
+   "visiblesPago": [
+    "PAGADA"
+   ],
+   "hojaPx": [
+    384,
+    575
+   ],
+   "escala": "none",
+   "aviso": "",
+   "desbordeMarco": false,
+   "desbordeDatos": false,
+   "pagoDentro": true,
+   "montoPt": null,
+   "textoPt": [
+    10,
+    9,
+    9
+   ],
+   "logos": [
+    {
+     "vis": true,
+     "ok": true,
+     "w": 144
+    },
+    {
+     "vis": true,
+     "ok": true,
+     "w": 113
+    }
+   ],
+   "scrollModal": false,
+   "scrollBody": false,
+   "botones": "",
+   "qrMm": 0.3
+  }
+ },
+ {
+  "nombre": "chrome-4x6-nac-max",
+  "tam": "4x6",
+  "caso": "nac-max",
+  "medicion": {
+   "textoFuera": [],
+   "fuera": [],
+   "recortados": [],
+   "clamps": {
+    "etq-zona": {
+     "lineas": 2,
+     "truncado": true
+    },
+    "etq-dest": {
+     "lineas": 2,
+     "truncado": true
+    },
+    "etq-dir": {
+     "lineas": 3,
+     "truncado": true
+    },
+    "etq-cont": {
+     "lineas": 2,
+     "truncado": true
+    }
+   },
+   "pagos": 0,
+   "visiblesPago": [
+    "COD"
+   ],
+   "hojaPx": [
+    280,
+    419
+   ],
+   "escala": "matrix(0.729103, 0, 0, 0.729103, 0, 0)",
+   "aviso": "",
+   "desbordeMarco": false,
+   "desbordeDatos": false,
+   "pagoDentro": null,
+   "montoPt": null,
+   "textoPt": [
+    10,
+    9
+   ],
+   "logos": [
+    {
+     "vis": true,
+     "ok": true,
+     "w": 105
+    },
+    {
+     "vis": true,
+     "ok": true,
+     "w": 83
+    }
+   ],
+   "scrollModal": false,
+   "scrollBody": false,
+   "botones": "Imprimir 4x6",
+   "qrMm": 0.3
+  },
+  "guardado": "4x6",
+  "capturaImpresion": true,
+  "pdf": {
+   "paginas": 1,
+   "ancho": 288,
+   "alto": 432,
+   "esperadoAncho": 288,
+   "esperadoAlto": 432
+  },
+  "impresion": {
+   "textoFuera": [],
+   "fuera": [],
+   "recortados": [],
+   "clamps": {
+    "etq-zona": {
+     "lineas": 2,
+     "truncado": true
+    },
+    "etq-dest": {
+     "lineas": 2,
+     "truncado": true
+    },
+    "etq-dir": {
+     "lineas": 3,
+     "truncado": true
+    },
+    "etq-cont": {
+     "lineas": 2,
+     "truncado": true
+    }
+   },
+   "pagos": 0,
+   "visiblesPago": [
+    "COD"
+   ],
+   "hojaPx": [
+    384,
+    575
+   ],
+   "escala": "none",
+   "aviso": "",
+   "desbordeMarco": false,
+   "desbordeDatos": false,
+   "pagoDentro": null,
+   "montoPt": null,
+   "textoPt": [
+    10,
+    9
+   ],
+   "logos": [
+    {
+     "vis": true,
+     "ok": true,
+     "w": 144
+    },
+    {
+     "vis": true,
+     "ok": true,
+     "w": 113
+    }
+   ],
+   "scrollModal": false,
+   "scrollBody": false,
+   "botones": "",
+   "qrMm": 0.3
+  }
+ },
+ {
+  "nombre": "chrome-4x6-dom-max-sinespacios",
+  "tam": "4x6",
+  "caso": "dom-max-sinespacios",
+  "medicion": {
+   "textoFuera": [],
+   "fuera": [],
+   "recortados": [],
+   "clamps": {
+    "etq-zona": {
+     "lineas": 2,
+     "truncado": true
+    },
+    "etq-dest": {
+     "lineas": 2,
+     "truncado": true
+    },
+    "etq-dir": {
+     "lineas": 3,
+     "truncado": true
+    },
+    "etq-cont": {
+     "lineas": 2,
+     "truncado": true
+    },
+    "etq-notas": {
+     "lineas": 3,
+     "truncado": true
+    }
+   },
+   "pagos": 1,
+   "visiblesPago": [
+    "COD"
+   ],
+   "hojaPx": [
+    280,
+    419
+   ],
+   "escala": "matrix(0.729103, 0, 0, 0.729103, 0, 0)",
+   "aviso": "",
+   "desbordeMarco": false,
+   "desbordeDatos": false,
+   "pagoDentro": true,
+   "montoPt": 15.500024999999999,
+   "textoPt": [
+    10,
+    9,
+    9
+   ],
+   "logos": [
+    {
+     "vis": true,
+     "ok": true,
+     "w": 105
+    },
+    {
+     "vis": true,
+     "ok": true,
+     "w": 83
+    }
+   ],
+   "scrollModal": false,
+   "scrollBody": false,
+   "botones": "Imprimir 4x6",
+   "qrMm": 0.3
+  },
+  "guardado": "4x6",
+  "capturaImpresion": true,
+  "pdf": {
+   "paginas": 1,
+   "ancho": 288,
+   "alto": 432,
+   "esperadoAncho": 288,
+   "esperadoAlto": 432
+  },
+  "impresion": {
+   "textoFuera": [],
+   "fuera": [],
+   "recortados": [],
+   "clamps": {
+    "etq-zona": {
+     "lineas": 2,
+     "truncado": true
+    },
+    "etq-dest": {
+     "lineas": 2,
+     "truncado": true
+    },
+    "etq-dir": {
+     "lineas": 3,
+     "truncado": true
+    },
+    "etq-cont": {
+     "lineas": 2,
+     "truncado": true
+    },
+    "etq-notas": {
+     "lineas": 3,
+     "truncado": true
+    }
+   },
+   "pagos": 1,
+   "visiblesPago": [
+    "COD"
+   ],
+   "hojaPx": [
+    384,
+    575
+   ],
+   "escala": "none",
+   "aviso": "",
+   "desbordeMarco": false,
+   "desbordeDatos": false,
+   "pagoDentro": true,
+   "montoPt": 15.500024999999999,
+   "textoPt": [
+    10,
+    9,
+    9
+   ],
+   "logos": [
+    {
+     "vis": true,
+     "ok": true,
+     "w": 144
+    },
+    {
+     "vis": true,
+     "ok": true,
+     "w": 113
+    }
+   ],
+   "scrollModal": false,
+   "scrollBody": false,
+   "botones": "",
+   "qrMm": 0.3
+  }
+ },
+ {
+  "nombre": "chrome-4x6-dom-monto-6cifras",
+  "tam": "4x6",
+  "caso": "dom-monto-6cifras",
+  "medicion": {
+   "textoFuera": [],
+   "fuera": [],
+   "recortados": [],
+   "clamps": {
+    "etq-zona": {
+     "lineas": 1,
+     "truncado": true
+    },
+    "etq-dest": {
+     "lineas": 1,
+     "truncado": true
+    },
+    "etq-dir": {
+     "lineas": 1,
+     "truncado": false
+    },
+    "etq-cont": {
+     "lineas": 1,
+     "truncado": false
+    },
+    "etq-notas": {
+     "lineas": 1,
+     "truncado": false
+    }
+   },
+   "pagos": 1,
+   "visiblesPago": [
+    "COD"
+   ],
+   "hojaPx": [
+    280,
+    419
+   ],
+   "escala": "matrix(0.729103, 0, 0, 0.729103, 0, 0)",
+   "aviso": "",
+   "desbordeMarco": false,
+   "desbordeDatos": false,
+   "pagoDentro": true,
+   "montoPt": 17.50005,
+   "textoPt": [
+    10,
+    9,
+    9
+   ],
+   "logos": [
+    {
+     "vis": true,
+     "ok": true,
+     "w": 105
+    },
+    {
+     "vis": true,
+     "ok": true,
+     "w": 83
+    }
+   ],
+   "scrollModal": false,
+   "scrollBody": false,
+   "botones": "Imprimir 4x6",
+   "qrMm": 0.3
+  },
+  "guardado": "4x6",
+  "capturaImpresion": true,
+  "pdf": {
+   "paginas": 1,
+   "ancho": 288,
+   "alto": 432,
+   "esperadoAncho": 288,
+   "esperadoAlto": 432
+  },
+  "impresion": {
+   "textoFuera": [],
+   "fuera": [],
+   "recortados": [],
+   "clamps": {
+    "etq-zona": {
+     "lineas": 1,
+     "truncado": true
+    },
+    "etq-dest": {
+     "lineas": 1,
+     "truncado": true
+    },
+    "etq-dir": {
+     "lineas": 1,
+     "truncado": false
+    },
+    "etq-cont": {
+     "lineas": 1,
+     "truncado": false
+    },
+    "etq-notas": {
+     "lineas": 1,
+     "truncado": false
+    }
+   },
+   "pagos": 1,
+   "visiblesPago": [
+    "COD"
+   ],
+   "hojaPx": [
+    384,
+    575
+   ],
+   "escala": "none",
+   "aviso": "",
+   "desbordeMarco": false,
+   "desbordeDatos": false,
+   "pagoDentro": true,
+   "montoPt": 17.499975,
+   "textoPt": [
+    10,
+    9,
+    9
+   ],
+   "logos": [
+    {
+     "vis": true,
+     "ok": true,
+     "w": 144
+    },
+    {
+     "vis": true,
+     "ok": true,
+     "w": 113
+    }
+   ],
+   "scrollModal": false,
+   "scrollBody": false,
+   "botones": "",
+   "qrMm": 0.3
+  }
+ },
+ {
+  "nombre": "chrome-4x6-dom-minimo",
+  "tam": "4x6",
+  "caso": "dom-minimo",
+  "medicion": {
+   "textoFuera": [],
+   "fuera": [],
+   "recortados": [],
+   "clamps": {
+    "etq-dest": {
+     "lineas": 1,
+     "truncado": true
+    },
+    "etq-dir": {
+     "lineas": 1,
+     "truncado": false
+    }
+   },
+   "pagos": 1,
+   "visiblesPago": [
+    "COD"
+   ],
+   "hojaPx": [
+    280,
+    419
+   ],
+   "escala": "matrix(0.729103, 0, 0, 0.729103, 0, 0)",
+   "aviso": "",
+   "desbordeMarco": false,
+   "desbordeDatos": false,
+   "pagoDentro": true,
+   "montoPt": 20.000025,
+   "textoPt": [
+    10
+   ],
+   "logos": [
+    {
+     "vis": false,
+     "ok": false,
+     "w": 0
+    },
+    {
+     "vis": true,
+     "ok": true,
+     "w": 83
+    }
+   ],
+   "scrollModal": false,
+   "scrollBody": false,
+   "botones": "Imprimir 4x6",
+   "qrMm": 0.3
+  },
+  "guardado": "4x6",
+  "capturaImpresion": true,
+  "pdf": {
+   "paginas": 1,
+   "ancho": 288,
+   "alto": 432,
+   "esperadoAncho": 288,
+   "esperadoAlto": 432
+  },
+  "impresion": {
+   "textoFuera": [],
+   "fuera": [],
+   "recortados": [],
+   "clamps": {
+    "etq-dest": {
+     "lineas": 1,
+     "truncado": true
+    },
+    "etq-dir": {
+     "lineas": 1,
+     "truncado": false
+    }
+   },
+   "pagos": 1,
+   "visiblesPago": [
+    "COD"
+   ],
+   "hojaPx": [
+    384,
+    575
+   ],
+   "escala": "none",
+   "aviso": "",
+   "desbordeMarco": false,
+   "desbordeDatos": false,
+   "pagoDentro": true,
+   "montoPt": 20.000025,
+   "textoPt": [
+    10
+   ],
+   "logos": [
+    {
+     "vis": false,
+     "ok": false,
+     "w": 0
+    },
+    {
+     "vis": true,
+     "ok": true,
+     "w": 113
+    }
+   ],
+   "scrollModal": false,
+   "scrollBody": false,
+   "botones": "",
+   "qrMm": 0.3
+  }
+ }
+]

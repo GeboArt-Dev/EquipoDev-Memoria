@@ -1,0 +1,84 @@
+---
+tipo: decision
+proyecto: Smart Logic Solutions
+fecha: 2026-12-08
+estado: ACEPTADA (coordinador, 08/12/2026)
+tags: [Smart Logic Solutions, decision]
+---
+
+# Decision - Bot WhatsApp: elecciones de implementacion (primera tanda)
+
+Proyecto: [[Proyectos/Smart Logic Solutions/Inicio]] · ADR: [[GeboArt.Dev/Proyectos/Smart Logic Solutions/ADR/ADR 005 - Bot WhatsApp coordinacion de entrega|ADR 005 - Bot WhatsApp coordinacion de entrega]] (rev. 8)
+
+Opciones conservadoras que `backend-dev` tomo donde el ADR es ambiguo o se contradice. Quedan aceptadas; si el dueño prefiere otra, solo cambia una constante o una funcion pura.
+
+| # | Tema (ADR) | Eleccion | Motivo |
+|---|---|---|---|
+| 1 | Regex de ids de botones (§10.2) | Se usa `\z` y no `$` | En .NET `$` acepta un salto de linea final |
+| 2 | `TelefonoE164` (§12) | Un numero de 11 digitos que empieza por 1 es valido solo si el codigo de area no empieza por 0 ni 1 | Esos codigos no existen en NANP; rechazar evita envios imposibles |
+| 3 | Codigos de `ValidadorConfigBot` (§13.7) | Se anaden `FORMATO_HORA` (hora mal escrita, fuera de multiplos de 5 o pasada de 23:55) y `MENU_RANGO` (intervalo de menu fuera de 5-240) | El ADR no nombra codigo para esos errores |
+| 4 | Plazo tras la 1.ª devolucion (§5.4, §6.3) | `max(vigente, Redondear(devolucion + 24 h))` sin descontar feriados | La spec solo dice "+ 24 h" |
+| 5 | Formato de `deadline_date` (§11.1) | "miercoles 16/12": dia y mes sin cero inicial, nombre del dia en espanol | El ADR no fija el cero inicial |
+| 6 | Error 131051 (§8.4) | Se clasifica como `DEFINITIVO` | Esta en los hechos de Meta (mensajes entrantes `unsupported`) pero no en la tabla de errores de envio |
+| 7 | Autor del cambio (§4) | `ConexionAutor` lee el autor de `HttpContext.Items` (lo guarda `FiltroAutorCambio`) o de un bloque `Usar()`; si un CD abre la conexion en un `Task.Run` sin contexto, no hay autor y el trigger lo deduce de la fila | `HttpContext.Current` no viaja a hilos sin contexto |
+| 8 | Autor en la API publica (§4) | Tipo `API`, id 0 y nombre = ruta de la peticion | La empresa solo se conoce despues de leer el cuerpo |
+| 9 | Autor de una persona con "Actuar como" (§4) | Siempre el usuario real de la sesion | La auditoria debe senalar quien hizo el cambio |
+| 10 | Despertar del worker (§8.1) | `ConexionAutor.Despertar` es un gancho vacio hasta que exista `BotDespachador` (B11); aun no se invoca desde los CD | El worker no existe todavia |
+| 11 | Idioma de plantillas antiguas (§11.4) | `coordinacion_entrega` y `encuesta_nps` reciben `idioma` como parametro opcional con valor `es` | Se elimina el `es` fijo del DTO sin romper a quien las usa |
+| 12 | Autor deducido de la fila en el trigger 017 (§4) | Solo `RECIBIDA` con `RECIBIDA_POR` (tipo INTERNO, fuente F); lo demas es SISTEMA (fuente N) | No hay otra columna fiable del actor |
+| 13 | `down` de la 017 (§14.1) | Compuerta 51290 si el historial tiene filas; en development se vacia a proposito antes | El historial es la unica traza de estados |
+| 14 | Conexion de los CD (§4) | Solo los CD con SP que cambian el estado abren con `ConexionAutor`; las consultas no | Evita un viaje extra por lectura |
+| 15 | `PlanificadorOrden` (§7) | T3 tiene prioridad el dia del vencimiento; el libre equivalente (B6) sale una vez al dia; los plazos y topes se recalculan con los datos que recibe la funcion | El ADR no define el empate T2/T3 ni la repeticion del libre |
+
+## Tanda 3 (018/019)
+
+Elecciones de `backend-dev` en las migraciones 018 (modelo) y 019 (procedimientos). Quedan aceptadas por el coordinador salvo que el dueño indique otra.
+
+| # | Tema | Eleccion | Motivo |
+|---|---|---|---|
+| 16 | Plantilla `nps_post_delivery` | Se siembra sin parametros | La encuesta no lleva variables; el cuerpo es fijo |
+| 17 | Encuesta en `RECIBIDA` | La encola el worker con `Encuesta_Encolar`, no el trigger; la rama 4 del trigger no depende de `ENCOLAR_ACTIVO` | El trigger solo señala; la decision y los topes viven en el worker |
+| 18 | `Coordinacion_Consulta` | Recibe `@EstadoTexto` (texto del estado de la orden) | La UI filtra por chip y no por id numerico |
+| 19 | Parametros auxiliares de prueba en SP de consulta | `@SoloFilas`, `@SoloContadores`, `@SinContadores`, `@SinFacturas`, `@SoloCabecera`, `@IncluirFeriados`; la capa de datos usa los valores por defecto | Permiten medir y probar cada parte; no estan en el ADR |
+| 20 | Transaccion ya abierta | Los SP usan `SAVE TRAN` si hay una transaccion abierta | Se pueden llamar dentro de una transaccion del llamador sin romperla |
+| 21 | Bandeja `ENTRANTE` | `LEASE_HASTA_UTC` hace de espera de reintento | Evita una columna nueva |
+| 22 | `Reanudar` | Levanta las 3 pausas | Plantilla, calidad y bot quedan consistentes tras reanudar |
+| 23 | Compatibilidad de la 019 | Exige nivel >= 130 (compuerta 51200) | Usa funciones de SQL Server 2016 o posterior |
+
+Elecciones de `backend-dev` al aplicar el anexo O4 sec. 9 (018, 019, B6 y reglas de B9; 08/12/2026):
+
+| # | Tema | Eleccion | Motivo |
+|---|---|---|---|
+| 24 | Rama D del trigger | Va antes de la rama 1, sale con `RETURN` y detecta el DELETE con `NOT EXISTS (SELECT 1 FROM inserted)`; escribe `OPERACION = 'D'`, `ESTADO_A` nulo y `FUENTE_AUTOR` `C` o `N` segun haya contexto de autor | `UPDATE()` no sirve en un DELETE; la 017 admite `'D'` sin cambios |
+| 25 | Empresa en devoluciones | Una devolucion cuenta si `D.EMPRESA_ID` es nulo, o la de la orden es nula, o coinciden | `sp_Mensajero_Devolver` toma la empresa de `DELIVERY_ASIGNACION`, que puede ser nula en facturas manuales |
+| 26 | Fuente de las devoluciones del contexto | Salen de la orden (`NFACTURA` y `EMPRESA_ID` de `SLS_WA_ORDEN`), no de `FACTURA_DELIVERY` | Siguen disponibles si la factura se borro (rama D) |
+| 27 | `FACTURA_API_ESTADO` | `OUTER APPLY TOP 1` por `NFACTURA` y empresa (de la factura o, si se borro, de la orden), la mas reciente | Evita duplicar filas del contexto si hubiera dos filas de la API |
+| 28 | Alerta `RECIBIDA_CON_DEVOLUCION` | Tambien acotada por empresa y base de la orden | Era el otro SP que unia devoluciones solo por `NFACTURA` |
+| 29 | Conjunto 12 del contexto | Una fila (la orden anterior con menor `CODIGO_ID` mas cercano, misma `NFACTURA` y empresa, igualando nulos); DTO `BotOrdenAnterior` | `CODIGO_ID` es identity: el mayor menor que el actual es la anterior |
+| 30 | Casos 018/019 | Se agregan C11, C12 (018) y C16 (019). El conjunto multiple del contexto no se puede capturar en T-SQL: C16 ejecuta el SP sin error y la lectura de los conjuntos 1, 3 y 12 se comprobo a mano en una LocalDB descartable | `INSERT ... EXEC` solo admite un conjunto de resultados |
+| 31 | Checksums de `DbMigrator` | No hay checksums guardados en el repo (se calculan del archivo y quedan en `Migraciones_Historial`); como 018 y 019 no estaban aplicadas, solo cambian sus hashes al aplicarlas | Se valido 017 -> 018 -> 019 up, down x2 y up en LocalDB |
+| 32 | Reglas de cierre de B9 | Clase pura `ReglasCierreOrden` (factura API 5 o borrada -> `CANCELADA` con `DEVUELTA_AL_COMERCIO` o `ELIMINADA`; motivo de la devolucion antes del conteo; herencia; encuesta en RECIBIDA) separada de `ProcesadorOrden` | Se prueba sin base ni red y `ProcesadorOrden` la consume |
+| 33 | Motivo desconocido | `SIN_COORDINACION` con motivo `DEVOLUCION_SIN_CONTACTO` y submotivo `MOTIVO_DESCONOCIDO`; la herencia lo trata igual | El anexo solo fija el submotivo; se reutiliza un motivo del sec. 6.4 |
+| 34 | Herencia (D-O4-7) | Hereda `RECHAZO_CLIENTE`, `SEGUNDA_DEVOLUCION`, motivo desconocido, `DEVUELTA_AL_COMERCIO` y `ELIMINADA` con 1 devolucion aceptada; submotivo `HEREDADO_DE_<id>`; un `PLAZO_48H` o una entrega previa no se heredan; con 1 devolucion aceptada y sin cierre se hereda solo el contador | Cumple el anexo sec. 9.3 fila "El comercio vuelve a enviar la factura" |
+| 35 | Encuesta en RECIBIDA | La fecha de asignacion sale del historial del lote o de `ESTADO_UTC` si la orden esta `EN_RUTA`; sin fecha se omite con `RECIBIDA_TARDIA`; apagada o sin transicion no deja E05; solo `POR REVISAR` y `RECHAZADA` bloquean | El historial del contexto solo trae lo posterior a `ULT_HIST_ID` |
+
+Elecciones de `backend-dev` en `ProcesadorOrden`, `ProcesadorEncuesta` y los adaptadores (B9; 08/12/2026):
+
+| # | Tema | Eleccion | Motivo |
+|---|---|---|---|
+| 36 | Libre equivalente ya enviado hoy (`PlanificadorOrden`) | `UltimoLibreEquivalente` sale de `SLS_WA_CONVERSACION.ULTIMO_SALIENTE_UTC` si es de hoy; el worker anota el saliente tras cada libre | No hay columna propia; el efecto es conservador (a lo sumo menos mensajes) y evita repetir B6 en cada tick |
+| 37 | `AVISOS_LIBRES_RUTAS` | Mascara de bits: el bit `ruta - 1` marca que esa ruta ya recibio B7 ese dia; `AVISOS_LIBRES_HOY` cuenta los del dia | El ADR no define el formato del TINYINT |
+| 38 | Lecturas del contexto | 1.a sin telefono (cierres, devolucion, encuesta y reacciones no lo necesitan); 2.a con el telefono de la factura (bajas, celular-dia, otras ordenes); 3.a inmediatamente antes del HTTP (reverificacion: `FACTURA_API_ESTADO`, borrada, baja TODO, factura cerrada) | `Orden_Contexto` recibe el telefono como parametro y la API puede devolverse entre la lectura y el envio |
+| 39 | Comprobacion final del margen (§5.3) | Se hace antes de reservar el paso, no despues | La 019 no permite liberar un paso ya reservado: un paso `FALLIDA` (salvo 131026) no se puede volver a reservar |
+| 40 | Error temporal (§8.4) | Un reintento en la misma pasada tras `EsperaReintentoTemporal` (5 s por defecto, configurable), repitiendo el margen; despues el paso queda `FALLIDA` | El reintento a los 5 min no es ejecutable con la reserva de la 019 (solo reusa `FALLIDA`/131026); requiere una migracion nueva |
+| 41 | Pasos cerrados por error no reintentable | `FALLIDA` con liberacion del celular-dia (131026, `PLANTILLA_INVALIDA`, definitivo) o `INCIERTA` (timeout); la orden queda sin proxima revision y el SP de alertas la ve | Evita bucles; reanudar una plantilla pausada no reabre el paso (pendiente de la migracion 020) |
+| 42 | Envio aceptado sin registro en la orden | Si hay mas pasos `ENVIADA`/`ENTREGADA` que `PLANTILLAS_USADAS`, la pasada no reenvia: cuenta la plantilla, inicia el plazo y deja E04 con clave `ord:{id}:E04:{paso}:rec` | Un conflicto de VERSION despues del HTTP no debe reenviar |
+| 43 | Idempotencia de eventos | Clave `ord:{id}:{tipo}:v{version}:{n}`; E38 y E05 de entorno por dia o por motivo; los del envio por paso | Una misma pasada repetida (mismo contexto) produce las mismas claves |
+| 44 | Agrupacion por celular (HU-19) | `AgrupadorCelular` no se cablea todavia: cada orden envia por su cuenta y la PK celular-dia hace que la 2.a quede en E38 AGRUPADA y pase al siguiente dia habil | Requiere evaluar a la vez las ordenes del mismo celular; queda para la siguiente iteracion |
+| 45 | Recoordinacion tras la 1.a devolucion | Ventana abierta: B11 libre a cualquier hora; si no, T2 y despues T3 dentro del horario, del tope de 3 y de la calidad (amarilla sin T2, roja ninguna); no exige 12 h entre plantillas; sin plantilla posible y tope agotado: `SIN_COORDINACION`/`DEVOLUCION_SIN_CONTACTO`; el plazo vencido en `DEVUELTA_A_SLS` cierra por `PLAZO_48H` | El ADR §6.3.4 no habla de las 12 h; el planificador no conoce `DEVUELTA_A_SLS` |
+| 46 | Reacciones al estado de la factura (§6.2) | Clase pura `ReaccionesFactura`: ASIGNADA -> EN_RUTA (desde cualquier no final); "Quitar" -> LISTA_PARA_RUTA con pin o EN_CONVERSACION; DESPACHADA -> PENDIENTE con pin -> LISTA_PARA_RUTA (+ B4b con ventana abierta); E. CLIENTE -> ENTREGADA; RECIBIDA -> ENTREGADA/`SIN_ENTREGA_CONFIRMADA` (alerta E36 si hay devolucion POR REVISAR); ANULADA y liquidada -> CANCELADA con etiquetas `ANULADA` y `LIQUIDADA` | El ADR lo pide al worker y no estaba implementado; las etiquetas nuevas no estan en el ADR |
+| 47 | Encuesta (cola) | Hasta 10 intentos de la cola (cada espera por horario o pausa cuenta uno; al agotarse, E05 `ESPERA_AGOTADA`); baja por telefono (sin BSUID); feriados solo los de `Config_Obtener`; sin celular-dia; `customer_name` solo si la plantilla lo siembra | `Encuesta_Resultado` suma un intento en `REINTENTO`/`PENDIENTE` |
+| 48 | Adaptadores | `RepositorioBot` implementa las tres interfaces de repositorio sobre `CD_WhatsAppBot`; 3 consultas sin SP (origen del mensaje, ultimo pin del celular, nota de la factura con el patron de la 015) viven en la CD con SQL parametrizado; `WhatsAppClientService` gana `EnviarBotonesAsync` y `WhatsAppOutboundResponse` lleva `CodigoMeta`, `SinRespuesta` y `TimeoutDespuesDeEnviar` (timeout = incierto; otro fallo sin respuesta = red = temporal) | El ADR no incluia el envio de botones libres ni el codigo de Meta en la respuesta; el envio solo por BSUID (sin telefono) aun no esta soportado |
+
+
+> **08/12/2026:** las decisiones 39, 40 y 41 quedan **sustituidas** por [[ADR 005 - Anexo B9 ajustes 019 y agrupacion]] (reintento temporal con FALLIDA_REINTENTABLE, reanudación tras error de plantilla y margen con Liberar_Reserva).

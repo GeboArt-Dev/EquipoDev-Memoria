@@ -108,7 +108,7 @@ Se mantienen (con descripción): Institucional, Servicios, Región (con subcateg
 
 1. Todas son 301, de un solo salto, sin cadenas (por ejemplo `/Comunidad/Foro/` va directo a su destino final, no a `/foro/` primero).
 2. Se actualizan en el mismo cambio: menú, enlaces internos, pie, mapa del sitio y sitemap.
-3. Las URL de `/transparencia/` y de los recursos que usa datos.gob.do no se tocan: la renovación de A3 depende de ellas (A3 vence el 2027-04-01) `[Seguro]` ([[Perfil-Cliente]]).
+3. Las URL de `/transparencia/` y de los recursos que usa datos.gob.do no se tocan: la renovación de A3 depende de ellas (A3 vence el 2027-04-01) `[Seguro]` ([[GeboArt.Dev/Proyectos/Smart Logic Solutions/Perfil-Cliente]]).
 4. Después de publicar: probar cada 301 (código 301, destino 200) y rastrear enlaces rotos.
 5. Las 301 entradas de noticias no cambian de URL.
 

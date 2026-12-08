@@ -11,7 +11,7 @@ adaptado: 2026-11-18
 
 ## Ciclo Estratégico RESPIRA® — Homologación Modales USO DE RECURSOS y Ficha Imprimible Peatonal (2026-11-18)
 - [x] ✅ **Compuerta Nivel 3 [BLK-RESPIRA-METM-20261118]** (2026-11-18) | Etapa: **PLANIFICACIÓN** | Cuenta: **Municipalidad En Tus Manos** | Estado: **APROBADO POR LA CEO (`Procedan --no--pause`, Nivel 1 Autónomo en Beta)**.
-- [x] **Etapa R (Revelación)**: Diagnóstico 360° y auditoría de los 8 bloques modales de USO DE RECURSOS + vista de impresión de Infraestructura Peatonal en [[Perfil-Cliente]].
+- [x] **Etapa R (Revelación)**: Diagnóstico 360° y auditoría de los 8 bloques modales de USO DE RECURSOS + vista de impresión de Infraestructura Peatonal en [[GeboArt.Dev/Proyectos/Liga Municipal Dominicana/Municipalidad En Tus Manos/Perfil-Cliente]].
 - [x] **Etapa E (Estructura)**: Narrativa de transparencia institucional, arquitectura UX Mobile-First de los 4 Arquetipos `.metm-tm-*` y Ficha Oficial Imprimible en [[Estructura/Narrativa-y-UX]].
 - [x] **Etapa S (Sistema)**: Formalización del [[Sistema/ADR-Hibrido]] y [[ADR/ADR 009 - Homologacion Modales Uso de Recursos y Ficha Imprimible Peatonal]] con contratos de datos ACF, remediación de los 6 bugs de integridad, rediseño de `ip_print_content(uid)` / `@media print` (CA-02) y listener `shown.bs.modal`.
 - [x] **Etapa P (Planificación)**: Backlog técnico-creativo consolidado y aprobado en [[Planificacion/Backlog-y-Presupuesto]].

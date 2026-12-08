@@ -18,7 +18,7 @@ spec_origen: "[[Spec - Control-Periodo-Prueba-TSS-noCotizaTss]]"
 
 - **Estado**: Propuesto (en espera de autorización del Dueño)
 - **Fecha**: 2026-11-18
-- **Proyecto**: [[CheckIn]] · [[CheckIn|Inicio CheckIn]] · [[Pendientes|Backlog P0]]
+- **Proyecto**: [[CheckIn]] · [[CheckIn|Inicio CheckIn]] · [[GeboArt.Dev/Proyectos/Smart Logic Solutions/Pendientes|Backlog P0]]
 - **Dominio**: Gestión de Nómina Dominicana, Derecho Laboral RD, Tesorería de la Seguridad Social (TSS Ley 87-01), Período de Prueba Contractual (Art. 32 CT), Motor de Cálculo Puro, Server Actions, Recálculo Dinámico e Inmutabilidad Histórica
 - **Especificación Funcional**: [[Spec - Control-Periodo-Prueba-TSS-noCotizaTss]]
 

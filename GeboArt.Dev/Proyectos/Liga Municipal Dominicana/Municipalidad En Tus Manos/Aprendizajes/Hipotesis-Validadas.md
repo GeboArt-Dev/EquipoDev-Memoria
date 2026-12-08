@@ -48,7 +48,7 @@ tags:
 ---
 
 ## 2. Estado de Cierre del Ciclo RESPIRA® (`v4.3.42`)
-- **Revelación (R):** Completada en [[Perfil-Cliente]].
+- **Revelación (R):** Completada en [[GeboArt.Dev/Proyectos/Smart Logic Solutions/Perfil-Cliente]].
 - **Estructura (E):** Completada en [[Estructura/Narrativa-y-UX]].
 - **Sistema (S):** Completada en [[Sistema/ADR-Hibrido]] y [[ADR/ADR 009 - Homologacion Modales Uso de Recursos y Ficha Imprimible Peatonal]].
 - **Planificación (P):** Completada y aprobada en [[Planificacion/Backlog-y-Presupuesto]].

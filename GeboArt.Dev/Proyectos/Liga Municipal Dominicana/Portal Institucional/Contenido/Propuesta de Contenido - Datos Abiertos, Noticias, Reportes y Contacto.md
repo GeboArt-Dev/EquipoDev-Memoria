@@ -21,7 +21,7 @@ Taxonomía: `[Seguro]` visto en el sitio, el vault o la norma · `[Probable]` in
 
 - **URL:** `/datos-abiertos/` (se mantiene) · **Menú:** Servicios › Datos abiertos `[Probable]`
 - **H1:** Datos abiertos de la LMD
-- **Estado actual:** un iframe de Power BI (800 × 600) sin texto, sin catálogo ni enlace a datos descargables; imagen del escudo con `alt` vacío; última modificación 2023-09-13 `[Seguro]`. En datos.gob.do la LMD tiene 3 conjuntos: Nómina de Empleados, Estadísticas OAI y Estadísticas ICAM, período 2018-2026, en XLSX, ODS y CSV, con licencia ODbL, publicados desde la cuenta `lmd2` `[Seguro]` ([[Perfil-Cliente]], [[Brechas - A3 2018]]).
+- **Estado actual:** un iframe de Power BI (800 × 600) sin texto, sin catálogo ni enlace a datos descargables; imagen del escudo con `alt` vacío; última modificación 2023-09-13 `[Seguro]`. En datos.gob.do la LMD tiene 3 conjuntos: Nómina de Empleados, Estadísticas OAI y Estadísticas ICAM, período 2018-2026, en XLSX, ODS y CSV, con licencia ODbL, publicados desde la cuenta `lmd2` `[Seguro]` ([[GeboArt.Dev/Proyectos/Smart Logic Solutions/Perfil-Cliente]], [[Brechas - A3 2018]]).
 
 ### Texto propuesto
 
@@ -37,9 +37,9 @@ Tabla con `caption` "Conjuntos de datos abiertos de la LMD en datos.gob.do":
 | Estadísticas ICAM | `[por confirmar]` | 2018-2026 | CSV, XLSX, ODS | ODbL `[Probable]` | `[por confirmar]` | Instituto de Capacitación Municipal `[por confirmar]` | `[por confirmar]` URL |
 
 - Enlace general verificado en el vault: organización LMD en datos.gob.do, `https://datos.gob.do/organization/liga-municipal-dominicana` `[Seguro]`. En el texto del enlace: "Ver todos los conjuntos de datos de la LMD en datos.gob.do (se abre en una pestaña nueva)".
-- Hoy el enlace del portal apunta a la portada genérica de datos.gob.do: se corrige ([[Perfil-Cliente]] 2.2).
+- Hoy el enlace del portal apunta a la portada genérica de datos.gob.do: se corrige ([[GeboArt.Dev/Proyectos/Smart Logic Solutions/Perfil-Cliente]] 2.2).
 - Cada fila lleva la etiqueta `Datos actualizados al {fecha} · Fuente: {fuente}`. Sin fecha de corte confirmada, la fila no se publica (regla del copy).
-- El título de cada conjunto en datos.gob.do debe incluir "LMD" y alinear el período con la cobertura real (P0-5 de [[Perfil-Cliente]]); mientras tanto, la página usa el nombre ya publicado.
+- El título de cada conjunto en datos.gob.do debe incluir "LMD" y alinear el período con la cobertura real (P0-5 de [[GeboArt.Dev/Proyectos/Smart Logic Solutions/Perfil-Cliente]]); mientras tanto, la página usa el nombre ya publicado.
 
 **H2 Cómo usar estos datos**
 1. Elija el conjunto y descargue el formato que prefiera.
