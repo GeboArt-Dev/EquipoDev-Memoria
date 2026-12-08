@@ -65,3 +65,19 @@ Origen: "Correcciones tras review (2026-12-08)" en [[Proyectos/Equipo-Dev/Implem
 
 ### Veredicto de la re-revisión
 **APROBADO** para el código. Equipo-Dev 0.10.0: listo para merge. TÊTE 360 0.12.0: merge condicionado a B-01 (orden de entrega del ADR 011), no a cambios de código.
+
+## Re-revisión I-03 (2026-12-08)
+
+Aprobado por el dueño: corregir I-03 y añadir `*.pfx` a `.gitignore` en TÊTE 360 0.12.0. Revisión de solo lectura.
+
+| Comprobación | Resultado |
+|---|---|
+| `${{ }}` dentro de `run:` | 0. Check Version (`release.yml:40-75`) recibe `INPUT_TAG`, `INPUT_FORCE`, `REF_FULL` y `REF_NAME` por `env:` y los usa entre comillas |
+| Test de contrato (`tests/release-notes-integration.test.mjs:87-110`) | Recorre todos los bloques `run:` delimitados por sangría (≥ 4), falla si aparece `${{`, verifica las variables de `env:` y su uso entre comillas. Sin falsos negativos |
+| `.gitignore` | `*.pfx` (línea 11). `codesign.pfx` solo aparece como ignorado (`!!`), no está versionado y el archivo no se modificó |
+| `npm test` / `security:scan` | 210 / 210, código 0 |
+| CHANGELOG v0.12.0 | Documenta el endurecimiento y `*.pfx` |
+
+- [Menor, opcional] `release.yml:83`: el `case` de formato del tag es laxo (la regex SemVer del CLI lo cubre). Mejora opcional: validar `TAG_NAME` con una regex SemVer en Check Version antes de escribir en `$GITHUB_OUTPUT`.
+
+**Veredicto: APROBADO.** I-03 y `codesign.pfx`, resueltos. Solo queda pendiente B-01 (puntero del submódulo a Equipo-Dev v0.10.0 antes del merge de TÊTE 360).

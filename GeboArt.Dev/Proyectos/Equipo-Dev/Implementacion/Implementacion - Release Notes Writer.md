@@ -71,3 +71,10 @@ Origen: [[Proyectos/Equipo-Dev/QA/Review - Release Notes Writer|Review - Release
 - No tocados por instrucción: I-03, B-01 (puntero del submódulo) y `codesign.pfx`.
 
 Resultados: Equipo-Dev 180 tests, 173 pasan, 0 fallan, 7 omitidos previos. TÊTE 360 208 de 208. `security:scan` código 0. Validador `--ci` sobre `v0.10.0.md` y `v0.12.0.md`: válida.
+
+## Cambios adicionales aprobados por el dueño (2026-12-08, TÊTE 360 0.12.0)
+
+- I-03: en `.github/workflows/release.yml` el paso "Check Version" pasa `github.event.inputs.tag_name`, `github.event.inputs.force`, `github.ref` y `github.ref_name` por `env:` (`INPUT_TAG`, `INPUT_FORCE`, `REF_FULL`, `REF_NAME`) y los usa entrecomillados. Revisado todo el workflow: no quedan `${{ }}` dentro de `run:`. Test de contrato nuevo (recorre todos los bloques `run:` y falla ante cualquier `${{`).
+- `.gitignore` de TÊTE 360: añadido `*.pfx`; `codesign.pfx` no se movió, leyó ni borró y ya no aparece en `git status`.
+- `CHANGELOG.md` 0.12.0: línea técnica de seguridad. `notas-de-version/v0.12.0.md` no cambia (no aporta valor al usuario final) y sigue válida.
+- Resultados: TÊTE 360 `npm test` 210 de 210; `security:scan` código 0.
