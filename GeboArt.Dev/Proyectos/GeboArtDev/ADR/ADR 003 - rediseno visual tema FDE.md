@@ -668,3 +668,7 @@ Nada más queda abierto para el dueño: el acordeón, el mínimo de WordPress, l
 ADR listo para aprobación del dueño.
 
 [[Proyectos/GeboArtDev/GeboArtDev]]
+
+
+## Enmienda 1 (2026-12-09): tope de altura en escritorio
+Se sustituye en §5.5, §8.2 (altura.spec), §11 (criterio B) y R1 el límite de portada de escritorio **≤ 7.000 px por ≤ 7.500 px**, medido a 1440×900 y a 1280×800 en los 3 modos. Móvil (≤ 12.000 px) no cambia. Razón: la decisión 15 de [[Decision - rediseno visual tema 2026-12-08]] (7.000 exigía comprimir la tipografía por debajo de MASTER). Palanca aplicada: L1 al 60 % de los tokens de padding de sección, sin tocar tamaños de letra. Los techos por banda siguen siendo orientativos.
