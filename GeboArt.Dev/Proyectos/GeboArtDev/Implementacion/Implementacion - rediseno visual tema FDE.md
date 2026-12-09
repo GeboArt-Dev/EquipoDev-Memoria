@@ -14,9 +14,16 @@ Proyecto: [[Proyectos/GeboArtDev/GeboArtDev]] · ADR 003 · UX rediseño visual 
 - `ops/drafts.mjs --actualizar/--restaurar` con lista blanca 8144-8151, respaldo SHA-256, guarda de edición, verificación posterior (13 pruebas). No se ejecutó nada con `--confirm`.
 - README 1.1.0, `readme.txt`, errata MASTER 1.1.1.
 
+## Proyectos con imágenes (segunda entrega)
+- Filtro `inc/proyectos-imagenes.php`: imagen por slug desde `assets/img/proyectos/manifest.json`; pie visible en los 5 ilustrativos; lazy salvo la primera; srcset en Iván De León Sax.
+- Portafolio: 9 proyectos (CheckIn, OftalmologiaRD, Smart Logic Solutions, Andamios Dominicanos, ConstruccionesFF, Gilc.do, Payportinc, Iván De León Sax, Kelor Original Clothing); portada destaca los 3 primeros. Retirados: PwnedDRSecurity, TeteCreativa, KOMFORK, Llanesarias, ContactAmerica, RogalConstruction.
+- Fuente única `tools/theme/migrate/proyectos.mjs` para el seed de Playground y `ops/seed-projects.mjs` (9 borradores, dry-run por defecto). En producción los proyectos deben crearse con ese script (`--confirm`, decisión del dueño); no se tocó producción.
+- Zip 1.456 KB (<= 3 MB), incluye webp y manifest, sin `mockups/`.
+
 ## Resultados reales de pruebas
 - Unitarias + QA estático: 272 pass, 0 fail.
-- Integración Playwright (Playground PHP 8.2): 139 pass, 0 fail, incluida axe en 15 URLs x 3 modos con acordeones cerrados y abiertos, y móvil 390 px.
+- Matriz WP: 6.9.12 subconjunto 52 pass; 7.1.5 completa 142 pass. `test:all` final: ver cierre en el resumen del coordinador.
+- Integración Playwright (Playground PHP 8.2, WP latest): 139 pass, 0 fail, incluida axe en 15 URLs x 3 modos con acordeones cerrados y abiertos, y móvil 390 px.
 - Capturas en `tools/theme/screenshots/`: portada 3 modos x móvil/escritorio, Servicios y FDE (oscuro, móvil/escritorio).
 
 ## Alturas medidas (portada completa)
@@ -30,7 +37,5 @@ Proyecto: [[Proyectos/GeboArtDev/GeboArtDev]] · ADR 003 · UX rediseño visual 
 - Enlaces de texto con color `text` (no acento) para cumplir contraste 4,5:1 en el modo medio.
 
 ## Pendiente
-- Matriz WP 6.9 (subconjunto) y 7.1 completa con `GAD_WP`: no ejecutada; solo la versión por defecto del Playground.
-- Imágenes de proyectos y `manifest.json` (otro frontend-dev): los marcos usan la imagen destacada del CPT; falta el pie "Interfaz ilustrativa del proyecto en desarrollo" para tipo `interfaz-ilustrativa` y los proyectos CheckIn, Smart Logic Solutions y Kelor Original Clothing.
 - Aplicar a borradores: `drafts.mjs --actualizar` en dry-run y luego `--confirm` bajo decisión del dueño.
 - Blog: motivo "/<>" en tarjetas sin imagen no implementado.
