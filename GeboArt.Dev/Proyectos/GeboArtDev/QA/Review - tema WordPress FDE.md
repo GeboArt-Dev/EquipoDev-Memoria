@@ -100,3 +100,52 @@ Las 1, 2, 3, 5, 7 y 8 son razonables. La 4 solo es válida con I2. La 6 se acept
 - **G1:** el dueño confirma PHP ≥ 8.2.35 (M8) y el 403 de `tools/` (M10).
 - **G1b:** comprobar `X-Cache` (I1).
 - **Antes de G2:** N1 obligatorio. N2-N5 recomendables.
+
+## Review rediseño 1.1.0 (2026-12-08)
+
+Proyecto: [[Proyectos/GeboArtDev/GeboArtDev]] · [[ADR 003 - rediseno visual tema FDE]] (Enmienda 1) · [[Implementacion - rediseno visual tema FDE]] (rev. 2) · [[Implementacion - imagenes de proyectos]] · [[QA - rediseno visual tema FDE]]
+
+### Veredicto: **APROBADO** (0 Bloqueantes)
+- No se fusiona hasta que la re-QA esté APROBADA.
+- I1 e I2 se cierran antes de G1c (escritura sobre 8144-8151). No condicionan G1.
+
+### Ejecución
+| Comando | Resultado |
+|---|---|
+| `lint:php` | 40 archivos, 0 errores (PHP 8.2.36) |
+| `npm test` | 278/278 |
+| Zip frente al tema | 135 entradas, idéntico salvo `gilroy/LEEME.txt`. Sin `tools/`, `mockups/`, `.mjs`, `package*`, `.env`, `seed*` ni secretos |
+| Generador `gen/` | 17 patrones y 3 partes idénticos a su salida (solo `cta-blog.php` queda fuera) |
+| Presupuestos (gzip) | CSS 14.492 B (límite 26 KB); `theme.js` 2.370 B; `<head>` 242 B; sprite 3.101 B |
+
+### Importantes (antes de G1c)
+- **I1** `ops/drafts.mjs:35`: la guarda "editado tras crearse" no detecta nada con borradores de fecha flotante, porque WordPress reinicia `post_date` al guardar. Solución: comprobar las revisiones (`/pages/<id>/revisions?per_page=1`) o comparar con el SHA del `content.raw` original guardado en `borradores.json`. Probar `--actualizar` y `--restaurar` en Playground con una edición real (criterio J).
+- **I2** `ops/drafts.mjs:78`: `manifest.json` se sobrescribe con solo los ids de la ejecución actual, así que `--restaurar` aborta en `:108`. Solución: fusionar con el manifiesto anterior o abortar si la carpeta ya existe.
+
+### Menores
+- **m1** `inc/render.php:60-62`: el cambio de ul a div del carrusel usa regex sobre todos los `<li>`. Solución: `WP_HTML_Tag_Processor` solo en la etiqueta exterior y la profundidad 1, o mover el scroll al contenedor. Registrarlo como Enmienda 2.
+- **m2** `inc/proyectos-imagenes.php:110-126,139`: el `postId` del botón depende del orden de los hermanos. Solución: `uses_context` en `core/buttons`.
+- **m3** `ops/seed-projects.mjs:15-18`: crea términos antes de validar duplicados y no es idempotente; además `?search=` hace coincidencias difusas.
+- **m4** `ops/drafts.mjs:101,108,119`: `--restaurar` sin manifiesto y sin verificar el slug.
+- **m5** `ops/drafts.mjs:34`: `startsWith` en vez de comparación literal.
+- **m6** El contrato del filtro de render solo se prueba por coincidencia de cadenas.
+- **m7** La prueba de sincronía del generador solo cubre la portada.
+- **m8** El presupuesto de CSS no suma `icono/style.css`.
+- **m9** `README.md:84,127` desactualizado (patrones, bloques y WP 6.9).
+- **m10** `screenshot.png` sin regenerar.
+- **m11** `readme.txt:19`: falta mencionar MIT (Feather).
+- **m12** Hay que borrar `tools/theme/_alt.mjs` y `_k.mjs` antes del primer commit.
+
+### Verificaciones conformes
+- Escape correcto en `icono`, `render.php`, `proyectos-imagenes.php` y los bindings nuevos.
+- `gad_url` solo admite https, con noopener.
+- `drafts.mjs` tiene dry-run, lista blanca, respaldo con SHA y verificación posterior.
+- ADR 003 cumplido: WP 6.9, `wp_enqueue_block_style`, sin CDN y alias conservados.
+- Licencias ISC/CC0 incluidas; los 9 logos van en solo texto.
+- Repositorio limpio de secretos.
+
+### Condiciones
+- **G1:** sin condiciones nuevas.
+- **Antes de G1c:** I1, I2 y el criterio J.
+- **Antes del commit:** m12 y m9.
+- El resto de menores, en esta rama o en la 1.1.1.
