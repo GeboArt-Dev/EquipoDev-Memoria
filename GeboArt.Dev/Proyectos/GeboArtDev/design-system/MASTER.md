@@ -15,7 +15,7 @@ Proyecto: [[Proyectos/GeboArtDev/GeboArtDev]] · UX: [[UX - tema WordPress FDE]]
 
 ## Nota de versión
 
-**Versión 1.1.1 (2026-12-09), erratas de implementación (ADR 003):** se registran en §11.2 los tokens de `theme.json` que la implementación añadió y que MASTER no listaba: `custom.gad.mode.<modo>.reticula` y `custom.gad.common.brillo` (retícula D9 y brillo del hero), `custom.gad.layout` (`indice-movil` 44 px, `scroll-padding-indice` 140 px, `icono-circulo` 48 px y `icono-circulo-lg` 56 px) y `custom.gad.motion.entrada` (500 ms, 16 px, `cubic-bezier(0.16, 1, 0.3, 1)`, la propuesta de §8). Desviación de altura: el padding de banda se aplica a 2/3 de los tokens de §4.1 mediante CSS (palanca L1), sin cambiar los tokens publicados.
+**Versión 1.1.1 (2026-12-09), erratas de implementación (ADR 003):** se registran en §11.2 los tokens de `theme.json` que la implementación añadió y que MASTER no listaba: `custom.gad.mode.<modo>.reticula` y `custom.gad.common.brillo` (retícula D9 y brillo del hero), `custom.gad.layout` (`indice-movil` 44 px, `scroll-padding-indice` 140 px, `icono-circulo` 48 px y `icono-circulo-lg` 56 px) y `custom.gad.motion.entrada` (500 ms, 16 px, `cubic-bezier(0.16, 1, 0.3, 1)`, la propuesta de §8). Desviación de altura: el padding de banda se aplica a 60 % de los tokens de §4.1 mediante CSS (palanca L1), sin cambiar los tokens publicados.
 
 **Versión 1.1 (2026-12-08): rediseño visual "Evidencia a la vista".** Aprobada por la decisión del 2026-12-08 (puntos 1 y 5).
 - Nuevo: tamaños tipográficos `statement`, `lead` y `cifra` (§3.2).
