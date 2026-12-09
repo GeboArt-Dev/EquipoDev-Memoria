@@ -86,6 +86,7 @@ Sistema web especializado en el registro de entradas y salidas, cálculo de hora
 - [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 036 - Visualizacion Grafica Interactiva con Recharts|ADR 036 - Visualización Gráfica Interactiva con Recharts (/admin/reportes y Dashboard Ejecutivo)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 037 - Auto-Aprovisionamiento y Self-Healing de Base de Datos|ADR 037 - Auto-Aprovisionamiento, Resiliencia y Self-Healing de Base de Datos]]
 - [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 038 - Motor de Validacion Facial Real y Prueba de Vida|ADR 038 - Motor de Validación Facial Real y Prueba de Vida (APROBADO por el dueño, 2026-12-09)]]
+- [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 039 - Solicitudes de Permiso y Avisos de Emergencia|ADR 039 - Solicitudes de Permiso y Avisos de Emergencia (#25c, pendiente de aprobación del dueño, 2026-12-09)]]
 
 ## Legal
 
@@ -289,7 +290,7 @@ Sistema web especializado en el registro de entradas y salidas, cálculo de hora
 - Legal, cláusulas aprobadas TERCERA variable y OCTAVA A/B (2026-11-12): [[GeboArt.Dev/Proyectos/CheckIn/Legal/Legal - clausulas-aprobadas-tercera-y-octava|Cláusulas]]
 - Implementación ADR 038 motor facial real, Bloques 0 y 1 (2026-12-09, v0.4.0, sin commit, migración sin aplicar): [[GeboArt.Dev/Proyectos/CheckIn/Implementacion/Impl - ADR038-motor-facial-real|Impl ADR 038]]
 - QA ADR 038 motor facial real, Bloque 3 (2026-12-09, v0.4.0, **APROBADO en ronda 2** (ronda 1 RECHAZADO): D-01 vector facial no se borra al reingreso o consentimiento revocado, D-02 sin DESPLIEGUE; T-Q07 pendiente con rostros reales): [[GeboArt.Dev/Proyectos/CheckIn/QA/QA - ADR038-motor-facial-real|QA ADR 038]]
-- [[GeboArt.Dev/Proyectos/CheckIn/Code-Review/CR - ADR038-motor-facial-real|CR ADR 038 motor facial real (2026-12-09, v0.4.0, ronda 1: CAMBIOS REQUERIDOS, 1 bloqueante y 7 mayores)]]
+- [[GeboArt.Dev/Proyectos/CheckIn/Code-Review/CR - ADR038-motor-facial-real|CR ADR 038 motor facial real (2026-12-09, v0.4.0, ronda 2: APROBADO CON OBSERVACIONES; ronda 1 CAMBIOS REQUERIDOS)]]
 - Etapa 3A frontend (F1 a F12, v0.3.0, sin commit): [[GeboArt.Dev/Proyectos/CheckIn/Implementacion/Dev - etapa-3a-frontend|Dev frontend 3A]]
 - Etapa 3A QA (v0.3.0, 2026-11-12, **RECHAZADO**: CA-3.1.3, CA-3.6.1 y CA-3.6.2): [[GeboArt.Dev/Proyectos/CheckIn/QA/QA - etapa-3a-novedades-contratos-sucursales|QA Etapa 3A]]
 - Verificación release 0.3.1 (2026-12-08; ronda 1: **RECHAZADO** por build; ronda 2: APROBADO; ronda 3: **APROBADO**): [[GeboArt.Dev/Proyectos/CheckIn/QA/QA - Verificacion-Release-0-3-1|QA Verificación Release 0.3.1]]

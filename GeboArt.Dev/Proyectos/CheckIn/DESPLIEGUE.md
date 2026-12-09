@@ -97,7 +97,7 @@ Notas: [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 038 - Motor de Validacion Facial 
 
 ### 1. Servicio facial y host
 
-- El servicio `services/face` (imagen `services/face/Dockerfile`, usuario no root, puerto 8081) corre en un host de contenedores aparte de Netlify; Netlify no puede ejecutar los modelos ONNX.
+- El servicio `services/face` (imagen `services/face/Dockerfile`, usuario no root; puerto 8080 dentro del contenedor y 8081 en el host con `docker compose`, mapeo `8081:8080`) corre en un host de contenedores aparte de Netlify; Netlify no puede ejecutar los modelos ONNX.
 - **Q1 pendiente de cotización**: el host y el proveedor no están elegidos (rango orientativo US$30-120/mes en East US, misma región que Supabase). El architect cotiza 2 o 3 proveedores y el dueño aprueba el gasto antes de contratar. Sin host, producción no arranca por el guard.
 - Requisitos del host: HTTPS terminado en un proxy que envíe `X-Forwarded-Proto: https` (o certificado propio con `FACE_TLS_CERT_PATH` y `FACE_TLS_KEY_PATH`), volumen de solo lectura con los tres modelos y los tres SHA-256 definidos (en producción son obligatorios; si no coinciden el proceso termina con código 1).
 - Comprobación: `GET /v1/health` con el token responde `ok`; sin token, 401.

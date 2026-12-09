@@ -189,3 +189,36 @@ Origen: [[GeboArt.Dev/Proyectos/CheckIn/QA/QA - ADR038-motor-facial-real|QA ADR 
 - **D-03 (Baja)**: opción elegida: ignorar. `src/lib/devices/invitations.ts` solo hashea el `pin` si la invitación no es `REENROL`; el endpoint no rechaza para no romper clientes que lo envíen, y la invitación de re-enrolamiento nunca cambia `pinHash`. `it.fails` pasó a `it` en `tests/qa-adr038-onboarding-enroll.test.ts`.
 - **D-04 (informativa)**: `src/app/api/punches/route.ts` y `src/app/api/kiosk/punch/route.ts`. En el P2002 por `clientId` duplicado se llama a `deleteSelfie(selfieKey)` (la clave incluye el `punchId` nuevo, así que no toca la selfie del marcaje original) y un fallo del borrado no altera la respuesta. Test: `tests/qa-adr038-duplicate-selfie.test.ts` (ruta móvil; el quiosco usa el mismo código y no tiene test propio de esta rama).
 - **D-02 (Media)**: sección «ADR 038» añadida a `DESPLIEGUE.md` (servicio y host con Q1 pendiente, variables `FACE_*`, perfil `minifas`, `BIOMETRIC_ENCRYPTION_KEY`, `CRON_SECRET`, cron, modelos con SHA-256, orden de despliegue y retirada del fallback legado).
+
+## Correcciones CR ronda 1
+
+Origen: [[GeboArt.Dev/Proyectos/CheckIn/Code-Review/CR - ADR038-motor-facial-real|CR ADR 038]] (CAMBIOS REQUERIDOS). Sin commit, sin cambios de base de datos y sin migración nueva.
+
+- **B-1**: `src/lib/domain/biometrics/backfill-config.ts` (`backfillConfigProblems`) valida la configuración como si fuera producción (clave de 64 hex, `FACE_ENGINE=selfhosted`, servicio y token; http solo en loopback). `scripts/biometrics/backfill-face.ts` la ejecuta lo primero, antes de la base y de `new PrismaClient()`, y sale con código 2 sin escribir. Test: `tests/qa-adr038-backfill-config.test.ts` (incluye ejecutar el script sin clave y con motor `mock`: código 2, en ensayo y con `--apply`).
+- **M-1**: `hasCurrentBiometricConsent` (`consent.ts`). `completeEmployeeInvitation` solo sella `biometricConsentAt` y `biometricConsentVersion` en ONBOARDING o en REENROL con consentimiento ausente o de otra versión. `GET /api/onboarding/[token]` devuelve `hasBiometricConsent` (vigente) y `needsConsent`. En `page.tsx`, `onboardingFlow(purpose, needsConsent)` y `needsConsentFrom` muestran el paso de consentimiento cuando hace falta. Tests: `qa-adr038-onboarding-enroll` y `qa-adr038-onboarding-reenrol-ui`.
+- **M-2**: `POST /api/onboarding/complete` llama a `createSession` solo si `purpose === "ONBOARDING"` (el servicio devuelve `purpose`). Test: REENROL no emite sesión.
+- **M-3**: el canje usa `updateMany({ id, usedAt: null, expiresAt: { gt: now } })`, exige `count === 1` y lanza `INVITATION_ALREADY_USED` (410). Test del doble canje.
+- **M-4**: `services/face/src/config.mjs`: en producción `FACE_LIVENESS_PREPROCESS` es obligatoria y se valida contra la tabla `LIVENESS_PROFILE_BY_SHA256` (hash af2381b8... → `minifas`); un hash de vida sin perfil conocido también falla. El `Dockerfile` fija `minifas`, 128, 1.5 e índice 0. Tests en `services/face/test/config.test.mjs`. Consecuencia: un modelo de vida nuevo exige añadir su hash a la tabla.
+- **M-5**: purga y reintento con presupuesto de 7 s (`limitReached`), límites 50 y 8, auditoría por lote dentro del bucle (purga cada 10; reintento una por marca, acción `biometrics.recheck`). `biometrics-jobs.yml` repite la llamada mientras `limitReached` (máx. 10 iteraciones en reintento y 20 en purga; usa `jq`).
+- **M-6**: cron de reintento `0 * * * *` (cada hora), con el motivo (costo de Actions, ~4.300 min/mes a 10 min) documentado en el workflow. El backoff de 1, 5, 15 y 60 min se aplica con granularidad horaria.
+- **M-7**: `backfillEmployeeData` pone `faceTemplateEnc`, `faceEmbeddingEnc` y `faceEmbeddingModel` en null en la misma escritura para `KEY_COMPROMISED` y `UNREADABLE`; esos casos nunca se tratan como `UNCHANGED`.
+- **Menor 1**: el descifrado legado vive en `legacy-crypto.ts`, fuera del barrel; solo lo importan `backfill.ts`, el script y sus tests (test que lo verifica).
+- **Menor 2**: `cronAuthorized` compara hashes SHA-256 con `timingSafeEqual`; `reconcile` lo reutiliza. Test `qa-adr038-cron-header`.
+- **Menor 3**: MATCH con vida pedida y `NOT_EVALUATED` pasa a `INCONCLUSIVE` en `checkFace`. Sigue siendo informativa (`LIVENESS_INCONCLUSIVE`): la marca no cambia de estado, consistente con el diseño actual.
+- **Menor 4**: diferido y documentado en `face-check.ts`: el 409 `MODEL_MISMATCH` queda como `REFERENCE_UNREADABLE` (revisión); el recálculo lo resuelven el backfill o el re-enrolamiento.
+- **Menor 5**: `CircuitBreaker` semiabierto deja pasar una sola sonda (expira a los `openMs` si no informa); `isOpen` sin efectos. Tests en `qa-adr038-selfhosted`.
+- **Menor 6**: `DESPLIEGUE.md` corregido: 8080 en el contenedor y 8081 en compose.
+- **Menor 7**: NO se hizo. La lógica de reintento está acoplada al estado de dos componentes grandes y el proyecto no tiene entorno DOM para probar la interacción; extraer el hook sin esa red no es seguro. Queda como deuda.
+- **Menor 8**: `reference-photo` añade `HEAD` (misma autorización, sin descifrar ni auditar; 404 si el formato no es versionado) y el diagnóstico del cliente usa `HEAD`. Test en `qa-adr038-jobs-admin`.
+- **Menor 9**: `.claude/` no se tocó.
+
+Verificación: `tsc --noEmit` sin errores; eslint sobre archivos tocados sin errores ni advertencias; `npm test` 224 archivos y 3296 pruebas pasan (8 archivos y 48 omitidas); `test:flight` 5/5; `npm run build` correcto; `services/face` `npm test` 61 pruebas en verde.
+
+## Correcciones CR ronda 2
+- **R-1.** `OnboardingSuccess` (exportado en `src/app/onboarding/[token]/page.tsx`): en REENROL dice «Tu foto de referencia se actualizó. Sigue marcando con tu código y tu PIN de siempre.», sin botón a `/marcar`. Test en `tests/qa-adr038-onboarding-reenrol-ui.test.tsx`.
+- **N-2.** `LIVENESS_PROFILE_BY_SHA256` guarda `{preprocess, inputSize, scale, realIndex}`; en producción `loadConfig` exige que los valores efectivos coincidan con el perfil del hash. Tests en `services/face/test/config.test.mjs`.
+- **N-3.** `selfie-purge.ts`: un fallo de Storage se audita (`biometrics.selfiePurgeFailed`, entidad Punch, sin la clave del objeto) y esa fila se excluye 6 h (`PURGE_FAILURE_COOLDOWN_MS`); sin migración. `limitReached` solo es true si hubo `purged > 0`. Tests en `tests/qa-adr038-jobs-admin.test.ts`.
+- **N-4.** `biometrics-jobs.yml`: `jq -e 'has("limitReached")'` antes de evaluar; si falla, `exit 1`. Test `tests/qa-adr038-workflow-jobs.test.ts`.
+- **Menor 3.** Nueva bandera bloqueante `LIVENESS_NOT_EVALUATED` (MATCH con vida `NOT_EVALUATED`): PENDING, oculta en `publicFlags` (prefijo `LIVENESS_`), etiqueta en `punch-labels.ts`. `face-check.ts` ya no la convierte en `LIVENESS_INCONCLUSIVE`. Tests en `evaluate.test.ts` y `qa-adr038-fallo-seguro.test.ts`.
+- **Verificación:** tsc 0 errores; eslint de lo tocado limpio; `vitest run` 3309 pasan (48 omitidas); `test:flight` 5/5; `build` OK; `services/face` 66 pasan.
+- **Pendiente para el despliegue:** el servicio facial en producción debe declarar `FACE_LIVENESS_INPUT_SIZE=128`, `FACE_LIVENESS_SCALE=1.5`, `FACE_LIVENESS_REAL_INDEX=0` (el Dockerfile ya los fija).

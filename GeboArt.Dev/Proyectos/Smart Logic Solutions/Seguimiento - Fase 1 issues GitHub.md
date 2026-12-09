@@ -46,3 +46,11 @@ Milestones 2-8 = Fases 0-6, con etiqueta `fase-N` y todos los issues en el proye
 
 ### Ajuste (09/12/2026, decisión del dueño)
 Solo quedan en una fase los issues que caben en la propuesta. Quedan sueltos (sin milestone ni etiqueta de fase, siguen en el proyecto): #2 (bug de sincronización), #3 (disponibilidad operativa de facturas), #12 (retención ISR), #13 (transferencias en la recepción), #16 (vista previa de etiqueta en el portal actual). Se mantienen: #1, #4, #5, #14 en Fase 2 (asignación y lógica contable de zonas), PR #32 en Fase 3, #15 en Fase 4 (acceso de empresas al portal B2B), #6 en Fase 5 (reporte de liquidación por paquete).
+
+## Fases 2 a 6 creadas desde la propuesta (09/12/2026)
+Revisado contra `origin/development` v2.6.0 (575ff77). Cada issue lleva comentario de avance con rutas y commits.
+- **Fase 2** (24 h): #49 zona automática por ubicación (no hecho), #50 agrupar por zona (no), #51 asignación de una zona en un clic (parcial: masiva manual hecha), #52 mapa de entregas (no). Más #1, #4, #5, #14.
+- **Fase 3** (36 h): cerradas #53 envío automático, #54 árbol conversacional, #55 ubicación GPS, #59 seguridad del webhook. Abiertas #56 alerta sin respuesta (parcial), #57 confirmación + NPS (parcial; decidir si la encuesta basta como confirmación), #58 historial y tiempo de respuesta < 1 h (parcial), #60 puesta en marcha en producción.
+- **Fase 4** (36 h): #61 proyecto Next.js + despliegue, #62 acceso de empresas, #63 registro individual, #64 carga masiva, #65 seguimiento en tiempo real (parcial en el portal actual). Más #15.
+- **Fase 5** (16 h): cerrada #66 pago de mensajeros con ISR. Abiertas #67 balance con canceladas (parcial), #68 cobros y costo por mensajero (parcial), #69 dashboard con SLA 3 h (parcial), #70 resultados NPS (no). Más #6.
+- **Fase 6** (12 h): #71 pruebas integradas, #72 ajustes de QA, #73 documentación técnica, #74 entrega y soporte 30 días.

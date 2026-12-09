@@ -2,7 +2,7 @@
 tags: [CheckIn, code-review]
 fecha: 2026-12-09
 version: 0.4.0
-veredicto: CAMBIOS REQUERIDOS (ronda 1)
+veredicto: APROBADO CON OBSERVACIONES (ronda 2; ronda 1 CAMBIOS REQUERIDOS)
 ---
 # CR - ADR 038 Motor facial real y prueba de vida (v0.4.0)
 
@@ -57,3 +57,25 @@ El resultado es 1 hallazgo Bloqueante, 7 Mayores y 9 Menores.
 7. **`punch-pad.tsx` y `live-punch-card.tsx`.** Tienen lógica de reintento duplicada. Extraer un hook.
 8. **`reference-photo.tsx:21-25`.** El diagnóstico tras un fallo audita una lectura que no se muestra.
 9. **`.claude/`.** No está bajo seguimiento; dejarlo fuera del commit.
+
+## Ronda 2: APROBADO CON OBSERVACIONES
+**Verificación:**
+- B-1 y M-1 a M-7 verificados en el código, cada uno con su test.
+- Menores 1, 2, 5, 6 y 8: corregidos.
+- Menor 4 diferido y Menor 7 como deuda: aceptados.
+- `tsc`: 0 errores.
+- `npm test`: 3296 pruebas pasan.
+- `flight`: 5/5.
+- `services/face`: 61 pruebas pasan.
+
+### Menores nuevos
+- **R-1, regresión de M-2.** En `src/app/onboarding/[token]/page.tsx:925-955` la pantalla de éxito del REENROL habla de un «nuevo PIN» y lleva a `/marcar`, aunque no hay sesión. Debe decir que se actualizó la foto y que se sigue usando el PIN de siempre. Hay que corregirlo antes del commit.
+- **N-2.** En `services/face/src/config.mjs:96-105` la tabla por hash solo valida el preprocesado. Debe guardar y exigir el perfil completo.
+- **N-3.** En `selfie-purge.ts:46-59` los fallos persistentes de Storage bloquean la purga.
+- **N-4.** En el workflow, una respuesta 2xx que no es JSON se trata como éxito. Hay que validar `has("limitReached")`.
+- **Menor 3 (opinión del revisor).** Si el motor no evalúa la vida cuando se pidió, se rompe el contrato. Debe ir a revisión con una bandera bloqueante propia (`LIVENESS_NOT_EVALUATED`), no con la bandera informativa. No bloquea, porque el motor actual siempre evalúa la vida.
+
+### Condiciones para el commit
+1. Corregir R-1.
+2. Dejar `.claude/` fuera del staging.
+3. Registrar como deuda: Menor 7, N-2, N-3, N-4 y la bandera del Menor 3, salvo los que se corrijan en esta entrega.

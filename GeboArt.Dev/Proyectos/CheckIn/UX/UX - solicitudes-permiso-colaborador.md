@@ -627,3 +627,12 @@ No se ejecutó `--design-system --persist` porque ya existe `MASTER.md`.
 ---
 
 Diseño UX listo para el arquitecto
+
+## Decisiones del dueño (2026-12-09), prevalecen sobre las preguntas abiertas
+1. **P-UX-7, revisión de emergencias:** las resuelven Gestión Humana y el administrador. El supervisor las ve, pero no las resuelve.
+2. **P-UX-11, emergencia no justificada:** queda solo como información para Gestión Humana. No cuenta como falta automática en el régimen disciplinario (ADR 035) y no genera sanciones ni descuentos.
+3. **P-UX-12, emergencia revisada «sin salario»:** no requiere aceptación del colaborador, porque la ausencia ya ocurrió. Se le notifica y puede responder con una nota.
+4. **P-UX-1, permiso personal:** el colaborador no elige si es con o sin salario; lo decide quien aprueba (spec P-3).
+5. **P-UX-2:** sí a las frases rápidas editables en el aviso de emergencia.
+6. **P-UX-3 y P-UX-5:** «No aprobada» se muestra en gris, y cancelar es un botón secundario no rojo.
+7. **P-UX-8:** los motivos de rechazo del permiso personal son una lista cerrada con nota obligatoria.
