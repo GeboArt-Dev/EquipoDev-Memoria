@@ -20,6 +20,14 @@ Proyecto: [[Proyectos/GeboArtDev/GeboArtDev]] · ADR 003 · UX rediseño visual 
 - Fuente única `tools/theme/migrate/proyectos.mjs` para el seed de Playground y `ops/seed-projects.mjs` (9 borradores, dry-run por defecto). En producción los proyectos deben crearse con ese script (`--confirm`, decisión del dueño); no se tocó producción.
 - Zip 1.456 KB (<= 3 MB), incluye webp y manifest, sin `mockups/`.
 
+## Revisión 2 (respuesta al QA RECHAZADO, vuelta 1)
+- B-1 corregido: se elimina el encabezado sticky de `table.css`; el encabezado queda sobre las filas a 1440 px (prueba del QA en verde).
+- M-1: tope 7.500 px registrado como punto 15 de la decisión y como Enmienda 1 del ADR 003. `altura.spec` mide a 1440×900 y a 1280×800 (ambos ≤ 7.500) y móvil 390 (≤ 12.000). Medido: 7.470 y 7.494 px escritorio, 11.138 px móvil. Recorte: marco de proyecto de portada a 8/3 y separación entre subsecciones de banda a gap-lg.
+- M-2: a 320 px el aviso de emergencias pasa a una columna y el botón del teléfono parte el texto; 320 px y /sobre-mi/ y /para-agencias/ entran en la suite de responsive. 0 scroll horizontal.
+- M-3: botón "Ver el sitio" en las tarjetas de portada y portafolio, desde la meta `gad_url` (solo https, nueva pestaña, `aria-label` con el nombre); no se imprime si la meta está vacía (maquetas). Se quita "puedes revisarlo en /portafolio/". `migrate/proyectos.mjs` lleva la URL de los 6 sitios publicados (la del manifest). Nota: en producción las URL entran con `ops/seed-projects.mjs` o editando cada proyecto.
+- Menores: m-1 carrusel de proyectos con `role="region"` (el `ul` pasa a `div` para no dejar `li` huérfanos; se pierde la semántica de lista); m-2 terminal del hero a ancho completo de la columna; m-4 portafolio en 3 columnas desde 1024 px (Kelor ya no queda sola); m-5 capturas tomadas tras recorrer la página; m-6 se quitan "Resultado" y "Precio" repetidos en las fichas de Servicios.
+- Documentados sin corregir: m-3 (ritmo vertical comprimido: consecuencia de la palanca L1, subir el padding devuelve la altura al límite), m-7 (el índice de FDE no marca la última sección con `aria-current` porque la página no alcanza el `rootMargin`), m-8 (desalineación de ~10 px en el pie y en "¿Es para ti?"), m-9 (el teléfono dentro de 3 `details`: está además visible fuera; pide aclarar el criterio C).
+
 ## Resultados reales de pruebas
 - Unitarias + QA estático: 272 pass, 0 fail.
 - Matriz WP: 6.9.12 subconjunto 52 pass; 7.1.5 completa 142 pass. `test:all` completo de una vez (lint PHP, zip, 278 unitarias, 142 de integración): verde. Capturas incluyen portafolio-oscuro-escritorio.png.
