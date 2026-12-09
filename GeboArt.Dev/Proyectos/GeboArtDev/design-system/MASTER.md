@@ -15,6 +15,8 @@ Proyecto: [[Proyectos/GeboArtDev/GeboArtDev]] · UX: [[UX - tema WordPress FDE]]
 
 ## Nota de versión
 
+**Versión 1.1.1 (2026-12-09), erratas de implementación (ADR 003):** se registran en §11.2 los tokens de `theme.json` que la implementación añadió y que MASTER no listaba: `custom.gad.mode.<modo>.reticula` y `custom.gad.common.brillo` (retícula D9 y brillo del hero), `custom.gad.layout` (`indice-movil` 44 px, `scroll-padding-indice` 140 px, `icono-circulo` 48 px y `icono-circulo-lg` 56 px) y `custom.gad.motion.entrada` (500 ms, 16 px, `cubic-bezier(0.16, 1, 0.3, 1)`, la propuesta de §8). Desviación de altura: el padding de banda se aplica a 2/3 de los tokens de §4.1 mediante CSS (palanca L1), sin cambiar los tokens publicados.
+
 **Versión 1.1 (2026-12-08): rediseño visual "Evidencia a la vista".** Aprobada por la decisión del 2026-12-08 (puntos 1 y 5).
 - Nuevo: tamaños tipográficos `statement`, `lead` y `cifra` (§3.2).
 - Nuevo: bandas de fondo por modo (`banda-base`, `banda-superficie` y `banda-marca`) y el color contextual del panel plano (§2.4).
@@ -484,6 +486,7 @@ html[data-theme="claro"] .is-style-banda-superficie { --gad-color-panel:var(--ga
 - `settings.typography.fontFamilies`: `sans` (Gilroy o Plus Jakarta Sans con `fontFace` de archivos locales `file:./assets/fonts/…woff2`) y `mono` (pila del sistema). `fontSizes`: los 15 estilos como presets con `fluid` min/max = token móvil / escritorio. **v1.1:** se añaden `statement` (`fluid` 28 → 48 px), `lead` (18 → 20 px) y `cifra` (44 → 64 px). Desactivar `customFontSize`.
 - `settings.spacing.spacingSizes`: los 8 tokens de la sección 4. **v1.1:** se añaden `seccion-aire` (56 → 96 px), `seccion-modular` (48 → 72 px) y `seccion-detalle` (40 → 56 px) con `clamp()`. `settings.layout`: `contentSize: 72ch`, `wideSize: 1280px`.
 - `settings.custom`: `radius` (sm, default, md, lg, full), `shadow` (sm, md, lg; en `styles` por modo vía CSS), `z` y `motion` (duraciones y curvas) → se publican como `--wp--custom--…`.
+- **v1.1.1:** `custom.gad.mode.<modo>.reticula` (oscuro y medio: `border-subtle`; claro: `rgba(0,104,132,.10)`), `custom.gad.common.brillo` (`rgba(0,104,132,.16)`), `custom.gad.layout.{indice-movil, scroll-padding-indice, icono-circulo, icono-circulo-lg}` (44, 140, 48 y 56 px) y `custom.gad.motion.entrada` (500 ms, 16 px, `cubic-bezier(0.16, 1, 0.3, 1)`).
 - Los 3 modos no existen en theme.json: se resuelven con el bloque CSS de 11.1 sobre `html[data-theme]`.
 - **v1.1:** las bandas se aplican como estilos de bloque del Grupo (`is-style-banda-base`, `-superficie` y `-marca`); la lista completa de estilos nuevos está en [[UX - rediseno visual tema FDE]] §21 y la decide el arquitecto.
 
