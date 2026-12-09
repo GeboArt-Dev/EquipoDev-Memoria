@@ -28,9 +28,19 @@ Proyecto: [[Proyectos/GeboArtDev/GeboArtDev]] · ADR 003 · UX rediseño visual 
 - Menores: m-1 carrusel de proyectos con `role="region"` (el `ul` pasa a `div` para no dejar `li` huérfanos; se pierde la semántica de lista); m-2 terminal del hero a ancho completo de la columna; m-4 portafolio en 3 columnas desde 1024 px (Kelor ya no queda sola); m-5 capturas tomadas tras recorrer la página; m-6 se quitan "Resultado" y "Precio" repetidos en las fichas de Servicios.
 - Documentados sin corregir: m-3 (ritmo vertical comprimido: consecuencia de la palanca L1, subir el padding devuelve la altura al límite), m-7 (el índice de FDE no marca la última sección con `aria-current` porque la página no alcanza el `rootMargin`), m-8 (desalineación de ~10 px en el pie y en "¿Es para ti?"), m-9 (el teléfono dentro de 3 `details`: está además visible fuera; pide aclarar el criterio C).
 
+## Revisión 3 (re-QA RECHAZADO vuelta 2 y review con 2 Importantes)
+- N-1 corregido: el pie "Interfaz ilustrativa del proyecto en desarrollo" pasa de superponerse al marco a ir debajo de la imagen, dentro de la tarjeta (el lienzo ya no recorta). Visible en todos los anchos y modos con colores de token (texto sobre `control`). El caso de QA "pie de maquetas visible" pasa sin tocarlo.
+- I1: `drafts.mjs` detecta una edición por las revisiones de la página (`/pages/<id>/revisions?per_page=1`), con las fechas como respaldo si el servidor no expone revisiones (el dry-run lo avisa). Probado en Playground con una edición real (`tests/integration/drafts-playground.spec.mjs`, que usa un mu-plugin solo local, `playground/mu-rest-local.php`).
+- Hallazgo del Playground: WordPress añade `"theme"` a los `template-part` al guardar, así que la verificación posterior por SHA fallaba con WordPress real aunque pasaba con el simulado. Se normaliza ese atributo al comparar (`normaliza`), con prueba unitaria.
+- I2: `manifest.json` se fusiona con el existente; `--restaurar` aborta sin manifiesto y verifica id y slug del respaldo (m4); el slug se compara de forma literal (m5).
+- Menores: m2 `core/buttons` declara `postId` con `uses_context`; m3 `seed-projects` valida antes de escribir, es idempotente (omite lo existente) y compara los términos de forma exacta; m7 la sincronía del generador cubre páginas y partes; m8 el presupuesto CSS suma `blocks/icono/style.css`; m9 README (18 patrones, 5 bloques, WP 6.9); m10 `screenshot.png` regenerado; m11 MIT de Feather en `readme.txt`; m12 se borran `_alt.mjs` y `_k.mjs`.
+- Para 1.1.1 (documentados): m1 (conversión `ul` a `div` del carrusel por regex: sustituir por `WP_HTML_Processor` o mover el scroll al contenedor; Enmienda 2), m6 (el contrato del filtro de render solo se prueba por cadenas).
+- Nota operativa: tras una primera escritura propia de `--actualizar`, repetirlo sobre la misma página exige `--incluir-editados`, porque la escritura propia también crea una revisión.
+
 ## Resultados reales de pruebas
 - Unitarias + QA estático: 272 pass, 0 fail.
 - Matriz WP: 6.9.12 subconjunto 52 pass; 7.1.5 completa 142 pass. `test:all` completo de una vez (lint PHP, zip, 278 unitarias, 142 de integración): verde. Capturas incluyen portafolio-oscuro-escritorio.png.
+- Revisión 3: `test:all` de una vez en verde: 286 unitarias/QA y 166 de integración (incluye `drafts-playground.spec.mjs`). Zip regenerado.
 - Revisión 2: `test:all` de una vez en verde: 278 unitarias/QA y 164 de integración (incluye los 16 casos de `qa-rediseno.spec.mjs`, sin debilitar). Antes (revisión 1): 139 pass, 0 fail, incluida axe en 15 URLs x 3 modos con acordeones cerrados y abiertos, y móvil 390 px.
 - Capturas en `tools/theme/screenshots/`: portada 3 modos x móvil/escritorio, Servicios y FDE (oscuro, móvil/escritorio).
 
