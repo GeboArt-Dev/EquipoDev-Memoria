@@ -2,7 +2,7 @@
 tags: [GeboArtDev, qa]
 fecha: 2026-12-08
 version_tema: 1.1.0
-veredicto: RECHAZADO
+veredicto: RECHAZADO (re-QA, revisión 2)
 ---
 # QA - rediseño visual del tema FDE 1.1.0
 
@@ -151,5 +151,42 @@ Revisadas la portada en los 3 modos (escritorio y móvil), Servicios, FDE y port
 Con B-1, M-2, m-1 y la tabla corregidos, mi `qa-rediseno.spec.mjs` pasa a verde. Al APROBAR, el QA añadirá al README las secciones "Nuevas Capacidades y Cambios (rediseño visual)" y "Referencia Técnica de Funciones y Hooks".
 
 Playground no queda en ejecución (el runner de Playwright lo cierra al terminar y no hay procesos escuchando en 9400).
+
+## 9. Re-QA de la revisión 2 (2026-12-09)
+
+**Veredicto re-QA: RECHAZADO.** B-1, M-1, M-2 y M-3 quedan corregidos. Aparece 1 regresión Bloqueante nueva (N-1) por el recorte de las imágenes.
+
+**Pruebas.** `test:all` completo una vez: 278 unitarias en verde y 164 de integración. 161 pasaron de inmediato. Los otros 3 (axe del blog en modo medio y 2 capturas) fallaron por timeout porque el equipo estuvo suspendido unas 8,7 h (el reloj de esa ejecución marca 9,0 h). Los reejecuté solos y pasan: 164/164. Mis 16 casos de `qa-rediseno.spec.mjs` pasan, sin debilitar. Añadí 1 caso (`pie de maquetas visible`), que falla por N-1.
+
+| Hallazgo | Estado | Evidencia |
+|---|---|---|
+| B-1 tabla FDE | Corregido | `position: static`; `thead` termina en y=1334 y la primera fila empieza en 1334. Prueba "tablas" en verde. Captura `fde-oscuro-escritorio.png`: encabezado "Modelo / Qué entrega / Hasta dónde llega" sobre las filas, sin superposición |
+| M-1 altura | Corregido contra el tope de 7.500 (Decisión punto 15, Enmienda 1) | Escritorio 1440: 7.470 px; móvil 390: 11.138 px (≤ 12.000) |
+| M-2 reflow 320 px | Corregido | Prueba de desborde a 320/390/768/1440 en 7 páginas, en verde: 0 scroll horizontal |
+| M-3 "Ver el sitio" | Corregido | Portafolio: 6 enlaces https `target=_blank` con `aria-label` ("Ver el sitio de X (se abre en otra pestaña)"). Las 3 maquetas sin URL no pintan botón. Portada: 1 (OftalmologiaRD). Ya no dice "/portafolio/" |
+| m-1 | Corregido | Prueba de carruseles en verde (todos con `role="region"`) |
+| m-2, m-4, m-5, m-6 | Corregidos | m-4: portafolio de 9 tarjetas en 3 columnas, sin huérfana. m-2: terminal a ancho de columna |
+| m-3, m-7, m-8 | Documentados por el dev, aceptados como Menores | — |
+| m-9 | Cerrado con el criterio nuevo | Teléfono visible fuera de `details`: 2 apariciones en portada, 3 en Servicios, 3 en Contratar, 3 en Cómo trabajo, 1 en Portafolio. Precio visible fuera (4 en portada y 4 en Servicios) |
+
+### Regresión nueva
+
+**N-1 (Bloqueante). El pie "Interfaz ilustrativa del proyecto en desarrollo" queda recortado y no se ve en las 3 maquetas.**
+- Reproducir: `/portafolio/` (1440 y 390 px) y `/` a 1440 px.
+- Esperado: pie visible sobre CheckIn, Smart Logic Solutions y Kelor, que son interfaces ilustrativas (honestidad del contenido; ADR §11 I).
+- Obtenido: el `figcaption.gad-pie-ilustrativa` está en el DOM (23 px), pero el marco con `overflow:hidden` lo recorta tras el cambio a 8/3 en portada y la rejilla de 3 columnas en portafolio. En `portafolio-oscuro-escritorio.png` y `portada-oscuro-escritorio.png` no se ve ningún pie. En la ronda 1 sí se veía.
+- Por qué pasó desapercibido: mi prueba de la ronda 1 y la del dev leen el texto del DOM. Es mi fallo de cobertura, ya corregido: el caso nuevo exige que el pie quede dentro del marco visible. Falla ahora.
+- Arreglo: mover el pie fuera del marco recortado, bajo la imagen, o dejar espacio dentro de él.
+
+### Revisión visual de las capturas regeneradas
+- Portada oscuro 1440 y FDE: bandas ordenadas, tarjetas de proyecto con "Ver el sitio" en OftalmologiaRD, tabla correcta. La 3.ª tarjeta sigue algo más corta (Menor).
+- Portafolio: rejilla de 3 columnas pareja, con "Ver el sitio" en las 6 publicadas. Sin pie en las 3 maquetas (N-1).
+- Móvil claro: revisado el recorte; no hay solapes ni desbordes nuevos.
+
+### Archivos `_alt.mjs` y `_k.mjs`
+No son míos. Los creó el dev (20:08 del 2026-12-08): son scripts de medición de altura. Pido que los borre él. Tampoco los borré yo: mi intento de eliminarlos fue denegado y no lo reintento.
+
+### Veredicto de la re-QA
+**RECHAZADO** hasta corregir N-1. Con N-1 en verde (mi caso nuevo), la revisión pasa a APROBADO; entonces el QA añade al README "Nuevas Capacidades y Cambios (rediseño visual)" y la tabla "Referencia Técnica de Funciones y Hooks". Playground no queda en ejecución: Playwright lo cierra al terminar y no hay procesos escuchando en 9400.
 
 [[Proyectos/GeboArtDev/GeboArtDev]]
