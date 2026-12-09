@@ -17,12 +17,12 @@ tags: [geboart-dev, sls, spec, roadmap, operaciones]
 
 ```
 ┌────────────────────────────────────────────────────────┐
-│ [FASE 0] Setup Meta Business Platform & Backend API     │ ──► [90% COMPLETADO] (Falta credenciales prod #11)
+│ [FASE 0] Setup Meta Business Platform & Backend API     │ ──► [CASI COMPLETA] (#11, #19, #23 en curso)
 └────────────────────────────────────────────────────────┘
                            │
                            ▼
 ┌────────────────────────────────────────────────────────┐
-│ [FASE 1] Estabilización Core, DB & Sincronización      │ ──► [EN CURSO] (#16 Quick-Win, #2 Sync Maya/Kelor)
+│ [FASE 1] Estabilización Core, DB & Sincronización      │ ──► [EN CURSO] (#35-#45; 3 cerradas)
 └────────────────────────────────────────────────────────┘
                            │
                            ▼
@@ -32,7 +32,7 @@ tags: [geboart-dev, sls, spec, roadmap, operaciones]
                            │
                            ▼
 ┌────────────────────────────────────────────────────────┐
-│ [FASE 3] Árbol Conversacional WhatsApp & Ubicación GPS │ ──► [PLANIFICADO]
+│ [FASE 3] Árbol Conversacional WhatsApp & Ubicación GPS │ ──► [AVANZADA] (bot v2.5.0)
 └────────────────────────────────────────────────────────┘
                            │
                            ▼

@@ -149,3 +149,18 @@ Proyecto: [[Proyectos/GeboArtDev/GeboArtDev]] · [[ADR 003 - rediseno visual tem
 - **Antes de G1c:** I1, I2 y el criterio J.
 - **Antes del commit:** m12 y m9.
 - El resto de menores, en esta rama o en la 1.1.1.
+
+### Re-review 1.1.0 (2026-12-09)
+Veredicto: **APROBADO** (0 Bloqueantes). Quedan cerrados I1, I2, m2-m5 y m7-m12. m1 y m6 pasan a la 1.1.1.
+
+| Comando | Resultado |
+|---|---|
+| `lint:php` | 40 archivos, 0 errores (PHP 8.2.36) |
+| `npm test` | 286/286 |
+| Zip | 158 entradas, sin `mu-`, `playground`, `.mjs`, `package`, `.env`, `seed`, `tools/` |
+| Integración `drafts-playground.spec.mjs` | No se volvió a ejecutar; vale el verde de la revisión 3 (166 casos) |
+
+- I1: `drafts.mjs:30-38,50-53,83`, revisiones con fechas como respaldo. `mu-rest-local.php:7` tiene guarda de host exacta y `hash_equals`, y no va en el zip.
+- `normaliza` (`drafts.mjs:16`): solo afecta a `"theme"` dentro de los atributos de `template-part` y no puede ocultar cambios.
+- I2: `drafts.mjs:89-96,74`. m2: `proyectos-imagenes.php:109-114,133`. m3: `seed-projects.mjs:9-39`. m4: `drafts.mjs:119,127-129`. m5: `drafts.mjs:48`. m7-m12 verificados.
+- Condiciones: G1c desbloqueado (dry-run y, después, decisión del dueño).

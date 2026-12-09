@@ -90,3 +90,72 @@ Mientras falten secretos, el workflow se omite sin fallar. Tras cada deploy, una
 ## Pendiente
 - Límite de intentos de login (antes de abrir a clientes).
 - Bucket privado `selfies` y retención de 90 días (con la funcionalidad de cámara).
+
+## ADR 038: motor facial real y prueba de vida (v0.4.0)
+
+Notas: [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 038 - Motor de Validacion Facial Real y Prueba de Vida|ADR 038]] · [[GeboArt.Dev/Proyectos/CheckIn/Implementacion/Impl - ADR038-motor-facial-real|Impl ADR 038]] · [[GeboArt.Dev/Proyectos/CheckIn/QA/QA - ADR038-motor-facial-real|QA ADR 038]]. Ningún valor secreto se escribe en esta nota ni en el repositorio.
+
+### 1. Servicio facial y host
+
+- El servicio `services/face` (imagen `services/face/Dockerfile`, usuario no root, puerto 8081) corre en un host de contenedores aparte de Netlify; Netlify no puede ejecutar los modelos ONNX.
+- **Q1 pendiente de cotización**: el host y el proveedor no están elegidos (rango orientativo US$30-120/mes en East US, misma región que Supabase). El architect cotiza 2 o 3 proveedores y el dueño aprueba el gasto antes de contratar. Sin host, producción no arranca por el guard.
+- Requisitos del host: HTTPS terminado en un proxy que envíe `X-Forwarded-Proto: https` (o certificado propio con `FACE_TLS_CERT_PATH` y `FACE_TLS_KEY_PATH`), volumen de solo lectura con los tres modelos y los tres SHA-256 definidos (en producción son obligatorios; si no coinciden el proceso termina con código 1).
+- Comprobación: `GET /v1/health` con el token responde `ok`; sin token, 401.
+
+### 2. Variables de entorno (solo nombres)
+
+| Variable | Dónde | Notas |
+|---|---|---|
+| `FACE_ENGINE` | App (Netlify, GitHub Environment production) | Debe ser `selfhosted`; vacío o `mock` impide el arranque en producción |
+| `FACE_SERVICE_URL` | App | URL https del servicio |
+| `FACE_SERVICE_TOKEN` | App y servicio | Mínimo 32 caracteres, el mismo en ambos; rotación trimestral |
+| `FACE_SERVICE_TIMEOUT_MS` | App | Opcional (200 a 10000; por defecto 1500) |
+| `BIOMETRIC_ENCRYPTION_KEY` | App y script de backfill | 64 caracteres hexadecimales, distinta de `SESSION_SECRET`, sin respaldo en código. Perderla vuelve ilegibles fotos y vectores |
+| `CRON_SECRET` | App y GitHub Environment production | Autoriza los cron de reintento y purga (cabecera `x-cron-secret`) |
+| `APP_URL` | GitHub Environment production | Dominio del sitio, sin barra final; lo usan los cron |
+| `FACE_DEPLOY_HOOK_URL` | Secreto de GitHub (workflow `face-service.yml`) | Webhook de actualización del host del servicio; opcional, se define al elegir el host |
+| `FACE_DETECTOR_MODEL_PATH`, `FACE_EXTRACTOR_MODEL_PATH`, `FACE_LIVENESS_MODEL_PATH` | Servicio | Rutas de los modelos |
+| `FACE_DETECTOR_SHA256`, `FACE_EXTRACTOR_SHA256`, `FACE_LIVENESS_SHA256` | Servicio | Obligatorios en producción |
+| `FACE_MATCH_THRESHOLD`, `FACE_PAD_THRESHOLD_FAIL`, `FACE_PAD_THRESHOLD_PASS`, `FACE_MIN_QUALITY`, `FACE_MIN_FACE_PX`, `FACE_MIN_DETECTION_SCORE` | Servicio | Umbrales; valores iniciales en `services/face/MODELOS.md`, a calibrar con T-Q07 |
+
+Perfil de vida pasiva para el modelo facenox (MiniFASNet V2 SE), obligatorio con el archivo `minifasnet.onnx` actual:
+
+- `FACE_LIVENESS_PREPROCESS=minifas`
+- `FACE_LIVENESS_INPUT_SIZE=128`
+- `FACE_LIVENESS_SCALE=1.5`
+- `FACE_LIVENESS_REAL_INDEX=0`
+
+Los umbrales de vida 0.30 y 0.70 fueron pensados para otro modelo: recalibrarlos antes de depender de ellos.
+
+### 3. Cron (workflow `.github/workflows/biometrics-jobs.yml`)
+
+- Reintento de verificaciones pendientes: cada 10 minutos, `POST /api/internal/biometrics/recheck`.
+- Purga de selfies por `selfieRetentionDays`: diario 05:30 UTC (01:30 de Santo Domingo), `POST /api/internal/biometrics/purge-selfies`.
+- Ambos exigen `CRON_SECRET` y `APP_URL`; sin ellos el paso falla. Sin el secreto correcto las rutas responden 401.
+
+### 4. Modelos y SHA-256 (fuente: `services/face/MODELOS.md`)
+
+| Rol | Archivo | SHA-256 | Licencia |
+|---|---|---|---|
+| Detector YuNet 2023mar | `face_detection_yunet_2023mar.onnx` | `8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4` | MIT |
+| Extractor SFace 2021dec | `face_recognition_sface_2021dec.onnx` | `0ba9fbfa01b5270c96627c4ef784da859931e02f04419c829e83484087c34e79` | Apache-2.0 |
+| Vida pasiva MiniFASNet (facenox, `models/best/98.20/best_model.onnx`) | `minifasnet.onnx` | `af2381b88f38769222ed93379e12444e2a50814575de1c46170de570c55a42b6` | Apache-2.0 |
+
+Los modelos no van en git ni en la imagen; se montan por volumen. Excluidos: pesos de InsightFace (licencia no comercial).
+
+### 5. Orden de despliegue
+
+1. **Respaldo**: `pg_dump` de la base de producción antes de cualquier cambio (Supabase Free no tiene respaldos diarios).
+2. **Migración** `20261209000000_add_face_engine_adr038` con el paso de migraciones del workflow (agrega columnas y enum; no borra datos).
+3. **Servicio facial arriba**: host elegido (Q1), modelos montados, `FACE_*` definidos, `GET /v1/health` en `ok`.
+4. **Secretos de la app**: `FACE_ENGINE=selfhosted`, `FACE_SERVICE_URL`, `FACE_SERVICE_TOKEN`, `BIOMETRIC_ENCRYPTION_KEY`, `CRON_SECRET`.
+5. **Backfill en ensayo**: `npx tsx scripts/biometrics/backfill-face.ts` (dry-run por defecto, no escribe); revisar el informe y las causas de `REENROL_REQUIRED`. Requiere `SESSION_SECRET` de la época del cifrado para leer lo antiguo.
+6. **Backfill real**: `npx tsx scripts/biometrics/backfill-face.ts --apply --confirm-backup` con autorización del dueño; es idempotente y recifra con `BIOMETRIC_ENCRYPTION_KEY`.
+7. **Guard y prueba de humo**: el despliegue de la app falla si falta configuración (guard de arranque); la verificación del workflow exige `/api/health` con `"faceEngine":"selfhosted"` y `"faceConfig":"ok"`, y rechaza `mock`.
+8. **Cron**: confirmar que `biometrics-jobs.yml` corre con 200 y que una marca real con el servicio apagado queda `PENDING` (`FACE_ENGINE_UNAVAILABLE`).
+
+Reingreso (corrección QA D-01): al reingresar tras más de 12 meses o con consentimiento revocado, la aplicación borra en una transacción foto, vector, modelo y consentimiento, y deja al colaborador en `REENROL_REQUIRED` con motivo `OVER_12M` o `CONSENT_REVOKED`.
+
+### 6. Retirada posterior del fallback legado
+
+Solo cuando el backfill `--apply` haya recifrado todo en producción y el informe muestre 0 pendientes de recifrar, retirar de `src/lib/domain/biometrics/crypto.ts` las claves de respaldo (derivada de `SESSION_SECRET` y la clave por defecto) y `legacyKeyCandidates`. Hasta entonces, no quitar `SESSION_SECRET` del entorno del backfill. Lo cifrado con la clave por defecto se trata como comprometido y exige re-enrolar (ADR §5.6 paso 3).

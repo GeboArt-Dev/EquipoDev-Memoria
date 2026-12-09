@@ -16,6 +16,10 @@ Sistema web especializado en el registro de entradas y salidas, cálculo de hora
 
 ## Especificaciones Funcionales (Specs)
 
+- [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - solicitudes-permiso-colaborador|Spec - Solicitudes de permiso del colaborador, programadas y de emergencia (P1 #25c, APROBADA por el dueño, 2026-12-09)]]
+- [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - marcaje-offline-quiosco|Spec - Marcaje sin conexión en el quiosco, offline seguro (P1 #24, pendiente de aprobación del dueño, 2026-12-09)]]
+- [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - antifraude-marcaje|Spec - Antifraude Reforzado del Marcaje (P1 #25b, pendiente de aprobación del dueño, 2026-12-09)]]
+- [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - alertas-ausencia-presentes-evacuacion|Spec - Alertas de ausencia en tiempo real, presentes en vivo y pase de lista de evacuación (P1 #25, pendiente de aprobación del dueño, 2026-12-09)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - Visualizacion-Grafica-Interactiva-Recharts|Spec - Visualización Gráfica Interactiva con Recharts (/admin/reportes y Dashboard) (P1 #13)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - Regimen-Disciplinario-Progresivo-Amonestaciones|Spec - Régimen Disciplinario Progresivo y Amonestaciones Escritas (Arts. 42 y 47 CT) (P1 #1)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - Estandarizacion-PWA-Modo-Quiosco-Fullscreen|Spec - Estandarización PWA Modo Quiosco Fullscreen (P1 #1)]]
@@ -40,6 +44,7 @@ Sistema web especializado en el registro de entradas y salidas, cálculo de hora
 - [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - nomina-deteccion-cambios-posteriores-y-recalculo-con-motivo|Spec - Nómina: detección de cambios posteriores y recálculo con motivo (pendiente de aprobación, 2026-11-12)]]
 
 ## Diseños de Experiencia de Usuario (UX) y Dirección de Arte
+- [[GeboArt.Dev/Proyectos/CheckIn/UX/UX - solicitudes-permiso-colaborador|UX - Solicitudes de permiso del colaborador y avisos de emergencia (#25c, 2026-12-09)]]
 
 - [[GeboArt.Dev/Proyectos/CheckIn/UX/UX - Visualizacion-Grafica-Interactiva-Recharts|UX - Visualización Gráfica Interactiva con Recharts (/admin/reportes y Dashboard Ejecutivo)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/UX/UX - Modernizacion Interfaz Grafica|UX - Modernización Integral de Interfaz Gráfica, Bento Layouts y Calidad Visual]]
@@ -80,6 +85,7 @@ Sistema web especializado en el registro de entradas y salidas, cálculo de hora
 - [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 035 - Regimen Disciplinario Progresivo Amonestaciones Escritas Arts 42 y 47 CT|ADR 035 - Régimen Disciplinario Progresivo y Amonestaciones Escritas (Arts. 42 y 47 CT)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 036 - Visualizacion Grafica Interactiva con Recharts|ADR 036 - Visualización Gráfica Interactiva con Recharts (/admin/reportes y Dashboard Ejecutivo)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 037 - Auto-Aprovisionamiento y Self-Healing de Base de Datos|ADR 037 - Auto-Aprovisionamiento, Resiliencia y Self-Healing de Base de Datos]]
+- [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 038 - Motor de Validacion Facial Real y Prueba de Vida|ADR 038 - Motor de Validación Facial Real y Prueba de Vida (APROBADO por el dueño, 2026-12-09)]]
 
 ## Legal
 
@@ -238,6 +244,7 @@ Sistema web especializado en el registro de entradas y salidas, cálculo de hora
 - [[GeboArt.Dev/Proyectos/CheckIn/Implementacion/Certificado-Doble-QA|Certificado de Doble QA e Implementación (Etapa I)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Resultados/Reporte-Telemetria-Dual|Reporte de Telemetría Dual (Etapa R - Resultados)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Aprendizajes/Hipotesis-Validadas|Aprendizajes e Hipótesis Validadas (Etapa A - Alineación)]]
+- [[GeboArt.Dev/Proyectos/CheckIn/Aprendizaje/Aprendizaje - permisos-y-licencias-codigo-trabajo|Aprendizaje - Permisos y licencias según el Código de Trabajo RD (base legal de #25c, 2026-12-09)]]
 -[[GeboArt.Dev/Proyectos/CheckIn/Pendientes|Pendientes]]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Revelacion/Diagnostico-Estrategia|Diagnostico-Estrategia]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Revelacion/Diagnostico-Analitica|Diagnostico-Analitica]]
@@ -252,6 +259,7 @@ Sistema web especializado en el registro de entradas y salidas, cálculo de hora
 - M0 simplificada (2026-11-11, sin producción): `enable_rls` corregido con `IF EXISTS`, `migrate deploy` desde cero, diff vacío y shadow OK en BD local temporal; runbook reescrito en [[GeboArt.Dev/Proyectos/CheckIn/Implementacion/M0 - reconciliacion-drift-migraciones|M0, sección 8]]
 - M0 menores del CR aplicados (2026-11-11): comentario, `conrelid` en las FK y `.gitattributes` (LF); reverificado en BD temporal; ver [[GeboArt.Dev/Proyectos/CheckIn/Implementacion/M0 - reconciliacion-drift-migraciones|M0, sección 9]]
 - Decisiones: [[GeboArt.Dev/Proyectos/CheckIn/Decisiones/Decision - baja-colaborador-solo-por-novedad|Baja solo por Novedad y contratos no reabribles]] · [[GeboArt.Dev/Proyectos/CheckIn/Decisiones/Decision - desactivacion-sucursales-y-limites-por-plan|Desactivación de sucursales y límites por plan]] · [[GeboArt.Dev/Proyectos/CheckIn/Decisiones/Decision - valor-hora-jornada-normal-y-recargos-rd|Valor hora, jornada normal y recargos RD (2026-11-11)]]
+- Decisión 2026-12-09: [[GeboArt.Dev/Proyectos/CheckIn/Decisiones/Decision - integrar-motor-facial-real|Integrar un motor de validación facial real (el actual es simulado)]]
 - Etapa 3 (Spec APROBADA 2026-11-10 · dividida en 3A Novedades/contratos/sucursales y 3B multi-empresa/notificaciones): [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - etapa-3-multiempresa-notificaciones-novedades-contratos-sucursales|Spec Etapa 3]]
 - Etapa 3A UX: [[GeboArt.Dev/Proyectos/CheckIn/UX/UX - etapa-3a-novedades-contratos-sucursales|UX Etapa 3A]]
 - Etapa 3A ADR (**aprobado-condicionado 2026-11-11**; Novedades detrás de `CHECKIN_FLAG_NOVEDADES` hasta la validación del abogado y la auditoría de no penalización; prorrateo detrás de `CHECKIN_FLAG_PAYROLL_PRORATION` hasta la ratificación del contador): [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 020 - Etapa 3A Novedades de Terminacion, Contratos Versionados y Desactivacion de Sucursales|ADR 020]]
@@ -279,6 +287,9 @@ Sistema web especializado en el registro de entradas y salidas, cálculo de hora
 - Spec plantillas de documentos legales: contrato indefinido y consentimiento Ley 172-13 (2026-11-12, **pendiente de aprobación del dueño**): [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - plantillas-documentos-legales-contrato-consentimiento|Spec]]
 - ADR 021 plantillas de documentos legales: contrato individual por tiempo indefinido y consentimiento Ley 172-13 (2026-11-12, **propuesto, pendiente de aprobación del dueño**): [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 021 - Plantillas de Documentos Legales (Contrato Individual y Consentimiento Ley 172-13)|ADR 021]]
 - Legal, cláusulas aprobadas TERCERA variable y OCTAVA A/B (2026-11-12): [[GeboArt.Dev/Proyectos/CheckIn/Legal/Legal - clausulas-aprobadas-tercera-y-octava|Cláusulas]]
+- Implementación ADR 038 motor facial real, Bloques 0 y 1 (2026-12-09, v0.4.0, sin commit, migración sin aplicar): [[GeboArt.Dev/Proyectos/CheckIn/Implementacion/Impl - ADR038-motor-facial-real|Impl ADR 038]]
+- QA ADR 038 motor facial real, Bloque 3 (2026-12-09, v0.4.0, **APROBADO en ronda 2** (ronda 1 RECHAZADO): D-01 vector facial no se borra al reingreso o consentimiento revocado, D-02 sin DESPLIEGUE; T-Q07 pendiente con rostros reales): [[GeboArt.Dev/Proyectos/CheckIn/QA/QA - ADR038-motor-facial-real|QA ADR 038]]
+- [[GeboArt.Dev/Proyectos/CheckIn/Code-Review/CR - ADR038-motor-facial-real|CR ADR 038 motor facial real (2026-12-09, v0.4.0, ronda 1: CAMBIOS REQUERIDOS, 1 bloqueante y 7 mayores)]]
 - Etapa 3A frontend (F1 a F12, v0.3.0, sin commit): [[GeboArt.Dev/Proyectos/CheckIn/Implementacion/Dev - etapa-3a-frontend|Dev frontend 3A]]
 - Etapa 3A QA (v0.3.0, 2026-11-12, **RECHAZADO**: CA-3.1.3, CA-3.6.1 y CA-3.6.2): [[GeboArt.Dev/Proyectos/CheckIn/QA/QA - etapa-3a-novedades-contratos-sucursales|QA Etapa 3A]]
 - Verificación release 0.3.1 (2026-12-08; ronda 1: **RECHAZADO** por build; ronda 2: APROBADO; ronda 3: **APROBADO**): [[GeboArt.Dev/Proyectos/CheckIn/QA/QA - Verificacion-Release-0-3-1|QA Verificación Release 0.3.1]]

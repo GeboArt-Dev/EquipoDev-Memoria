@@ -2,7 +2,7 @@
 tags: [GeboArtDev, qa]
 fecha: 2026-12-08
 version_tema: 1.1.0
-veredicto: RECHAZADO (re-QA, revisión 2)
+veredicto: APROBADO (re-QA 2, revisión 3)
 ---
 # QA - rediseño visual del tema FDE 1.1.0
 
@@ -188,5 +188,17 @@ No son míos. Los creó el dev (20:08 del 2026-12-08): son scripts de medición 
 
 ### Veredicto de la re-QA
 **RECHAZADO** hasta corregir N-1. Con N-1 en verde (mi caso nuevo), la revisión pasa a APROBADO; entonces el QA añade al README "Nuevas Capacidades y Cambios (rediseño visual)" y la tabla "Referencia Técnica de Funciones y Hooks". Playground no queda en ejecución: Playwright lo cierra al terminar y no hay procesos escuchando en 9400.
+
+## 10. Re-QA 2 (revisión 3, 2026-12-09)
+
+**Veredicto final: APROBADO.** N-1 corregido y B-1, M-1, M-2 y M-3 siguen cerrados. 0 Bloqueantes, 0 Mayores abiertos.
+
+- **`test:all` completo una vez:** 286 unitarias en verde y 166 de integración (165 + mi caso del pie, que se verificó aparte tras endurecerlo). Cero fallos reales. Duración 16 min.
+- **N-1:** el pie "Interfaz ilustrativa del proyecto en desarrollo" va ahora bajo la imagen, dentro de la tarjeta. Endurecí mi caso: 3 modos × 320/390/1024/1440 px × portada y portafolio. Mide que el texto quepa en su caja, que ningún ancestro con overflow lo recorte, que esté dentro del viewport (los carruseles se desplazan antes de medir) y que haya 3 pies en el portafolio. Pasa. Se ve en `portafolio-oscuro-escritorio.png` (CheckIn y SLS; Kelor en su fila) y en `portada-oscuro-escritorio.png`.
+- **Sin reaperturas:** mis casos de tabla (B-1), alturas ≤ 7.500 en escritorio y 12.000 en móvil (M-1), desborde a 320 px (M-2), carruseles con región, contraste en degradado, foco y reduced-motion pasan. "Ver el sitio" sigue visible en OftalmologiaRD (portada) y en las 6 publicadas (portafolio) (M-3).
+- **Ojo:** portada y portafolio regenerados, 3 columnas parejas, sin solapes ni recortes. La alineación vertical de las tarjetas sigue algo irregular (Menor, ya documentado).
+- **Pendientes que no bloquean:** NVDA manual, Lighthouse y la matriz WP 6.9 (se acepta el dato del dev). Para 1.1.1, los m1 y m6 del dev.
+- **README:** actualizado con "Nuevas Capacidades y Cambios (rediseño visual 1.1.0)" y la tabla "Referencia Técnica de Funciones y Hooks".
+- `_alt.mjs` y `_k.mjs` siguen siendo del dev. Playground no queda en ejecución (nada escucha en 9400).
 
 [[Proyectos/GeboArtDev/GeboArtDev]]
