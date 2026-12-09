@@ -31,7 +31,7 @@ Proyecto: [[Proyectos/GeboArtDev/GeboArtDev]] · ADR 003 · UX rediseño visual 
 ## Resultados reales de pruebas
 - Unitarias + QA estático: 272 pass, 0 fail.
 - Matriz WP: 6.9.12 subconjunto 52 pass; 7.1.5 completa 142 pass. `test:all` completo de una vez (lint PHP, zip, 278 unitarias, 142 de integración): verde. Capturas incluyen portafolio-oscuro-escritorio.png.
-- Integración Playwright (Playground PHP 8.2, WP latest): 139 pass, 0 fail, incluida axe en 15 URLs x 3 modos con acordeones cerrados y abiertos, y móvil 390 px.
+- Revisión 2: `test:all` de una vez en verde: 278 unitarias/QA y 164 de integración (incluye los 16 casos de `qa-rediseno.spec.mjs`, sin debilitar). Antes (revisión 1): 139 pass, 0 fail, incluida axe en 15 URLs x 3 modos con acordeones cerrados y abiertos, y móvil 390 px.
 - Capturas en `tools/theme/screenshots/`: portada 3 modos x móvil/escritorio, Servicios y FDE (oscuro, móvil/escritorio).
 
 ## Alturas medidas (portada completa)
