@@ -173,3 +173,61 @@ Realizar en development con el número de pruebas (§17.4 del ADR) y las dos WAB
 | `mssql_database/tests/018_trigger_rendimiento_casos.sql` | Q5-Q7 |
 | `mssql_database/tests/019_alertas_umbral_bajas_casos.sql` | HU-19 umbral de bajas |
 | `mssql_database/scripts/019_metricas_bot.sql` | Q9, solo lectura |
+
+## Revalidación 2026-12-08
+
+Rama `feature/whatsapp-bot-coordinacion`, desde `681bdcb` (correcciones `a8ab17d`, `c5715ea`, `4388623`, `1c1e9b5`, `681bdcb`; decisiones 147-158). Código de producción sin tocar. Commits de QA (sin trailer): `10f8b20` (retira QA-D2) y `b7db2f9` (regresión y caso SQL C36).
+
+### Veredicto: APROBADO CON OBSERVACIONES
+
+Sin defectos nuevos bloqueantes ni mayores. La matriz de criterios de la sección 2 sigue igual: las 1174 pruebas previas pasan sin cambios y no se rompió ningún criterio. Quedan 3 observaciones menores (abajo) y los pendientes manuales actualizados (sección "Pendientes manuales actualizados").
+
+### Estado de cada hallazgo
+
+| ID | Estado | Evidencia |
+|---|---|---|
+| I1 efectos del `failed` atómicos | Cerrado | Caso SQL C35 (resta 2 a 1, no repite al reentregar, pausa por 132001) y **nuevo C36**: mensaje de grupo resta a cada orden, un `failed` posterior a `delivered` no aplica ni resta, y un error al pausar (CHECK) deja estado, resta y paso de plantilla como estaban (savepoint del SP). C# `WH-8b`. |
+| I2 sin reenvío si falla guardar tras enviar | Cerrado | `B10 I2` (entrada) y **nuevo** `Test_BotRev_I2_Aviso_Libre_Fallo_Al_Guardar_No_Reenvia` (aviso libre de `ProcesadorOrden`: no relanza, un solo envío, E08, contador del día y próxima revisión). |
+| I3 timeout 15 s y cancelación | Cerrado | `Test_BotRev_I3_*` (campo `Timeout` del `HttpClient` y token del bucle visto desde el procesador). Un envío cancelado o vencido cae en `TimeoutDespuesDeEnviar` (paso incierto, no se reenvía). |
+| I4 OWIN 4.2.3 | Cerrado (offline) | **Nuevo** `Test_BotRev_I4_*`: `Microsoft.Owin`, `Host.SystemWeb` y `Security` pedidas en 2.1.0.0 se resuelven a 4.2.3.0 con el `exe.config`; redirects idénticos en `Web.config` y `exe.config`; pipeline OWIN real (`AppBuilder` + `MapSignalR`): `/signalr/ping` 200 y `/signalr/negotiate` del hub sin token 401 (`AutorizarListas`). Falta IIS real (pendiente 9). |
+| O1 log de firma inválida | Cerrado | `WH-8c` (sin cuerpo, sin firma, límites de 64 caracteres, controlador sin `rawBodyForLog`). |
+| D1 texto de E24 | Cerrado | `wa-contrato.test.js` QA-D1 pasa (ya no es `todo`) y el texto no lleva códigos. |
+| D2 hitos E21 de facturas viejas | **Descartado** (decisión 158 del dueño: no se reconstruye la traza de facturas anteriores a la 017) | La prueba `todo` QA-D2 se retiró de `wa-contrato.test.js` (`10f8b20`). |
+| D3 `NoDisponibleFecha` en la consulta | Cerrado | Caso SQL C11b, DTO, fixture de contrato C#/JS. |
+| M1 keep-alive con `resultado` | Cerrado | **Nuevo** `Test_BotRev_M1_M2_*` (YAML) y **ejecución real** del paso extraído del workflow en Windows PowerShell 5.1 contra LocalDB (plazo acortado a 30 s): sin secreto → `sin_conexion`, conexión inválida → `sin_conexion`, hito viejo → `sin_hito`, hito renovado → `ok`; la condición del rollback exige `sin_hito`. |
+| M2 sin `Get-Random` | Cerrado | Prueba de texto sobre `_secrets/appSettings.secrets.example.config`. |
+| M3 `WhatsApp_Bot_EsProduccion` | Cerrado | `Test_BotRev_M3_*` (cierre por defecto, aviso en log, producción sin restricción, procesador de órdenes y de encuesta). |
+| M4 `Entrante_Registrar` sin bloqueos | Cerrado | `B5 019` (M4) y casos 019. |
+| M5 ping de relevo de 3 s | Cerrado | Prueba B15 M5. |
+| M6 mensaje de las pruebas JS | Cerrado | Aserción nueva sobre el workflow (`Rev M6`). |
+
+### Resultados
+
+| Verificación | Resultado |
+|---|---|
+| Compilación `SLS_MVC.sln` Debug | OK, 0 errores |
+| Pruebas C# (mismo comando del CI) | **1195 OK, 0 FALLAN** (1174 previas + 21 aserciones nuevas) |
+| Pruebas JS (Etiquetas, Notas, Liquidación, WhatsAppBot) | **259 OK, 0 FALLAN, 0 todo** |
+| Migraciones 017-021 en LocalDB descartable nueva (`qa_bot_rev_scratch`, ya eliminada; esquema base armado desde `mssql_database/Tables` y `Store Procedure`) | up OK (21) → casos 017, 018, 019 (C1-C36), umbral de bajas, rendimiento del trigger (20 facturas: INSERT 88 ms, UPDATE 4 ms), 020 y 021 OK → `down --steps 5` (0 tablas `SLS_WA_*` y 0 SP `sp_SLS_WA_*`) → re-up OK (5) → casos 018, 019, 020 y 021 OK |
+| `DbMigrator validate` | OK (21 migraciones) |
+
+Pruebas nuevas: `Tests/WhatsAppBot/BotProcesadorOrdenTests.cs` (I2), `BotListasRutaTests.cs` (I4), `BotEntradaKeepAliveTests.cs` (M1, M2, M6), `mssql_database/tests/019_whatsapp_bot_procedimientos_casos.sql` (C36), y ajustes de conteo en `BotMigracion019Tests.cs` y `BotBsuidTests.cs`. README actualizado (1195 pruebas y tres filas en la referencia técnica).
+
+### Observaciones nuevas (menores, no bloquean)
+
+| ID | Dónde | Descripción |
+|---|---|---|
+| R1 | `sp_SLS_WA_Mensaje_Estado_Aplicar` (019) | La resta de `PLANTILLAS_USADAS` por `failed` es un UPDATE relativo y atómico, pero ya no incrementa `VERSION` de la orden (antes pasaba por `Orden_Aplicar`). Un worker que leyó la orden antes del fallo puede aplicar su transición con una versión vigente y decidir el tope de 3 con el contador viejo, una vez. No hay pérdida de datos; se corrige solo en la siguiente pasada. |
+| R2 | `.github/workflows/backend-iis-deploy.yml`, paso keepalive de producción | Usa `shell: powershell` (5.1) y `Out-File -Encoding utf8`, que escribe BOM en `GITHUB_OUTPUT`. La documentación de GitHub usa esa misma forma y el runner lee con detección de BOM, pero no se puede probar fuera de Actions (pendiente 10). Alternativa sin riesgo: escribir con `UTF8Encoding($false)`. |
+| R3 | `CapaPresentacionAdmin/Js/WhatsAppBot/WA_Traza.js` (pintado de E21) | Tras la decisión 158 ningún productor emite E21: el pintado queda como código muerto inerte (la propia decisión permite dejarlo o retirarlo). No se toca. |
+
+Nota de prueba: `Startup.Configuration` fija `GlobalHost.Configuration`, que SignalR solo admite una vez por proceso; la prueba I4 repite el mismo `MapSignalR` y no llama a `Configuration` por segunda vez (B17-9 ya cubre `Startup.Configurar`).
+
+### Pendientes manuales actualizados
+
+Se conservan los de la sección 7 (1 a 7) con estos cambios y añadidos:
+
+8. **Antes de producción** (reemplaza al anterior): backup, aplicar 017-021 con `DbMigrator`, definir `SignalR_ListasTokenKey` (32 bytes) en `_secrets`, verificar `WhatsApp_Bot_BaseDatosEsperada` y **definir `WhatsApp_Bot_EsProduccion=true` en los `_secrets` del sitio de producción al activar el bot**. Sin esa clave (o con otro valor) el sitio se trata como no productivo y, con `WhatsApp_Bot_TelefonosPermitidos` vacía, no se envía a nadie (queda un aviso en el log). En development y staging dejarla en `false` y listar el número de pruebas. Activar primero solo con `WhatsApp_Bot_TelefonosPermitidos`.
+9. **OWIN 4.2.3 en IIS** (site4now): tras desplegar, abrir `/signalr/ping` (200) y "Listas por ruta" con sesión; confirmar en el registro de eventos que no hay `FileLoadException` de `Microsoft.Owin`.
+10. **Keep-alive de producción**: en la primera ejecución del workflow con `KEEPALIVE_CHECK_PROD=true`, comprobar que el paso publica `resultado` (R2) y que, con el secreto `DB_MIGRACION_CONN` ausente o la base inalcanzable, el job falla sin revertir el sitio.
+11. Retirado: ya no hay D2 pendiente (decisión 158).
