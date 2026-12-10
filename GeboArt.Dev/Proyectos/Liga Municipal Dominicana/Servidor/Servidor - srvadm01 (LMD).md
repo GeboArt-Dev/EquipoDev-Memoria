@@ -228,3 +228,4 @@ Configuración verificada en la cadena `INPUT` (`policy DROP`):
 
 ### 11. Pendiente SEC-11: PHP 7.4 en `lmd.gob.do`
 - Plan propuesto (pendiente de aprobación del dueño): [[ADR 010 - PHP 8 para WordPress con transparencia en PHP 74]] — WordPress a PHP 8.4 y solo `/transparencia` (Joomla) en un pool PHP 7.4 del subdominio auxiliar `php74-transparencia.lmd.gob.do` (sin DNS público; no eliminarlo ni cambiar su handler una vez desplegado). Subdominios de prueba `phpstg` / `phpstg74` pendientes de limpieza tras la Fase 0.
+- Evidencia: [[Inventario - transparencia PHP 74]] y [[PoC - transparencia en PHP 74 con dominio en PHP 84]] (pruebas en `phpstg.lmd.gob.do`, 2026-12-10).
