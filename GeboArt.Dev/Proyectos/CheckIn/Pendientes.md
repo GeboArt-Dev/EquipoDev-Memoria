@@ -298,6 +298,10 @@ Al abrir /kiosk no estoy de acuerdo con que el usuario tenga que seleccionar el 
   - Nota del colaborador en una emergencia pendiente.
   - Mostrar en el panel la nota de cierre de las solicitudes sin salud.
   - `EMPTY_NOTES` completo.
+  - Aviso posterior al cierre de marcas PENDING con `receivedAt > closedAt` (v0.5.1, CR m-1): una marca en revisión que llega tras cerrar el periodo (carrera con el cierre o diferida hasta 72 h) no se puede decidir; avisar a Gestión Humana o permitir decidirla con auditoría.
+  - Pendientes de la 0.5.1 (CR cierre y QA ronda 5): test de liberación de `busy` y doble pulsación en el cierre de sesión (O-4); un 400 definitivo de la cola del móvil se descarta en el cierre sin aviso; ejecutar los 12 archivos de integración con BD (cierre de nómina, `lastSeenAt`) contra una base desechable antes del despliegue; probar en un navegador real el aviso de cierre de sesión (sin jsdom en el proyecto).
+  - `deploy.yml` ejecuta `prisma migrate deploy` en cada push a `main`: el merge aplica migraciones sin paso del dueño. Decidir si se añade aprobación del Environment (CR #24, preexistente).
+  - Pendientes del #24 (CR cierre, 2026-12-10): prueba de autorización de borrado de otro equipo (`AUTHORIZATION_UNKNOWN`); comentario y test con el código retirado `AUTHORIZATION_EXPIRED` en `wipe.ts`; restricción única contra la carrera de recibos de borrado (migración); prueba de posesión de `previousDeviceId`; `CHECKIN_FLAG_KIOSK_OFFLINE=off` en el Environment staging; spikes S-1 a S-3 y piloto en tablets reales antes de encender el flag; QR de borrado en iPad (decisión del dueño sobre jsQR); unificar `ChangeForm` con tests interactivos (sin jsdom).
   - Validar las FK `customTypeId` y `registeredById` tras el reporte de huérfanos.
   - Prueba en navegador (360 px, zoom 200 %, lector de pantalla) y `legacy-scan`.
   - Antes de encender el flag en producción: reporte de huérfanos, `HEALTH_DATA_ENCRYPTION_KEY` y bucket `leave-attachments` (ver DESPLIEGUE).

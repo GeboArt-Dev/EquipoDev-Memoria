@@ -1,7 +1,7 @@
 ---
 tipo: spec
 proyecto: CheckIn
-estado: pendiente de aprobación del dueño
+estado: aprobada
 fecha: 2026-12-09
 autor: product-owner
 backlog: "#25"
@@ -11,7 +11,7 @@ tags: [CheckIn, spec]
 
 Proyecto: [[GeboArt.Dev/Proyectos/CheckIn/CheckIn]] · Backlog: [[GeboArt.Dev/Proyectos/CheckIn/Pendientes|Pendientes]] (#25; relacionadas #14, #19, #24, #33) · Antecedentes: [[003-turnos|ADR 003]] · [[004-aprobacion-marcajes|ADR 004]] · [[005-turnos-fase-2|ADR 005]] · [[007-turnos-recurrencia|ADR 007]] · [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 021 - Integracion Novedades Asistencia RD Cortes Diarios TSS y API Publica|ADR 021 (cortes diarios)]] · [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 035 - Regimen Disciplinario Progresivo Amonestaciones Escritas Arts 42 y 47 CT|ADR 035]] · [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 020 - Etapa 3A Novedades de Terminacion, Contratos Versionados y Desactivacion de Sucursales|ADR 020 (§2.5 no penalización)]] · [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - etapa-3-multiempresa-notificaciones-novedades-contratos-sucursales|Spec Etapa 3 (3B notificaciones)]]
 
-**Estado: pendiente de aprobación del dueño.** Esta spec define el qué y el porqué; la tecnología, el modelo de datos y la forma de actualizar en vivo los decide el architect en el ADR.
+**Estado: aprobada por el dueño (2026-12-10).** Esta spec define el qué y el porqué; la tecnología, el modelo de datos y la forma de actualizar en vivo los decide el architect en el ADR.
 
 ---
 
@@ -360,4 +360,4 @@ Como dueño, quiero que todo quede registrado y que nadie vea lo que no le corre
 
 ---
 
-Spec lista para aprobación del dueño.
+**Aprobada por el dueño el 2026-12-10**, con todas las recomendaciones del product-owner en las preguntas abiertas.

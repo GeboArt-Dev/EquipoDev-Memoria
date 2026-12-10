@@ -4,7 +4,7 @@ PWA de asistencia, turnos y pre-nómina para pymes dominicanas.
 
 La documentación canónica está en la memoria colectiva: [Inicio](D:/EquipoDev-Memoria/GeboArt.Dev/Proyectos/CheckIn/CheckIn.md), [README completo](D:/EquipoDev-Memoria/GeboArt.Dev/Proyectos/CheckIn/README.md) y [pendientes](D:/EquipoDev-Memoria/GeboArt.Dev/Proyectos/CheckIn/Pendientes.md).
 
-Versión del proyecto: **0.5.0**, fuente canónica `package.json`. La migración documental del 2026-11-07 no cambia la versión del software. Aplicar SemVer según el contrato público y registrar cambios del proyecto en el README canónico.
+Versión del proyecto: **0.6.0**, fuente canónica `package.json`. La migración documental del 2026-11-07 no cambia la versión del software. Aplicar SemVer según el contrato público y registrar cambios del proyecto en el README canónico.
 
 ## Estructura
 
@@ -18,6 +18,25 @@ La autenticación adopta una arquitectura split-screen estilo Payoneer a pantall
 El marcaje con selfie implementa captura frontal comprimida a WebP en cliente con análisis reactivo de luminancia y consentimiento bloqueante conforme a la Ley 172-13. La supervisión en panel audita comparativas lado a lado con badges de score de similitud y banderas de vivacidad.
 La terminal de quiosco físico en `/kiosk` habilita marcaje compartido por código y PIN con visor de cámara continuo y temporizador determinista de 3,000 ms para purga automática de memoria. La estación se ancla a la sucursal mediante sesión criptográfica HttpOnly de 90 días con desvinculación protegida.
 La gestión de dispositivos y onboarding (ADR 013) implementa emparejamiento por QR con cuenta regresiva circular visible de 120 segundos y enrolamiento BYOD mobile-first con consentimiento Ley 172-13. El inventario en `/admin/dispositivos` permite supervisar y revocar quioscos o smartphones en tiempo real, mientras `/admin/empleados` facilita emitir invitaciones mágicas de enrolamiento.
+
+### 📦 Nuevas Capacidades y Cambios (Marcaje sin conexión en el quiosco - ADR 040, v0.6.0)
+El quiosco vinculado puede registrar marcas sin internet: las sella y firma en el equipo, las guarda en IndexedDB y las entrega solas al volver la red con el rótulo «Registrada sin conexión», sin perder ni duplicar ninguna. QA: **APROBADO CON OBSERVACIONES** ([[GeboArt.Dev/Proyectos/CheckIn/QA/QA - marcaje-offline-quiosco|QA]]); la activación sigue cerrada hasta que el abogado valide el aviso de privacidad y el dueño añada su versión a `CONSENT_VERSIONS_COVERING_KIOSK_OFFLINE`.
+- **Flag y compuerta.** `CHECKIN_FLAG_KIOSK_OFFLINE` apagado por defecto en producción; el modo se activa por sucursal solo con el flag encendido y el aviso cubierto (hoy ninguna sucursal puede activarlo).
+- **Seguridad.** Sobre ECDH-ES + AES-256-GCM firmado con ECDSA P-256 del equipo (clave no exportable); el PIN solo se verifica en el servidor y nunca se guarda ni se registra; sin aviso aceptado no se toma ni se guarda selfie (`selfieOmitted`).
+- **Servidor.** Rutas `config`, `device-key`, `roster`, `sync`, `wipe-receipt` y latido; bandeja `KioskOfflineSubmission` idempotente por `(deviceId, clientId)` y `(deviceId, seq)`; procesador con hora no fiable, tipo inferido, duplicados y estado del quiosco (P-8); trabajo `kiosk-offline` en `biometrics-jobs.yml`.
+- **Panel.** Asistencia filtra «Registradas sin conexión», busca por comprobante y asigna marcas sin colaborador; Dispositivos muestra conexión y cola; Cortes avisa «Puede estar incompleto» y «Requiere recálculo»; el cierre de nómina pide confirmar quioscos sin sincronizar.
+- **Migraciones** `20261210000500_kiosk_offline_queue` y `20261210000600_kiosk_offline_selfie_omission` (aditivas, con RLS), pendientes de aplicar por el dueño; claves y orden de despliegue en `DESPLIEGUE.md`.
+- **Observaciones de QA abiertas.** `/marcar` pinta el pie sobre quioscos sin conexión aunque el flag esté apagado (H-1) y las dos copias de filtros y comprobante deben unificarse (H-2 a H-4).
+
+### 🛠️ Parche 0.5.1 (hallazgos de los ADR 040 a 042)
+- **Selfies fuera de la cola del móvil.** La cola sin conexión de `/marcar` ya no guarda fotos (Ley 172-13) y limpia las heredadas. Una marca diferida sin foto se acepta, queda en revisión con la bandera interna `SELFIE_MISSING_OFFLINE` («Marca diferida sin foto: identidad no verificada») y nunca se aprueba sola.
+- **Service worker sin páginas privadas.** Versión `checkin-pwa-v3`: solo se guardan las rutas de marcaje y quiosco; el panel y las pantallas con datos personales no se cachean y se borran las ya guardadas. Al cerrar sesión se purgan también las páginas cacheadas (solo quedan estáticos y la página sin conexión).
+- **Cola de marcas ligada al colaborador.** Cada marca encolada guarda su dueño; lo ajeno y lo heredado sin dueño se descarta, solo se reenvía lo propio y el cierre de sesión primero envía las marcas propias y solo bloquea si siguen pendientes por falta de red o error transitorio («Tienes N marcas sin enviar; conéctate antes de cerrar sesión», con «Salir de todos modos»); con consentimiento biométrico pendiente o sesión caducada avisa y deja salir («Entrar de nuevo»), y en todos los casos la cola se conserva hasta que otro colaborador entre en el mismo navegador (se descartan sus marcas con un aviso único) y luego pide al service worker borrar las páginas cacheadas (`PURGE_PRIVATE_CACHE`). Si el cierre de sesión falla sin conexión, la sesión sigue abierta y se avisa («No se pudo cerrar la sesión sin conexión…») en todos los botones de salida. Las marcas heredadas sin dueño se descartan con un aviso único, y sin dueño ni red se informa que no se pudo guardar. Al reenviar, 401 (sesión caducada), 408, 429 y 5xx conservan la marca (con aviso «Tu sesión caducó…»), un 403 por falta de consentimiento biométrico la conserva con su aviso y se reenvía al aceptarlo, un 2xx con JSON con `id` la da por enviada (un 2xx sin `id`, como el HTML de un portal cautivo, se guarda sin conexión), un 409 solo aparece si la marca original ya no existe, otros códigos (404, 413) se conservan con aviso y solo 400 y 403 definitivos la descartan con aviso; cada envío tiene límite de 10 s (con respaldo para Safari < 16) y un envío sin respuesta corta el resto del reenvío.
+- **Cierre de nómina con marcas en revisión.** El servidor exige confirmar con una nota (5 a 500 caracteres) cuando hay marcas `PENDING` de los colaboradores del periodo y lo deja en la bitácora (`payroll.close.pending_ack`). El total de pendientes que muestra el periodo es el real. No cambia ningún cálculo.
+- **Última conexión del quiosco.** `Device.lastSeenAt` se actualiza en cada contacto autenticado, como máximo una vez por minuto, sin retrasar la respuesta (escritura de mejor esfuerzo).
+- **Tendencia falsa retirada** de la tarjeta Puntualidad del panel.
+- **Ronda 2 de revisión.** Nueva bandera interna `DEFERRED_NO_DELAY` (marca «diferida» con menos de 2 minutos de retraso): siempre a revisión. La aprobación masiva excluye estas marcas y las de `SELFIE_MISSING_OFFLINE` (se deciden una a una) e informa cuántas quedaron fuera.
+- Sin migración. Límite conocido: una marca en revisión que llega después del cierre del periodo no se puede decidir; el aviso posterior al cierre está en pendientes.
 
 ### 📦 Nuevas Capacidades y Cambios (Solicitudes de Permiso y Avisos de Emergencia - ADR 039, v0.5.0)
 El colaborador solicita permisos y licencias legales (Art. 54 CT: matrimonio, fallecimiento de un familiar, alumbramiento) y avisa emergencias desde su portal; el supervisor, Gestión Humana o el administrador los resuelven en el panel. Detrás del flag `CHECKIN_FLAG_LEAVE_REQUESTS` (apagado en producción por defecto; encenderlo lo decide el dueño). Política de no penalización: nada descuenta, sanciona ni crea Novedades de forma automática.
@@ -116,6 +135,51 @@ El Marcaje con Selfie y Validación Facial Antisuplantación (ADR 011) erradica 
 ### 🔧 Referencia Técnica de Funciones y Hooks
 | Identificador | Ubicación | Descripción |
 |---|---|---|
+| `receiveOfflineItems` | `src/lib/kiosk-offline/receive.ts` | Verifica la firma, abre el sobre, comprueba el PIN y guarda cada marca en la bandeja sin duplicar. |
+| `buildClockEvidence` | `src/lib/kiosk-offline/receive.ts` | Arma la evidencia de hora de una marca sin incluir PIN ni imagen. |
+| `openEnvelope` | `src/lib/kiosk-offline/crypto.ts` | Abre el sobre con ECDH-ES, HKDF y AES-GCM usando la cabecera como dato autenticado. |
+| `verifyEnvelopeSignature` | `src/lib/kiosk-offline/crypto.ts` | Verifica la firma ECDSA P-256 del equipo sobre el resumen del sobre. |
+| `signTimeAnchor` | `src/lib/kiosk-offline/crypto.ts` | Emite el ancla de hora del servidor firmada con HMAC y ligada al equipo. |
+| `verifyTimeAnchor` | `src/lib/kiosk-offline/crypto.ts` | Comprueba en tiempo constante que el ancla es válida y pertenece al equipo. |
+| `signWipeAuthorization` | `src/lib/kiosk-offline/crypto.ts` | Firma con ES256 la autorización de borrado que vale 30 minutos. |
+| `loadSealingKeys` | `src/lib/kiosk-offline/crypto.ts` | Carga las claves de sellado del entorno sin valores por defecto y sin revelar su valor al fallar. |
+| `registerDeviceKey` | `src/lib/kiosk-offline/service.ts` | Registra la clave del equipo, calcula su elegibilidad y devuelve el siguiente `seq`. |
+| `recordContact` | `src/lib/kiosk-offline/service.ts` | Registra el contacto del quiosco con su cola, desfase de reloj y huecos de secuencia. |
+| `applyWipeReceipt` | `src/lib/kiosk-offline/service.ts` | Aplica el recibo de borrado y retira la clave del equipo con 30 días de gracia. |
+| `consumeDeviceRate` | `src/lib/kiosk-offline/rate-limit.ts` | Limita a 30 peticiones por minuto y equipo con una sola sentencia atómica. |
+| `authenticateSignedRequest` | `src/lib/kiosk-offline/request-auth.ts` | Autentica una petición por la firma del equipo y su contador anti-repetición. |
+| `processSubmission` | `src/lib/punch/offline/process.ts` | Evalúa una marca recibida con la fecha de la marca y crea el `Punch` o el intento rechazado. |
+| `processPendingSubmissions` | `src/lib/punch/offline/process.ts` | Procesa la bandeja por equipo y `seq` dentro de un presupuesto de tiempo. |
+| `createOfflinePunch` | `src/lib/punch/offline/process.ts` | Aplica duplicados, tipo, periodo cerrado y evaluación para crear el `Punch` en una transacción. |
+| `evaluateOfflineClock` | `src/lib/punch/offline/clock.ts` | Juzga si la hora declarada por el quiosco es fiable sin corregirla nunca. |
+| `detectOrderViolations` | `src/lib/punch/offline/clock.ts` | Detecta marcas cuyo orden de captura contradice el de sus horas. |
+| `inferOfflinePunchType` | `src/lib/punch/offline/infer-type.ts` | Asigna el tipo de evento según el turno y las marcas del día o lo deja por confirmar. |
+| `classifyOfflineDuplicate` | `src/lib/punch/offline/duplicates.ts` | Distingue el duplicado exacto del mismo quiosco de un posible duplicado de otro origen. |
+| `evaluateKioskState` | `src/lib/punch/offline/kiosk-state.ts` | Decide si una marca entra pendiente o rechazada según el quiosco esté revocado, suspendido o vencido. |
+| `resolveApprovalChoice` | `src/lib/punch/offline/approval-choice.ts` | Resuelve la hora y el tipo que el revisor elige al aprobar una marca sin conexión. |
+| `favorableTimeSource` | `src/lib/punch/offline/approval-choice.ts` | Señala la hora más favorable al colaborador según el tipo de marca. |
+| `assignSubmission` | `src/lib/punch/offline/assign.ts` | Asigna una marca sin colaborador verificado a una persona con nota y la deja aprobada o pendiente. |
+| `discardRevokedBatch` | `src/lib/punch/offline/assign.ts` | Descarta por lote las marcas de un quiosco revocado con motivo y nota. |
+| `markCutRecalcRequired` | `src/lib/punch/offline/approval-handlers.ts` | Marca «requiere recálculo» el corte del día cuando se aprueba una marca sin conexión. |
+| `notifyPeriodStale` | `src/lib/punch/offline/approval-handlers.ts` | Avisa que un periodo abierto y ya calculado recibió una marca sin conexión aprobada. |
+| `setBranchOffline` | `src/lib/kiosk-offline/admin-settings.ts` | Activa o desactiva el modo por sucursal con compuerta de consentimiento y auditoría. |
+| `issueWipeAuthorization` | `src/lib/kiosk-offline/admin-settings.ts` | Emite el QR de borrado solo para quioscos con marcas de 7 días o más. |
+| `runKioskOfflineJobs` | `src/lib/kiosk-offline/jobs.ts` | Procesa la bandeja, deriva alertas con `dedupeKey` y purga las fotos vencidas. |
+| `computeSyncWarnings` | `src/lib/kiosk-offline/cut-warnings.ts` | Calcula los quioscos que dejan un corte «Puede estar incompleto». |
+| `loadUnsyncedKiosks` | `src/lib/payroll/unsynced-kiosks.ts` | Lista los quioscos posiblemente sin sincronizar al cerrar un periodo de nómina. |
+| `getFlagDefinition` | `src/lib/punch/flag-catalog.ts` | Entrega la definición única de una bandera de marca (etiqueta, icono, bloqueante, solo revisor). |
+| `sanitizeOfflineFlags` | `src/lib/punch/flag-catalog.ts` | Filtra las banderas `OFFLINE_*` válidas y sin repetir. |
+| `kioskOfflineConsentReady` | `src/lib/domain/biometrics/consent.ts` | Compuerta de activación: falsa mientras ninguna versión del aviso cubra el modo sin conexión. |
+| `hasKioskOfflineConsent` | `src/lib/domain/biometrics/consent.ts` | Indica si el colaborador aceptó una versión del aviso que cubre el modo sin conexión. |
+| `loadKioskOfflineMode` | `src/app/kiosk/offline-mode.ts` | Decide en el servidor si el quiosco monta el modo sin conexión. |
+| `useKioskConnection` | `src/app/kiosk/use-kiosk-connection.ts` | Hook que une sonda, latido y cola para el indicador de conexión del quiosco. |
+| `deriveConnectionView` | `src/lib/kiosk-offline/connection-view.ts` | Traduce el estado de red y de cola al texto e icono de uno de los estados del indicador. |
+| `KioskClock` | `src/lib/kiosk-offline/time.ts` | Guarda el ancla de hora y detecta saltos del reloj con el reloj monotónico. |
+| `HeartbeatScheduler` | `src/lib/kiosk-offline/heartbeat.ts` | Programa el latido cada 5 minutos, al reconectar y a demanda. |
+| `appendEnvelope` | `src/lib/kiosk-offline/store.ts` | Escribe un sobre y sus contadores en una transacción duradera con límites de capacidad. |
+| `deleteConfirmed` | `src/lib/kiosk-offline/store.ts` | Borra de la cola los sobres que el servidor confirmó. |
+| `wipeAll` | `src/lib/kiosk-offline/store.ts` | Borra la base local y las cachés del shell del modo sin conexión. |
+| `generateReceipt` | `src/lib/kiosk-offline/crypto-client.ts` | Genera el comprobante de 6 símbolos con muestreo por rechazo sin sesgo. |
 | `shiftLeaveCoverage` | `src/lib/domain/leave/coverage.ts` | Calcula qué parte de un turno cubren los permisos aprobados, pendientes y las emergencias (única fuente de cobertura). |
 | `leaveDayStatus` | `src/lib/domain/leave/day-status.ts` | Traduce la cobertura a un estado de día neutro (`ON_LEAVE`, `PARTIAL_LEAVE_ABSENT`, emergencia avisada). |
 | `countsAsOnLeave` | `src/lib/domain/leave/day-status.ts` | Define en un solo lugar qué estados cuentan como «con permiso» para el Dashboard y el corte diario. |

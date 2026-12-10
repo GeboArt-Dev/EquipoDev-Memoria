@@ -53,6 +53,7 @@ Cuando el firewall perimetral de IONOS Cloud o `fail2ban` bloquea el acceso dire
   - Puertos de escucha activos (`ss -tlnp`): **`22`**, **`8447`** y **`50022`** (`0.0.0.0` y `[::]`).
   - `PubkeyAcceptedAlgorithms +ssh-rsa` habilitado para permitir autenticación con `server_key.private`.
   - Clave pública autorizada en `/root/.ssh/authorized_keys`.
+- **⚠️ Actualización `2026-12-10` (estado vigente, ver sección 9)**: `sshd` ya **no** escucha en `8447`. Puertos SSH activos: **`22`**, **`50022`** y **`2222`**. El puerto `8447` pertenece al **Plesk Installer** (`autoinstaller --web-interface`). Acceso operativo verificado: `ssh -p 50022 root@62.151.177.101` con `lmd_server_key`.
 - **Nota sobre el Firewall Perimetral de IONOS Cloud**: Si las conexiones externas a `62.151.177.101` en puertos `22`/`50022`/`8447` dan `Connection timed out` a pesar de tener `sshd` escuchando y `iptables` abierto, se debe a la política de Firewall del **Cloud Panel de IONOS** (capa externa previa al servidor), donde debe autorizarse el puerto TCP correspondiente para la IP administrativa.
 
 ---
@@ -204,3 +205,26 @@ Configuración verificada en la cadena `INPUT` (`policy DROP`):
   - `GET https://beta.municipalidadentusmanos.gob.do/wp-json/municipalidades/v1` ➔ **`HTTP/2 200 OK`**
   - Acceso perimetral protegido por Cloudflare Zero Trust Access.
 
+
+### 9. Diagnóstico de Acceso SSH y Cambio de Puerto Operativo (`2026-12-10`)
+- **Síntoma**: Desde la IP administrativa actual **`200.88.228.227`** (distinta de la documentada `179.52.208.33`), `ssh -p 8447` devolvía `kex_exchange_identification: read: Connection reset by peer`; los puertos `22` y `50022` daban `Connection timed out`.
+- **Causas Raíz**:
+  1. **`22` / `50022` (timeout)**: bloqueados por el Firewall del Cloud Panel de IONOS para la IP nueva. Se autorizó `50022` para `200.88.228.227` en IONOS (`8447` ya estaba en *allow all*).
+  2. **`8447` (reset)**: **ya no es SSH**. `/etc/ssh/sshd_config` (modificado `2026-11-16 18:07`) define `Port 22`, `Port 50022` y `Port 2222`; el puerto `8447` lo ocupa el **Plesk Installer** (`/opt/psa/admin/bin/autoinstaller --service-mode ... --web-interface`), que corta el handshake SSH. No es un bloqueo de `fail2ban` (jaulas `ssh` y `recidive` con `Currently banned: 0`) ni de `iptables`.
+- **Estado verificado de `sshd -T`**: `port 22/50022/2222`, `permitrootlogin without-password`, `passwordauthentication no`, `kbdinteractiveauthentication no`, `maxauthtries 4`, `ssh-rsa` aceptado; `ssh.service` activo y `ssh.socket` inactivo.
+- **Acceso operativo vigente**: puerto **`50022`** con `lmd_server_key` (`Accepted publickey for root from 200.88.228.227`). Alias local en `C:\Users\geboa\.ssh\config`:
+  ```text
+  Host lmd-srvadm01  →  root@62.151.177.101 -p 50022, IdentityFile lmd_server_key, PubkeyAcceptedAlgorithms +ssh-rsa
+  ```
+  Uso: `ssh lmd-srvadm01`.
+- **Recomendaciones**: No usar `8447` para SSH (reservado por Plesk). Si la IP pública de administración vuelve a cambiar, autorizarla en el firewall de IONOS para `50022` y evaluar añadirla a `ignoreip` de `/etc/fail2ban/jail.local`. El puerto `2222` está en escucha pero no se probó desde el exterior.
+
+### 10. Incidente: Pérdida de Conectividad de Salida y Caída de METM (`2026-12-10`)
+- El servidor perdió toda conectividad saliente (DNS, HTTPS, ICMP) por causa externa al SO (IONOS). Los workers PHP de `municipalidadentusmanos.gob.do` quedaron colgados en resoluciones DNS y el sitio dejó de responder. La "memoria al 100 %" es *page cache* (falso positivo).
+- Mitigación temporal y pendientes: [[Fix - caida-sitio-sin-salida-internet]]. El dominio corre **PHP 8.2** (`plesk-php82-fpm_municipalidadentusmanos.gob.do_13`), con `request_terminate_timeout = 60s` desde esta fecha.
+- **Causa raíz y corrección (`2026-12-10 17:05`)**: tras un reinicio de red el `2026-12-09 06:26`, la IP privada `10.37.14.5` (alias `eth0:1`) quedó como origen de la ruta por defecto y no tiene salida. Corregido con `src 62.151.177.101` en la ruta por defecto, persistido en `/etc/network/interfaces` (`post-up` en `eth0:2`) y en `/etc/dhcp/dhclient-exit-hooks.d/zz-lmd-default-src`. **IPv4 del servidor**: `62.151.177.101` (DHCP), `10.37.14.5/18` (privada) y `74.208.87.249/32`. Firewall IONOS: política "Linux + Plesk + FTP + SSH" (solo filtra entrada).
+- **Monitor de memoria IONOS (`2026-12-10`)**: la alerta "RAM al 100 %" venía de `/usr/lib/nagios-ngcs-plugins/check_mem_usage.pl` (agente NRPE de IONOS), que contaba la caché como memoria usada. Parcheado para usar `MemAvailable` (marcas `LMD 2026-12-10`, respaldo `/root/check_mem_usage.pl.bak-*`). Si IONOS reinstala su agente, el parche puede perderse.
+- **Monitoreo NRPE puerto `5666` (`2026-12-10`)**: la política de IONOS solo lista `109.228.63.82`, pero el tráfico real de monitoreo llega desde **`74.208.141.82`** (~20 575 paquetes aceptados en `iptables` desde el `2026-12-09 06:26`); `109.228.63.82`, `212.227.218.82` y `82.223.45.131` tienen 0 paquetes. IONOS deja pasar su propia IP de monitoreo aunque no figure en la política. El monitoreo funciona; no se requiere cambio. `allowed_hosts` de NRPE incluye 6 IPs de IONOS (las 4 anteriores más `85.215.244.242` y `195.20.237.242`).
+
+### 11. Pendiente SEC-11: PHP 7.4 en `lmd.gob.do`
+- Plan propuesto (pendiente de aprobación del dueño): [[ADR 010 - PHP 8 para WordPress con transparencia en PHP 74]] — WordPress a PHP 8.4 y solo `/transparencia` (Joomla) en un pool PHP 7.4 del subdominio auxiliar `php74-transparencia.lmd.gob.do` (sin DNS público; no eliminarlo ni cambiar su handler una vez desplegado). Subdominios de prueba `phpstg` / `phpstg74` pendientes de limpieza tras la Fase 0.

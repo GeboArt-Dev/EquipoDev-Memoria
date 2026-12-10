@@ -79,6 +79,7 @@ tags: [portal-institucional-lmd, inicio]
 - [[Indice de ADR P1 - Parte 1]] · [[Indice de ADR P1 - Parte 2]]
 - [[ADR - propuesta-actualizacion-automatica-de-datos]] (architect, rama test-78ab576: viabilidad de actualizar datos de la portada desde portales oficiales con respaldo manual; estado Propuesto, numeración provisional 008; fuentes METM, DIGEIG, DGCP; fases 0 a 4 y preguntas para la CEO, 2026-11-25)
 - [[ADR 009 - paginas-internas-faltantes]] (architect, rama Development: anatomía base común A2/B2, familias 1 a 5, CPT `lmd_norma` + `lmd_service_category`, completitud 15 campos A5, `lmd_internal_settings` `autoload=no`, frontera padre/hijo, integración `lmd_dato()`, plan en 6 lotes para `2.3.0-dev`; estado Aprobado, 2026-12-07)
+- [[ADR 010 - PHP 8 para WordPress con transparencia en PHP 74]] (architect, infraestructura srvadm01, SEC-11: `lmd.gob.do` a PHP 8.4 y solo `/transparencia` (Joomla 3.10) en un pool PHP 7.4 de un subdominio auxiliar gestionado por Plesk, enrutado con nginx `location ^~` + Apache `<Directory>`, misma URL; PoC aprobada técnicamente; plan en fases 0 a 4 con rollback y retirada futura de 7.4; estado Propuesto, pendiente de aprobación del dueño, 2026-12-10)
 
 ## Implementación
 - [[Sprint 4 - Registro de Implementacion]]

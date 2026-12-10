@@ -16,3 +16,6 @@ Nota índice principal del ecosistema de proyectos e infraestructura de la **Lig
 
 ## 🌐 Proyectos y Portales Web
 - [[Municipalidad En Tus Manos/Municipalidad En Tus Manos|Municipalidad En Tus Manos (METM) — municipalidadentusmanos.gob.do]]
+
+## 🚨 Incidentes
+- [[Municipalidad En Tus Manos/Fixes/Fix - caida-sitio-sin-salida-internet|2026-12-10 — Caída de METM por pérdida de salida a internet del servidor (resuelto)]]

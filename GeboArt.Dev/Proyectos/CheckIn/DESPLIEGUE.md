@@ -180,3 +180,44 @@ Compuerta del dueño ANTES del merge a `main`: el push a `main` ejecuta `prisma 
 4. Encender `CHECKIN_FLAG_LEAVE_REQUESTS=on` en producción (decisión del dueño) y volver a desplegar.
 5. Comprobar que el cron `leave-reminders` responde 200 con `enabled: true`.
 6. Rollback: poner el flag en `off` y redesplegar; las tablas son aditivas y no hace falta revertir migraciones.
+
+## ADR 040: marcaje sin conexión en el quiosco (v0.6.0, pendiente de QA)
+
+Nada de esto lo ejecuta el flujo de agentes: las migraciones, las claves y el encendido del flag son del dueño. El push a `main` aplica `prisma migrate deploy` en producción de forma automática.
+
+### 1. Migraciones de la #24 (aditivas, en este orden)
+
+1. `20261210000500_kiosk_offline_queue`: bandeja `KioskOfflineSubmission`, campos de `Device`, `Branch`, `Company`, `Punch` y `DailyBranchCut`.
+2. `20261210000600_kiosk_offline_selfie_omission`: omisión de selfie por aviso sin aceptar (Adenda 1).
+3. Antes del merge: respaldo (`pg_dump`) y ensayo en una base desechable; la base `checkin` no se toca desde el flujo de agentes.
+
+### 2. Claves y variables (solo nombres; nunca valores en el repo)
+
+| Variable | Contenido | Generación |
+|---|---|---|
+| `KIOSK_OFFLINE_SEALING_KEYS` | JSON `[{"kid","pkcs8"}]`: claves EC P-256 con las que los quioscos sellan las marcas; la primera es la activa | `openssl ecparam -name prime256v1 -genkey -noout \| openssl pkcs8 -topk8 -nocrypt` |
+| `KIOSK_TIME_ANCHOR_SECRET` | HMAC de las anclas de hora, mínimo 32 bytes | `openssl rand -base64 48` |
+| `KIOSK_SERVER_SIGNING_KEY` | Clave EC P-256 PKCS8 que firma (ES256) la autorización de borrado por QR | misma receta de `openssl` |
+| `CHECKIN_FLAG_KIOSK_OFFLINE` | `on` / `off`; apagado por defecto en producción | compuerta de Nivel 3 |
+
+Crear las tres claves como secretos del GitHub Environment `production` (y `staging`) y crear la variable `CHECKIN_FLAG_KIOSK_OFFLINE` del mismo Environment (`on` / `off`); `deploy.yml` envía a Netlify con `--secret-env` solo las que estén definidas; guardar copia en el gestor de contraseñas del dueño. Ninguna se reutiliza entre sí ni con `SESSION_SECRET`.
+
+#### Comprobación previa al despliegue (CR ronda 1, O-1)
+
+`deploy.yml` ejecuta el paso «Comprobar configuración del modo sin conexión» (`NODE_ENV=production npx tsx scripts/check-kiosk-offline-config.ts`) antes de `netlify deploy`. Usa la misma validación que el guard de arranque (`assertKioskOfflineConfig`): con el flag apagado termina en 0 sin leer ninguna clave; con el flag encendido y una clave ausente o inválida falla el despliegue y nombra la variable (sin imprimir valores). En staging (ejecución manual) el flag se enciende por defecto, igual que en el servidor con `CHECKIN_ENV=staging`. El paso va antes de `prisma migrate deploy` (no necesita la base) y `deploy.yml` define `CHECKIN_ENV=staging` una sola vez para la comprobación y para Netlify (se envía con `--secret-env`). **Antes del próximo despliegue manual a staging**, el Environment `staging` debe tener la variable `CHECKIN_FLAG_KIOSK_OFFLINE=off` (o los tres secretos del modo sin conexión); si no, el flag cuenta como encendido y el despliegue falla. Para ejecutarlo en local: definir las cuatro variables y correr el mismo comando.
+
+### 3. Rotación
+
+- Sellado: agregar la clave nueva AL PRINCIPIO de `KIOSK_OFFLINE_SEALING_KEYS` y conservar las anteriores en la lista; las anteriores solo abren colas ya selladas. Quitar una clave anterior únicamente cuando ningún quiosco reporte cola pendiente con ella (30 días de gracia).
+- Firma del servidor: al cambiar `KIOSK_SERVER_SIGNING_KEY` los QR de borrado emitidos antes dejan de valer; emitir otro.
+- Ancla: al cambiar `KIOSK_TIME_ANCHOR_SECRET` las anclas vigentes se invalidan y las marcas siguientes quedan con «Hora no fiable» hasta el próximo latido; hacerlo fuera de horario.
+
+### 4. Orden de despliegue
+
+1. Base de datos: aplicar las dos migraciones (con el flag apagado la interfaz no cambia).
+2. Backend: desplegar con las tres claves ya cargadas; el guard de arranque falla en producción si el flag está encendido y falta alguna.
+3. Frontend (quiosco, panel y service worker `checkin-pwa-v4`).
+4. Cron: `biometrics-jobs.yml` tiene un paso nuevo `kiosk-offline` (`POST /api/internal/kiosk-offline/jobs`, cada hora, con `CRON_SECRET` y `APP_URL`). Confirmar que responde 200 y que el JSON trae `processed`.
+5. Acceso Guiado o fijación de pantalla en cada tablet del quiosco (necesario para que el modo sin conexión no se pueda cerrar).
+6. Encender `CHECKIN_FLAG_KIOSK_OFFLINE=on` (decisión del dueño). La compuerta de consentimiento sigue vacía: hasta que una versión del aviso cubra el guardado temporal, `setBranchKioskOffline` responde `CONSENT_NOT_READY` y ninguna sucursal puede activar el modo.
+7. Rollback: flag en `off` y redesplegar; las tablas son aditivas.

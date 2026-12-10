@@ -178,3 +178,59 @@ Si decides implementarlo, te sugiero hacerlo en **4 fases seguras** (sin riesgo 
    - Configurado `expose_php = Off` en `/opt/plesk/php/{7.4,8.3,8.4}/etc/php.ini`, `/var/www/vhosts/system/*/etc/php.ini` y `conf/php.ini`, recargando todos los servicios `plesk-php*-fpm`.
 4. **Verificación de Agente Wazuh (`LMD-SRVADM01`)**:
    - Servicio `wazuh-agent` verificado **`active`** y `/var/ossec/var/run/wazuh-agentd.state` reportando `status='connected'`, `last_keepalive='2026-11-16 16:34:56'`, `last_ack='2026-11-16 16:34:56'`. Verificado 0% de interferencia y funcionamiento continuo ininterrumpido.
+
+---
+
+## 🔄 Revisión de Seguimiento (`2026-12-10`, solo lectura)
+
+**Exposición real desde Internet** (filtrada por el firewall de IONOS, política "Linux + Plesk + FTP + SSH"): abiertos `80`, `443`, `8443` (panel Plesk), `8447` (Plesk Installer), `21` (FTP), `5666` (NRPE IONOS) y `50022` (SSH, solo IP admin). `22`, `2222`, `8880`, `53`, correo (`25/110/143`) quedan filtrados por IONOS aunque escuchan en el servidor. SEC-05 (BIND) queda mitigado por esa capa.
+
+| ID | Prioridad | Hallazgo | Recomendación |
+|---|---|---|---|
+| SEC-09 | 🔴 Alta | Panel Plesk `8443` y Plesk Installer `8447` (`autoinstaller --web-interface`, activo desde 2026-12-10 16:24) abiertos a cualquier IP. | Restringir en IONOS a IPs admin o poner tras Cloudflare Zero Trust; detener el Installer si no hay actualización en curso. |
+| SEC-10 | 🔴 Alta | Reinicio pendiente: kernel instalado `6.8.0-155`, en ejecución `6.8.0-149` (`/var/run/reboot-required`). 12 paquetes pendientes: MariaDB `12.3.3→12.3.4`, `galera-4`, `wazuh-agent 4.12.0→4.14.11`, `linux-firmware`. | Ventana de mantenimiento: actualizar y reiniciar. |
+| SEC-11 | 🔴 Alta | `lmd.gob.do` corre **PHP 7.4** (sin parches de seguridad desde 2022), pool y cron `wp-cron.php`. | Migrar a PHP 8.2/8.4 con pruebas (flujo /devfix o /feature). |
+| SEC-12 | 🟠 Media-Alta | FTP `21` abierto a todo Internet (texto plano). | Cerrar en IONOS si no se usa; usar SFTP por `50022`. |
+| SEC-13 | 🟠 Media | IP admin antigua `179.52.208.33` sigue en `ignoreip` de Fail2Ban y en regla `iptables` `2222`. Si el ISP la reasigna, un tercero queda exento de bloqueos. | Quitarla de ambos sitios. |
+| SEC-14 | 🟠 Media | Jaula `[ssh]` de Fail2Ban protege `ssh,8447,50022`: `8447` ya no es SSH y falta `2222`. | `port = ssh,50022,2222`. |
+| SEC-15 | 🟠 Media | Cloudflare envía `Strict-Transport-Security: max-age=0` (HSTS desactivado). | Activar HSTS en Cloudflare (SSL/TLS → Edge Certificates). |
+| SEC-16 | 🟡 Media | Apache `ServerTokens OS` / `ServerSignature On`; cabecera `x-powered-by: PleskLin`. | `ServerTokens Prod`, `ServerSignature Off`. |
+| SEC-07 | 🟡 Media | (sigue abierto) `accept_redirects = 1`, `send_redirects = 1`. | Fijar a `0` en `/etc/sysctl.d/`. |
+| SEC-17 | 🟡 Baja | `WP_DEBUG_LOG = true` en producción de `lmd.gob.do` (log ya en `0600`). | Desactivar en producción. |
+| SEC-08 | 🟡 Baja | (sigue abierto) `mysql_native_password`, `postgres` con shell; `rpcbind` escuchando. | Pendiente. |
+
+- Corregido en esta revisión: los respaldos de `wp-config.php` creados durante el incidente se movieron de `httpdocs` a `/root/backups-incidente-20261210/` (no eran descargables: `0600`).
+- WordPress core: METM y `lmd.gob.do` `7.1.5`, `icamvirtual.edu.do` `7.2`. Plesk Obsidian `18.0.82.6`.
+
+### ✅ Grupo A [IMPLEMENTADO - 2026-12-10] (aprobado por el dueño)
+Respaldos en `/root/backups-seguridad-20261210/` (iptables, ip6tables, export del firewall de Plesk, `jail.local`, `security.conf`, `wp-config.php` de `lmd.gob.do`).
+- **SEC-13**: eliminada la regla del firewall de Plesk "SSH Port" (`2222/tcp` desde `179.52.208.33`, id 102) con `plesk ext firewall --remove-rules -ids 102` + `--apply` y `--confirm` desde otra sesión SSH. Quitada `179.52.208.33` de `ignoreip` en `/etc/fail2ban/jail.local`. ⚠️ `ignoreip` aún incluye `179.53.215.63` (origen no identificado): confirmar con el dueño.
+- **SEC-14**: jaula `[ssh]` con `port = ssh,50022,2222` (antes `ssh,8447,50022`). `fail2ban-client -t` OK, servicio reiniciado.
+- **SEC-16**: `ServerTokens Prod` y `ServerSignature Off` en `/etc/apache2/conf-available/security.conf` (`configtest` OK, reload). La cabecera `X-Powered-By: PleskLin` la añaden las plantillas de Plesk (nginx `add_header` / Apache `Header add`): no se tocó; se recomienda quitarla con una *Transform Rule* de Cloudflare.
+- **SEC-07**: `/etc/sysctl.d/60-lmd-icmp-redirects.conf` con `accept_redirects`, `secure_redirects` y `send_redirects` a `0` (IPv4 e IPv6 `accept_redirects`).
+- **SEC-17**: `WP_DEBUG_LOG` a `false` en `lmd.gob.do`.
+- **SEC-09 (parcial)**: el Plesk Installer se cerró solo por inactividad a las 17:25; `8447` ya no responde desde fuera. El panel `8443` sigue abierto a Internet (pendiente en IONOS/Cloudflare).
+- **Verificación**: METM, `lmd.gob.do`, `/transparencia` `200`; `observatoriomunicipal` y `beta` `302` (Zero Trust); SSH `50022` OK; servicios `apache2 nginx fail2ban mariadb ssh nrpe wazuh-agent` activos; salida IPv4/IPv6 `200`.
+
+### 📌 Restricción aceptada: PHP 7.4 en `lmd.gob.do` (SEC-11)
+El portal de transparencia (`lmd.gob.do/transparencia`, Joomla) depende de PHP 7.4; migrar el dominio lo deja inaccesible. Se mantiene 7.4 por decisión del dueño (2026-12-10). Opciones futuras: actualizar el Joomla de transparencia o aislarlo en su propio subdominio/pool para migrar WordPress a PHP 8.x.
+
+### ⚠️ Hallazgo ajeno a los cambios: `icamvirtual.edu.do`
+- El dominio **no resuelve en DNS público** (`Could not resolve host`).
+- El origen responde **HTTP 500**: `httpdocs/.htaccess: </IfModule> without matching <IfModule> section` (errores desde al menos el 2026-12-09). Requiere corrección del `.htaccess`.
+
+### ✅ Corrección `.htaccess` de `icamvirtual.edu.do` (`2026-12-10 18:02`, aprobada por el dueño)
+- **Causa del HTTP 500**: el `.htaccess` empezaba a mitad de línea (`ion_) [NC]`): faltaba la apertura del bloque `# BEGIN Newfold File Cache`, dejando un `</IfModule>` huérfano (6 aperturas / 7 cierres). El archivo tenía fecha de modificación `2026-12-10 17:00:49` (origen no identificado: sin peticiones HTTP ni cron del dominio en ese momento). Plugins de caché presentes: `speedycache`, `speedycache-pro` y mu-plugin `endurance-page-cache.php` (restos de un hosting Bluehost/cPanel previo).
+- **Corrección**: eliminadas las líneas 1–6 (resto truncado del bloque de caché Newfold; solo optimización). Respaldo: `/root/backups-seguridad-20261210/icamvirtual.htaccess`.
+- **Verificación en origen**: `/` `200` (303 KB), `/wp-login.php` `200`, estáticos `200` con su `Content-Type` correcto.
+- **Pendiente**: el dominio **no tiene delegación DNS pública** (sin NS ni A en 1.1.1.1), así que sigue inaccesible desde Internet hasta configurar el DNS. Vigilar si algún plugin vuelve a reescribir el `.htaccess` truncado. Restos de cPanel en el `.htaccess` (`AddHandler ... ea-php83___lsphp`) no afectan en Plesk pero conviene limpiarlos.
+
+### 📝 Decisiones del dueño (`2026-12-10`)
+- `179.53.215.63` en `ignoreip` de Fail2Ban era una IP anterior del dueño (ya no en uso): **retirada el 2026-12-10** (respaldo `jail.local.pre-179.53`), Fail2Ban reiniciado y verificado. `ignoreip` ya no contiene IPs de administración antiguas.
+- Separar `/transparencia` (Joomla, PHP 7.4) de `lmd.gob.do` se intentó, pero debe seguir sirviéndose en `https://lmd.gob.do/transparencia`. Vía técnica posible: pasar el dominio a PHP 8.x y enviar solo los `.php` de `/transparencia` a un pool PHP 7.4 (subdominio interno o pool dedicado) mediante un `SetHandler` por directorio o un `location` de Nginx, manteniendo la URL.
+
+### ⚠️ `icamvirtual.edu.do` caído por el registro del dominio (`2026-12-10`)
+- El servidor está bien: `.htaccess` sin cambios desde la corrección de las 18:02 y el origen responde `200`.
+- El registro `.do` (NIC.do, servidor autoritativo `ns.nic.do`) responde **`NXDOMAIN`** para `icamvirtual.edu.do`: el dominio no existe en la zona `edu.do`, así que no tiene NS ni A en ningún resolver (1.1.1.1, 8.8.8.8).
+- El sitio tuvo tráfico público hasta el **2026-12-09**, así que la delegación desapareció entre el 9 y el 10 de diciembre. Lo más probable es un vencimiento o una suspensión del registro.
+- Acción: el titular del dominio debe revisarlo y renovarlo en NIC.do. Cuando vuelva, confirmar a qué DNS delega (Cloudflare o el DNS de Plesk) y que apunte a `74.208.87.249`, la IP asignada al sitio en Plesk.

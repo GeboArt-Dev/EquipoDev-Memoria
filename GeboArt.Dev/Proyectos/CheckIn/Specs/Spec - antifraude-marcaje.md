@@ -2,7 +2,7 @@
 tags: [CheckIn, spec]
 tipo: spec
 proyecto: CheckIn
-estado: pendiente de aprobación del dueño
+estado: aprobada
 fecha: 2026-12-09
 backlog: "#25b"
 ---
@@ -10,7 +10,7 @@ backlog: "#25b"
 
 Enlace al proyecto: [[GeboArt.Dev/Proyectos/CheckIn/CheckIn|CheckIn]] · Backlog: [[GeboArt.Dev/Proyectos/CheckIn/Pendientes|Pendientes]] (fila #25b)
 Antecedentes: [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - marcaje-con-selfie-y-validacion-facial|Spec - Marcaje con Selfie]] · [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 011 - Marcaje con Selfie y Validacion Facial Antisuplantacion|ADR 011]] · [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 012 - Modo Quiosco Fisico y Terminal de Sucursal|ADR 012]] · [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 013 - Gestion de Dispositivos Onboarding por QR e Invitacion Magica|ADR 013]] · [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 015 - Unificacion Vinculacion Dispositivo QR-OTP|ADR 015]] · [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 018 - Rediseño del Portal de Marcaje del Colaborador|ADR 018]] · [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 019 - Evolucion Multi-Empresa, Login Cero Friccion, Biometria 1-N con Voz y OCR Hibrido|ADR 019 (biometría 1:N)]]
-Estado: **pendiente de aprobación del dueño**
+Estado: **aprobada por el dueño (2026-12-10)**
 
 ---
 
@@ -510,4 +510,4 @@ Se miden en un piloto de 30 días naturales en al menos 2 sucursales y en un set
 
 ---
 
-Spec lista para aprobación del dueño.
+**Aprobada por el dueño el 2026-12-10**, con todas las recomendaciones del product-owner en las preguntas abiertas.

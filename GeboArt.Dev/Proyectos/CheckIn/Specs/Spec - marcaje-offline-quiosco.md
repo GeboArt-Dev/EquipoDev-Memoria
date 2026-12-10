@@ -1,7 +1,7 @@
 ---
 tipo: spec
 proyecto: CheckIn
-estado: pendiente-aprobacion
+estado: aprobada
 fecha: 2026-12-09
 autor: product-owner
 backlog: "Pendientes #24 (relacionadas #19 y #20)"
@@ -9,7 +9,7 @@ tags: [CheckIn, spec]
 ---
 # Spec - Marcaje sin conexión en el quiosco (offline seguro)
 
-Proyecto: [[GeboArt.Dev/Proyectos/CheckIn/CheckIn]] · Estado: **pendiente de aprobación del dueño** · Backlog: [[GeboArt.Dev/Proyectos/CheckIn/Pendientes|Pendientes]] (#24; relacionadas #19 telemetría y PIN maestro del quiosco, #20 portal del colaborador offline)
+Proyecto: [[GeboArt.Dev/Proyectos/CheckIn/CheckIn]] · Estado: **aprobada por el dueño (2026-12-10)**; P-1 aprobada: se revoca el ADR 034 §4.3 para quioscos vinculados con modo offline ([[GeboArt.Dev/Proyectos/CheckIn/Decisiones/Decision - revocar-adr034-cola-offline-quiosco|Decisión]]) · Backlog: [[GeboArt.Dev/Proyectos/CheckIn/Pendientes|Pendientes]] (#24; relacionadas #19 telemetría y PIN maestro del quiosco, #20 portal del colaborador offline)
 Antecedentes: [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 011 - Marcaje con Selfie y Validacion Facial Antisuplantacion|ADR 011]] · [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 012 - Modo Quiosco Fisico y Terminal de Sucursal|ADR 012]] · [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 029 - Auto-Onboarding OCR Cedula y Enrolamiento OTP Quiosco|ADR 029]] · [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 034 - Estandarizacion PWA Modo Quiosco Fullscreen|ADR 034]] · [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 021 - Integracion Novedades Asistencia RD Cortes Diarios TSS y API Publica|ADR 021 (cortes diarios)]] · [[GeboArt.Dev/Proyectos/CheckIn/Specs/Spec - nomina-deteccion-cambios-posteriores-y-recalculo-con-motivo|Spec nómina: cambios posteriores]] · [[GeboArt.Dev/Proyectos/CheckIn/Decisiones/Decision - baja-colaborador-solo-por-novedad|Decisión baja por Novedad]]
 
 ---
@@ -550,4 +550,4 @@ En el servidor, la selfie de una marca offline sigue la retención vigente de la
 
 ---
 
-Spec lista para aprobación del dueño.
+**Aprobada por el dueño el 2026-12-10**, con todas las recomendaciones del product-owner en las preguntas abiertas.
