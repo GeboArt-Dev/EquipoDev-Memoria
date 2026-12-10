@@ -288,3 +288,16 @@ Al abrir /kiosk no estoy de acuerdo con que el usuario tenga que seleccionar el 
   - **Para `architect` (Etapa S - Sistema):**
     - *Obligación de estipular contratos de rendimiento y compatibilidad Baseline en la Sección 3 del ADR Híbrido.*
 - [ ] **Cumplimiento Ley 172-13 / Art. 43 CT (cuaderno, 2026-12-09):** redactar el nuevo texto de consentimiento (L10: vector, selfies y justificantes médicos) y el consentimiento del piloto (L9); preparar una plantilla de comunicación al Departamento de Trabajo de los controles personales (30 días, Art. 43 CT y Art. 6 del Reglamento) para los clientes; crear un flujo de derechos del titular (acceso en 5 días hábiles y rectificación o supresión en 10); firmar DPA con Supabase, Netlify y el host del contenedor.
+- [ ] **Backlog ADR 039 (v0.5.0, no bloqueante):**
+  - Filtro «Con permiso» en la sábana de nómina (CA-10.6 parcial).
+  - Pantalla para `registerRequestOnBehalf`.
+  - Reporte HU-17.
+  - Pantalla de alertas (#25).
+  - Tipos legales con `offered:false`.
+  - Persistir `DUPLICATE_NOTICE`.
+  - Nota del colaborador en una emergencia pendiente.
+  - Mostrar en el panel la nota de cierre de las solicitudes sin salud.
+  - `EMPTY_NOTES` completo.
+  - Validar las FK `customTypeId` y `registeredById` tras el reporte de huérfanos.
+  - Prueba en navegador (360 px, zoom 200 %, lector de pantalla) y `legacy-scan`.
+  - Antes de encender el flag en producción: reporte de huérfanos, `HEALTH_DATA_ENCRYPTION_KEY` y bucket `leave-attachments` (ver DESPLIEGUE).

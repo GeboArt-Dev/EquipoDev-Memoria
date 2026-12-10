@@ -78,3 +78,5 @@ Repo: `D:\GeboArt.Dev\Smart Logic Soluctions (SLS)`.
 - [[QA/QA - Columna WhatsApp sin URLs del bot]] - APROBADO (1206 C# y 266 node; reviewer APROBADO)
 - [[QA/QA - Configuracion del bot en Opciones]] - APROBADO (1265 C# y 281 node; reviewer APROBADO tras corregir el 403 de IIS en Layout.js; queda Menor M-1: Atrás/Adelante sin aviso de cambios sin guardar)
 - [[QA/QA - Formas de pago y comprobantes]] - APROBADO (1538 C# y 297 node en verde, revalidado tras los arreglos de revisión; migración 022 up/down/up y casos SQL OK en LocalDB; 3 observaciones menores sin bloqueo; pendiente prueba manual en producción con teléfonos permitidos)
+- [[QA/QA - Ventana de pruebas e Historial]] - APROBADO (1635 C# y 349 node en verde; migración 023 up/down/up y casos SQL OK en LocalDB; fixture del contrato reconciliado con respuestas reales; 0 bloqueantes, 2 menores; pendiente prueba manual nocturna en producción)
+- [[Fixes/Fix - Rediseno visual Configuracion Bot]] - rediseño visual de Opciones > Bot WhatsApp (tarjetas con icono, insignia de conexion); sin cambios de logica

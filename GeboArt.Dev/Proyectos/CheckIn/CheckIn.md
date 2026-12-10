@@ -293,6 +293,7 @@ Sistema web especializado en el registro de entradas y salidas, cálculo de hora
 - Implementación ADR 038 motor facial real, Bloques 0 y 1 (2026-12-09, v0.4.0, sin commit, migración sin aplicar): [[GeboArt.Dev/Proyectos/CheckIn/Implementacion/Impl - ADR038-motor-facial-real|Impl ADR 038]]
 - Implementación ADR 039 solicitudes de permiso y avisos de emergencia, backend (2026-12-10, v0.5.0, sin commit, migración sin aplicar): [[GeboArt.Dev/Proyectos/CheckIn/Implementacion/Impl - ADR039-solicitudes-permiso|Impl ADR 039]]
 - [[GeboArt.Dev/Proyectos/CheckIn/QA/QA - ADR039-solicitudes-permiso|QA ADR 039 solicitudes de permiso (2026-12-09, ronda 1: RECHAZADO, 13 defectos; ronda 2: APROBADO)]]
+- [[GeboArt.Dev/Proyectos/CheckIn/Code-Review/CR - ADR039-solicitudes-permiso|CR ADR 039 solicitudes de permiso (2026-12-09, ronda 3: APROBADO)]]
 - QA ADR 038 motor facial real, Bloque 3 (2026-12-09, v0.4.0, **APROBADO en ronda 2** (ronda 1 RECHAZADO): D-01 vector facial no se borra al reingreso o consentimiento revocado, D-02 sin DESPLIEGUE; T-Q07 pendiente con rostros reales): [[GeboArt.Dev/Proyectos/CheckIn/QA/QA - ADR038-motor-facial-real|QA ADR 038]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Code-Review/CR - ADR038-motor-facial-real|CR ADR 038 motor facial real (2026-12-09, v0.4.0, ronda 2: APROBADO CON OBSERVACIONES; ronda 1 CAMBIOS REQUERIDOS)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Code-Review/CR - rls-tablas-faltantes|CR devfix RLS tablas faltantes (2026-12-09, v0.4.1, APROBADO CON OBSERVACIONES)]]

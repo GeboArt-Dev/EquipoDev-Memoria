@@ -159,3 +159,24 @@ Reingreso (corrección QA D-01): al reingresar tras más de 12 meses o con conse
 ### 6. Retirada posterior del fallback legado
 
 Solo cuando el backfill `--apply` haya recifrado todo en producción y el informe muestre 0 pendientes de recifrar, retirar de `src/lib/domain/biometrics/crypto.ts` las claves de respaldo (derivada de `SESSION_SECRET` y la clave por defecto) y `legacyKeyCandidates`. Hasta entonces, no quitar `SESSION_SECRET` del entorno del backfill. Lo cifrado con la clave por defecto se trata como comprometido y exige re-enrolar (ADR §5.6 paso 3).
+
+## ADR 039: solicitudes de permiso y avisos de emergencia (v0.5.0)
+
+Compuerta del dueño ANTES del merge a `main`: el push a `main` ejecuta `prisma migrate deploy` en producción de forma automática (`deploy.yml`) y las migraciones `20261210000000` a `20261210000400` entran con él. Nada de lo siguiente se hace desde el código ni desde el flujo de agentes.
+
+### 1. Compuerta previa al merge (en este orden)
+
+1. **Respaldo**: `pg_dump` de la base de producción (Supabase Free no tiene respaldos diarios).
+2. **Informe de huérfanos (solo lectura)**: `DATABASE_URL=<producción> node scripts/leave-orphans-report.mjs`. Debe imprimir «Sin Request huérfanas». Revisa `Request.companyId`, `customTypeId` y `registeredById`. Si lista filas, corregirlas o decidir con el dueño antes de continuar: la migración `20261210000300` valida la FK de `companyId` y fallaría el despliegue. Las FK de `customTypeId` y `registeredById` (migración `20261210000400`) se crean `NOT VALID` y su `VALIDATE CONSTRAINT` queda para una migración posterior, también tras este informe.
+3. **`HEALTH_DATA_ENCRYPTION_KEY`** (64 hexadecimales, distinta de `SESSION_SECRET` y del resto de claves; generar con `openssl rand -hex 32`): crearla como secreto del **GitHub Environment `production`** (y `staging`) y en **Netlify** (el workflow la pasa con `--secret-env`). Guardar una copia en el gestor de contraseñas del dueño: perderla deja ilegibles las notas y los justificantes de salud. Sin ella todo dato de salud responde 503 (falla en cerrado).
+4. **Bucket privado `leave-attachments`** en Supabase Storage (público desactivado, sin políticas públicas). Sin credenciales de Storage en producción la subida falla en cerrado con 503.
+5. Confirmar que existen los secretos `CRON_SECRET` y `APP_URL` del Environment `production` (los usa el cron `leave-reminders` de `biometrics-jobs.yml`).
+
+### 2. Orden de encendido del flag `CHECKIN_FLAG_LEAVE_REQUESTS`
+
+1. Merge a `main` con el flag **apagado** (valor por defecto en producción): las tablas existen y la interfaz no cambia (menú, campana y portal conservan el comportamiento anterior).
+2. Confirmar el despliegue verde y la salud del sitio (`/api/health`).
+3. Verificar clave y bucket en un entorno de ensayo (`staging` tiene el flag encendido por defecto): registrar un permiso de salud con justificante, abrirlo con enlace temporal y confirmar que ninguna fila de `AuditLog` contiene el texto.
+4. Encender `CHECKIN_FLAG_LEAVE_REQUESTS=on` en producción (decisión del dueño) y volver a desplegar.
+5. Comprobar que el cron `leave-reminders` responde 200 con `enabled: true`.
+6. Rollback: poner el flag en `off` y redesplegar; las tablas son aditivas y no hace falta revertir migraciones.

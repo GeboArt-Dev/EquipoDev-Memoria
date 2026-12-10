@@ -124,3 +124,37 @@ Fecha: 2026-12-09. Sin cambios de esquema ni de lógica de backend. Sin commit, 
 - Para un aviso de emergencia aún pendiente de revisión, el servidor no admite todavía la nota de respuesta (`EMPLOYEE_REPLY` exige estado resuelto): tras el consentimiento el colaborador puede adjuntar el justificante y completar el detalle cuando se revise. Si se quiere completar el detalle en estado pendiente hace falta abrir esa transición en backend (decisión del dueño).
 - `DUPLICATE_NOTICE` no se persiste en la vista de la solicitud (solo viaja en la respuesta de alta), así que se muestra al crearla.
 - Sin verificación en navegador (360 px, lector de pantalla, zoom 200 %): sigue pendiente para QA, igual que el `legacy-scan`.
+
+## Correcciones CR ronda 1
+Fecha: 2026-12-09. Origen: [[GeboArt.Dev/Proyectos/CheckIn/Code-Review/CR - ADR039-solicitudes-permiso]]. Sin commit. Todo cubierto por pruebas; la integración corrió contra la base desechable `checkin_cr039` (ya eliminada; la base `checkin` no se tocó).
+
+| Hallazgo | Corrección | Archivos |
+|---|---|---|
+| B-1 | Sin fallbacks `?? i.note` / `?? i.partial?.note`; `closedPeriodNote` en bitácora solo con el flag `POST_CLOSE_CHANGE` y, si la solicitud es de salud, solo `hasClosedPeriodNote: true`; `sanitizeLeaveForAudit` quita `closedPeriodNote` y `deleteNote`; `closedperiodnote` en `SENSITIVE_KEYS` (queda `[REDACTED]` también en no-salud). | `solicitudes/actions.ts`, `leave/tx.ts`, `domain/leave/projection.ts`, `admin/audit-sanitizer.ts` |
+| M-2 | `bulkApproveLeave` sin `payTreatment` por defecto: ordinarias/propias fallan por ítem con `VALIDATION_FAILED`; las legales van con salario. El diálogo del lote (`BulkApproveDialog`) ya exigía «Con salario / Sin salario» sin valor inicial cuando hay ordinarias o propias: sin cambios. | `solicitudes/actions.ts` |
+| M-3 | `END_EARLY`: `returnAt` entre ahora − 15 min y el fin del último tramo vivo; fuera, `VALIDATION_FAILED` (incluye fecha inválida). | `domain/leave/transitions.ts` |
+| M-4 | `countsAsOnLeave = kind === "ON_LEAVE"`; `PARTIAL_LEAVE_ABSENT` cuenta solo en ausencias (Dashboard y corte), ADR §2.5.2. | `domain/leave/day-status.ts` |
+| m-5 | `Topbar` recibe `leaveEnabled` (desde `admin/layout.tsx`): con el flag encendido monta `NotificationBell`; apagado, el botón y el cajón anteriores. El portal ya montaba la campana solo con `leaveEnabled`. | `admin/shell/topbar.tsx`, `admin/layout.tsx` |
+| m-6 | La subida va antes de la transacción (con verificación previa del cupo); la transacción lleva `timeout` de 30 s; si falla la confirmación se borra el objeto. | `leave/attachments.ts` |
+| m-7 | PDF con `Content-Disposition: attachment`; imágenes `inline`; cualquier otro tipo `attachment`. | `leave/content-disposition.ts`, ruta `content` |
+| m-8 | `hasCurrentHealthConsent` exige `healthConsentVersion === HEALTH_CONSENT_VERSION` en `portal.ts` (registro, emergencia por tercero y `given` del contexto) y en `attachments.ts`. | `leave/health-crypto.ts`, `portal.ts`, `attachments.ts` |
+| m-9 | `healthConsentPending` = salud + registrada por tercero + el colaborador no tiene consentimiento vigente (ya no depende de `sensitiveEnc`). | `leave/queries.ts` |
+| m-10 | Migración aditiva `20261210000400_leave_extra_fks`: FK `Request.customTypeId` -> `CustomLeaveType` (NO ACTION) y `Request.registeredById` -> `User` (SET NULL), ambas `NOT VALID`; relaciones añadidas al schema (`migrate diff` vacío). El informe de huérfanos ahora revisa también esas dos columnas. | `prisma/schema.prisma`, migración, `scripts/leave-orphans-report.mjs` |
+| m-11 | Sección «ADR 039» en `DESPLIEGUE.md`: compuerta previa al merge (respaldo, informe de huérfanos, `HEALTH_DATA_ENCRYPTION_KEY` en Environment y Netlify, bucket privado `leave-attachments`, secretos del cron) y orden de encendido del flag con rollback. | `DESPLIEGUE.md` (bóveda) |
+| m-12 | `createNotification` captura `P2002` con `dedupeKey` y devuelve `null`; dentro de una transacción usa un `SAVEPOINT` para no dejarla abortada. | `notifications/service.ts` |
+| m-13 | `tx.ts` usa la acción remapeada (`action`) en `nextState`, la acción de bitácora y el resultado; `customNames` unificado en `customNamesFor` (con `companyId`, exportada); `viewerOf(actor)` extraído a `projection.ts` y usado en 4 sitios; comentario del `eslint-disable` en `use-unread-count.ts`. | `leave/tx.ts`, `leave/queries.ts`, `solicitudes/actions.ts`, `leave/attachments.ts`, `use-unread-count.ts` |
+
+### Pruebas añadidas o ajustadas
+- `src/lib/leave/leave-actions.integration.test.ts` (nueva): llama a las Server Actions (`reviewEmergency`, `approveLeave`, `revokeLeave`, `rejectLeave`, `bulkApproveLeave`) sobre solicitudes de salud con nómina cerrada; ninguna fila de `AuditLog` contiene la nota de salud, de resolución ni de cierre; el lote falla por ítem sin tratamiento.
+- `src/lib/leave/leave-cr.integration.test.ts` (nueva): m-6 (subida antes de la transacción y borrado del objeto), m-8, m-9, m-10 (FK `NOT VALID` que rechazan filas nuevas inválidas) y m-12 (P2002 con transacción aún utilizable).
+- `rules.test.ts` (bordes de `returnAt`), `qa-round1.test.ts` y `tests/qa-adr039-coherence.test.ts` (M-4), `health-crypto.test.ts` (m-8), `content-disposition.test.ts` (m-7), `tests/cr-adr039-topbar-flag.test.tsx` (m-5).
+
+### Resultados
+`tsc` sin errores; eslint sin errores sobre lo tocado (5 avisos previos de variables sin uso en `daily-cut`); `npm test` con `CHECKIN_TEST_DB_URL` contra `checkin_cr039`: 263 archivos y 3704 pruebas en verde (5 archivos/35 pruebas omitidas de otras integraciones que requieren su propia base); `test:flight` 5/5; `build` correcto.
+
+### Correcciones CR ronda 2
+Base desechable `checkin_cr039b` (eliminada); la base `checkin` no se tocó. Sin commit.
+- **R2-1 (Mayor)**: `closedperiodnote` sale de `SENSITIVE_KEYS`. Sin salud, la nota de cierre queda en claro en la bitácora (`closedPeriodNote`), como `resolutionNote`. Con salud y cambio posterior al cierre (`POST_CLOSE_CHANGE`) se guarda dentro del JSON cifrado (`encryptHealthJson({ ...prev, closedPeriodNote })`) y la bitácora solo lleva `hasClosedPeriodNote: true`. `LeaveNotes.closedPeriodNote` se descifra en `toSource`: HR con concesión la lee en el detalle; el colaborador no la ve (la proyección la anula para el rol EMPLOYEE). Archivos: `audit-sanitizer.ts`, `leave/tx.ts`, `leave/queries.ts`, `domain/leave/projection.ts`. Test: `leave-actions.integration.test.ts` (sin salud en claro; con salud ausente de `AuditLog` y descifrable por HR).
+- **R2-2**: el cajón anterior (del commit 20662bd) se recuperó como `LegacyNotificationsDrawer` (`components/admin/legacy-notifications-drawer.tsx`) con la campana `LegacyNotificationBell`; el `Topbar` los monta con el flag apagado. `tests/cr-adr039-topbar-flag.test.tsx` comprueba el cajón que se abre (avisos de ejemplo, sin el centro real).
+- **R2-3**: las notificaciones de `applyTransitionTx` usan la acción remapeada (`action`). Test de integración: rechazar una emergencia notifica `REVIEWED_NOT_JUSTIFIED` y audita `leave.emergency.review`.
+- Resultados: `tsc` limpio; eslint sin hallazgos en lo tocado; `npm test` con integración 263 archivos y 3707 pruebas en verde (5 archivos omitidos de otras integraciones); `test:flight` 5/5; `build` correcto.

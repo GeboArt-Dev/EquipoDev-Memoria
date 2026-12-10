@@ -51,3 +51,9 @@ Menores de la review: m1 `qa-1-2-0.spec` usa `header .gad-logo img`; m2 el arné
 Orden de despliegue del ADR 005 §9: comprobar PHP ≥ 8.2.35, subir y activar `geboartdev-core.zip`, revisar Ajustes > GeboArt.Dev, `seed-projects` (dry-run y luego `--confirm`), subir `geboartdev.zip` 1.2.1 reemplazando sin activar, y opcionalmente `backup` y `drift-check`. QA y code-reviewer siguen pendientes para esta implementación.
 
 [[GeboArtDev]] · [[Proyectos/GeboArtDev/GeboArtDev]]
+
+## Pausa por decisión del dueño (2026-12-09)
+- Agentes detenidos a petición del dueño. Sin procesos de Playground activos.
+- Punto de retorno: el parche de purga en el primer guardado (`add_option_gad_ajustes` en `inc/cache.php:79`) está en el código, pero NO está confirmado que su prueba de regresión, `npm run test:all` ni la regeneración de zips terminaran. Al retomar: verificar prueba + suite + zips (`geboartdev.zip` 1.2.1 y `geboartdev-core.zip`), luego QA 1.2.1 → code-reviewer.
+- Producción: tema 1.2.0 inactivo, Hello activo, borradores 8144–8151 actualizados (respaldo en D:\GeboArt.Dev\backups\geboartdev\2026-12-09\borradores), proyectos NO creados, plugin NO subido.
+- Pendiente del dueño tras la revisión: subir y activar plugin → rellenar ajustes → seed dry-run y --confirm → subir tema 1.2.1 sin activar. Sin commit.
