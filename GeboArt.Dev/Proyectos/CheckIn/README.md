@@ -116,6 +116,30 @@ El Marcaje con Selfie y Validación Facial Antisuplantación (ADR 011) erradica 
 ### 🔧 Referencia Técnica de Funciones y Hooks
 | Identificador | Ubicación | Descripción |
 |---|---|---|
+| `shiftLeaveCoverage` | `src/lib/domain/leave/coverage.ts` | Calcula qué parte de un turno cubren los permisos aprobados, pendientes y las emergencias (única fuente de cobertura). |
+| `leaveDayStatus` | `src/lib/domain/leave/day-status.ts` | Traduce la cobertura a un estado de día neutro (`ON_LEAVE`, `PARTIAL_LEAVE_ABSENT`, emergencia avisada). |
+| `countsAsOnLeave` | `src/lib/domain/leave/day-status.ts` | Define en un solo lugar qué estados cuentan como «con permiso» para el Dashboard y el corte diario. |
+| `alertEligibility` | `src/lib/domain/leave/alert-eligibility.ts` | Indica si un turno debe esperar marcaje según su cobertura, para la futura alerta de ausencia (#25). |
+| `canPerform` | `src/lib/domain/leave/permissions.ts` | Aplica la matriz de permisos por rol, sucursal, propiedad y registro por tercero. |
+| `nextState` | `src/lib/domain/leave/transitions.ts` | Resuelve la transición de estado de una solicitud y las operaciones sobre sus tramos. |
+| `projectLeaveForViewer` | `src/lib/domain/leave/projection.ts` | Devuelve la vista de una solicitud ocultando el contenido de salud a quien no está autorizado. |
+| `sanitizeLeaveForAudit` | `src/lib/domain/leave/projection.ts` | Quita de la bitácora todo texto de una solicitud de salud. |
+| `computeLegalLeaveSpan` | `src/lib/domain/leave/working-days.ts` | Calcula los días laborables de una licencia legal desde el día siguiente al hecho. |
+| `classifyEmergencyNotice` | `src/lib/domain/leave/emergency-window.ts` | Clasifica un aviso de emergencia dentro o fuera de las 24 h del Art. 58. |
+| `evaluateAdvance` | `src/lib/domain/leave/advance.ts` | Evalúa la anticipación pedida por el Reglamento Interior en modo informativo o exigido. |
+| `detectOverlaps` | `src/lib/domain/leave/overlaps.ts` | Detecta solapes entre tramos y acepta una emergencia repetida como aviso duplicado informativo. |
+| `payrollLeaveEffect` | `src/lib/domain/leave/payroll-effect.ts` | Calcula horas y días de permiso para nómina sin descontar nunca. |
+| `myDayLeave` | `src/lib/domain/leave/my-day.ts` | Clasifica la insignia de permiso de un día en «Ver mis turnos». |
+| `listLeaveInbox` | `src/app/admin/solicitudes/actions.ts` | Lista la bandeja de solicitudes con filtros, orden y cursor aplicados en el servidor. |
+| `getLeaveInboxCounts` | `src/app/admin/solicitudes/actions.ts` | Cuenta KPIs y pestañas sobre todo el alcance del rol. |
+| `buildInboxWhere` | `src/lib/leave/inbox.ts` | Construye el filtro de Prisma de la bandeja atando al supervisor a su sucursal. |
+| `removeAttachment` | `src/lib/leave/attachments.ts` | Oculta un justificante con borrado lógico sin destruir el objeto cifrado. |
+| `enqueueEmergency` | `src/lib/leave-ui/emergency-queue.ts` | Encola un aviso sin conexión ligado al colaborador y sin texto de salud. |
+| `flushEmergencyQueue` | `src/lib/leave-ui/emergency-queue.ts` | Reenvía solo los avisos vigentes del colaborador de la sesión. |
+| `clearEmergencyQueue` | `src/lib/leave-ui/emergency-queue.ts` | Vacía la cola sin conexión al cerrar sesión. |
+| `useEmergencyQueue` | `src/components/leave/use-emergency-queue.ts` | Hook que reenvía la cola al volver la red y avisa lo enviado o vencido. |
+| `useUnreadCount` | `src/components/leave/use-unread-count.ts` | Hook que sondea cada 30 s el contador de notificaciones sin leer. |
+| `useOnline` | `src/components/leave/use-online.ts` | Hook que informa si el navegador tiene conexión. |
 | `loginAdmin` | `src/app/login/actions.ts` | Server Action para login administrativo con envoltorio resiliente de excepciones de base de datos y redirección a `/admin`. |
 | `loginEmployee` | `src/app/login/actions.ts` | Server Action para login de colaboradores por código y PIN con manejo de fallos de conexión y redirección a `/marcar`. |
 | `DeviceOtpModal` | `src/app/admin/dispositivos/device-otp-modal.tsx` | Modal nativo `<dialog>` accesible para generación y cuenta regresiva de código OTP de quiosco (TTL 600s). |
