@@ -164,3 +164,29 @@ Veredicto: **APROBADO** (0 Bloqueantes). Quedan cerrados I1, I2, m2-m5 y m7-m12.
 - `normaliza` (`drafts.mjs:16`): solo afecta a `"theme"` dentro de los atributos de `template-part` y no puede ocultar cambios.
 - I2: `drafts.mjs:89-96,74`. m2: `proyectos-imagenes.php:109-114,133`. m3: `seed-projects.mjs:9-39`. m4: `drafts.mjs:119,127-129`. m5: `drafts.mjs:48`. m7-m12 verificados.
 - Condiciones: G1c desbloqueado (dry-run y, después, decisión del dueño).
+
+### Review 1.2.0 (2026-12-09)
+Veredicto: **APROBADO** (0 Bloqueantes, 0 Importantes, 4 Menores). Base: [[ADR 004 - aprovechamiento WordPress 7_2]], [[Implementacion - tema 1_2_0 WordPress 7_2]] (incluida la corrección M-1) y [[QA - tema 1_2_0 WordPress 7_2]].
+
+| Comando | Resultado |
+|---|---|
+| `lint:php` | 40 archivos, 0 errores (PHP 8.2.36) |
+| `npm test` (unitarias y QA estático) | 337/337 |
+| Integración (Playwright, arranques A y B) | No se volvió a ejecutar; vale el verde de QA y de la corrección M-1 (226 en A, `migas.spec` 29/29 en B) |
+
+**Verificado sin hallazgos**
+- `inc/migas.php`: `wp_json_encode` con `JSON_HEX_TAG|AMP|APOS|QUOT` (l. 159); si devuelve `false` no imprime nada (l. 160-165). `name` pasa por `wp_strip_all_tags`, `html_entity_decode` y se recorta a 200 caracteres (l. 65-70). `item` pasa por `esc_url_raw` con http/https y se compara el host (l. 78-92). No lee `$_GET`, `$_POST` ni cookies. Solo emite si `block_core_breadcrumbs_items` capturó 2 o más elementos válidos (l. 142, 155). La captura usa `PHP_INT_MAX` y devuelve la lista intacta (l. 51-57).
+- Filtros de Yoast (l. 176-201): se registran a nivel de archivo y la decisión se toma dentro con `WPSEO_VERSION`; los tipos se validan con `is_array` y `is_object`. El sufijo `\Breadcrumb` es exacto y deja `NoBreadcrumb` como está. Sin Yoast no cambian nada.
+- `inc/rendimiento.php`: `prefetch` + `moderate` con `PHP_INT_MAX`, respeta el `null` de WordPress y nunca usa `prerender`. Excluye `/*\?s=*`, `/*\?tipo=*` y `/wp-*`.
+- F34: en `blocks/logo/render.php` y `blocks/selector-modo/render.php` los atributos van en lista blanca (enum o regex), las URL pasan por `esc_url`, los textos por `esc_html`/`esc_attr`, y el SVG es estático. `autoRegister: true` sin `editorScript`.
+- `theme.json`: `$schema` 7.2. `textShadow`, `defaultTextShadowPresets` y `textIndent` quedan en `false` y `textShadowPresets` en `[]`. `elements.textInput` usa solo `var()`. El radio `base` es de 12 px y `--gad-r` apunta a `--radius--base` (`base.css:8`).
+- `ops/drift-check.mjs`: solo hace GET, pasa por `lib.mjs` (`redact`, User-Agent y parada en el 401) y sale con 0, 2 o 1. Los extractos tienen 200 caracteres como máximo.
+- Desviaciones 1 a 12 justificadas. La versión 1.2.0 coincide en `style.css`, `readme.txt`, `GAD_VERSION`, `tools/theme/package.json` y README. No hay menciones a agentes de IA (las apariciones de "IA" son texto comercial del sitio).
+
+**Menores (no bloquean el G1)**
+- m1 `tools/theme/tests/integration/qa-1-2-0.spec.mjs:52`: el selector `header svg` encuentra los iconos de la cabecera aunque el logo no se pinte, porque el logo es `img`. Cambiar a `header .gad-logo img`.
+- m2 `tools/theme/tests/unit/php/migas-harness.php:55-57`: `is_singular()` siempre devuelve `false`, así que la rama canónica de `inc/migas.php:100-104` no tiene prueba unitaria (sí la cubre `migas.spec`). Añadir la entrada `singular` con un `wp_get_canonical_url` simulado.
+- m3 `tools/theme/ops/drift-check.mjs:57-58,78,80`: `per_page=100` sin paginar. Con más de 100 plantillas, bloques o proyectos el resto no se revisa y no avisa. Leer `X-WP-TotalPages` o avisar si la respuesta trae 100 elementos.
+- m4 `wp-content/themes/geboartdev/theme.json` (`settings.color`): no declara `customDuotone: false`, que en WordPress vale `true` por defecto. No es nuevo de la 1.2.0. Comprobar en `wp72.spec` que el editor no ofrece duotono libre en `core/image` y, si lo ofrece, cerrarlo.
+
+**Condiciones:** el G1 (zip inactivo) queda desbloqueado con el OK del dueño. Siguen pendientes de QA y del dueño la revisión con NVDA, los resultados enriquecidos de Google y `drift-check` v2 contra producción.

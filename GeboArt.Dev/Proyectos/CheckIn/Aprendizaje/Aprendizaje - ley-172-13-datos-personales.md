@@ -1,7 +1,7 @@
 ---
 tags: [CheckIn, aprendizaje, legal]
 fecha: 2026-12-09
-fuente: Cuaderno NotebookLM «Código de Trabajo» con la fuente «Ley No. 172-13 Protección de los Datos.pdf», consulta del orquestador del 2026-12-09
+fuente: Cuaderno NotebookLM «Código de Trabajo» (https://notebook.google.com/notebook/465d0730-7990-44fe-b620-65bc2b033321) con la fuente oficial «Ley No. 172-13 Protección de los Datos.pdf», publicada por la Superintendencia de Bancos; consulta del orquestador del 2026-12-09. El dueño decide (2026-12-09) que la validación legal se mantiene en el cuaderno por ahora.
 ---
 # Aprendizaje - Ley 172-13 de protección de datos aplicada a CheckIn
 

@@ -106,3 +106,21 @@ tags: [geboart-dev, sls, backlog, triage, pendientes]
 ---
 
 [[SLS|← Volver al Índice de SLS]] · [[Proyectos|Todos los proyectos]]
+
+---
+
+## Pendientes de verificar — Bot WhatsApp (agregado 09/12/2026)
+
+### Antes y durante la prueba en producción (v2.7.0)
+- [ ] **Permiso de escritura en `App_Data`:** tras desplegar el PR #75 en development con `WhatsApp_Bot_Activo=true`, comprobar en site4now que se creó `App_Data\Comprobantes`. Si no aparece, dar permiso de escritura al App Pool en `App_Data`.
+- [ ] **Copias de seguridad:** incluir `App_Data\Comprobantes` en los respaldos del hosting; los comprobantes no están en la base.
+- [ ] **Publicar la app de Meta** (2099122854349954): verificar el correo de contacto y la llamada de prueba de `business_management` (script `Prueba-BusinessManagement.ps1`; Meta tarda hasta 24 h en contarla). Publicarla solo cuando la 2.7.0 esté en producción con `WhatsApp_Bot_TelefonosPermitidos` configurado.
+- [ ] **Prueba con teléfonos permitidos:** seguir la lista de 14 pasos de [[QA/QA - Formas de pago y comprobantes]], incluida la descarga real de un comprobante desde Meta y el despliegue sin borrar la carpeta.
+- [ ] **Retención de comprobantes (R1):** decidir cuánto tiempo se conservan; hoy no se borra nada.
+
+### Mejoras futuras a evaluar (tras ver el bot con clientes reales)
+- [ ] **WhatsApp Flows (decisión del dueño 09/12/2026: evaluar más adelante):** el bot sale a producción con plantillas, botones y mensajes. Revisar con datos reales dónde se traban los clientes y, si conviene algo más pulido, empezar por:
+  1. **Encuesta de satisfacción con Flow** (estrellas + comentario): la mejora más vistosa y menos costosa; no necesita servidor propio.
+  2. **Cambio de fecha u hora con selector de fecha:** si las horas dependen de las rutas, necesita un endpoint propio con cifrado.
+  3. **Completar datos faltantes** (nombre, dirección, referencia) en un solo formulario.
+  - La ubicación sigue por el pin normal de WhatsApp. Cada caso sería una funcionalidad nueva con su spec y ADR.
