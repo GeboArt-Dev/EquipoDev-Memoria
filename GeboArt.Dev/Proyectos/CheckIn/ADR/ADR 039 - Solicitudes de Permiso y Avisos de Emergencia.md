@@ -3,7 +3,7 @@ tags: [CheckIn, adr]
 tipo: adr
 proyecto: CheckIn
 numero: 39
-estado: pendiente de aprobación del dueño
+estado: aprobado por el dueño (2026-12-09)
 fecha: 2026-12-09
 autor: architect
 backlog: "#25c"
@@ -957,3 +957,23 @@ Orden por bloques, cada uno con sus tests en verde antes del siguiente. Todo det
 ---
 
 ADR listo para aprobación del dueño
+
+
+## Aprobación del dueño (2026-12-09)
+- **ADR aprobado.** Se aceptan las recomendaciones del arquitecto de Q-1 a Q-13.
+- **Q-13:** se autoriza un devfix aparte para habilitar RLS en las 6 tablas que no la tienen. Va antes de este desarrollo.
+- **Validación legal:** el dueño indica que todo punto marcado «confirmar con el abogado» se consulta en el cuaderno NotebookLM del Código de Trabajo. Los resultados se registran en Aprendizaje/Aprendizaje - permisos-y-licencias-codigo-trabajo.md.
+
+## Validación legal con el cuaderno del Código de Trabajo (2026-12-09)
+Los detalles están en [[GeboArt.Dev/Proyectos/CheckIn/Aprendizaje/Aprendizaje - permisos-y-licencias-codigo-trabajo|Aprendizaje, tercera consulta]].
+
+- **Q-1 confirmada.** La licencia empieza el día laborable siguiente y el día del hecho se paga completo (Arts. 55, 192 y Principio VIII).
+- **Q-2 confirmada.** El permiso sin salario requiere mutuo consentimiento (Art. 51.1). Una licencia legal nunca puede pasar a sin salario (Principio V; Art. 38).
+- **Q-10 resuelta.**
+  - Conservación por defecto: **5 años desde la terminación del contrato** (criterio prudencial alineado con el Art. 89 del Reglamento; prescripción en Arts. 701-704).
+  - El borrado automático solo se activa después de ese plazo.
+- **Justificante médico.** No es obligatorio por ley en una ausencia común (Arts. 51.6, 58 y 541). Por defecto es **opcional**; la empresa puede exigirlo en su Reglamento Interior.
+- **Aviso tardío sin fuerza mayor.** Cuenta para el Art. 88.11. El sistema solo informa a Gestión Humana y nunca sanciona ni despide de forma automática (ADR 020).
+- **Compuerta legal.** El flag de producción ya no espera al abogado para las reglas del Código de Trabajo. Los puntos de la Ley 172-13 (datos de salud) no están en el cuaderno y siguen pendientes de una fuente.
+
+- **Ley 172-13 (salud):** dato sensible; requiere consentimiento expreso y por escrito (Art. 76) y nadie puede ser obligado a darlo (Art. 75). Derechos del titular: acceso en 5 días hábiles y rectificación o supresión en 10 (Arts. 8 y 10). Ver [[GeboArt.Dev/Proyectos/CheckIn/Aprendizaje/Aprendizaje - ley-172-13-datos-personales|Aprendizaje Ley 172-13]].

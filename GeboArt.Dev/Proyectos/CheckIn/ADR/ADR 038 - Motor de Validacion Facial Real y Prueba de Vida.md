@@ -530,3 +530,11 @@ Orden: el bloque 0 se puede hacer ya; el bloque 1 requiere la aprobación de est
 ---
 
 ADR listo para aprobación del dueño.
+
+## Validación legal con el cuaderno (Ley 172-13, 2026-12-09)
+L1 a L8 resueltos en [[GeboArt.Dev/Proyectos/CheckIn/Aprendizaje/Aprendizaje - ley-172-13-datos-personales|Aprendizaje Ley 172-13]].
+- **L1:** la biometría no es dato sensible por ley; se mantiene el consentimiento expreso por prudencia.
+- **L2:** el consentimiento basta para la transferencia a EE. UU. (Art. 80.1). No hay obligación de residencia en RD.
+- **L6:** la revisión humana es suficiente; la ley no regula las decisiones automatizadas.
+- **L8:** la ley no regula la notificación de brechas.
+- **Pendientes:** L9 y L10, que son textos de consentimiento por redactar.

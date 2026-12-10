@@ -86,7 +86,7 @@ Sistema web especializado en el registro de entradas y salidas, cálculo de hora
 - [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 036 - Visualizacion Grafica Interactiva con Recharts|ADR 036 - Visualización Gráfica Interactiva con Recharts (/admin/reportes y Dashboard Ejecutivo)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 037 - Auto-Aprovisionamiento y Self-Healing de Base de Datos|ADR 037 - Auto-Aprovisionamiento, Resiliencia y Self-Healing de Base de Datos]]
 - [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 038 - Motor de Validacion Facial Real y Prueba de Vida|ADR 038 - Motor de Validación Facial Real y Prueba de Vida (APROBADO por el dueño, 2026-12-09)]]
-- [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 039 - Solicitudes de Permiso y Avisos de Emergencia|ADR 039 - Solicitudes de Permiso y Avisos de Emergencia (#25c, pendiente de aprobación del dueño, 2026-12-09)]]
+- [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 039 - Solicitudes de Permiso y Avisos de Emergencia|ADR 039 - Solicitudes de Permiso y Avisos de Emergencia (#25c, APROBADO por el dueño, 2026-12-09)]]
 
 ## Legal
 
@@ -246,6 +246,7 @@ Sistema web especializado en el registro de entradas y salidas, cálculo de hora
 - [[GeboArt.Dev/Proyectos/CheckIn/Resultados/Reporte-Telemetria-Dual|Reporte de Telemetría Dual (Etapa R - Resultados)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Aprendizajes/Hipotesis-Validadas|Aprendizajes e Hipótesis Validadas (Etapa A - Alineación)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Aprendizaje/Aprendizaje - permisos-y-licencias-codigo-trabajo|Aprendizaje - Permisos y licencias según el Código de Trabajo RD (base legal de #25c, 2026-12-09)]]
+- [[GeboArt.Dev/Proyectos/CheckIn/Aprendizaje/Aprendizaje - ley-172-13-datos-personales|Aprendizaje - Ley 172-13 de protección de datos aplicada a CheckIn (L1-L10 del ADR 038 y salud del ADR 039, 2026-12-09)]]
 -[[GeboArt.Dev/Proyectos/CheckIn/Pendientes|Pendientes]]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Revelacion/Diagnostico-Estrategia|Diagnostico-Estrategia]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Revelacion/Diagnostico-Analitica|Diagnostico-Analitica]]
@@ -268,6 +269,7 @@ Sistema web especializado en el registro de entradas y salidas, cálculo de hora
 - Fix 0.2.1 (H-4/H-5/H-6): [[GeboArt.Dev/Proyectos/CheckIn/Fixes/Fix - kiosco-dispositivo-y-nomina-bajas|Fix - quiosco ligado a dispositivo, enumeración de códigos y nómina con bajas]]
 - Fix 0.2.2 (sin descuentos por tardanza + CR I-1, I-2, M-1, I-4): [[GeboArt.Dev/Proyectos/CheckIn/Fixes/Fix - eliminar-descuentos-tardanza-y-hallazgos-cr-021|Fix - eliminar descuentos por tardanza y hallazgos del CR 0.2.1]]
 - Fix 0.3.2 (U-1 desborde horizontal móvil por `.sr-only` en tablas; U-2 copy de los tours): [[GeboArt.Dev/Proyectos/CheckIn/Fixes/Fix - devfix-ui-overflow-movil-y-copy-tour|Fix - desborde móvil y copy de tours (0.3.2)]]
+- Fix 0.4.1 (Q-13 ADR 039: RLS en 6 tablas sin proteger y test de guarda): [[GeboArt.Dev/Proyectos/CheckIn/Fixes/Fix - rls-tablas-faltantes|Fix - RLS en tablas faltantes]]
 - Fix 0.2.5 (revierte I-5; I-7 DAILY con exceso semanal; redondeo a favor del colaborador, I-NP-7): [[GeboArt.Dev/Proyectos/CheckIn/Fixes/Fix - ajuste-feriados-daily-y-redondeo-0-2-5|Fix - ajuste de feriados, DAILY y redondeo (0.2.5)]]
 - Fix 0.2.4 (I-4 e I-5 del CR: feriado remunerado proporcional y horas de feriado en la jornada, el tope semanal y la escala de 68 h): [[GeboArt.Dev/Proyectos/CheckIn/Fixes/Fix - feriados-i4-i5|Fix - feriados I-4 e I-5]]
 - Fix 0.2.3 (H-13/H-14, jornada por colaborador, recargos RD; P-ADR-13 y P-ADR-14): [[GeboArt.Dev/Proyectos/CheckIn/Fixes/Fix - valor-hora-jornada-y-horas-extra-semanales|Fix - valor hora por jornada y horas extra semanales]]
@@ -291,6 +293,7 @@ Sistema web especializado en el registro de entradas y salidas, cálculo de hora
 - Implementación ADR 038 motor facial real, Bloques 0 y 1 (2026-12-09, v0.4.0, sin commit, migración sin aplicar): [[GeboArt.Dev/Proyectos/CheckIn/Implementacion/Impl - ADR038-motor-facial-real|Impl ADR 038]]
 - QA ADR 038 motor facial real, Bloque 3 (2026-12-09, v0.4.0, **APROBADO en ronda 2** (ronda 1 RECHAZADO): D-01 vector facial no se borra al reingreso o consentimiento revocado, D-02 sin DESPLIEGUE; T-Q07 pendiente con rostros reales): [[GeboArt.Dev/Proyectos/CheckIn/QA/QA - ADR038-motor-facial-real|QA ADR 038]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Code-Review/CR - ADR038-motor-facial-real|CR ADR 038 motor facial real (2026-12-09, v0.4.0, ronda 2: APROBADO CON OBSERVACIONES; ronda 1 CAMBIOS REQUERIDOS)]]
+- [[GeboArt.Dev/Proyectos/CheckIn/Code-Review/CR - rls-tablas-faltantes|CR devfix RLS tablas faltantes (2026-12-09, v0.4.1, APROBADO CON OBSERVACIONES)]]
 - Etapa 3A frontend (F1 a F12, v0.3.0, sin commit): [[GeboArt.Dev/Proyectos/CheckIn/Implementacion/Dev - etapa-3a-frontend|Dev frontend 3A]]
 - Etapa 3A QA (v0.3.0, 2026-11-12, **RECHAZADO**: CA-3.1.3, CA-3.6.1 y CA-3.6.2): [[GeboArt.Dev/Proyectos/CheckIn/QA/QA - etapa-3a-novedades-contratos-sucursales|QA Etapa 3A]]
 - Verificación release 0.3.1 (2026-12-08; ronda 1: **RECHAZADO** por build; ronda 2: APROBADO; ronda 3: **APROBADO**): [[GeboArt.Dev/Proyectos/CheckIn/QA/QA - Verificacion-Release-0-3-1|QA Verificación Release 0.3.1]]

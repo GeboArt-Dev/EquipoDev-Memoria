@@ -67,3 +67,40 @@ Proyecto: [[GeboArt.Dev/Proyectos/CheckIn/CheckIn]]. Base legal de la feature #2
 - **Inicio:** el Art. 55 dice «desde el día en que ha ocurrido el hecho». Si el hecho cae en un día no laborable o después de la jornada, la licencia empieza el primer día laborable siguiente (Principio VIII).
 - **Texto literal del Art. 58:** «Es obligación del trabajador dar aviso al empleador de la causa que le impida asistir a su trabajo dentro de las veinticuatro horas de ocurrir el hecho que justifique la suspensión de los efectos del contrato.»
 - **Texto literal del Art. 8 del Reglamento 258-93:** «No incurre en falta el trabajador que por causa de fuerza mayor, debidamente comprobada, no avise al empleador dentro de las veinticuatro horas siguientes la causa que le impide asistir a su trabajo.»
+
+## Tercera consulta (2026-12-09): dudas legales del ADR 039
+1. **Hecho durante la jornada (Q-1).**
+   - La ley no lo regula. Se aplica el Art. 55 junto con el Principio VIII.
+   - La licencia del Art. 54 **empieza el día laborable siguiente**.
+   - El día del hecho se paga completo: el tiempo trabajado (Art. 192) y el resto de la jornada sin descuento.
+   - Confirma la recomendación Q-1 del arquitecto.
+2. **Permiso sin salario (Q-2).**
+   - Requiere **mutuo consentimiento** (Art. 51.1, texto literal: «El mutuo consentimiento de las partes»).
+   - El empleador **no puede** convertir en no remunerada una licencia legal (Principio V; Art. 38).
+   - Imponer una suspensión sin causa legal es suspensión ilegal y da causa de dimisión justificada (Art. 97.3).
+   - La ley no exige forma escrita (salvo el Art. 20, si el contrato es escrito). Aun así conviene registrarlo para la prueba (Art. 541).
+   - Confirma Q-2: la aceptación del colaborador queda registrada en el sistema.
+3. **Conservación (Q-10).**
+   - Plazos que sí fija la ley:
+     - Libro de Visitas: 5 años como mínimo (Art. 89 del Reglamento).
+     - Comprobantes de propina: 12 meses (Art. 47 del Reglamento).
+   - La ley no fija plazo para los registros de asistencia (Art. 161), la nómina ni los justificantes.
+   - Prescripción de acciones:
+     - 1 mes para horas extra (Art. 701);
+     - 2 meses para despido, dimisión, desahucio y cesantía (Art. 702);
+     - 3 meses para las demás acciones (Art. 703);
+     - el plazo empieza a correr al día siguiente de terminado el contrato, con un límite de 1 año hacia atrás (Art. 704).
+   - Criterio prudencial de las fuentes del cuaderno: **5 años desde la terminación** del contrato, para cubrir también las fiscalizaciones de la TSS y la DGII.
+4. **Certificado médico.**
+   - **La ley no obliga a presentarlo en una ausencia común por enfermedad** (Art. 51.6). Solo exige el aviso de 24 h (Art. 58), y la prueba es libre (Art. 541).
+   - Hay certificado obligatorio solo en casos concretos:
+     - embarazo o parto fuera del descanso (Art. 241);
+     - trabajo perjudicial durante el embarazo (Art. 235);
+     - menores de edad (Art. 248).
+   - El Reglamento Interior puede exigir justificantes, siempre que no limite derechos (Art. 38).
+   - Implicación: **el justificante no debe ser obligatorio por defecto**; cada empresa lo configura en su Reglamento Interior.
+5. **Emergencia avisada después de 24 h sin fuerza mayor.**
+   - Sí cuenta como inasistencia sin notificación para el Art. 88, ordinal 11.
+   - 1 día de ausencia permite una amonestación o anotación (Art. 42) y no pagar el día (Art. 192).
+   - 2 días seguidos, o 2 en el mismo mes, son justa causa de despido (Art. 88.11 y 89), con caducidad de 15 días (Art. 90) y aviso en 48 h (Art. 91).
+   - **En CheckIn esto solo se informa a Gestión Humana.** Ninguna decisión es automática (ADR 020).

@@ -91,8 +91,16 @@ Nada se tocó en producción (sin REST de escritura, sin `--confirm`), no se ley
 
 ## Hallazgos para el dueño (no corregidos)
 
-- **`--gad-r` está vacía en todo el tema.** `base.css` la define como `var(--wp--custom--gad--radius--DEFAULT)`, pero WordPress convierte la clave a `...--default`. Resultado: los 5 usos de `var(--gad-r)` (botones, `details`, tarjetas y el campo de texto) tienen radio 0 desde 1.1.0. El campo conserva `var(--gad-r)` para no cambiar el aspecto aprobado. Corregir la variable cambiaría el aspecto de esos 5 componentes: decisión de diseño.
+- **`--gad-r` vacía: corregido tras el hallazgo M-1 de QA** (ver sección siguiente).
 - `core/breadcrumbs` con 2 categorías toma la primera por nombre. Si el dueño quiere una "categoría principal", hace falta una meta propia (Y9 del ADR, trabajo futuro).
+
+## Corrección M-1: radio base de 12 px (2026-12-09)
+
+- Causa: WordPress convierte la clave `DEFAULT` de `settings.custom.gad.radius` en `--default`, y `--gad-r` apuntaba a `--DEFAULT`, así que quedaba vacía y 5 componentes tenían radio 0.
+- Arreglo: la clave pasa a `base` (12 px, MASTER §5) y `--gad-r` apunta a `--wp--custom--gad--radius--base`. Los usos de `var(--gad-r)` (enlace de salto, FAQ y su resumen, avisos, cita destacada y buscador) no cambian de nombre; los botones siguen en `--gad-r-full`.
+- Pruebas de regresión: `tokens-radio.spec` (7: barrido de todo `var(--gad-…)` sin reserva usado en el CSS, que no resuelva a vacío, y radio computado de 12 px, en 3 modos; botones en píldora) y una unitaria en `theme-json.test` que prohíbe claves con mayúsculas en `settings.custom`. Con la clave `DEFAULT` restaurada fallan 6 de 7 y la unitaria; con el arreglo pasan.
+- Se ajustó `tokens-master.test` (la clave `DEFAULT` de MASTER se compara con `base`).
+- Verificación: 337 unitarias, 226 de integración (axe sin violaciones en 3 modos, alturas sin cambio) y `migas.spec` con Yoast; capturas de `tools/theme/screenshots` y zip regenerados; changelog de `readme.txt` actualizado.
 
 ## Pendiente (manual o de otros roles)
 
