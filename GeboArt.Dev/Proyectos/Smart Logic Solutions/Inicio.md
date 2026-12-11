@@ -64,6 +64,8 @@ Repo: `D:\GeboArt.Dev\Smart Logic Soluctions (SLS)`.
 
 - [[Fixes/Fix - Invitaciones empresa y mensajero]] - diagnostico: SMTP lee SLS_SMTP_* pero secretos definen Correo/Clave
 - [[QA/QA - Invitaciones empresa y mensajero]] - APROBADO (95 C# y 106 node en verde)
+- [[Fixes/Fix - Ocultar errores de base de datos en login]] - el login ya no muestra el texto de la excepción SQL (v2.11.3, issue #95)
+- [[Fixes/Review - Ocultar errores de base de datos en login]] - APROBADO (0 bloqueantes, 1 importante: test de comportamiento CN->CD; 1833 C# en verde) (11/12/2026)
 - [[Fixes/Fix - Formulario empresa y mojibake activacion]] - modal de empresas compacto y mojibake de la pagina de activacion (v2.4.3)
 - [[Fixes/Fix - Token de empresa generado en servidor]] - token de API generado por el servidor + Regenerar (v2.4.4, migración 013)
 - [[QA/QA - Formulario empresa y mojibake activacion]] - APROBADO (99 C# y 106 node en verde)
@@ -92,3 +94,4 @@ Repo: `D:\GeboArt.Dev\Smart Logic Soluctions (SLS)`.
 - [[Fixes/Fix - Rediseno visual Configuracion Bot]] - rediseño visual de Opciones > Bot WhatsApp (tarjetas con icono, insignia de conexion); sin cambios de logica
 - [[Fixes/Fix - Facturas API Delivery pendiente sin No aplica]] - la factura Delivery aún Pendiente muestra «Por recibir» en vez de «No aplica» en Facturas API (v2.9.1)
 - [[Fixes/Fix - Ordenes dormidas al cambiar horario]] - al cambiar el horario del bot se despiertan las ordenes NUEVA/PROGRAMADA dormidas; migracion 024 + interruptores del bot (v2.9.1)
+- [[QA/QA - Ocultar errores de base de datos en login]] - RECHAZADO en la primera pasada; Re-QA APROBADO (1833 C# y 38 node en verde)
