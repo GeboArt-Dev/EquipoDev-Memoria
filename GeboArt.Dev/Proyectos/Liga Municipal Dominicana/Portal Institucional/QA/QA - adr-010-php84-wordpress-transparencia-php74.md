@@ -166,3 +166,6 @@ Ningún hallazgo es bloqueante. No hay bugs atribuibles a PHP 8.4 ni a PHP 7.4 e
 | Pasos 7, 8 y 9 | CUMPLIDO (7 y 9 en la ronda 1 y 2; 8 completado con `com_uniform`, phocadownload y `administrator/`) |
 
 **VEREDICTO: APROBADO.** El criterio de salida de la Fase 0 se cumple sin hallazgos bloqueantes. Reservas: las verificaciones visuales de la sección 4 dependen del dueño y H-1 conviene corregirlo en el clon si se mantiene como banco de pruebas.
+
+## Verificación visual del dueño (2026-12-11)
+- El dueño revisó el clon en navegador (login en wp-admin incluido) y lo dio por bueno: "Lo veo todo bien". Fase 0 cerrada; la Fase 1 (producción) espera la compuerta G1.

@@ -577,3 +577,6 @@ Objetivo: `[Probable]` eliminar el pool 7.4 antes de que Plesk retire el paquete
   - Paso 1b: `opcache.*`, `error_log` y `upload_tmp_dir` van con `-additional-settings`, no con `-settings`.
   - Paso 5: hacer el login de QA con `WP_DEBUG` false (con true, nginx da 502 "upstream sent too big header").
 - QA de Fase 0 (2026-12-11): APROBADO, sin bloqueantes. Ver [[QA - adr-010-php84-wordpress-transparencia-php74]]. Pendiente: verificación visual del dueño en navegador antes de la compuerta G1.
+- Fase 0 cerrada (2026-12-11): verificación visual del dueño conforme. Siguiente: compuerta G1 (Fase 1 en producción).
+- Fase 1 completada en producción (2026-12-11), code review APROBADO: [[Ejecucion - ADR 010 Fase 1]]. Siguiente: compuerta G2.
+- Fase 2 aplicada en producción (2026-12-11 09:24 AST), code review APROBADO: [[Ejecucion - ADR 010 Fase 2]]. Observación 24 h; G3 no antes de 2026-12-12 09:24 AST.

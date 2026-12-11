@@ -83,6 +83,8 @@ tags: [portal-institucional-lmd, inicio]
 - [[Analisis - migrar transparencia a WordPress]] (architect, 2026-12-10: comparativa ADR 010 / Joomla 4-5 / migración a WordPress con plugin `lmd-transparencia` + tema; recomendada ADR 010 ahora + migración a WordPress tras renovar la A3; estado Decidido 2026-12-10: opción (d))
 - [[Ejecucion - ADR 010 Fase 0 parcial]] (backend-dev, 2026-12-10: Fase 0 cumplida con pendientes de navegador para qa-engineer; 0 errores fatales en PHP 8.4; producción intacta)
 - [[QA - adr-010-php84-wordpress-transparencia-php74]] (qa-engineer, 2026-12-11: Fase 0 APROBADO; pendiente verificación visual del dueño en navegador; hallazgos H-1 a H-4 de severidad baja)
+- [[Ejecucion - ADR 010 Fase 1]] (backend-dev + code-reviewer, 2026-12-11: Fase 1 en producción completada y APROBADA; copias y subdominio auxiliar php74-transparencia listos; siguiente compuerta G2)
+- [[Ejecucion - ADR 010 Fase 2]] (backend-dev + code-reviewer, 2026-12-11: /transparencia ya en el pool auxiliar PHP 7.4; APROBADO; observación 24 h hasta 2026-12-12 09:24 AST)
 
 ## Implementación
 - [[Sprint 4 - Registro de Implementacion]]

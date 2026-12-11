@@ -234,3 +234,10 @@ El portal de transparencia (`lmd.gob.do/transparencia`, Joomla) depende de PHP 7
 - El registro `.do` (NIC.do, servidor autoritativo `ns.nic.do`) responde **`NXDOMAIN`** para `icamvirtual.edu.do`: el dominio no existe en la zona `edu.do`, así que no tiene NS ni A en ningún resolver (1.1.1.1, 8.8.8.8).
 - El sitio tuvo tráfico público hasta el **2026-12-09**, así que la delegación desapareció entre el 9 y el 10 de diciembre. Lo más probable es un vencimiento o una suspensión del registro.
 - Acción: el titular del dominio debe revisarlo y renovarlo en NIC.do. Cuando vuelva, confirmar a qué DNS delega (Cloudflare o el DNS de Plesk) y que apunte a `74.208.87.249`, la IP asignada al sitio en Plesk.
+
+### FTP cerrado (2026-12-11)
+- Motivo: decisión del dueño ("se debe hacer desde ya"). Último uso registrado en `/var/log/plesk/xferlog.processed`: 2026-09-02 (FTPS, usuario del sistema de lmd.gob.do).
+- Cambio: regla 16 del firewall de Plesk (servicio `ftp`, 21/tcp) pasada de `allow` a `deny`; `--apply` + `--confirm`. Backup: `/root/backups-seguridad-20261210/plesk-firewall-preftp-*.json`.
+- Verificado: iptables/ip6tables `--dport 21 -j DROP`; puerto 21 filtrado desde fuera; SSH 50022 y sitios 200.
+- Pendiente opcional: quitar 21/tcp de la política del firewall de IONOS; el servicio `ftp_psa` (xinetd) sigue activo localmente.
+- Reversión: `plesk ext firewall --set-rule -id 16 -action allow` + `--apply` + `--confirm`.
