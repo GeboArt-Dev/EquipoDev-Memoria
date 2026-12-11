@@ -49,3 +49,12 @@ Proyecto: [[GeboArtDev]] · Insumo: [[ADR 006 - sitio comercial y movimiento 1_3
 - WordPress guarda el doble guion de los atributos de bloque como u002d: drafts.mjs normaliza al comparar.
 - Cabecera sticky no actuaba por el contenedor del template-part: display contents. CTA sin salto de línea. Compromisos en 1 columna bajo 640 px.
 - Mensaje de verificación de drafts ahora indica la primera diferencia.
+
+## Correcciones QA vuelta 1 (2026-12-11)
+- DEF-QA-01: en #paquetes quedó un solo enlace "Ver…" ("Ver todos los paquetes"); "Ver detalle" pasó a "Detalle de SEO y SEM" (gen/home.mjs:70) y "Ver SLA" del aviso corto a "Condiciones del SLA" (gen/partes.mjs:18); patrones regenerados con gen:patterns.
+- DEF-QA-02: inc/bindings.php (get_value_callback) deja pasar el destino interno home_url('/contratar/') con esc_url sin restringir protocolos; las URL externas siguen limitadas a https, tel y mailto.
+- DEF-QA-03: group-comercial.css: la elevación responde también a :has(:focus-visible) (solo sin reduced motion) y la tarjeta de paquete recibe el mismo borde que en hover.
+- readme.txt: no había línea de changelog 1.1.0 duplicada (comprobado con sort/uniq); se quitó la línea de licencia de Simple Icons.
+- LICENSE-simple-icons.md eliminado: el tema no incluye ningún logo de marca (sin stack.svg) y build-icons.mjs ya no lo escribe sin marcas permitidas.
+- Retiradas las marcas test.fail de qa-1-3-0*.spec.mjs.
+- Resultado: test:all en verde (415 unitarias, 359 de integración/QA), lint:php 0 errores; zips regenerados (tema 2565 KB, plugin 9 KB).
