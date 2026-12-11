@@ -7,7 +7,7 @@ tema: geboartdev 1.3.0
 plugin: geboartdev-core 1.1.0
 spec: Spec - sitio comercial y movimiento 1_3_0
 adr: ADR 006
-veredicto: RECHAZADO (vuelta 2: 1 defecto pendiente)
+veredicto: APROBADO (vuelta 3)
 tags: [GeboArtDev, qa]
 ---
 
@@ -183,5 +183,15 @@ Procesos: Playground cerrado (solo `Stop-Process -Id` sobre PIDs propios) y puer
 **Para APROBAR:** resolver DEF-QA-01 y repetir `qa-1-3-0.spec.mjs` (una prueba).
 
 Procesos: sin Playground abierto y puertos 9400-9406 libres.
+
+## Re-QA vuelta 3 (2026-12-11)
+
+**Veredicto final: APROBADO.** DEF-QA-01, 02 y 03 quedan corregidos; no hay defectos abiertos.
+
+- **DEF-QA-01:** "Detalle de SEO y SEM" (`gen/home.mjs:70`) y "Condiciones del SLA" (`gen/partes.mjs:18`) ya son texto plano. `qa-1-3-0.spec.mjs` sin modificar (43 pruebas, incluida la de enlaces secundarios por banda, ya sin `test.fail`) pasa en verde.
+- **SLA en Servicios:** no se perdió ningún enlace necesario. Servicios conserva la sección `#sla` con su propia nota enlazada (`servicios-pagina.php:439`) y el enlace "Ver SLA" a /como-trabajo/#sla (`:577`); solo se quitó el enlace redundante del aviso corto.
+- **Regresión rápida** (`qa-1-3-0`, `altura`, `axe` y `sitio-comercial`: 140 pruebas en verde, axe en 3 modos con y sin `reduce`): Inicio **345 palabras** en `main` (tope 650; hero 41, enrutador 35, paquetes 108, proyectos 61, pasos 39, FAQ 18, cierre 18); Servicios 271 (tope 331). Altura de Inicio: 4543 px a 1440, 4504 a 1280 y 9747 a 390 (tope 10000, margen 253 px, sin cambio).
+- **Zip regenerado** (tema 2505 KiB, plugin 9 KB): contiene `patterns/portada-paquetes.php` y `parts/aviso-emergencias-corto.html` sin los dos enlaces ("Detalle de SEO y SEM" y "Condiciones del SLA" ya no son `<a>`).
+- Unitarias y suite completa de la vuelta 2 siguen vigentes (415 unitarias; integración sin otros cambios). Playground cerrado y puertos 9400-9406 libres.
 
 [[Proyectos/GeboArtDev/GeboArtDev]]

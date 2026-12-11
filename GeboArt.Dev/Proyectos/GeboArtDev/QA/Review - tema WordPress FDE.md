@@ -240,3 +240,33 @@ Veredicto: **APROBADO** (0 Bloqueantes). Base: [[Fix - gad_url solo https]]. 0 h
 
 ### Review 1.2.2 tecnologías (2026-12-11)
 APROBADO (code-reviewer). 377/377 y lint:php OK; lo generado coincide con el generador; nombres oficiales y versión 1.2.2 coherentes. Menores: `tools/theme/gen/v23/sobre-detalle.php` no lo usa ningún generador (en Sobre mí las tecnologías solo están en los chips); README corregido por el orquestador (quitado "y detalle" y zip 1.2.2).
+
+## Revisión 1.3.0 y plugin 1.1.0 (2026-12-11)
+
+Veredicto: **APROBADO** (0 Bloqueantes, 1 Mayor, 3 Menores, 6 Sugerencias). Base: [[ADR 006 - sitio comercial y movimiento 1_3_0]] con enmiendas del dueño, [[Implementacion - sitio comercial y movimiento 1_3_0]] (vueltas 1 y 2) y [[QA - sitio comercial y movimiento 1_3_0]] (APROBADO en vuelta 3). Sección transcrita por el orquestador; el reviewer opera en solo lectura.
+
+| Comando | Resultado |
+|---|---|
+| `npm run lint:php` | 45 archivos, 0 errores (PHP 8.2.36) |
+| `npm test` | 415/415 |
+| Zips `tools/theme/dist` | tema (174 entradas) y plugin (6) idénticos byte a byte a las fuentes; sin tests, `.env` ni Playground |
+
+**Mayor**
+- M1 `assets/js/theme.js:250-258` + `assets/css/base.css:262-263`: los `.gad-entra` ya visibles al iniciar reciben `is-visible` junto con `html.gad-mov` y se ocultan ~500 ms (`gad-aparece` from opacity 0). Incumple ADR §2.4 garantía 2. Solución: clase `gad-entra--inicial` con `animation: none` y aserción `getAnimations()` vacía en DOMContentLoaded.
+
+**Menores**
+- m1 `theme.js:237-249`: con salto brusco de scroll se superan 2 animaciones simultáneas (ADR §2.4 garantía 5). A partir de la 2.ª entrada en el mismo callback, aplicar `gad-entra--inicial`.
+- m2 `theme.js:299-310`: botón de pausa sin icono `i-pause`/`i-play` (ADR §2.5.3). Crear `<svg><use>` con `createElementNS`.
+- m3 `gen/home.mjs:17`: CTA primario con clase `gad-ev-whatsapp` y texto "WhatsApp" fijos aunque la cascada caiga en agenda o /contratar/. Hoy no se manifiesta (whatsapp_enlace relleno).
+
+**Sugerencias**
+- s1 `inc/query-filters.php:45-54`: `?tipo=` recorta también las rejillas de Inicio; aplicar `tax_query` solo con `$estado === ''`.
+- s2 `inc/bindings.php:15-18`: marcadores aceptan `seo`/`sem` fuera del catálogo §2.2; `%plazo:seo%` devuelve el texto genérico.
+- s3 `theme.js:320,339`: `gad-paq-websafe` se envía a GA4 como `operacion`; cambiar a `websafe`.
+- s4 `theme.js:134`: `innerHTML` heredado en el filtro (mismo origen); usar `replaceChildren` + `importNode`.
+- s5 `ops/verificar-enlaces.mjs:29`: limitar lectura del cuerpo a 512 KB.
+- s6 `blocks/icono/block.json:11`, `render.php:30,53`, `editor.js:21`: quitar el conjunto `stack` vacío.
+
+**Verificaciones conformes**: `gad_ajustes` v2 (rangos `^\d{1,6}$`, idempotencia, valor previo ante no escalar, REST con `additionalProperties:false`, `manage_options`); metas `gad_estado`/`gad_sector` con `auth_callback` `edit_post`; fallback `/contratar/` seguro (solo igualdad exacta con `home_url`); marcadores con regex cerrada y `esc_html`; `WP_HTML_Tag_Processor`; JS sin `innerHTML` nuevo con datos externos, reduced-motion global, popover con respaldo; sin secretos, CDN ni menciones a agentes de IA; versiones 1.3.0 / 1.1.0 coherentes; ops con dry-run por defecto, backup obligatorio con `--confirm` y sin DELETE.
+
+**Condiciones**: merge permitido. Corregir M1 (y m1, m2, s3) antes de G1; m3 y s1-s6 pueden ir en 1.3.1.

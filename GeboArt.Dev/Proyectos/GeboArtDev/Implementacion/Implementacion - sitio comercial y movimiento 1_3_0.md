@@ -58,3 +58,14 @@ Proyecto: [[GeboArtDev]] · Insumo: [[ADR 006 - sitio comercial y movimiento 1_3
 - LICENSE-simple-icons.md eliminado: el tema no incluye ningún logo de marca (sin stack.svg) y build-icons.mjs ya no lo escribe sin marcas permitidas.
 - Retiradas las marcas test.fail de qa-1-3-0*.spec.mjs.
 - Resultado: test:all en verde (415 unitarias, 359 de integración/QA), lint:php 0 errores; zips regenerados (tema 2565 KB, plugin 9 KB).
+
+## Correcciones QA vuelta 2 (2026-12-11)
+- DEF-QA-01: #paquetes queda con un solo enlace secundario ("Ver todos los paquetes"). "Detalle de SEO y SEM" se eliminó de la fila de presencia mensual (gen/home.mjs:70) y "Condiciones del SLA" pasó a texto plano en la parte aviso-emergencias-corto (gen/partes.mjs:18); la parte se usa también en Servicios, donde el SLA ya tiene su propia sección enlazada. Patrones regenerados con gen:patterns.
+- Resultado: test:all en verde (415 unitarias, 359 de integración/QA), lint:php 0 errores; zip del tema 2.564.782 B.
+
+## Correcciones del review (2026-12-11)
+- M1: lo visible al cargar recibe `is-visible` y `gad-entra--inicial` (theme.js) y base.css anula su animación con mayor especificidad que las reglas de aparición; ya no se oculta ~500 ms.
+- m1: en el callback del observer, desde la segunda llegada se añade `gad-entra--inicial`, así un salto brusco no supera 2 animaciones.
+- m2: el botón de pausa de la franja lleva un icono del sprite creado con createElementNS (i-pause / i-play), sin innerHTML.
+- s3: el evento de analítica del paquete WebSafe se envía como `websafe` (antes `operacion`).
+- Pruebas nuevas en sitio-comercial.spec.mjs (4). Resultado: test:all en verde, lint:php 0 errores, versión sin cambio (1.3.0).
