@@ -68,6 +68,9 @@ Repo: `D:\GeboArt.Dev\Smart Logic Soluctions (SLS)`.
 - [[Fixes/Fix - Ocultar errores de base de datos en login]] - el login ya no muestra el texto de la excepción SQL (v2.11.3, issue #95)
 - [[Fixes/Review - Ocultar errores de base de datos en login]] - APROBADO (0 bloqueantes, 1 importante: test de comportamiento CN->CD; 1833 C# en verde) (11/12/2026)
 - [[Fixes/Fix - Ocultar errores tecnicos en controladores]] - los controladores ya no devuelven `ex.Message`; helper `ErroresUsuario` + log en App_Data/Logs (issue #96, 1863 C# en verde; QA y revisión APROBADOS)
+- [[Fixes/Fix - Encendido seguro del bot WhatsApp]] - issue #99, PR #102 (v2.11.5): encuesta solo con contacto previo, recoordinación con T1 y motivos de traza claros; migración 027; QA y reviewer APROBADO (1875 C#, 408 JS)
+- [[Fixes/Fix - Hora unica de recogida]] - issue #100, PR #103 (v2.11.6): hora única "HH:mm|HH:mm" sin migración; QA y reviewer APROBADO (1882 C#, 410 JS)
+- [[Fixes/Fix - Mensajeros por nombre y filtro de estado]] - issue #101, PR #104 (v2.11.7): mensajeros ordenados por nombre y filtro Activos/Inactivos/Todos; QA y reviewer APROBADO (1868 C#, 410 JS). Fusión #102 -> #103 -> #104
 - [[Release Notes/Nota de version - Smart Logic Solutions v2-11-4 - usuario]] - novedades v2.11.4 para el usuario
 - [[Fixes/Fix - Formulario empresa y mojibake activacion]] - modal de empresas compacto y mojibake de la pagina de activacion (v2.4.3)
 - [[Fixes/Fix - Token de empresa generado en servidor]] - token de API generado por el servidor + Regenerar (v2.4.4, migración 013)

@@ -754,3 +754,9 @@ Arranques: **A** (tema 1.3.0 + plugin 1.1.0; suite completa), **C** (tema sin pl
 Fuentes externas consultadas: [web.dev, same-document view transitions Baseline](https://web.dev/blog/same-document-view-transitions-are-now-baseline-newly-available) · [caniuse, cross-document view transitions](https://caniuse.com/cross-document-view-transitions) · [Bugzilla 2001878](https://bugzilla.mozilla.org/show_bug.cgi?id=2001878).
 
 [[GeboArtDev]] · [[Proyectos/GeboArtDev/GeboArtDev|Índice del proyecto]]
+
+## Aprobación y enmiendas del dueño (2026-12-11)
+- ADR 006 **APROBADO** por el dueño (incluida la enmienda a ADR 002: "Agencias" en el menú Main en la activación).
+- Nombre del paquete mensual de mantenimiento: **WebSafe** (el dueño lo prefiere a "Operación y mantenimiento" / "Operación Responsable"). Se unifica con la clave existente `precio_websafe`: no hay un paquete "Operación" aparte. Valor por defecto en código: 890/mes (tabla aprobada); el valor guardado en Ajustes manda (hoy 650). Precio final de WebSafe: lo fija el dueño en Ajustes.
+- Servicio de IA: nombre **"IA en producción"** (sustituye a "Despliegue Embebido" en el sitio).
+- Leyenda de precios: **"Precios en USD, sin impuestos"** (ITBIS se suma en factura cuando aplique).

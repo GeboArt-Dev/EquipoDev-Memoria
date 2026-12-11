@@ -5,7 +5,7 @@ proyecto: CheckIn
 numero: "040"
 estado: aprobado (dueño, 2026-12-10, con todas las recomendaciones del architect)
 adenda_1: "aprobada por el dueño 2026-12-10 (cambia §5.1, §5.5, §5.12 y UX K3.3)"
-adenda_2: "propuesta 2026-12-11, pendiente de aprobación del dueño"
+adenda_2: "aprobada por el dueño 2026-12-11 (niveles A/B, 512 MiB, jsqr y qrcode; sin compra de equipos)"
 fecha: 2026-12-10
 autor: architect
 backlog: "#24 (relacionadas #19, #20, #25, #25b)"
@@ -1023,6 +1023,8 @@ Mientras no haya aprobación, la oleada 2 puede avanzar en todo lo demás. Queda
 - la bandera nueva de B6.
 
 ## Adenda 2 (2026-12-11): equipo mínimo del quiosco y lector QR
+
+> **Aprobada por el dueño el 2026-12-11.** Decisiones: (1) ficha con niveles A «certificado» y B «compatible con aviso», según la recomendación del architect («toma lo que más conviene»); (2) umbral de cuota a 512 MiB; (3) dependencias `jsqr` (app) y `qrcode` (solo pruebas); (4) **no se compran equipos**: el dueño hará la prueba con un iPhone y portátiles. Consecuencia: el piloto inicial no certifica la clase de tablet de referencia (B4); el iPhone sirve para validar WebKit/Safari (S-1, S-3, S-4) y los portátiles el camino Windows/macOS con Chrome o Edge (nivel B). Ningún equipo queda en nivel A hasta probar una tablet real.
 
 > **Estado: propuesta del architect, pendiente de aprobación del dueño.** Origen: decisión del dueño del 2026-12-11 («Pueden ser cualquier dispositivo con cámara. Sin embargo, debemos tener claro cuál es el dispositivo de gama más baja que se puede utilizar.»), el límite F9 de la [[GeboArt.Dev/Proyectos/CheckIn/Implementacion/Impl - ADR040-marcaje-offline-quiosco|Impl ADR 040]] (Safari de iPadOS sin `BarcodeDetector`) y el plan de piloto del [[GeboArt.Dev/Proyectos/CheckIn/QA/QA - marcaje-offline-quiosco|QA]] §9. Una vez aprobada, manda sobre §2.2 (elegibilidad), §3 (dependencias), §5.3, §5.7 y §7.0 donde los contradiga. Código revisado: `development`, commit `ef1d6a3` (v0.6.0), sin cambios.
 

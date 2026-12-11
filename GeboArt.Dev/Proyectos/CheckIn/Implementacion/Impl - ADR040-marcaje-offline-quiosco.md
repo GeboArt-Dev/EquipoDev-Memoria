@@ -399,3 +399,16 @@ Origen: [[GeboArt.Dev/Proyectos/CheckIn/Code-Review/CR - marcaje-offline-quiosco
 ## Entrega
 
 Commit `ef1d6a3` en `development` (2026-12-11), autorizado por el dueño. Migraciones `20261210000500` y `20261210000600` sin aplicar. Merge a main y despliegue: no autorizados.
+
+## Adenda 2 · backend
+
+Origen: Adenda 2 del [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 040 - Marcaje Sin Conexion en el Quiosco|ADR 040]] (B13). Sin commits. Estado: contrato publicado (2026-12-11); el resto se completa al cierre de la tarea.
+
+### Contrato de `capability` (para frontend, F17 a F20)
+
+- **Catálogo cerrado:** `import { CAPABILITY_CODES, CAPABILITY_LEVELS, type CapabilityReport } from "@/lib/kiosk-offline/capability"` (módulo sin dependencias, usable en cliente). Códigos: `INSECURE_CONTEXT`, `NO_WEBCRYPTO_P256`, `NO_INDEXEDDB`, `NO_STORAGE_API`, `NO_WASM_SIMD`, `NO_CAMERA`, `NO_SERVICE_WORKER`, `NOT_INSTALLED`, `UNSUPPORTED_BROWSER`, `LOW_QUOTA`, `NOT_PERSISTED`, `NO_WAKE_LOCK`, `LOW_MEMORY`.
+- **Latido (`POST /api/kiosk/heartbeat`, firmado y por cookie):** campo opcional `capability: { level: "OK" | "WARN" | "UNSUPPORTED", reasons: CapabilityCode[] }`, estricto: máximo 12 códigos, sin repetidos, solo del catálogo; `UNSUPPORTED` exige al menos un motivo. Código desconocido, más de 12, repetidos o claves extra: `400 INVALID_INPUT`. Si se omite, el servidor no toca lo guardado.
+- **Efecto en el servidor:** `UNSUPPORTED` guarda `offlineEligible = false`, `offlineIneligibleReason = "UNSUPPORTED_DEVICE"` y `offlineCapabilityJson = { level, reasons, reportedAt }`; manda sobre el cálculo de cuota de la cola. `OK` o `WARN` guardan solo el JSON y, si el equipo estaba marcado `UNSUPPORTED_DEVICE`, quitan ese motivo (la elegibilidad se recalcula con el siguiente `device-key` o informe de cola). Un equipo marcado `UNSUPPORTED_DEVICE` que registra clave sigue no elegible.
+- **`device-key`:** `ineligibleReason` puede valer `"NOT_PERSISTED" | "LOW_QUOTA" | "UNSUPPORTED_DEVICE"`. `/api/kiosk/offline/config` sigue respondiendo `enabled: false, reason: "DEVICE_NOT_ELIGIBLE"` (sin campo nuevo).
+- **Cuota:** `MIN_FREE_QUOTA_BYTES` = 512 MiB. `meetsMinimum` en el cliente (F17) lo decide frontend.
+- **D1 (datos, para F20):** `DeviceOfflineView.capability: { kind: "UNSUPPORTED" | "UNCERTIFIED"; text: string; reasons: CapabilityCode[] } | null` (`null` si nunca reportó). Componente de lectura propio en `src/app/admin/dispositivos/device-capability-note.tsx`, ya conectado en `device-table.tsx`: frontend no necesita tocarlo.
