@@ -190,3 +190,50 @@ Veredicto: **APROBADO** (0 Bloqueantes, 0 Importantes, 4 Menores). Base: [[ADR 0
 - m4 `wp-content/themes/geboartdev/theme.json` (`settings.color`): no declara `customDuotone: false`, que en WordPress vale `true` por defecto. No es nuevo de la 1.2.0. Comprobar en `wp72.spec` que el editor no ofrece duotono libre en `core/image` y, si lo ofrece, cerrarlo.
 
 **Condiciones:** el G1 (zip inactivo) queda desbloqueado con el OK del dueño. Siguen pendientes de QA y del dueño la revisión con NVDA, los resultados enriquecidos de Google y `drift-check` v2 contra producción.
+
+### Review plugin geboartdev-core 1.0.0 y tema 1.2.1 (2026-12-11)
+Veredicto: **APROBADO** (0 Bloqueantes, 1 Importante, 2 Menores). Base: [[ADR 005 - plugin geboartdev-core]] (rev. 2), [[Implementacion - plugin geboartdev-core y tema 1_2_1]] (desviaciones 1-6 y parche de purga) y [[QA - plugin geboartdev-core y tema 1_2_1]] (APROBADO).
+
+| Comando | Resultado |
+|---|---|
+| `lint:php` | 43 archivos, 0 errores (PHP 8.2.36) |
+| `npm test` (unitarias y QA estático) | 370/370 |
+| Integración (`test:all`) | No se volvió a ejecutar; vale el verde de QA (251/251 y `migas.spec` con Yoast) |
+| Zips | `geboartdev.zip` 157 entradas, raíz `geboartdev/`; `geboartdev-core.zip` 6 entradas, raíz `geboartdev-core/`. Sin `mu-`, `playground`, `.mjs`, `package`, `.env`, `seed`, `tools/`, `cpt-proyecto`. Contenido idéntico byte a byte a las fuentes |
+
+**Verificado sin hallazgos**
+- Plugin `geboartdev-core.php:1-38`: cabecera 1.0.0, 7.2, PHP 8.2.35, GPL-2.0-or-later, `Update URI: false`; guarda `ABSPATH`; espacio de nombres `GeboArtDev\Core` sin símbolos globales `gad_*`/`GAD_*`; sin `uninstall.php`; `flush_rewrite_rules( false )` solo al activar (tras registrar) y desactivar, nunca en `init`.
+- `includes/proyectos.php`: argumentos del CPT y la taxonomía iguales al contrato 5.1; meta `gad_url` con `single`, `type`, `show_in_rest` (`maxLength 200`) y `auth_callback` `edit_post` por id (l. 62-79); 404 individual en `template_redirect` con `set_404`, `status_header` y `nocache_headers` (l. 102-109).
+- `includes/ajustes.php`: `register_setting` con grupo, `default`, `sanitize_callback` y esquema REST `additionalProperties: false` (l. 196-271), por lo que la REST de ajustes queda en `manage_options` (núcleo); pantalla con `manage_options` en el menú y en el callback (l. 275, 295); `settings_fields` emite el nonce que verifica `options.php`; toda salida pasa por `esc_attr`/`esc_html`/`esc_url`/`selected` (l. 279-328). Saneado por campo que parte del valor vigente, conserva el anterior si es inválido, rechaza no escalares y es idempotente en la doble pasada de `add_option`; errores deduplicados por código (l. 57-65). Patrones de dominio anclados con `/` final (sin `github.com.evil`). Desviación 1 (sin `settings_errors()` propio) correcta: `options-head.php` ya los imprime.
+- Tema: `inc/settings.php` solo lectura con `get_option( 'gad_ajustes', array() )` (el default pasado evita el `default` registrado) y valores por defecto idénticos a los del plugin; sin `register_*` ni `add_options_page` en el tema; guarda `taxonomy_exists` en `gad_tipo_solicitado()` (`query-filters.php:12`); aviso `inc/plugin-core.php:10-24` solo en `admin_notices`, con `manage_options` y texto escapado. `proyectos-imagenes.php:134-136` vuelve a exigir `https://` antes de pintar `gad_url`.
+- `inc/cache.php:79-86`: `add_option_gad_ajustes` y `update_option_gad_ajustes` comparten la purga, limitada a una por petición por el `static $hecho` (l. 39-43).
+- Ops: `verificaProyectosRest` (`lib.mjs:94-108`) solo GET y OPTIONS con los mensajes del contrato 5.2; `seed-projects.mjs:28-29` verifica antes del dry-run y no escribe; `backup.mjs:27-28` y `drift-check.mjs:87-90` avisan y siguen (D3); `getTodo` pagina por `X-WP-TotalPages` y drift avisa de truncado (m3). Errores con `redact()` y parada en 401; ningún secreto en logs.
+- `playground/mu-rest-local.php:7` limita `/gad-test/purgas` y la cabecera de prueba a host `127.0.0.1`/`localhost`; no va en ningún zip.
+- m1 (`qa-1-2-0.spec.mjs:52`), m2 (`migas-harness.php:56-59`), m3 y m4 (`theme.json:12`, `wp72.spec.mjs:114`) cerrados.
+- Versiones coherentes: 1.2.1 en `style.css:7`, `readme.txt:5`, `GAD_VERSION` (`functions.php:10`), `tools/theme/package.json:3` y README; 1.0.0 en cabecera, `VERSION` y `readme.txt` del plugin.
+
+**Importante (no bloquea; corregir antes del paso 2 del despliegue o en la 1.0.1)**
+- I1 `wp-content/plugins/geboartdev-core/includes/proyectos.php:13-16` (`sanear_url_proyecto`): `esc_url_raw` devuelve tal cual las URL que empiezan por `/` y no rechaza `#…` ni `?…`, así que `//otro-dominio.com`, `/ruta`, `#x` o `?x` se guardan en `gad_url` y se exponen por REST, incumpliendo "solo https, vacío si no cumple" (ADR 005 §5.1). Sin impacto en el front porque el tema filtra en `proyectos-imagenes.php:135`. Solución: `return ( '' !== $url && 0 === strpos( $url, 'https://' ) && strlen( $url ) <= 200 ) ? $url : '';` y añadir `//x.com`, `/x` y `#x` al caso E1 de `gad_url`.
+
+**Menores**
+- m1 `tools/theme/ops/lib.mjs:85`: si una página posterior no devuelve un arreglo, `push(...json)` lanza un `TypeError` genérico. Comprobar `Array.isArray` y lanzar un error con la ruta.
+- m2 `wp-content/plugins/geboartdev-core/includes/ajustes.php:180`: `absint()` de un arreglo enviado por `options.php` (`gad_ajustes[precio_seo][]=…`) guarda `1` en vez de conservar el anterior. Tratar los no escalares como inválidos, igual que el resto de campos (la REST ya lo impide por esquema).
+
+**Condiciones:** sin bloqueos para el despliegue manual del dueño (ADR 005 §9). I1 recomendado antes de subir el plugin; m1-m2 en la siguiente versión. Sin commit.
+
+### Re-review Fix gad_url (2026-12-11)
+Veredicto: **APROBADO** (0 Bloqueantes). Base: [[Fix - gad_url solo https]]. 0 hallazgos bloqueantes detectados.
+
+| Comando | Resultado |
+|---|---|
+| `npm test` | 373/373 |
+| `lint:php` | 43 archivos, 0 errores (PHP 8.2.36) |
+| Zip | `geboartdev-core.zip`: 4 archivos bajo `geboartdev-core/`, idénticos byte a byte a las fuentes (`cmp`) |
+| E1 Playground | No se volvió a ejecutar; vale el verde de la nota del fix |
+
+- I1 cerrado (`includes/proyectos.php:13-26`): no cadena, vacío, más de 200 bytes, sin esquema `https` o sin host dan `''`. Casos límite: `HTTPS://` lo normaliza `esc_url_raw` (wp_kses pasa el esquema a minúsculas) y la comparación es `strtolower`; `https://`, `https:///ruta`, `https:x.com` y `https://:80/` quedan vacíos; espacios: `trim` + `%20` del núcleo; IDN UTF-8 se conserva (límite en bytes, más estricto que `maxLength` en caracteres: aceptable). Datos válidos existentes no cambian (el saneado solo actúa al escribir).
+- Pruebas: `plugin-ajustes.test.mjs:106-112` cubre `//otro.com`, `/ruta`, `#x`, `?x`, http, `javascript:`, sin host, sin esquema, ftp, largo y no cadena; con la función anterior (`esc_url_raw` solo) el arnés devuelve `//otro.com`, `/ruta`, `#x`, `?x` y la prueba falla. E1 (`plugin-core-e1.spec.mjs:60-66`) repite los casos por REST.
+- m1 cerrado (`ops/lib.mjs:84,87`, error con ruta y `redact`; `ops-paginacion.test.mjs:32-34`). m2 cerrado (`includes/ajustes.php:182-187`, no escalar conserva el anterior; prueba en `plugin-ajustes.test.mjs`).
+- Observación no bloqueante: `https://user:pass@x.com` y `https://geboart.dev@evil.com` se aceptan (cumplen el ADR §5.1; entrada solo de quien tiene `edit_post`). Si se quiere endurecer en 1.0.1: rechazar si `wp_parse_url` trae `user` o `pass`.
+
+**Condiciones:** listo para el despliegue manual del dueño. Sin commit.
