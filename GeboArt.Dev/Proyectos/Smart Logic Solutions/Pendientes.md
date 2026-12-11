@@ -124,3 +124,12 @@ tags: [geboart-dev, sls, backlog, triage, pendientes]
   2. **Cambio de fecha u hora con selector de fecha:** si las horas dependen de las rutas, necesita un endpoint propio con cifrado.
   3. **Completar datos faltantes** (nombre, dirección, referencia) en un solo formulario.
   - La ubicación sigue por el pin normal de WhatsApp. Cada caso sería una funcionalidad nueva con su spec y ADR.
+
+### Pendientes por confirmar — primer aviso rápido y encendido (agregado 11/12/2026)
+- [ ] **Carga del bot por despertares (#111, v2.11.8):** el worker se despierta al cerrar cualquier conexión de `ConexionAutor` en los 9 CD de factura, también las de solo lectura de las pantallas. Con uso continuo hace su ronda completa (bandeja, pagos, encuestas, alertas, purga) hasta cada 2 s en lugar de cada 30 s. Tras desplegar, vigilar la carga de la base; si hay lentitud, limitar el despertar a los métodos de escritura (guardados y cambios de estado). Revisión de código: hallazgo Menor opcional.
+- [ ] **Casos SQL de la migración 028** (`mssql_database/tests/028_primer_aviso_rapido_casos.sql`): no ejecutados contra una base; correrlos en local o pruebas antes de producción.
+- [ ] **Tiempo real del primer aviso:** tras desplegar, medir con `scripts/sql/latencia-primer-contacto.sql` (sin versionar) que T1 sale ~30 s tras DESPACHADA. La primera ejecución salió vacía: confirmar si fue por `@NFactura` o por un fallo del script.
+- [ ] **Plantilla `delivery_coordination_first_v2` editada en Meta (11/12/2026):** encabezado «Hola {{customer_name}}, somos Smart Logistic Solution»; confirmar que Meta la aprueba y que el primer aviso sale con el nuevo texto.
+- [ ] **Encendido del bot para todos:** confirmar migración 027 aplicada → quitar `WhatsApp_Bot_TelefonosPermitidos` → reactivar las órdenes congeladas por «celular no permitido» (18 el 11/12) → decidir sobre las facturas en PENDIENTE sin orden del bot (242 el 11/12).
+
+Relacionado: [[Proyectos/Smart Logic Solutions/Inicio]]

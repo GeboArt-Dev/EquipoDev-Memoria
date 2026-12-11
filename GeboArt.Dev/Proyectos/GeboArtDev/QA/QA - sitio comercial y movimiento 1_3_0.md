@@ -194,4 +194,17 @@ Procesos: sin Playground abierto y puertos 9400-9406 libres.
 - **Zip regenerado** (tema 2505 KiB, plugin 9 KB): contiene `patterns/portada-paquetes.php` y `parts/aviso-emergencias-corto.html` sin los dos enlaces ("Detalle de SEO y SEM" y "Condiciones del SLA" ya no son `<a>`).
 - Unitarias y suite completa de la vuelta 2 siguen vigentes (415 unitarias; integración sin otros cambios). Playground cerrado y puertos 9400-9406 libres.
 
+## Verificación correcciones del review (2026-12-11)
+
+**Veredicto: APROBADO.** M1, m1, m2 y s3 verificados; sin regresión.
+
+- **Suite completa:** `lint:php` 45 archivos 0 errores; unitarias 415/415; integración 376/376 en verde (incluye las 4 pruebas nuevas del dev). Añadí `tests/integration/qa-1-3-0-correcciones.spec.mjs` (13 pruebas, todas en verde): total de integración 389.
+- **M1 (ADR 006 §2.4, garantía 2):** en los 3 modos, con `no-preference`, todo `.gad-entra` visible al cargar tiene opacidad 1, sin transform y sin animaciones desde el primer fotograma, y lo que está fuera de pantalla sigue ocultándose y revelándose por tiempo. Con `reduce` (3 modos, Inicio y Servicios): sin `gad-mov`, opacidad 1, sin transform, 0 animaciones y sin botón de pausa; no cambia nada.
+- **m1 (garantía 5):** tras saltos bruscos (final, mitad, final) en 1440 y 390, modos oscuro y claro, el máximo es 2 @keyframes simultáneos y todo el contenido acaba visible.
+- **m2, botón de pausa:** en 3 modos tiene nombre accesible "Pausar"/"Reanudar", `aria-pressed` que alterna, icono SVG `<use>` (`#i-pause` ↔ `#i-play`, `aria-hidden`, visible), 44×44 mínimo, foco visible (contorno ≥2 px), funciona con Enter y Espacio, pausa la animación y axe en la franja da 0 violaciones.
+- **s3:** cubierto por los tests del dev sin fallos.
+- **Regresión:** Inicio 345 palabras (tope 650), Servicios 271 (tope 331); altura 4543 / 4504 / 9747 px a 1440 / 1280 / 390 (iguales que antes); `theme.js` 4,5 KB gzip y JS total medido en navegador ≤7 KB (test `qa-1-3-0` en verde); axe en 3 modos con y sin `reduce` en verde.
+- **Zip regenerado** (tema 2505 KiB): `theme.js` y `base.css` idénticos byte a byte a los del tema y con `gad-entra--inicial`.
+- Procesos propios cerrados por PID; puertos 9400-9406 libres.
+
 [[Proyectos/GeboArtDev/GeboArtDev]]
