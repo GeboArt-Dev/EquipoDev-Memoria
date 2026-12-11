@@ -1,14 +1,14 @@
 ---
 tags: [portal-institucional-lmd, analisis]
 fecha: 2026-12-10
-estado: Propuesto, pendiente de decisión del dueño
+estado: Decidido — opción (d), 2026-12-10
 rol: architect
 ---
 # Análisis - Migrar /transparencia (Joomla) a WordPress como plugin + tema
 
 Índice: [[Portal Institucional]] · Relacionado: [[ADR 010 - PHP 8 para WordPress con transparencia en PHP 74]] · [[ADR 009 - paginas-internas-faltantes]] · [[Inventario - transparencia PHP 74]] · [[Inventario - contenido Joomla transparencia]] · [[Brechas - A2 2023 y B2 2017]] · [[Brechas - A3 2018]] · [[Backlog-y-Presupuesto]]
 
-**Estado:** Propuesto, pendiente de decisión del dueño. No es un ADR: es el análisis de opciones que alimenta la decisión (e1/e2) que el ADR 010 §9 deja abierta. No se ha tocado ningún servidor ni código.
+**Estado:** Decidido por el dueño el 2026-12-10: opción (d), aplicar el ADR 010 ahora como contención y migrar transparencia a WordPress (plugin `lmd-transparencia` + tema) después de renovar la A3 (Q2 2027). No es un ADR: es el análisis de opciones que alimenta la decisión (e1/e2) que el ADR 010 §9 deja abierta. No se ha tocado ningún servidor ni código.
 
 **Pregunta del dueño.** En lugar de aislar el Joomla de `/transparencia` en un pool PHP 7.4 (ADR 010), ¿conviene migrar `https://lmd.gob.do/transparencia` a WordPress como plugin, apoyado en el tema `liga-municipal-dominicana` en desarrollo?
 

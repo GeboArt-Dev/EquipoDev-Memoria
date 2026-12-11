@@ -52,8 +52,9 @@ Orden de despliegue del ADR 005 §9: comprobar PHP ≥ 8.2.35, subir y activar `
 
 [[GeboArtDev]] · [[Proyectos/GeboArtDev/GeboArtDev]]
 
-## Pausa por decisión del dueño (2026-12-09)
-- Agentes detenidos a petición del dueño. Sin procesos de Playground activos.
-- Punto de retorno: el parche de purga en el primer guardado (`add_option_gad_ajustes` en `inc/cache.php:79`) está en el código, pero NO está confirmado que su prueba de regresión, `npm run test:all` ni la regeneración de zips terminaran. Al retomar: verificar prueba + suite + zips (`geboartdev.zip` 1.2.1 y `geboartdev-core.zip`), luego QA 1.2.1 → code-reviewer.
-- Producción: tema 1.2.0 inactivo, Hello activo, borradores 8144–8151 actualizados (respaldo en D:\GeboArt.Dev\backups\geboartdev\2026-12-09\borradores), proyectos NO creados, plugin NO subido.
-- Pendiente del dueño tras la revisión: subir y activar plugin → rellenar ajustes → seed dry-run y --confirm → subir tema 1.2.1 sin activar. Sin commit.
+## Parche de purga en el primer guardado (2026-12-10, retomado tras la pausa)
+- **RCA:** con la fila `gad_ajustes` inexistente WordPress ejecuta `add_option`, que dispara `add_option_gad_ajustes` y no `update_option_gad_ajustes`; `cache.php` solo escuchaba el segundo, así que el primer guardado no purgaba (igual que en 1.2.0; sin efecto en producción con el tema inactivo).
+- **Arreglo:** `inc/cache.php` engancha ambos ganchos; la purga sigue siendo una por petición (`static $hecho`), así que un guardado no purga dos veces.
+- **Regresión:** `plugin-core-front.spec` exige +1 exacto en `/gad-test/purgas` en el primer guardado y +1 exacto en el segundo; `revision.test` comprueba los dos ganchos. Revirtiendo temporalmente el parche la prueba falla (esperado 2, recibido 1); con el parche pasa.
+- **Resultado:** 370 unitarias y 251 de integración en verde con `npm run test:all`, `migas.spec` con Yoast en verde, zips regenerados (`geboartdev.zip` 1.2.1 y `geboartdev-core.zip` 1.0.0).
+- Producción sin cambios: tema 1.2.0 inactivo, Hello activo, proyectos no creados y plugin no subido. Pendiente del dueño: subir y activar el plugin, rellenar ajustes, seed dry-run y `--confirm`, subir el tema 1.2.1 sin activar. Después, QA 1.2.1 y code-reviewer. Sin commit.

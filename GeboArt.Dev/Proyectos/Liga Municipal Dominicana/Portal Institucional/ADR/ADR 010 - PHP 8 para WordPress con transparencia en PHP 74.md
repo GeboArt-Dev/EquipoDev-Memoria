@@ -1,6 +1,6 @@
 ---
 tags: [portal-institucional-lmd, adr]
-estado: Propuesto — revisado, pendiente de aprobación del dueño
+estado: Aceptado — estrategia elegida por el dueño (2026-12-10); ejecución en producción pendiente de autorización
 fecha: 2026-12-10
 rol: architect
 ambito: servidor srvadm01 / lmd.gob.do (infraestructura, sin cambios de código del tema)
@@ -10,7 +10,7 @@ hallazgo: SEC-11
 
 Proyecto: [[Proyectos/Liga Municipal Dominicana/Portal Institucional/Portal Institucional]] · Cuenta: [[Proyectos/Liga Municipal Dominicana/LMD|LMD]] · Servidor: [[Servidor - srvadm01 (LMD)]] · Auditoría: [[Auditoria-Seguridad-srvadm01]] (SEC-11 y "Restricción aceptada: PHP 7.4")
 
-**Estado:** Propuesto — revisado, pendiente de aprobación del dueño. Code review ronda 1: CAMBIOS REQUERIDOS (B-1, M-1 a M-6, m-1 a m-10), resueltos en esta versión (ver "Historial de revisión"). Ninguna acción de este ADR se ha ejecutado en producción.
+**Estado:** Aceptado por el dueño el 2026-12-10 como estrategia (opción (d) de [[Analisis - migrar transparencia a WordPress]]). La ejecución de cada fase en producción requiere autorización explícita del dueño con su ventana. Code review ronda 1: CAMBIOS REQUERIDOS (B-1, M-1 a M-6, m-1 a m-10), resueltos en esta versión (ver "Historial de revisión"). Ninguna acción de este ADR se ha ejecutado en producción.
 
 **Diagnóstico.** `[Seguro]` `lmd.gob.do` (WordPress 7.1.5) corre en PHP 7.4.33 (sin parches de seguridad desde noviembre de 2022) únicamente porque el Joomla 3.10.10 de `/transparencia` (carpeta real `httpdocs/transparencia`, 7.1 GB) da errores fatales en PHP 8 (constantes sin comillas y `count()` sobre no contables en la plantilla `portalxtransparencia`, K2 2.28, phocadownload). `[Seguro]` La prueba de concepto del 2026-12-10 en `phpstg.lmd.gob.do` / `phpstg74.lmd.gob.do` (dos rondas) demostró que un mismo host puede servir la raíz en PHP 8.4 y solo `/transparencia/` en un pool PHP 7.4, sin cambiar la URL, conservando las reglas de seguridad de WP Toolkit y con configuración persistente en los archivos `vhost_*.conf` gestionados por Plesk. `[Probable]` Aplicar ese patrón a `lmd.gob.do` saca a WordPress de PHP 7.4 con riesgo bajo y reversible en minutos; el PHP 7.4 residual queda confinado a `/transparencia` hasta su migración definitiva (sección 9).
 
@@ -568,3 +568,11 @@ Objetivo: `[Probable]` eliminar el pool 7.4 antes de que Plesk retire el paquete
 | m-10 | Menor | Limpieza con `rm -rf` sin salvaguardas. | Bucle `test -d ... && rm -rf --one-file-system --`; añadido `/root/vhost_nginx.v2`. |
 
 §6 actualizada con la tabla de la ronda 2.
+
+### Ejecución (2026-12-10)
+- Fase 0 parcial: pasos 7 y 9 superados; resto bloqueado por permiso de clonado de BD. Evidencia: [[Ejecucion - ADR 010 Fase 0 parcial]]. Producción sin cambios.
+- Ronda 2 (mismo día, BD autorizada por el dueño): Fase 0 cumplida con pendientes de navegador para qa-engineer. Correcciones al procedimiento detectadas (aplicar en la próxima revisión del ADR):
+  - Paso 1: tras el rsync, el docroot del clon debe quedar `$U:psaserv` 755 (con `psacln` Apache devuelve 403).
+  - Paso 8: excluir `configuration.php` del rsync del Joomla y crearlo editado aparte (evita una ventana con el clon apuntando a la BD de producción y `mailonline=1`).
+  - Paso 1b: `opcache.*`, `error_log` y `upload_tmp_dir` van con `-additional-settings`, no con `-settings`.
+  - Paso 5: hacer el login de QA con `WP_DEBUG` false (con true, nginx da 502 "upstream sent too big header").
