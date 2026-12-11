@@ -286,7 +286,7 @@ Se parte en tres bloques de formato distinto.
 | ¿Cómo reporto una emergencia en fin de semana? | Llámame al +1 (849) 201-9391. Sábados, domingos y feriados, solo por llamada. La primera respuesta en 1 hora o menos cuenta desde la llamada; es inicio de atención, no resolución. |
 | ¿Me vas a decir que reescriba todo? | No por defecto. La Auditoría clasifica cada parte: remediar, reforzar o reconstruir. Reconstruyo solo lo que no tiene arreglo razonable. |
 | ¿Qué significa "asumir la responsabilidad"? | Respondo por el resultado dentro de lo acordado por escrito: alcance, estándares, tiempos y entregables. No prometo que nunca fallará ni responsabilidad ilimitada. Ver Alcance y límites. |
-| ¿Trabajas con mi stack y mi herramienta de IA? | Sí, si puedo acceder al repositorio y al entorno. WordPress, PHP, JavaScript, TypeScript, Python, Docker, Linux, Windows Server y AWS. Si queda fuera, te lo digo en la primera llamada. |
+| ¿Trabajas con mi stack y mi herramienta de IA? | Sí, si puedo acceder al repositorio y al entorno. Web: JavaScript, TypeScript, React, Next.js y Node.js. Backend y sistemas: PHP, Python, Go, Rust, C# y .NET. Móvil: Kotlin y Swift. Además WordPress y, en infraestructura, Docker, Linux, Windows Server y AWS. Si queda fuera, te lo digo en la primera llamada. |
 | ¿Y si ya está en producción con clientes? | Es lo más común. Empiezo en modo lectura y todo cambio es gradual y reversible. |
 | ¿Firmas un NDA? | Sí, antes de ver tu código o tus datos. Si tienes el tuyo, lo reviso. |
 | ¿Trabajas remoto o presencial? | Remoto por defecto, en tu horario. En República Dominicana, presencial por acuerdo si el proyecto lo justifica. |
@@ -359,7 +359,7 @@ Se parte en tres bloques de formato distinto.
 - **Cifra:** **+10 años** en TI.
 - **Lo que hago (4 íconos con etiqueta):** Gestión de TI y proyectos · Sitios y aplicaciones web · Infraestructura y seguridad · Interés en Web 3.0 y Fintech.
 - **Herramientas, en chips agrupados (se escanean, no se leen):**
-  - Desarrollo: WordPress · PHP · JavaScript · TypeScript · Python · Shopify · Joomla · Android Studio
+  - Desarrollo: JavaScript · TypeScript · React · Next.js · Node.js · PHP · Python · Go · Rust · C# · .NET · Kotlin · Swift · Android Studio · WordPress · Shopify · Joomla
   - Infraestructura y seguridad: Linux · Windows Server · AWS · WHM · Docker · CI/CD · Sophos · Cloudflare · OpenVAS · SonarLint · SonarQube · PBX (Elastix, Issabel)
   - Gestión: Kanban · Asana · Jira Service Manager · Power Automate · Microsoft Office
 - **Contacto (chips con ícono):** Teléfono y WhatsApp +1 (849) 201-9391 · `Agendar una llamada` · `Contratar`

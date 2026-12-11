@@ -41,6 +41,7 @@ Repo: `D:\GeboArt.Dev\Smart Logic Soluctions (SLS)`.
 - [[GeboArt.Dev/Proyectos/Smart Logic Solutions/Decisiones/Decision - Bot WhatsApp elecciones de implementacion|Decision - Bot WhatsApp elecciones de implementacion]] — elecciones conservadoras del backend del bot donde el ADR 005 no precisaba (regex z, NANP, códigos de config, +24 h sin feriados, formato de fecha, 131051 DEFINITIVO, autor sin HttpContext)
 
 ## QA
+- [[QA/QA - Ocultar errores tecnicos en controladores]] - issue #96: RECHAZADO en 1a pasada (B1/B2); Re-QA APROBADO (1857 C# en verde; B3 baja en TestSend de WhatsApp) (11/12/2026)
 - [[GeboArt.Dev/Proyectos/Smart Logic Solutions/QA/QA - Delivery-Iniciar-Viaje-y-WhatsApp|QA - Delivery-Iniciar-Viaje-y-WhatsApp]] — issue #89: APROBADO (1829 C# y 405 node en verde; 3 hallazgos menores y 2 informativos; README actualizado a 2.11.0; pendientes: M1-M8 en dispositivo real y casos SQL C1-C9 en BD de pruebas) (10/12/2026)
 - [[GeboArt.Dev/Proyectos/Smart Logic Solutions/QA/QA - Anticipo en liquidacion|QA - Anticipo en liquidacion]] — APROBADO (85 pruebas C# y 89 node en verde; pendiente en PRUEBA: script SQL 011, concurrencia y revisión visual)
 - [[GeboArt.Dev/Proyectos/Smart Logic Solutions/QA/B0 - Verificacion produccion 011|B0 - Verificacion produccion 011]] — producción en 008 (sin 009/010); SP de factura, Anular y Consultar idénticos al volcado; desplegar 009→010→011 en una corrida; falta hash de Reporte_Ventas_Fiscales (05/12/2026)
@@ -66,6 +67,8 @@ Repo: `D:\GeboArt.Dev\Smart Logic Soluctions (SLS)`.
 - [[QA/QA - Invitaciones empresa y mensajero]] - APROBADO (95 C# y 106 node en verde)
 - [[Fixes/Fix - Ocultar errores de base de datos en login]] - el login ya no muestra el texto de la excepción SQL (v2.11.3, issue #95)
 - [[Fixes/Review - Ocultar errores de base de datos en login]] - APROBADO (0 bloqueantes, 1 importante: test de comportamiento CN->CD; 1833 C# en verde) (11/12/2026)
+- [[Fixes/Fix - Ocultar errores tecnicos en controladores]] - los controladores ya no devuelven `ex.Message`; helper `ErroresUsuario` + log en App_Data/Logs (issue #96, 1863 C# en verde; QA y revisión APROBADOS)
+- [[Release Notes/Nota de version - Smart Logic Solutions v2-11-4 - usuario]] - novedades v2.11.4 para el usuario
 - [[Fixes/Fix - Formulario empresa y mojibake activacion]] - modal de empresas compacto y mojibake de la pagina de activacion (v2.4.3)
 - [[Fixes/Fix - Token de empresa generado en servidor]] - token de API generado por el servidor + Regenerar (v2.4.4, migración 013)
 - [[QA/QA - Formulario empresa y mojibake activacion]] - APROBADO (99 C# y 106 node en verde)

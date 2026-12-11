@@ -237,3 +237,6 @@ Veredicto: **APROBADO** (0 Bloqueantes). Base: [[Fix - gad_url solo https]]. 0 h
 - Observación no bloqueante: `https://user:pass@x.com` y `https://geboart.dev@evil.com` se aceptan (cumplen el ADR §5.1; entrada solo de quien tiene `edit_post`). Si se quiere endurecer en 1.0.1: rechazar si `wp_parse_url` trae `user` o `pass`.
 
 **Condiciones:** listo para el despliegue manual del dueño. Sin commit.
+
+### Review 1.2.2 tecnologías (2026-12-11)
+APROBADO (code-reviewer). 377/377 y lint:php OK; lo generado coincide con el generador; nombres oficiales y versión 1.2.2 coherentes. Menores: `tools/theme/gen/v23/sobre-detalle.php` no lo usa ningún generador (en Sobre mí las tecnologías solo están en los chips); README corregido por el orquestador (quitado "y detalle" y zip 1.2.2).

@@ -58,3 +58,11 @@ Orden de despliegue del ADR 005 §9: comprobar PHP ≥ 8.2.35, subir y activar `
 - **Regresión:** `plugin-core-front.spec` exige +1 exacto en `/gad-test/purgas` en el primer guardado y +1 exacto en el segundo; `revision.test` comprueba los dos ganchos. Revirtiendo temporalmente el parche la prueba falla (esperado 2, recibido 1); con el parche pasa.
 - **Resultado:** 370 unitarias y 251 de integración en verde con `npm run test:all`, `migas.spec` con Yoast en verde, zips regenerados (`geboartdev.zip` 1.2.1 y `geboartdev-core.zip` 1.0.0).
 - Producción sin cambios: tema 1.2.0 inactivo, Hello activo, proyectos no creados y plugin no subido. Pendiente del dueño: subir y activar el plugin, rellenar ajustes, seed dry-run y `--confirm`, subir el tema 1.2.1 sin activar. Después, QA 1.2.1 y code-reviewer. Sin commit.
+
+## Despliegue en producción (2026-12-11, ejecutado por el dueño, verificado por REST)
+- Plugin geboartdev-core 1.0.0 activo. Ajustes guardados (faltan correos de contacto y URL de agenda).
+- Tema geboartdev 1.2.1 subido e inactivo; Hello Elementor activo; front 200.
+- 9 proyectos en borrador: ids 8166–8174 (gad_url en 6; CheckIn, Smart Logic Solutions y Kelor sin URL).
+- Borradores de vista previa 8144–8151 actualizados el 2026-12-10 (respaldo en D:\GeboArt.Dev\backups\geboartdev\2026-12-09\borradores).
+- Incidencia: primer intento de subir el tema falló por elegir geboartdev-core.zip en "Subir tema"; seed dry-run ejecutado antes de activar el plugin (aviso correcto). Ambos resueltos.
+- Siguiente: revisión G1b en el servidor; G2 (activación con respaldo completo del hosting). Sin commit.
