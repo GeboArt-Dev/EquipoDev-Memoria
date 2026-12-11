@@ -91,7 +91,7 @@ Texto aprobado por el dueño (emojis, mayúsculas, puntuación y saltos de líne
 ```text
 📦🚚 Hola [NOMBRE DEL CLIENTE],
 
-Soy [NOMBRE DEL MENSAJERO] de Smart Logistic Solution, en nombre de [NOMBRE DEL COMERCIO].
+Soy [NOMBRE DEL MENSAJERO] de Smart Logistic Solution, el mensajero que te entregará el paquete de [NOMBRE DEL COMERCIO].
 
 📍 Por favor, confirme si se encuentra en la ubicación que nos compartió para realizar la entrega.
 
@@ -219,7 +219,7 @@ Solo aplica a la pestaña "Por entregar".
 
 - **D1. App de mapas (revisada 10/12/2026):** "Necesito que sea en el menor paso posible. Cuando lo toque que abra la app que esté por defecto en el móvil." Un solo toque en "Iniciar viaje" abre la navegación en la app de mapas predeterminada del dispositivo, sin elección dentro de SLS. Android: la app predeterminada o, si no hay, el selector del sistema (incluye Waze si está instalada). iOS: la app de mapas del sistema. Escritorio: Google Maps web. Sustituye a la versión anterior (el mensajero elegía entre Google Maps y Waze).
 - **D2. Sin coordenadas:** botón deshabilitado con el texto "Sin ubicación".
-- **D3. Datos faltantes en el mensaje:** sin nombre del cliente, el saludo es "📦🚚 Hola," sin nombre; sin comercio, se quita ", en nombre de …".
+- **D3. Datos faltantes en el mensaje:** sin nombre del cliente, el saludo es "📦🚚 Hola," sin nombre; sin comercio, la línea termina en "el paquete."; sin nombre del mensajero: "Soy el mensajero de Smart Logistic Solution que te entregará el paquete de [COMERCIO]." (rev. 10/12/2026, v2.11.2).
 - **D4. Nombre del mensajero:** nombre completo del usuario en sesión.
 - **D5. Interno viendo a otro mensajero:** el mensaje usa el nombre completo del mensajero asignado (el elegido en el selector).
 - **D6. Teléfono con menos de 10 dígitos:** se oculta el botón WhatsApp.
@@ -229,3 +229,7 @@ Solo aplica a la pestaña "Por entregar".
 Sin preguntas abiertas.
 
 Spec aprobada por el dueño el 10/12/2026
+
+
+## Revisión 10/12/2026 (v2.11.2, issue #92)
+El dueño cambió la línea de presentación: de "…, en nombre de [COMERCIO]." a "…, el mensajero que te entregará el paquete de [COMERCIO].". El resto del mensaje no cambia.
