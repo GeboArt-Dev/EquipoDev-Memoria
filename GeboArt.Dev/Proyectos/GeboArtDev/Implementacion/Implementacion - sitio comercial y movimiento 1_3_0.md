@@ -41,4 +41,11 @@ Proyecto: [[GeboArtDev]] · Insumo: [[ADR 006 - sitio comercial y movimiento 1_3
 - Specs nuevas consolidadas en `sitio-comercial.spec.mjs`.
 
 ## Integración
-Ver resultado al final de esta nota.
+`npm run test:all` en verde: 416 unitarias y 304 de integración/QA (Playground, axe en 3 modos con y sin reduced motion). Zips: tema 2505 KB, plugin 9 KB.
+
+## Hallazgos corregidos durante la integración
+- El plugin no registraba las metas gad_estado y gad_sector (solo estaban los saneadores): registradas en proyectos.php.
+- El filtro de estado del Query Loop no recibía la clase de la consulta: la clase se repite en el post-template.
+- WordPress guarda el doble guion de los atributos de bloque como u002d: drafts.mjs normaliza al comparar.
+- Cabecera sticky no actuaba por el contenedor del template-part: display contents. CTA sin salto de línea. Compromisos en 1 columna bajo 640 px.
+- Mensaje de verificación de drafts ahora indica la primera diferencia.
