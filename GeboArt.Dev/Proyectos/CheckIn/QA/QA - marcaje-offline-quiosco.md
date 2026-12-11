@@ -7,6 +7,7 @@ backlog: "#24"
 version: 0.6.0
 fecha: 2026-12-10
 veredicto: APROBADO CON OBSERVACIONES
+adenda2: APROBADO CON OBSERVACIONES (0.6.1, 2026-12-11)
 ---
 # QA - Marcaje sin conexión en el quiosco (ADR 040, v0.6.0)
 
@@ -195,3 +196,151 @@ Los 3 `it.fails` pasarán a `it` al corregir H-1, H-2 y H-3. No hubo commits ni 
 2. Unificar o borrar la duplicación del §7 (H-2 a H-4) en el mismo cambio.
 3. Aplicar las dos migraciones de la #24 (`20261210000500` y `20261210000600`) y generar las tres claves antes de usar la función con una base real; el dueño decide.
 4. Pasar el piloto del §9 antes de encender el flag en cualquier cliente.
+
+---
+
+## Adenda 2 (0.6.1): equipo mínimo y lector QR
+
+Fecha: 2026-12-11 · Código: `development` sobre `ef1d6a3`, sin commit · Relacionado: [[CheckIn]], [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 040 - Marcaje Sin Conexion en el Quiosco|ADR 040 Adenda 2]], [[GeboArt.Dev/Proyectos/CheckIn/Implementacion/Impl - ADR040-marcaje-offline-quiosco|Impl]], [[GeboArt.Dev/Proyectos/CheckIn/DESPLIEGUE|DESPLIEGUE §5]].
+
+### Veredicto: APROBADO CON OBSERVACIONES
+
+Sin bloqueantes ni críticos. Todo lo que se puede ejecutar sin equipo físico pasa. Quedan tres pruebas en equipo real (S-1, S-3, S-4, plan del §A2.5) y un riesgo de iOS por confirmar (A2-1). El nivel A sigue vacío: ningún equipo está certificado.
+
+### A2.1 Ejecución
+
+| Verificación | Resultado |
+|---|---|
+| `npx tsc --noEmit` | Limpio. |
+| `npx vitest run`, corridas 1 y 2 (sin base) | Idénticas: 340 archivos pasan, 13 omitidos; 4.884 pruebas pasan, 125 omitidas. |
+| `npm run test:flight` | 2 archivos, 5 pruebas en verde. |
+| `npm run build` | Correcto. `/kiosk/sin-conexion` sigue estática (`○`). El fragmento de `jsqr` sale en su propio chunk de `.next/static/chunks`. |
+| Base desechable `qa_adr040_a2_tmp` | Creada y **borrada** por QA (la lista de bases `qa_%` quedó vacía). `DATABASE_URL` y `DIRECT_URL` fijadas a ella; la línea fue `Datasource "db": PostgreSQL database "qa_adr040_a2_tmp", schema "public" at "localhost:5432"`. `migrate deploy` aplicó las 32 migraciones, incluida `20261211000100_device_offline_capability` (columna `Device.offlineCapabilityJson`: `jsonb`, anulable, confirmada en `information_schema`). La base `checkin` no se tocó. |
+| Suite completa con la base | 348 archivos pasan, 5 omitidos; 4.979 pruebas pasan, 35 omitidas, **1 falla (H-6, ajena a la Adenda 2)**. |
+| H-6 verificado contra base desechable | H-6 verificado contra base desechable `qa_h6_tmp` (2026-12-11): 32 migraciones aplicadas con DATABASE_URL y DIRECT_URL fijadas a ella (línea Datasource confirmada), `qa-adr040-offline.integration.test.ts` (27, con HU-7 separado en vencimiento → ACCEPTED y revocación → REJECTED) y `qa-adr040-adenda2.integration.test.ts` (6): 33/33 en verde; suite completa con la base: 351 archivos y 4.997 pruebas pasan, 5 archivos y 35 pruebas omitidas, 0 fallas. Base borrada (lista `qa_%` vacía); `checkin` intacta. Sin cambios en código de producción. |
+
+### A2.2 Matriz de verificación
+
+| Criterio | Test asociado | Resultado |
+|---|---|---|
+| `capability`: catálogo cerrado (13 códigos), código desconocido, nivel desconocido o campo extra dan 400 `INVALID_INPUT` y no llegan al servicio | `tests/kiosk-offline-capability.test.ts` (ruta real de latido, `it.each`) | OK |
+| Máximo 12 códigos (los 13 del catálogo dan 400), sin repetidos, `UNSUPPORTED` exige motivo | mismo archivo; `capabilitySchema` en `schemas.ts` | OK |
+| `capability` válido llega al servicio; sin él, el latido sigue igual (aditivo) | mismo archivo | OK |
+| Persistencia real: UNSUPPORTED guarda `offlineEligible=false`, `UNSUPPORTED_DEVICE` y el JSON; un informe de cola sano posterior (con y sin `capability`) **no** lo revierte | `tests/qa-adr040-adenda2.integration.test.ts` (base real) + `service-capability.test.ts` | OK |
+| `device-key` respeta la marca: registra la clave y responde `eligible:false`, `UNSUPPORTED_DEVICE` | integración nueva + `kiosk-offline-capability.test.ts` | OK |
+| Un informe OK posterior limpia el motivo y el siguiente `device-key` recalcula | integración nueva | OK |
+| Umbral 512 MiB: 511 → `LOW_QUOTA`, 512 → elegible (puro y contra `device-key` real) | `telemetry.test.ts` + integración nueva | OK |
+| `bootstrapOffline` devuelve `UNSUPPORTED` sin pedir config, `device-key` ni generar claves; un fallo de red sigue siendo `NETWORK` | `bootstrap.test.ts` (espía de `generateKey`) + `qa-adr040-adenda2-fuentes.test.ts` | OK |
+| `LOW_QUOTA` en el cliente cuando `meetsMinimum = false` | `device-check.test.ts` | OK |
+| Detección por capacidades: cada código, niveles, agentes de apps integradas, Firefox, Samsung, Chrome para iOS, iPad en modo escritorio; solo faltar `BarcodeDetector` da OK | `device-check.test.ts`, `device-probe.test.ts` | OK |
+| Lector QR: nativo si anuncia `qr_code`; `jsqr` si falta, si no lo anuncia, si el constructor o `getSupportedFormats` fallan | `qr-reader.test.ts` | OK |
+| Decodifica el JWS del fixture (QR denso) a 640x480, también girado, y devuelve null con fotograma vacío | `qr-reader.test.ts` | OK |
+| Validación de forma y 2.048 caracteres antes de verificar | `qr-reader.test.ts` | OK |
+| Una sola lectura por texto repetido; parada al cerrar K4 (también antes de que cargue el lector); pegar el código sigue presente | `qr-reader.test.ts` (`QrScanLoop`), `kiosk-offline-station.test.tsx` | OK |
+| `jsqr` solo con `import()` y solo en `qr-reader.ts` | `qr-reader.test.ts` + chunk propio en el build | OK |
+| El fragmento de `jsqr` se precarga y el service worker lo sirve sin red; sin precarga no estaría | `tests/kiosk-offline-sw-shell.test.ts`, `shell-warmup.test.ts` (`prepareAndWarmShell`) | OK |
+| Aviso único por vinculación (clave `device-check-ack` = `deviceId`, solo con modo de sucursal activo) | `qa-adr040-adenda2-fuentes.test.ts` (fuente) + `device-texts.test.tsx` (textos) + manual M-1 | OK (sin jsdom: prueba de fuente y manual) |
+| D1 solo para ADMIN; datos corruptos o desconocidos no rompen la vista | `qa-adr040-adenda2-fuentes.test.ts`, `connectivity-view.test.ts`, integración nueva | OK |
+| Marcaje en línea nunca se bloquea: UNSUPPORTED sale del arranque con `refreshBlock` sin tocar nada más; el aviso se cierra con «Entendido» | `qa-adr040-adenda2-fuentes.test.ts`, `device-texts.test.tsx` | OK (el aviso es modal hasta aceptar una vez: A2-2) |
+| Sin el flag no cambia nada | `qa-adr040-adenda2-fuentes.test.ts`, `qa-adr040-marcar-sin-flag.test.tsx`, `kiosk-connection-status.test.tsx` | OK |
+| Regresión del resto de la #24 | Suites completas sin y con base | OK salvo H-6 |
+
+### A2.3 Desviación: `qrcode` en `dependencies`
+
+**Correcta.** El ADR la quería en `devDependencies` pensando que solo servía para pruebas, pero `src/app/admin/dispositivos/pair-qr-modal.tsx` y `device-offline-parts.tsx` la usan en producción (QR de emparejamiento y de borrado de D1). Moverla rompería el build de producción. La versión exacta 1.5.4 es consecuente con la regla de versiones fijas. `jsqr` está en `dependencies` con `1.4.0` exacta (lockfile coincide). Una prueba de QA fija ambas cosas.
+
+### A2.4 Bugs y observaciones
+
+| ID | Severidad | Hallazgo | Reproducir | Esperado / obtenido |
+|---|---|---|---|---|
+| A2-1 | Media, riesgo sin confirmar | Segundo `getUserMedia` en iOS. `probeCameraSettings` (`device-probe.ts:73`) abre y cierra la cámara durante `bootstrapOffline`, a la vez que la estación abre la suya (`terminal-view.tsx:285`). La primera vez en un agente de usuario nuevo coinciden; luego el resultado queda en caché. Safari de iOS puede silenciar la primera pista cuando se abre otra. En equipos con cámara exclusiva (algunas webcams de Windows) el segundo `getUserMedia` puede fallar con `NotReadableError` y dar un `NO_CAMERA` falso. | Instalar la app en el iPhone, abrir por primera vez y mirar la vista previa de la cámara (M-1, paso 7). | Esperado: vista previa viva y marca normal. Obtenido: no verificable sin equipo. El `NO_CAMERA` falso se corrige solo en el siguiente arranque porque un fallo no se guarda en caché. Mitigación sugerida si se confirma: sondear la cámara con la pista de la estación o después de que ella la abra. |
+| A2-2 | Baja (observación) | El aviso de compatibilidad es un diálogo a pantalla completa que exige «Entendido» una vez por vinculación, también en equipos compatibles. Mientras no se acepta, tapa el teclado de marcaje. Es un bloqueo breve y deliberado, no un bloqueo funcional. | Vincular un equipo con la sucursal en modo sin conexión. | Si el equipo se deja sin atender tras vincular, la primera persona debe pulsar «Entendido». Conviene que el instalador lo acepte al preparar el equipo (ya está en el plan manual). |
+| A2-3 | Baja | La sonda de cámara pide `video` sin `facingMode`: en un teléfono puede abrir la cámara trasera. Solo afecta a la medición de resolución, no al marcaje. | — | Resultado de resolución de otra cámara; irrelevante en tabletas y portátiles. |
+| A2-4 | Baja | `applyConstraints` a 1280x720 no se implementó (queda condicionado a S-4, decisión del dev, correcta). Si S-4 falla en iPhone, hay que añadirlo. | — | — |
+| H-6 | Baja, preexistente y ajena a la Adenda 2 | `tests/qa-adr040-offline.integration.test.ts`, HU-7 «sesión vencida a T0-6h…»: falla con base real en la última aserción (`expected 'REJECTED' to be 'ACCEPTED'`), estable en 2 corridas. Ni el test ni `src/lib/punch/offline/kiosk-state.ts` cambiaron respecto de `ef1d6a3`. La causa es el cambio M-1 de la revisión de código («`previousDeviceId` no puede anular una revocación del ADMIN»): un quiosco **revocado** ya no se excusa por estar re-vinculado, y el test aún espera el comportamiento anterior. | `CHECKIN_TEST_DB_URL=<base> npx vitest run tests/qa-adr040-offline.integration.test.ts` | Esperado por M-1: `REJECTED` / `KIOSK_REVOKED_AFTER` para la marca del quiosco revocado. Obtenido por el test: espera `ACCEPTED`. Hay que corregir la aserción del test (dueño del test: QA, en un `/devfix` aparte). No afecta al código de producción. |
+
+H-5 de la 0.6.0 (`qa-adr039-integration`, «recordatorio de 24 h») no se reprodujo en esta corrida.
+
+### A2.5 Plan de prueba manual para el dueño (S-1, S-3, S-4)
+
+**Antes de empezar (lo prepara el equipo técnico, no usted).** Hace falta un ambiente de prueba (no producción) con el modo sin conexión encendido, la migración `20261211000100` aplicada, las claves de la #24 generadas y una sucursal con «Marcaje sin conexión» activado. La activación sigue cerrada por diseño hasta que el aviso de privacidad cubra el modo; el equipo técnico debe habilitarlo en ese ambiente de prueba. Debe haber al menos 1 colaborador con código, PIN y consentimiento aceptado. Tenga a mano: el iPhone, un portátil con Chrome o Edge, cargadores y su cuenta de administrador. Anote cada resultado con la hora y una foto de la pantalla.
+
+**Cómo anotar:** para cada paso escriba SÍ o NO. Si algo sale NO, deténgase, haga una captura y avise; no intente repararlo.
+
+#### M-1. Preparar el iPhone (Safari, app en la pantalla de inicio)
+
+1. En el iPhone, abra **Safari** (no Chrome ni otro navegador) y entre a la dirección del ambiente de prueba.
+2. Inicie sesión como administrador y genere el código QR de vinculación del quiosco (Dispositivos, «Vincular quiosco»).
+3. Vincule el iPhone con ese código. Debe terminar en la pantalla del quiosco.
+4. Toque el botón **Compartir** de Safari y elija **Añadir a pantalla de inicio**. Confirme.
+5. Cierre Safari por completo. Abra CheckIn **desde el icono nuevo** de la pantalla de inicio, nunca desde Safari.
+6. Cuando pida la cámara, toque **Permitir**. (En iPhone puede volver a pedirla cada vez que abre la app; es normal.)
+7. **Riesgo iOS (A2-1): segundo uso de la cámara.** Al abrir por primera vez, el equipo hace una comprobación que puede usar la cámara dos veces seguidas. Mire la vista previa: ¿se ve su cara en movimiento durante al menos 20 segundos? Si queda **congelada o negra**, anote SÍ/NO, la hora y haga captura. Cierre la app (deslice hacia arriba) y ábrala de nuevo: ¿ahora se ve bien? Anote las dos respuestas.
+8. Debe aparecer un aviso «Este equipo aún no está en la lista de equipos probados». Toque **Entendido**. Cierre la app y ábrala otra vez: el aviso **no** debe volver. Anote SÍ/NO.
+9. En el panel de administrador (Dispositivos), el iPhone debe aparecer con «Compatible sin certificar» y no con «No compatible». Anote SÍ/NO.
+10. Si en cambio el aviso dice «Este equipo no puede marcar sin conexión», copie el motivo que muestra, haga captura y pase al paso final; ese resultado también es válido.
+
+#### S-1. Almacenamiento (iPhone y portátiles)
+
+1. Con el iPhone en la app instalada y con internet, espere 1 minuto y compruebe en el panel que el iPhone figura como elegible (sin «No compatible»).
+2. Pídale al equipo técnico que le indique cuántas marcas caben (capacidad) en Dispositivos. Esperado: **1.000 o más**. Anote el número.
+3. Para llenar espacio, haga 30 marcas sin conexión (ver S-3, pasos 2 a 5) y confirme que ninguna da un aviso de «sin espacio».
+4. En un iPhone con muy poco espacio libre (menos de 2 GB) debe aparecer el aviso «poco espacio libre». Si tiene el iPhone casi lleno, anótelo; no lo vacíe a propósito.
+5. Repita los pasos 1 y 2 en el portátil (M-2) y compare.
+
+#### M-2. Preparar el portátil (Chrome o Edge)
+
+1. Abra **Chrome o Edge** (no una ventana privada o de incógnito) y entre al ambiente de prueba. Vincule el portátil como en M-1.
+2. En la barra de direcciones pulse el icono **Instalar** (o menú, «Instalar CheckIn»). Confirme.
+3. Cierre el navegador y abra CheckIn **desde la app instalada** (menú Inicio), no desde el navegador.
+4. Permita la cámara. Acepte el aviso «aún no está en la lista de equipos probados» con **Entendido**.
+5. En Dispositivos debe aparecer «Compatible sin certificar». Anote SÍ/NO.
+
+#### S-3. Corte de energía y arranque sin red
+
+1. Con el equipo (iPhone o portátil) ya en su app instalada, haga **una marca con internet**. Debe confirmarse normal. Anote SÍ/NO.
+2. **Quite internet de verdad**: en el iPhone active el **modo avión** (y apague Wi-Fi); en el portátil desconecte el Wi-Fi o el cable.
+3. Haga **5 marcas** con el código y PIN de un colaborador. Cada una debe mostrar la confirmación «Guardada» con un comprobante de 6 caracteres. Anote los comprobantes.
+4. Repita hasta tener **30 marcas** (puede alternar 2 o 3 colaboradores; respete el tiempo mínimo entre marcas del mismo colaborador o el sistema las marcará como repetidas).
+5. **Corte de energía:** justo después de que aparezca la confirmación de la **última** marca, mantenga pulsado el botón de apagado del equipo y apáguelo a la fuerza (iPhone: botones de volumen y apagado hasta que se apague; portátil: mantenga el botón de encendido unos 5 segundos).
+6. Espere 30 segundos y enciéndalo **todavía sin internet**. Abra CheckIn desde su icono.
+7. La app debe abrir sin pedir vincular de nuevo. Anote SÍ/NO.
+8. Debe indicar **30 marcas sin enviar** (o el número exacto que hizo). Si falta la última, anótelo: es el caso que S-3 quiere detectar.
+9. Haga una marca más sin internet: debe guardarse normal.
+10. **Vuelva el internet.** Espere unos minutos. En el panel de administrador, en Asistencia con «Registradas sin conexión», deben aparecer todas las marcas con sus comprobantes. Anote cuántas aparecen y si coinciden con las que anotó.
+11. En el iPhone, repita el corte de energía una segunda vez con 5 marcas, para comprobar que no fue casualidad.
+
+#### S-4. QR de borrado sin red (lector de respaldo)
+
+Esta prueba confirma que el iPhone y el portátil, que no traen lector QR nativo, leen el código de borrado con la librería de respaldo.
+
+1. Deje al menos 1 marca sin enviar en el equipo (del paso anterior, sin volver a conectar internet).
+2. En el **otro** equipo (otro portátil o el teléfono, con internet), abra Dispositivos como administrador y genere el **QR de borrado** del equipo bajo prueba. Déjelo visible en pantalla, con el brillo al máximo.
+3. En el equipo bajo prueba, **sin internet**, abra la pantalla de desactivación (K4, «Borrar marcas»). Debe pedir el código.
+4. Acerque la cámara al QR de la pantalla, a 20 a 40 cm. Mantenga firme. Cronometre: debe leerlo en **5 segundos o menos**.
+5. Repita la lectura **10 veces** (cierre y vuelva a abrir K4 cada vez, o emita un QR nuevo cuando ya se usó, porque cada QR sirve una sola vez). Anote cuántas leyó bien a la primera. Meta: **9 de 10**.
+6. Si no lee, pruebe **pegar el código** en el campo de texto de respaldo y anote si funciona.
+7. Tras un borrado exitoso, el equipo debe quedar sin marcas guardadas y mostrar que se borró. Anote SÍ/NO.
+8. Si el QR no se lee en el iPhone pero sí en el portátil, anótelo con una foto de la distancia usada; el equipo técnico podría subir la resolución de la cámara (A2-4).
+
+#### Riesgos a tener presentes
+
+- **Segundo `getUserMedia` en iOS (A2-1):** si la vista previa se congela o queda negra la primera vez, o el iPhone pierde la cámara al abrir el lector de K4, no insista en reiniciar muchas veces: anote el momento exacto y avise. Es el dato que decide si hay que mover la comprobación de cámara.
+- **iPhone no es tableta:** pantalla pequeña y soporte inestable. Esta prueba valida Safari y WebKit, **no certifica ninguna clase de tablet** (sigue sin haber nivel A).
+- **Modo avión en iOS** corta también el Wi-Fi; es lo esperado.
+- **No** use navegación privada ni pestañas del navegador: el equipo lo marcará como no compatible.
+- **No** pruebe en producción ni con colaboradores reales.
+
+### A2.6 Qué quedó escrito
+
+Solo archivos de prueba y documentación; no se tocó código de producción ni `.claude/`; sin commits.
+- `tests/qa-adr040-adenda2.integration.test.ts` (6 pruebas, base real; se omite sin `CHECKIN_TEST_DB_URL`).
+- `tests/qa-adr040-adenda2-fuentes.test.ts` (5 pruebas de fuente).
+- README del repo y de la bóveda: versión 0.6.1, «Nuevas Capacidades y Cambios» y «Referencia Técnica de Funciones y Hooks».
+
+### A2.7 Condiciones antes de cerrar la Adenda 2
+
+1. Hacer M-1, M-2, S-1, S-3 y S-4 y guardar el resultado en `QA/QA - spike-almacenamiento-quiosco-offline.md`; si A2-1 se confirma, vuelve al dev.
+2. Corregir la aserción obsoleta de H-6 (cambio de test).
+3. Textos provisionales: validación de `ux-designer` pendiente (ya anotada en Impl).
+4. Aplicar la migración `20261211000100` (dueño). Ningún equipo pasa a nivel A hasta probar una tablet real.

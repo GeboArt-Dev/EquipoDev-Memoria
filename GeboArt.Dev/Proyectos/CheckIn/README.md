@@ -4,7 +4,7 @@ PWA de asistencia, turnos y pre-nómina para pymes dominicanas.
 
 La documentación canónica está en la memoria colectiva: [Inicio](D:/EquipoDev-Memoria/GeboArt.Dev/Proyectos/CheckIn/CheckIn.md), [README completo](D:/EquipoDev-Memoria/GeboArt.Dev/Proyectos/CheckIn/README.md) y [pendientes](D:/EquipoDev-Memoria/GeboArt.Dev/Proyectos/CheckIn/Pendientes.md).
 
-Versión del proyecto: **0.6.0**, fuente canónica `package.json`. La migración documental del 2026-11-07 no cambia la versión del software. Aplicar SemVer según el contrato público y registrar cambios del proyecto en el README canónico.
+Versión del proyecto: **0.6.1**, fuente canónica `package.json`. La migración documental del 2026-11-07 no cambia la versión del software. Aplicar SemVer según el contrato público y registrar cambios del proyecto en el README canónico.
 
 ## Estructura
 
@@ -18,6 +18,32 @@ La autenticación adopta una arquitectura split-screen estilo Payoneer a pantall
 El marcaje con selfie implementa captura frontal comprimida a WebP en cliente con análisis reactivo de luminancia y consentimiento bloqueante conforme a la Ley 172-13. La supervisión en panel audita comparativas lado a lado con badges de score de similitud y banderas de vivacidad.
 La terminal de quiosco físico en `/kiosk` habilita marcaje compartido por código y PIN con visor de cámara continuo y temporizador determinista de 3,000 ms para purga automática de memoria. La estación se ancla a la sucursal mediante sesión criptográfica HttpOnly de 90 días con desvinculación protegida.
 La gestión de dispositivos y onboarding (ADR 013) implementa emparejamiento por QR con cuenta regresiva circular visible de 120 segundos y enrolamiento BYOD mobile-first con consentimiento Ley 172-13. El inventario en `/admin/dispositivos` permite supervisar y revocar quioscos o smartphones en tiempo real, mientras `/admin/empleados` facilita emitir invitaciones mágicas de enrolamiento.
+
+### 📦 Nuevas Capacidades y Cambios (Equipo mínimo y lector QR del quiosco - ADR 040 Adenda 2, v0.6.1)
+El quiosco comprueba por capacidades si el equipo puede marcar sin conexión (sin generar clave si no puede), lo informa en el latido para que el administrador lo vea en Dispositivos y exige 512 MiB libres. El borrado por QR funciona en iPad y Windows con un lector de respaldo (`jsqr`) precargado en el shell sin conexión.
+
+Los avisos de equipo usan los textos finales de la UX (solo P-UX-18 y P-UX-19 son recomendaciones provisionales del orquestador). Un equipo compatible ve una vez por vinculación un aviso descartable que no tapa el marcaje; solo el no compatible usa diálogo modal y Escape cierra ambos. Un equipo no compatible sin red muestra su causa real, y la estación y el sondeo comparten una sola cámara abierta.
+
+### 🔧 Referencia Técnica de Funciones y Hooks
+| Identificador | Ubicación | Descripción |
+|---|---|---|
+| `assessKioskDevice` | `src/lib/kiosk-offline/device-check.ts` | Decide OK, WARN o UNSUPPORTED a partir de las capacidades del equipo. |
+| `toCapabilityReport` | `src/lib/kiosk-offline/device-check.ts` | Convierte el resultado en el informe `capability` que viaja en el latido. |
+| `probeKioskDevice` | `src/lib/kiosk-offline/device-probe.ts` | Sondea WebCrypto, IndexedDB, SIMD, cámara, instalación y cuota del equipo real. |
+| `runDeviceAssessment` | `src/lib/kiosk-offline/device-probe.ts` | Sondea, evalúa y guarda el resultado en `meta` con el hash del agente. |
+| `createQrReader` | `src/lib/kiosk-offline/qr-reader.ts` | Elige `BarcodeDetector` nativo o el respaldo `jsqr` cargado de forma diferida. |
+| `QrScanLoop` | `src/lib/kiosk-offline/qr-reader.ts` | Sondea la cámara cada 500 ms y entrega una sola vez cada texto con forma de JWS. |
+| `preloadQrReader` | `src/lib/kiosk-offline/qr-reader.ts` | Carga el fragmento de `jsqr` con red para que quede en el shell sin conexión. |
+| `openStationCamera` | `src/lib/kiosk-offline/camera-session.ts` | Abre la cámara de la estación esperando a que termine un sondeo propio en curso. |
+| `probeCameraSettings` | `src/lib/kiosk-offline/camera-session.ts` | Lee los ajustes de la pista de la estación o abre y cierra una cámara propia si no hay ninguna. |
+| `closeOnEscape` | `src/app/kiosk/kiosk-offline-views.tsx` | Manejador de teclado que cierra el aviso de compatibilidad solo con Escape. |
+| `prepareAndWarmShell` | `src/lib/kiosk-offline/shell-warmup.ts` | Carga detector y `jsqr` antes de pedir al service worker que guarde el shell. |
+| `capabilitySchema` | `src/lib/kiosk-offline/schemas.ts` | Valida el informe del latido: catálogo cerrado, máximo 12 códigos y sin repetidos. |
+| `capabilityView` | `src/lib/kiosk-offline/panel/connectivity-view.ts` | Traduce el JSON guardado a «No compatible» o «Compatible sin certificar» para D1. |
+| `CapabilityNote` | `src/app/admin/dispositivos/device-capability-note.tsx` | Pinta la compatibilidad del equipo en la tabla y tarjetas de Dispositivos. |
+| `DeviceCheckNotice` | `src/app/kiosk/kiosk-offline-views.tsx` | Muestra una vez por vinculación el aviso de compatibilidad del equipo. |
+| `useQrScan` | `src/app/kiosk/kiosk-offline-views.tsx` | Hook de K4 que arranca y detiene el lector QR según esté abierto. |
+| `useKioskConnection` (`assessment`) | `src/app/kiosk/use-kiosk-connection.ts` | Añade `capability` a cada latido y el detalle de K0 si el equipo no es compatible. |
 
 ### 📦 Nuevas Capacidades y Cambios (Marcaje sin conexión en el quiosco - ADR 040, v0.6.0)
 El quiosco vinculado puede registrar marcas sin internet: las sella y firma en el equipo, las guarda en IndexedDB y las entrega solas al volver la red con el rótulo «Registrada sin conexión», sin perder ni duplicar ninguna. QA: **APROBADO CON OBSERVACIONES** ([[GeboArt.Dev/Proyectos/CheckIn/QA/QA - marcaje-offline-quiosco|QA]]); la activación sigue cerrada hasta que el abogado valide el aviso de privacidad y el dueño añada su versión a `CONSENT_VERSIONS_COVERING_KIOSK_OFFLINE`.

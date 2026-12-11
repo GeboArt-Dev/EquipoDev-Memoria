@@ -102,6 +102,7 @@ Sistema web especializado en el registro de entradas y salidas, cálculo de hora
 
 - [[GeboArt.Dev/Proyectos/CheckIn/QA/QA - marcaje-offline-quiosco|QA - Marcaje sin conexión en el quiosco (ADR 040, v0.6.0, APROBADO CON OBSERVACIONES)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Code-Review/CR - marcaje-offline-quiosco|CR #24 marcaje offline quiosco (2026-12-10, v0.6.0, 3 rondas; cierre APROBADO CON OBSERVACIONES)]]
+- [[GeboArt.Dev/Proyectos/CheckIn/Code-Review/CR - equipo-minimo-quiosco-v0-6-1|CR 0.6.1 equipo mínimo del quiosco y lector QR (2026-12-11, cierre APROBADO)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/QA/QA - devfix-guided-tour-interactividad-turnos|QA - Interactividad del Tour Guiado, Filas Turnos y Seed Demo (devfix, APROBADO)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/QA/QA - Cartel-Oficial-Horario-Sucursal-Art159|QA - Cartel Oficial de Horario de Trabajo en Sucursal (ADR 031, APROBADO)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/QA/QA - Formulario-DGT-2-Horas-Extras|QA - Formulario DGT-2 Cartel Mensual de Horas Extraordinarias (ADR 030, APROBADO)]]

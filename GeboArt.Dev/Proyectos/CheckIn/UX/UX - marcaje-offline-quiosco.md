@@ -16,6 +16,8 @@ Proyecto: [[GeboArt.Dev/Proyectos/CheckIn/CheckIn]] · Spec: [[GeboArt.Dev/Proye
 > Este documento no define endpoints, almacenamiento, cifrado ni rutas definitivas: las rutas son propuestas para que el architect las confirme. No introduce tokens ni librerías.
 >
 > **Adenda 1 (2026-12-10):** K3.3, el camino «sin consentimiento» de §3.1, el texto bajo la cámara de K1 y el escenario HU-8 quedan sustituidos por la sección [Adenda 1 (2026-12-10)](#adenda-1-2026-12-10) al final de este documento.
+>
+> **Adenda 2 (2026-12-11):** los textos de equipo mínimo (aviso tras vincular, detalle de K0 y nota de compatibilidad de D1) son los de la sección [Adenda 2 (2026-12-11): textos de equipo mínimo](#adenda-2-2026-12-11-textos-de-equipo-mínimo) al final de este documento.
 
 ---
 
@@ -911,5 +913,118 @@ Memoria consultada por sistema de archivos (ADR 040 con su Adenda 1, la spec HU-
 - **P-UX-17.** Confirmar que la duración mínima común de «Guardando…» (AD1.1.1, regla 3) cabe en el presupuesto de ≤ 3,5 s y que `frontend-dev` la mide en las tablets del piloto.
 
 ---
+
+Diseño UX listo para el arquitecto
+
+## Adenda 2 (2026-12-11): textos de equipo mínimo
+
+> **Origen:** [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 040 - Marcaje Sin Conexion en el Quiosco|ADR 040]], sección «Adenda 2 (2026-12-11)», punto B6, aprobada por el dueño el 2026-12-11. Proyecto: [[GeboArt.Dev/Proyectos/CheckIn/CheckIn]]. Textos revisados en `src/lib/kiosk-offline/station-texts.ts` (B6 del quiosco, en «usted»), `src/lib/kiosk-offline/panel/connectivity-view.ts` y `src/app/admin/dispositivos/device-capability-note.tsx` (D1), rama `development` sin confirmar. Design system: [[GeboArt.Dev/Proyectos/CheckIn/MASTER|MASTER.md]], sin tokens nuevos.
+
+### AD2.1 Criterios aplicados
+
+1. **El marcaje con internet nunca parece bloqueado.** Todo texto de «no compatible» dice qué sigue funcionando antes o junto a lo que no funciona.
+2. **Causa y luego acción.** La etiqueta «Motivo:» precede hoy a instrucciones («Motivo: Abra CheckIn en Safari…»), lo que no se lee bien. Cada motivo pasa a decir primero qué ocurre y después qué hacer.
+3. **El aviso de «no probado» no alarma.** Como ningún equipo es nivel A, todo equipo compatible lo verá una vez por vinculación. Empieza con la buena noticia («puede marcar sin conexión»), dice que no hace falta hacer nada y solo pide avisar si nota lentitud. Se retira «lista de equipos probados» porque da a entender que existe una lista de la que el equipo queda fuera.
+4. **Sin jerga.** Se evitan «compatible con el marcaje sin conexión», «certificar», «garantiza conservar» y «demasiado antiguo», que suenan a fallo grave o a certificación legal.
+5. **Estilo del proyecto:** «usted», comillas latinas «», punto final en títulos como en K3.
+
+### AD2.2 Tabla de textos finales
+
+**Quiosco: aviso tras vincular y K0 (personas no técnicas, «usted»)**
+
+| Clave | Texto actual | Texto final | Motivo |
+|---|---|---|---|
+| `UNSUPPORTED_TITLE` | «Este equipo no puede marcar sin conexión» | «Este equipo no puede marcar sin conexión.» | Punto final, como los títulos de K3. |
+| `UNSUPPORTED_BODY` | «Puede usarlo para marcar con internet, como siempre. Si se va la conexión, este equipo no guardará marcas.» | «Puede seguir usándolo para marcar con internet, como siempre. Si se va la conexión, no guardará marcas hasta que vuelva la red.» | «Seguir» refuerza que nada cambia con internet; «hasta que vuelva la red» muestra que es temporal y coincide con K3.7. |
+| `UNSUPPORTED_REASON_LABEL` | «Motivo:» | Sin cambios: «Motivo:» | Vale porque los motivos pasan a empezar por la causa (criterio 2). |
+| `UNSUPPORTED_FOOTER` | «Pida a su administrador la lista de equipos compatibles.» | «Si necesita marcar sin conexión, pida a su administrador la lista de equipos compatibles.» | Deja claro que cambiar de equipo es opcional y que no hace falta para marcar con internet. |
+| `DEVICE_NOTICE_BUTTON` | «Entendido» | Sin cambios: «Entendido» | Claro y breve. |
+| `UNCERTIFIED_NOTICE` | «Este equipo puede marcar sin conexión, pero aún no está en la lista de equipos probados.» | «Este equipo puede marcar sin conexión.» | Primera línea y nombre accesible del diálogo: solo la buena noticia. El «pero» y la «lista» de la que queda fuera generaban alarma. |
+| `UNCERTIFIED_NOTE` (nueva, segundo párrafo del aviso nivel B) | — | «Todavía no hemos probado este modelo de equipo. No tiene que hacer nada: si nota que las marcas sin conexión tardan en guardarse, avise a su administrador.» | Informa sin alarmar, dice que no hace falta hacer nada y da una sola acción condicional. Al certificar una clase de equipo, solo desaparece este párrafo. |
+| `NO_WAKE_LOCK_TEXT` (aviso y motivo) | «Configure el bloqueo automático de la pantalla en "Nunca".» | «Para que la pantalla no se apague sola, en los ajustes del equipo ponga el bloqueo automático de la pantalla en «Nunca».» | Explica para qué sirve y dónde se cambia; comillas latinas. |
+| `LOW_MEMORY_TEXT` (aviso y motivo) | «Este equipo tiene poca memoria; las marcas sin conexión pueden tardar más.» | «Este equipo tiene poca memoria: sin conexión, cada marca puede tardar unos segundos más en guardarse.» | «Tardar más» era ambiguo (guardarse o enviarse) y sonaba indefinido; se acota la consecuencia. |
+| `DEVICE_REASON_TEXT` de `NO_STORAGE_API`, `NO_WASM_SIMD`, `NO_WEBCRYPTO_P256`, `NO_INDEXEDDB`, `NO_SERVICE_WORKER` (constante `OUTDATED`) | «El sistema o el navegador de este equipo es demasiado antiguo. Actualícelo a iPadOS 17 o Android 10, o a una versión posterior.» | «El sistema o el navegador de este equipo está desactualizado. Actualícelo: en iPad, a iPadOS 17 o posterior; en Android, a Android 10 o posterior con Chrome al día; en computadora, deje Chrome o Edge al día.» | «Demasiado antiguo» suena a equipo inservible. Se añade la computadora (nivel B de la ficha B2, prueba del dueño con portátiles) y Chrome al día en Android (piso de B1). |
+| `DEVICE_REASON_TEXT.INSECURE_CONTEXT` (hoy comparte `OUTDATED`) | Igual que la fila anterior | «CheckIn no se abrió por una conexión segura. Ábralo desde su icono en la pantalla de inicio; si sigue igual, avise a su administrador.» | No es un problema de antigüedad: pedir que actualice el equipo lo confunde. Exige separar este código de la constante compartida. |
+| `DEVICE_REASON_TEXT.UNSUPPORTED_BROWSER` | «Abra CheckIn en Safari (iPad) o en Chrome (Android) y añádalo a la pantalla de inicio.» | «CheckIn está abierto en un navegador que no sirve para marcar sin conexión. Ábralo en Safari (iPad), en Chrome (Android) o en Chrome o Edge (computadora) y añádalo a la pantalla de inicio.» | Empieza por la causa (criterio 2) y cubre la computadora. Cubre también las apps integradas (WhatsApp, Instagram…) sin nombrarlas. |
+| `DEVICE_REASON_TEXT.NOT_INSTALLED` | «Abra CheckIn desde su icono en la pantalla de inicio, no desde el navegador.» | «CheckIn está abierto como página web. Añádalo a la pantalla de inicio (en iPad, con el botón Compartir) y ábralo desde su icono.» | El texto actual daba por hecho que el icono ya existe. Se evita citar el nombre exacto del menú de iPadOS, que cambia según la región. |
+| `DEVICE_REASON_TEXT.NO_CAMERA` | «Este equipo no tiene una cámara frontal disponible.» | «Este equipo no tiene una cámara frontal que CheckIn pueda usar. Compruebe que CheckIn tenga permiso para usar la cámara o use otro equipo.» | La comprobación también falla por permiso o por resolución menor de 640×480; ahora hay una acción. |
+| `DEVICE_REASON_TEXT.LOW_QUOTA` | «Este equipo tiene poco espacio libre. Libere al menos 2 GB y vuelva a abrir CheckIn.» | «Este equipo tiene poco espacio libre. Borre fotos, videos o apps que no use hasta dejar al menos 2 GB libres y vuelva a abrir CheckIn.» | «Libere» es abstracto; se dice cómo. |
+| `DEVICE_REASON_TEXT.NOT_PERSISTED` | «Este equipo no garantiza conservar las marcas guardadas. Abra CheckIn desde la pantalla de inicio y vuelva a intentarlo.» | «Este equipo no deja a CheckIn guardar marcas de forma permanente. Cierre CheckIn y ábralo desde su icono en la pantalla de inicio, no en una ventana privada.» | «No garantiza conservar las marcas guardadas» hace pensar que se perdieron marcas, cuando aún no hay ninguna. Se nombra la causa frecuente (ventana privada). |
+| `UNSUPPORTED_DETAIL` (línea de detalle de K0, estado 5) | «Este equipo no es compatible con el marcaje sin conexión.» | «Este equipo no puede guardar marcas sin internet.» | Lo leen los colaboradores: habla del efecto y no del término técnico. |
+| Banda de K0, estado 5, cuando la causa es `UNSUPPORTED` (**recomendación**: cambia un texto aprobado de K0) | «Sin conexión · No se pueden guardar más marcas · Avise al supervisor» | «Sin conexión · Este equipo no guarda marcas sin internet · Avise al supervisor» | «Más marcas» es falso en un equipo que nunca pudo guardar ninguna. Si se adopta, `UNSUPPORTED_DETAIL` deja de mostrarse porque repetiría la banda. Ver P-UX-18. |
+| Panel de la estación para un equipo `UNSUPPORTED` (**nuevo**, hallazgo H-1) | Hoy aparece el de `NOT_READY`: «Marcaje sin conexión no disponible.» / «Este equipo no tiene la lista de colaboradores de la sucursal. Avise a su supervisor…» | Título: «Marcaje sin conexión no disponible.» Cuerpo: «Este equipo no puede guardar marcas sin internet. Inténtelo cuando vuelva la red o avise a su supervisor para registrar su marca.» | El texto actual da una causa falsa (la lista de colaboradores). El nuevo coincide con K3.7. |
+
+**Panel D1 (administrador)**
+
+| Clave | Texto actual | Texto final | Motivo |
+|---|---|---|---|
+| `capabilityView`, nivel `UNSUPPORTED` | «No compatible con el marcaje sin conexión: {motivos}» (sin códigos: «…: equipo no soportado») | «No puede marcar sin conexión (con internet marca con normalidad). Motivo: {motivos}» («Motivos:» si hay más de uno; sin códigos, sin la parte «Motivo:») | En negrita y con «No compatible» al principio, se podía leer como un quiosco inservible. El paréntesis descarta que el marcaje con internet esté bloqueado. «Equipo no soportado» no aportaba nada. |
+| `capabilityView`, nivel `OK` o `WARN` («Compatible sin certificar») | «Compatible sin certificar» o «Compatible sin certificar: {motivos}» | «Puede marcar sin conexión · modelo aún no probado» o «Puede marcar sin conexión · modelo aún no probado. Revise: {avisos}» | «Certificar» suena a certificación legal o de seguridad y saldrá en todos los quioscos. «Aún no probado» es lo que significa el nivel B. «Revise:» separa los avisos que piden una acción. Se mantiene el estilo `text-muted` sin negrita: es información, no alerta. |
+| `CAPABILITY_REASON_TEXT` de `NO_STORAGE_API`, `NO_WASM_SIMD`, `NO_WEBCRYPTO_P256`, `NO_INDEXEDDB`, `NO_SERVICE_WORKER` | «el sistema o el navegador es demasiado antiguo» | «el sistema o el navegador está desactualizado» | El mismo criterio que en el quiosco. |
+| `CAPABILITY_REASON_TEXT.INSECURE_CONTEXT` | «el sistema o el navegador es demasiado antiguo» | «CheckIn no se abrió por una conexión segura» | Es la causa real. |
+| `CAPABILITY_REASON_TEXT.NO_CAMERA` | «no tiene una cámara frontal disponible» | «no tiene una cámara frontal que CheckIn pueda usar» | Cubre permiso y resolución. |
+| `CAPABILITY_REASON_TEXT.NOT_INSTALLED` | «CheckIn no está abierto desde la pantalla de inicio» | «CheckIn está abierto como página web, no desde la pantalla de inicio» | Dice qué hay que corregir. |
+| `CAPABILITY_REASON_TEXT.UNSUPPORTED_BROWSER` | «el navegador no es compatible» | «se abrió en un navegador no compatible (use Safari en iPad o Chrome)» | El administrador necesita la acción, no solo el diagnóstico. |
+| `CAPABILITY_REASON_TEXT.LOW_QUOTA` | «tiene poco espacio libre» | «tiene poco espacio libre (menos de 2 GB)» | Da el umbral que el quiosco pide liberar. |
+| `CAPABILITY_REASON_TEXT.NOT_PERSISTED` | «no garantiza conservar las marcas guardadas» | «no deja a CheckIn guardar marcas de forma permanente» | El mismo criterio que en el quiosco. |
+| `CAPABILITY_REASON_TEXT.NO_WAKE_LOCK` | «no puede evitar el bloqueo de pantalla» | «la pantalla puede bloquearse sola (ponga el bloqueo automático en «Nunca»)» | Lenguaje llano y acción. |
+| `CAPABILITY_REASON_TEXT.LOW_MEMORY` | «tiene poca memoria» | Sin cambios: «tiene poca memoria» | Claro. |
+
+**Comprobación del aviso «no probado».** Con los textos finales, un equipo compatible ve una vez por vinculación: «Este equipo puede marcar sin conexión.» / «Todavía no hemos probado este modelo de equipo. No tiene que hacer nada: si nota que las marcas sin conexión tardan en guardarse, avise a su administrador.» / [Entendido]. No usa palabras de riesgo («pero», «lista», «certificar», «no garantiza»), no pide decidir nada y su tono visual es informativo (AD2.3).
+
+**Comprobación del marcaje con internet.** Ningún texto final dice ni insinúa que no se pueda marcar con internet: el quiosco lo afirma en `UNSUPPORTED_BODY` y D1 en el paréntesis. Los textos de K0 y del panel de la estación solo aparecen sin red.
+
+### AD2.3 Ajustes visuales y de accesibilidad (para `frontend-dev`, sin tokens nuevos)
+
+- **Tono del aviso de nivel B.** Hoy usa borde y círculo `warning` con el icono `Info`. Propuesta: tono `info` (borde `border-info`, círculo `bg-info-bg text-info`) cuando el nivel es `OK`, y `warning` solo cuando hay avisos `WARN` que piden actuar (`NO_WAKE_LOCK`, `LOW_MEMORY`). El ámbar en todos los equipos contradice el criterio 3.
+- **Diálogo** (`DeviceCheckNotice`): añadir `aria-describedby` con los párrafos y los motivos, para que el lector de pantalla lea el contenido al abrirse y no solo el título. Escape debe cerrar el diálogo igual que «Entendido» (checklist §8: «Escape cierra diálogos»). Con un solo control enfocable, el foco ya queda dentro.
+- **Varios motivos:** una línea «Motivo:» por motivo distinto (comportamiento actual de `deviceReasonLines`); como mucho 3 líneas visibles. Si hubiera más, se ven todas con desplazamiento dentro del diálogo, sin cortar texto.
+
+### AD2.4 Checklist WCAG 2.1 AA (Adenda 2)
+
+- [x] **Contraste ≥ 4.5:1:** quiosco con `text-fg` y `text-muted` sobre `bg-surface` (pares verificados en `contrast.test.ts`); D1 con `text-fg` (`UNSUPPORTED`) y `text-muted` (nivel B) en `text-sm`. Los bordes `error`, `warning` e `info` del diálogo superan 3:1 con los pares ya existentes.
+- [x] **Información no solo por color:** el diálogo lleva título o primera línea con texto e icono (`Ban` / `Info`); en D1, icono `AlertTriangle` o `Info` más texto completo.
+- [x] **Objetivos ≥ 44 × 44 px:** «Entendido» con `min-h-11` (44 px) y relleno horizontal de sobra. No hay controles nuevos.
+- [x] **Foco visible:** «Entendido» con `focus-visible:outline-2 outline-ring`; recibe el foco al abrirse.
+- [ ] **Teclado:** falta Escape para cerrar (AD2.3). Tab y Enter ya funcionan.
+- [ ] **Lectores de pantalla:** falta `aria-describedby` (AD2.3). Nombre accesible correcto: título (`UNSUPPORTED`) o primera línea (nivel B).
+- [x] **Texto mínimo:** quiosco `text-lg` (cuerpo) y `text-base` (pie); D1 `text-sm` (14 px).
+- [x] **Idioma y lectura:** frases de 1 o 2 oraciones, sin siglas salvo nombres de sistemas (iPadOS, Android) y navegadores.
+
+### AD2.5 Responsive
+
+El diálogo (`max-w-lg`) y los textos finales envuelven sin desbordarse a 360 px y con zoom al 200 %. El texto más largo (`OUTDATED`, unos 200 caracteres) ocupa 4 o 5 líneas en `text-lg` en una tableta de 8″. En D1, la nota de compatibilidad ocupa su propia línea en la tabla y en las tarjetas de menos de 640 px, sin ocultar datos.
+
+### AD2.6 Decisiones visuales para README (Adenda 2)
+
+1. **Un equipo que no puede marcar sin conexión lo dice sin asustar.** El quiosco explica la causa y qué hacer, y recuerda que con internet se marca como siempre.
+2. **Los equipos compatibles aún no probados reciben un aviso tranquilo y único.** Empieza con «puede marcar sin conexión» y solo pide avisar si nota lentitud; en el panel se muestra como «modelo aún no probado».
+
+### AD2.7 Necesidades de datos para el arquitecto (Adenda 2)
+
+- El panel de la estación necesita saber que la causa del bloqueo es «equipo no compatible», distinta de `NOT_READY` (H-1).
+- La banda de K0 necesita la misma causa si se adopta P-UX-18.
+- `INSECURE_CONTEXT` necesita su propio texto: hay que separarlo de la constante compartida `OUTDATED`.
+- El aviso de nivel B necesita el nivel (`OK` o `WARN`) para elegir el tono (ya disponible en `DeviceAssessment`).
+
+### AD2.8 Hallazgos
+
+- **H-1 (Importante).** En un equipo `UNSUPPORTED`, `bootstrapOffline` no crea identidad y `blockReason()` devuelve `NOT_READY`. Sin red, la estación muestra «Este equipo no tiene la lista de colaboradores de la sucursal», que es una causa falsa. Evidencia: `src/app/kiosk/kiosk-offline-host.tsx:186-189`, `src/lib/kiosk-offline/punch-service.ts:110` y `src/lib/kiosk-offline/station-texts.ts:47-52`. Corrección propuesta: el panel nuevo de AD2.2.
+
+### AD2.9 Trazabilidad (Adenda 2)
+
+| Comando `search.py` (ui-ux-pro-max) | Resultado elegido |
+|---|---|
+| `"error message plain language" --domain ux -n 2` | Error Messages / Error Placement → motivos específicos con causa y acción; anuncio por el diálogo (`aria-describedby`) |
+| `"warning dialog tone" --domain ux -n 2` | Sin resultados; reintento `"dialogs alert severity" --domain ux -n 2` → solo Confirmation Dialogs (no aplica). **Fallback sin coincidencia** para el tono del aviso: se usa la semántica de `MASTER.md` §1 (`info` = sin conexión e informativo; `warning` = requiere acción) |
+| `"modal dialog keyboard escape" --domain ux -n 2` | Focus States / Keyboard Navigation → foco visible en «Entendido», Escape y orden de Tab |
+| `"status color only" --domain ux -n 2` | Color Only → icono y texto en el diálogo y en D1 |
+
+Memoria consultada por sistema de archivos: ADR 040 (Adenda 2, B0-B11), esta nota UX (K0, K3, D1, §7, §8) y el código citado. El MCP de grafo no estaba disponible en esta sesión.
+
+### AD2.10 Preguntas abiertas (Adenda 2)
+
+- **P-UX-18 (dueño).** ¿Se cambia la banda aprobada de K0 (estado 5) cuando la causa es un equipo no compatible? **Recomendación:** sí, porque «No se pueden guardar más marcas» es falso en ese caso.
+- **P-UX-19 (dueño).** Sustituir la etiqueta «Compatible sin certificar» de B2/B6 por «Puede marcar sin conexión · modelo aún no probado» en D1. **Recomendación:** sí. «Nivel B» sigue siendo el término interno en la documentación.
 
 Diseño UX listo para el arquitecto

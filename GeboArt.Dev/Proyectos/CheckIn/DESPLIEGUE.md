@@ -189,7 +189,8 @@ Nada de esto lo ejecuta el flujo de agentes: las migraciones, las claves y el en
 
 1. `20261210000500_kiosk_offline_queue`: bandeja `KioskOfflineSubmission`, campos de `Device`, `Branch`, `Company`, `Punch` y `DailyBranchCut`.
 2. `20261210000600_kiosk_offline_selfie_omission`: omisión de selfie por aviso sin aceptar (Adenda 1).
-3. Antes del merge: respaldo (`pg_dump`) y ensayo en una base desechable; la base `checkin` no se toca desde el flujo de agentes.
+3. `20261211000100_device_offline_capability` (Adenda 2): una columna `Device.offlineCapabilityJson JSONB` anulable; aditiva, sin reescritura de datos. Ensayada en una base desechable (`migrate deploy` y `migrate diff` sin diferencias). La aplica el dueño.
+4. Antes del merge: respaldo (`pg_dump`) y ensayo en una base desechable; la base `checkin` no se toca desde el flujo de agentes.
 
 ### 2. Claves y variables (solo nombres; nunca valores en el repo)
 
@@ -214,10 +215,56 @@ Crear las tres claves como secretos del GitHub Environment `production` (y `stag
 
 ### 4. Orden de despliegue
 
-1. Base de datos: aplicar las dos migraciones (con el flag apagado la interfaz no cambia).
+1. Base de datos: aplicar las tres migraciones (con el flag apagado la interfaz no cambia).
 2. Backend: desplegar con las tres claves ya cargadas; el guard de arranque falla en producción si el flag está encendido y falta alguna.
 3. Frontend (quiosco, panel y service worker `checkin-pwa-v4`).
 4. Cron: `biometrics-jobs.yml` tiene un paso nuevo `kiosk-offline` (`POST /api/internal/kiosk-offline/jobs`, cada hora, con `CRON_SECRET` y `APP_URL`). Confirmar que responde 200 y que el JSON trae `processed`.
 5. Acceso Guiado o fijación de pantalla en cada tablet del quiosco (necesario para que el modo sin conexión no se pueda cerrar).
 6. Encender `CHECKIN_FLAG_KIOSK_OFFLINE=on` (decisión del dueño). La compuerta de consentimiento sigue vacía: hasta que una versión del aviso cubra el guardado temporal, `setBranchKioskOffline` responde `CONSENT_NOT_READY` y ninguna sucursal puede activar el modo.
 7. Rollback: flag en `off` y redesplegar; las tablas son aditivas.
+
+### 5. Equipo del quiosco (Adenda 2, 2026-12-11)
+
+**Piloto sin tablet de referencia.** El dueño hará el piloto con un iPhone y portátiles, sin tablet de referencia: **ninguna clase de equipo queda en nivel A hasta probar una tablet real** (S-1 a S-4 en una tableta de la clase B4). Todo equipo que pase la comprobación de capacidades es nivel B y D1 le muestra «Compatible sin certificar». El iPhone sirve para validar WebKit y Safari (S-1, S-3, S-4); los portátiles, el camino Windows o macOS con Chrome o Edge.
+
+#### Ficha del equipo mínimo
+
+| Rasgo | Mínimo (por debajo, el modo sin conexión no está disponible) | Recomendado |
+|---|---|---|
+| iPad | iPadOS 17.0 con Safari y CheckIn en la pantalla de inicio. Hasta iPadOS 18.3 no hay Wake Lock en la app: bloqueo automático en «Nunca» | iPadOS 18.4 o posterior, con parches vigentes |
+| Android | Android 10 con Chrome estable actualizado, Google Play y CheckIn instalado | Android 13 o posterior, con 2 años de parches por delante |
+| Windows | Windows 10 22H2 u 11 Pro (Acceso asignado), Chrome o Edge estable, PWA instalada y webcam. Nivel B | Windows 11 Pro |
+| ChromeOS | Chromebook dentro de su fecha de fin de actualizaciones. Nivel B; el modo kiosco gestionado exige licencia (Nivel 3) | |
+| RAM | 3 GB | 4 GB |
+| Almacenamiento | Cuota libre del origen de al menos 512 MiB y 2 GB libres en el equipo | 64 GB, con 4 GB libres |
+| Cámara | Una cámara hacia la persona que entregue 640×480 a 15 fps o más | Frontal de 2 MP o más; en tabletas, en el borde horizontal si el soporte es horizontal |
+| Pantalla | 8 pulgadas, 1280×800, táctil | 10 a 11 pulgadas |
+| Procesador | 64 bits, 4 núcleos | Gama baja de 2022 o posterior, 8 núcleos |
+| Alimentación | Batería propia | Cargador fijo y soporte antirrobo |
+| Rendimiento | Detección ≤ 300 ms (p95); marca completa ≤ 3,5 s (p95); 1.000 sobres de unos 110 KiB sin `STORAGE_FULL` | |
+
+- **Nivel A (certificado):** clase de equipo que pasó S-1, S-2, S-3 y S-4. Se activa sin aviso. Hoy no hay ninguna.
+- **Nivel B (compatible):** pasa la comprobación de capacidades pero su clase no se ha medido. Se puede activar; D1 muestra «Compatible sin certificar».
+- **No soportado:** no pasa la comprobación. El marcaje con internet funciona como siempre; D1 muestra «No compatible con el marcaje sin conexión» y el motivo.
+- Los teléfonos cumplen los mismos mínimos, pero no se recomiendan como quiosco.
+
+#### Equipos no soportados (el modo sin conexión no está disponible; con internet sigue funcionando)
+
+- iPadOS anterior a 17 y Android anterior a 10.
+- En iPad, cualquier navegador que no sea Safari con CheckIn en la pantalla de inicio (Chrome, Edge y Firefox para iOS).
+- Navegadores integrados en otras apps (WhatsApp, Instagram, Facebook, TikTok, Gmail, Telegram) y WebView de Android.
+- Firefox para Android, Samsung Internet, Opera, Mi Browser y Huawei Browser.
+- Navegación privada o de incógnito.
+- Equipos sin cámara hacia la persona, o cuya cámara no entregue 640×480.
+- Equipos con menos de 512 MiB de cuota libre o sin persistencia concedida.
+- CheckIn abierto en una pestaña normal en lugar de la app instalada.
+- No comprar para el piloto: tabletas de 2 GB o con Android Go, tabletas sin Google Play ni Chrome, equipos con Android 9 o anterior, iPads que no lleguen a iPadOS 17.
+
+#### Preparación del equipo (en este orden)
+
+1. Actualizar el sistema y el navegador a la versión mínima y comprobar que hay al menos 2 GB libres.
+2. Abrir CheckIn en Safari (iPad) o Chrome (Android), vincular el equipo y añadirlo a la pantalla de inicio (Compartir, «Añadir a pantalla de inicio»; en Chrome, «Instalar app»); abrirlo desde ese icono, nunca desde el navegador.
+3. Permitir la cámara cuando se pida y no usar navegación privada.
+4. Activar Acceso Guiado (iPad) o Fijación de pantalla (Android); en Windows, Acceso asignado.
+5. Si el equipo no admite Wake Lock (iPadOS hasta 18.3), poner el bloqueo automático de la pantalla en «Nunca».
+6. Conectar el cargador y fijar el equipo con el soporte antirrobo; confirmar en D1 que el equipo aparece sin «No compatible».

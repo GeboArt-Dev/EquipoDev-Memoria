@@ -402,7 +402,7 @@ Commit `ef1d6a3` en `development` (2026-12-11), autorizado por el dueño. Migrac
 
 ## Adenda 2 · backend
 
-Origen: Adenda 2 del [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 040 - Marcaje Sin Conexion en el Quiosco|ADR 040]] (B13). Sin commits. Estado: contrato publicado (2026-12-11); el resto se completa al cierre de la tarea.
+Origen: Adenda 2 del [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 040 - Marcaje Sin Conexion en el Quiosco|ADR 040]] (B13). Sin commits. Estado: B13 y B14 completos. tsc limpio; vitest 336 archivos y 4.809 pruebas en verde (125 omitidas sin base); build correcto.
 
 ### Contrato de `capability` (para frontend, F17 a F20)
 
@@ -412,3 +412,80 @@ Origen: Adenda 2 del [[GeboArt.Dev/Proyectos/CheckIn/ADR/ADR 040 - Marcaje Sin C
 - **`device-key`:** `ineligibleReason` puede valer `"NOT_PERSISTED" | "LOW_QUOTA" | "UNSUPPORTED_DEVICE"`. `/api/kiosk/offline/config` sigue respondiendo `enabled: false, reason: "DEVICE_NOT_ELIGIBLE"` (sin campo nuevo).
 - **Cuota:** `MIN_FREE_QUOTA_BYTES` = 512 MiB. `meetsMinimum` en el cliente (F17) lo decide frontend.
 - **D1 (datos, para F20):** `DeviceOfflineView.capability: { kind: "UNSUPPORTED" | "UNCERTIFIED"; text: string; reasons: CapabilityCode[] } | null` (`null` si nunca reportó). Componente de lectura propio en `src/app/admin/dispositivos/device-capability-note.tsx`, ya conectado en `device-table.tsx`: frontend no necesita tocarlo.
+
+### Cambios (B13 y B14)
+
+- **Cuota:** `MIN_FREE_QUOTA_BYTES` = 512 MiB (`policy.ts`); `evaluateEligibility(storage, unsupportedDevice?)` devuelve `UNSUPPORTED_DEVICE` si se indica.
+- **Latido:** `capabilitySchema` estricto en `schemas.ts` (catálogo de 13 códigos en `capability.ts`, máximo 12 sin repetidos, `UNSUPPORTED` con al menos un motivo). `recordContact` lo guarda en cookie y firmado; informe idéntico y de menos de 1 h no escribe. Con `UNSUPPORTED`, la cola firmada no vuelve elegible al equipo; sin informe nuevo, un equipo ya marcado sigue marcado. `registerDeviceKey` respeta la marca.
+- **Migración aditiva** `20261211000100_device_offline_capability` (`Device.offlineCapabilityJson JSONB`): ensayada con `DATABASE_URL` y `DIRECT_URL` fijadas en una base desechable creada y borrada (más su base sombra); `migrate deploy` correcto y `migrate diff` sin diferencias. La base `checkin` no se tocó. La aplica el dueño.
+- **D1:** `capabilityView` y `CAPABILITY_REASON_TEXT` en `panel/connectivity-view.ts` (los textos de motivo los valida `ux-designer`); `page.tsx` entrega el JSON solo a ADMIN; componente `device-capability-note.tsx` conectado en `device-table.tsx` (tabla y tarjetas). OK y WARN se ven como «Compatible sin certificar» porque ninguna clase es nivel A.
+- **B14:** [[GeboArt.Dev/Proyectos/CheckIn/DESPLIEGUE]] sección 5 (ficha A y B, lista de no soportados, preparación del equipo y nota del piloto sin tablet) y la migración añadida a la lista.
+
+### Archivos tocados
+`src/lib/kiosk-offline/{capability(nuevo),policy,telemetry,schemas,service,route-support}.ts`, `panel/connectivity-view.ts`, `src/app/api/kiosk/heartbeat/route.ts`, `src/app/admin/dispositivos/{page.tsx,device-table.tsx,device-capability-note.tsx(nuevo)}`, `prisma/schema.prisma`, migración nueva; pruebas `telemetry.test.ts`, `service-capability.test.ts` (nuevo), `panel/connectivity-view.test.ts`, `tests/kiosk-offline-capability.test.ts` (nuevo).
+
+### Pendientes
+- Aplicar la migración (dueño). `ux-designer` valida los textos de motivo de D1.
+- F17 debe enviar `capability` en el latido y tratar `meetsMinimum = false` como `LOW_QUOTA` en el cliente.
+
+## Adenda 2 · frontend
+
+Autor: frontend-dev · 2026-12-11 · Tareas F17 a F20, versión 0.6.1. Sin commits. Sin flag no cambia nada: el host solo existe con `KIOSK_OFFLINE`.
+
+### Archivos
+Nuevos: `src/lib/kiosk-offline/{device-check,device-probe,qr-reader}.ts` y sus pruebas, `device-texts.test.tsx`. Modificados: `bootstrap.ts` (estado `UNSUPPORTED`, dependencia `assess`), `heartbeat.ts` y `use-kiosk-connection.ts` (`capability`), `connection-view.ts` (detalle de K0), `station-texts.ts`, `shell-warmup.ts` (`prepareAndWarmShell`), `kiosk-offline-host.tsx`, `kiosk-offline-views.tsx` (`useQrScan`, `DeviceCheckNotice`), `deactivation-modal.tsx`, `kiosk-connection-status.tsx`, `terminal-view.tsx`, `tests/kiosk-offline-sw-shell.test.ts`, `package.json` y `package-lock.json`.
+
+### Decisiones
+- **F17.** `assessKioskDevice` es pura; `probeKioskDevice` es el adaptador. Usa el catálogo de `capability.ts` del backend. `bootstrapOffline` comprueba antes de pedir config o generar claves; con UNSUPPORTED devuelve `UNSUPPORTED` (ya no se confunde con `NETWORK`). `capacityMeetsMinimum = false` genera `LOW_QUOTA` y bloquea. El resultado se guarda en `meta` con el hash del agente. La cámara se abre una sola vez por agente (resultado en caché) para no competir con la estación; **riesgo por verificar en el iPhone:** en iOS un segundo `getUserMedia` puede silenciar el primero. `NOT_PERSISTED` queda solo en el servidor (excepción D-2).
+- **Vinculación.** En vez de tocar `activation-view`, `/pair` y OTP, el aviso se muestra en la primera carga de la estación tras vincular (clave `device-check-ack` = `deviceId`): cubre los tres flujos. Agentes de iOS en modo instalado no llevan `Safari/`, por eso no se usa como criterio.
+- **Nivel B.** Ningún equipo es nivel A: todo equipo compatible ve «aún no está en la lista de equipos probados» una vez por vinculación.
+- **F18.** `QrReaderPort` y `createQrReader` (nativo si anuncia `qr_code`; si no, `jsqr` por `import()`). `QrScanLoop` valida forma y ≤ 2.048 caracteres, procesa una vez por texto repetido y se detiene al cerrar K4. Pegar el código sigue visible. `applyConstraints` a 1280x720 no se implementó: depende de S-4.
+- **F19.** El host llama `prepareAndWarmShell`: carga el detector y el fragmento de jsqr (solo import, sin lector) y luego lista recursos. Prueba del service worker: el fragmento listado se guarda y se sirve con la red caída. En el build, jsqr queda en su propio fragmento.
+- **F20.** D1 lo hizo el backend (`device-capability-note.tsx`); frontend no lo duplicó.
+- **Dependencias.** `jsqr` 1.4.0 exacta en `dependencies`. **Desviación:** `qrcode` ya era dependencia de producción (QR de emparejamiento y de borrado en D1), así que no pasa a `devDependencies`; se fijó en 1.5.4.
+
+### Textos provisionales (pendientes de `ux-designer`)
+Todos los de B6 en `station-texts.ts` (título, cuerpo, motivos, pie, «Entendido», aviso, bloqueo y memoria, detalle de K0) y las líneas del lector («Si no se lee, pegue aquí…», «No se pudo iniciar el lector…»). El aviso «sin certificar» no tiene título propio.
+
+### Verificación
+`tsc` limpio; `vitest` 340 archivos y 4.884 pruebas en verde (125 omitidas sin base); `npm run build` correcto.
+
+### Pendientes
+Spikes S-1, S-2 y S-4 en iPhone y portátiles; validar la lectura del QR del fixture a 640x480 con cámara real; textos de `ux-designer`.
+
+## Adenda 2 · correcciones UX y QA
+
+Autor: frontend-dev · 2026-12-11 · Versión 0.6.1, sin commits. Origen: UX Adenda 2 (AD2.2, AD2.3, H-1) y QA Adenda 2 (A2-1, A2-2, H-6). Relacionado: [[GeboArt.Dev/Proyectos/CheckIn/UX/UX - marcaje-offline-quiosco]], [[GeboArt.Dev/Proyectos/CheckIn/QA/QA - marcaje-offline-quiosco]], [[GeboArt.Dev/Proyectos/CheckIn/CheckIn]].
+
+### Cambios
+- **Textos finales.** `station-texts.ts`, `panel/connectivity-view.ts` y `device-capability-note.tsx` aplican la tabla AD2.2: clave nueva `UNCERTIFIED_NOTE`, `INSECURE_CONTEXT` con texto propio, motivos con causa primero y marca «provisional» retirada. P-UX-18 (banda de K0 «Este equipo no guarda marcas sin internet», sin línea de detalle) y P-UX-19 («Puede marcar sin conexión · modelo aún no probado») quedan como **provisionales del orquestador** hasta que el dueño responda.
+- **H-1.** Nueva razón de panel `UNSUPPORTED` (`StationPanelReason`): el host la expone cuando el equipo es no compatible y el bloqueo era `NOT_READY` o `NO_ROSTER`; el panel dice «Este equipo no puede guardar marcas sin internet…» en vez de culpar a la lista de colaboradores.
+- **Accesibilidad.** Escape cierra el aviso (`closeOnEscape`, ambos tipos), `aria-describedby` con cuerpo, motivos y pie, y tono `info` para el equipo no probado sin avisos (`warning` solo con `NO_WAKE_LOCK` o `LOW_MEMORY`; `error` para no compatible).
+- **A2-2.** `DeviceCheckNotice` es modal solo para `UNSUPPORTED`; OK y WARN ven una región no modal fija abajo, descartable, una vez por vinculación (misma clave `device-check-ack`).
+- **A2-1.** Nuevo `camera-session.ts`: la estación abre su cámara con `openStationCamera` y el sondeo lee `getSettings()` de su pista viva; si la estación no la tiene, el sondeo abre una propia y la cierra antes de devolver, y la estación espera. Además se corrige que un `getUserMedia` resuelto tras desmontar quedaba sin parar. De paso el sondeo pide `facingMode: "user"` (cierra A2-3).
+- **H-6.** El test HU-7 de `tests/qa-adr040-offline.integration.test.ts` ahora separa dos casos: re-vinculado tras **vencimiento** (se excusa, `ACCEPTED`) y re-vinculado tras **revocación** (manda la revocación, `REJECTED` / `KIOSK_REVOKED_AFTER`).
+
+### Pruebas añadidas
+`camera-session.test.ts` (6 de concurrencia con cuenta de pistas vivas, máximo 1, y cableado por fuente), `device-texts.test.tsx` (textos finales, tono, no modal, `aria-describedby`, Escape), `kiosk-offline-station.test.tsx` (panel H-1), `connectivity-view.test.ts` (textos de D1) y la separación de H-6.
+
+### Verificación
+`tsc` limpio; `vitest` 342 archivos y 4.900 pruebas en verde (132 omitidas sin base); `npm run build` correcto. **H-6 no se ejecutó contra base real**: el entorno no tiene `CHECKIN_TEST_DB_URL` ni credenciales a mano y el acceso al `.env` fue denegado; queda pendiente crear la base desechable.
+
+### Pendientes
+Respuesta del dueño a P-UX-18 y P-UX-19; ejecutar H-6 con base desechable; pruebas M-1 y S-1 en equipo real (A2-1 sigue por confirmar en iOS).
+
+
+## CR 0.6.1 · observaciones
+
+Corregidas O-1 a O-5 y P-1 de [[GeboArt.Dev/Proyectos/CheckIn/Code-Review/CR - equipo-minimo-quiosco-v0-6-1|CR 0.6.1, Ronda 1]]. Sin commit.
+
+Ronda 2: corregidas O-1b (`while` en `probeCameraSettings`), O-2b (`close()` del `<dialog>` en `useLayoutEffect`), O-4b (región `aria-live` siempre montada) y O-5b (`UNSUPPORTED` sin motivos → `null`), cada una con prueba. tsc, vitest (4.909) y build en verde. Sin commit.
+
+- **O-1:** `camera-session.ts` espera al sondeo y a la apertura en curso, y lleva un contador de generación. Solo el stream vigente se registra; el obsoleto se detiene, y una apertura superada antes de abrir falla con `STATION_CAMERA_SUPERSEDED` sin abrir cámara. Pruebas: dos aperturas con resolución en orden inverso (máximo 1 pista viva, la vigente registrada) y dos aperturas esperando un sondeo.
+- **O-2:** el aviso de equipo no compatible es un `<dialog>` con `showModal()`, que atrapa el foco y deja inerte el resto (incluida la cabecera).
+- **O-3:** se quitó el listener de `document`. Escape llega por el evento `cancel` del `<dialog>` y por `onKeyDown` en la `section` del aviso compatible.
+- **O-4:** el aviso no modal va dentro de un contenedor `role="status" aria-live="polite"`.
+- **O-5:** `device-check.ts` añade `sanitizeReasons` (quita repetidos y códigos fuera de `CAPABILITY_CODES`, luego recorta a 12) y `normalizeStoredAssessment` (descarta lo guardado en `meta` si `level` no es válido). `toCapabilityReport` y el arranque del host los usan.
+- **P-1:** `deactivation-modal.tsx` pone `maxLength={MAX_QR_TEXT_LENGTH}` y valida con `isPlausibleWipeToken` antes de `applyToken`; si no cuadra, muestra `WIPE_INVALID_TEXT`.
+- **Pruebas ajustadas:** el catálogo de `qr-reader.test.ts` admite `deactivation-modal.tsx` como importador, y el de `device-check.test.ts` ya no espera repetidos.
+- **Verificación:** tsc limpio, vitest 342 archivos en verde (14 omitidos, los de base de datos) y build correcto.
