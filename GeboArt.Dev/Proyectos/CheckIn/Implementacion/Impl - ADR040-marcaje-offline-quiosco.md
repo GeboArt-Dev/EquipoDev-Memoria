@@ -395,3 +395,7 @@ Origen: [[GeboArt.Dev/Proyectos/CheckIn/Code-Review/CR - marcaje-offline-quiosco
 - Incluir el `.tflite` en el commit (CR). Decidir la prueba de posesión de `previousDeviceId` y el `migrate deploy` en cada push a `main`.
 - Si se quiere impedir la carrera en lugar de auditarla: restricción única en BD (requiere migración).
 
+
+## Entrega
+
+Commit `ef1d6a3` en `development` (2026-12-11), autorizado por el dueño. Migraciones `20261210000500` y `20261210000600` sin aplicar. Merge a main y despliegue: no autorizados.

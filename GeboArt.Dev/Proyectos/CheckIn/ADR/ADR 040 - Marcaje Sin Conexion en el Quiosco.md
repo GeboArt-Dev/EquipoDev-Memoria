@@ -5,6 +5,7 @@ proyecto: CheckIn
 numero: "040"
 estado: aprobado (dueño, 2026-12-10, con todas las recomendaciones del architect)
 adenda_1: "aprobada por el dueño 2026-12-10 (cambia §5.1, §5.5, §5.12 y UX K3.3)"
+adenda_2: "propuesta 2026-12-11, pendiente de aprobación del dueño"
 fecha: 2026-12-10
 autor: architect
 backlog: "#24 (relacionadas #19, #20, #25, #25b)"
@@ -1020,3 +1021,245 @@ Mientras no haya aprobación, la oleada 2 puede avanzar en todo lo demás. Queda
 - la K3.3 de F7;
 - la omisión en B5;
 - la bandera nueva de B6.
+
+## Adenda 2 (2026-12-11): equipo mínimo del quiosco y lector QR
+
+> **Estado: propuesta del architect, pendiente de aprobación del dueño.** Origen: decisión del dueño del 2026-12-11 («Pueden ser cualquier dispositivo con cámara. Sin embargo, debemos tener claro cuál es el dispositivo de gama más baja que se puede utilizar.»), el límite F9 de la [[GeboArt.Dev/Proyectos/CheckIn/Implementacion/Impl - ADR040-marcaje-offline-quiosco|Impl ADR 040]] (Safari de iPadOS sin `BarcodeDetector`) y el plan de piloto del [[GeboArt.Dev/Proyectos/CheckIn/QA/QA - marcaje-offline-quiosco|QA]] §9. Una vez aprobada, manda sobre §2.2 (elegibilidad), §3 (dependencias), §5.3, §5.7 y §7.0 donde los contradiga. Código revisado: `development`, commit `ef1d6a3` (v0.6.0), sin cambios.
+
+### B0 · Hechos verificados en el código (v0.6.0)
+
+| # | Hecho | Evidencia | Certeza |
+|---|---|---|---|
+| E-1 | Claves con WebCrypto, todas **no exportables**: ECDSA P-256 del equipo, ECDH P-256 efímera por sobre, HMAC-SHA-256 y AES-GCM-256 del padrón; se guardan como `CryptoKey` en IndexedDB. | `src/lib/kiosk-offline/crypto-client.ts:87, 107, 200-201` | [Seguro] |
+| E-2 | Toda transacción `readwrite` pide `durability: "strict"`. `persist()`, `persisted()` y `estimate()` se usan con respaldo silencioso: sin `estimate()` la cuota es 0. | `src/lib/kiosk-offline/store.ts:225, 549-563` | [Seguro] |
+| E-3 | Detector `@mediapipe/tasks-vision` **1.3.0**, `delegate: "CPU"`, modo `IMAGE`, BlazeFace de rango corto servido desde `/kiosk-face/`. El script copia solo `vision_wasm_internal.{js,wasm}` y el paquete 1.3.0 **no trae variante sin SIMD** (solo `vision_wasm_internal` y `vision_wasm_module_internal`). `FilesetResolver` carga los archivos SIMD solo si detecta soporte. Sin SIMD el detector no carga y la estación responde «No se pudo tomar la foto» (P-UX-15): no hay marca sin conexión. | `src/lib/kiosk-offline/face-detector.ts:22-26`; `scripts/copy-kiosk-face-assets.mjs:9-19`; `node_modules/@mediapipe/tasks-vision/wasm/`; documentación de `FilesetResolver` | [Seguro] |
+| E-4 | Cámara: `getUserMedia({ video: { facingMode: "user", width: { ideal: 640 }, height: { ideal: 480 } } })`. `facingMode` es preferencia, no exigencia (una webcam sin orientación también sirve). Selfie de 640×480 en WebP 0,82 o JPEG 0,85 (C-16). | `src/app/kiosk/terminal-view.tsx:280-286` | [Seguro] |
+| E-5 | Elegibilidad del servidor: `persisted` y cuota libre ≥ **150 MiB**. | `src/lib/kiosk-offline/telemetry.ts:7-8`; `policy.ts:17` | [Seguro] |
+| E-6 | Capacidad = mín(25 % del disponible, 250 MiB) ÷ tamaño medio (110 KiB por defecto). `meetsMinimum` (≥ 1.000) se calcula pero **ningún código de producción lo usa**. Con 150 MiB libres salen 37,5 MiB ÷ 110 KiB ≈ **349 marcas**: la elegibilidad no garantiza el piso de 1.000 del §2.2. | `store.ts:105-116`; `constants.ts:14-20`; búsqueda de `meetsMinimum` (solo en `store.test.ts`) | [Seguro] |
+| E-7 | `bootstrapOffline` no comprueba capacidades. Cualquier excepción (WebCrypto o IndexedDB ausentes, curva no soportada) acaba en `status: "NETWORK"`, que no se distingue de «sin red». `detectPlatform` solo lee el agente de usuario. | `src/lib/kiosk-offline/bootstrap.ts:49-52, 97-148` | [Seguro] |
+| E-8 | Lector QR de K4: solo `BarcodeDetector` (sondeo cada 500 ms); sin él, campo para pegar el código. | `src/app/kiosk/kiosk-offline-views.tsx:125-160`; `deactivation-modal.tsx:39, 53, 132-139` | [Seguro] |
+| E-9 | Service worker `checkin-pwa-v4`. El shell sin conexión se llena con los recursos **ya cargados** que la estación envía por `postMessage`: un fragmento JS diferido que nunca se cargó con red no estará en el shell. | `public/sw.js:7`; §2.9; Impl F8 | [Seguro] |
+| E-10 | Tiempos: «Guardando…» mínimo 1,2 s y máximo 3,5 s; 2 intentos de detección; intento en línea con límite de 6 s. | `constants.ts:59, 65-72` | [Seguro] |
+| E-11 | Screen Wake Lock se usa si existe; si no, no pasa nada. | `terminal-view.tsx:256-269` | [Seguro] |
+| E-12 | La autorización de borrado es un JWS ES256 compacto (`kid`, `purpose`, `sub`, `jti`, `iat`, `exp`): unos 300-350 caracteres, es decir, un QR denso en modo byte (versión 12-15, ≈ 65-77 módulos por lado). | `src/lib/kiosk-offline/crypto.ts:267-275`; fixture `wipeAuthorization.jws` | [Seguro] la forma; [Probable] la versión del QR |
+
+### B1 · Qué exige la implementación a la plataforma
+
+| Capacidad | La exige | Safari / iPadOS | Chrome | Certeza de la versión |
+|---|---|---|---|---|
+| WebCrypto ECDSA/ECDH P-256, HKDF, AES-GCM y `CryptoKey` no exportable en IndexedDB | E-1 | Baseline desde hace años | Baseline | [Seguro] (Baseline, §3) |
+| IndexedDB con `durability` | E-2 | 15 | 83 | [Seguro] MDN y caniuse; que Safari **respete** `strict` ante un corte de energía: [Especulando] hasta S-3 |
+| `persist()` / `persisted()` | E-2, E-5 | 15.2 | 55 | [Seguro] caniuse |
+| `estimate()` | E-2, E-5, E-6 | **17.0** | 61 | [Seguro] caniuse y WebKit («Storage API» completa en Safari 17). Sin ella la cuota es 0 y el equipo sale `LOW_QUOTA` |
+| WebAssembly SIMD (detector) | E-3 | **16.4** | 91 | [Seguro] caniuse |
+| `getUserMedia` en app de pantalla de inicio / PWA | E-4 | iPadOS 13.4+ | Baseline | [Probable] la versión exacta en iPadOS; irrelevante con el piso de 17 |
+| Service worker y Cache Storage (shell v4) | E-9 | Baseline | Baseline | [Seguro] |
+| Screen Wake Lock | E-11 | 16.4 en Safari; **en apps de pantalla de inicio solo desde 18.4** | 84 | [Seguro] notas de Safari 18.4 |
+| `BarcodeDetector` | E-8 | **No**: desactivado por defecto hasta iOS 27.2 (detrás de un ajuste experimental que, según reportes, falla desde iOS 18) | Android y ChromeOS: sí (83+). Windows y Linux de escritorio: no | [Seguro] Safari (caniuse); [Probable] Windows (notas de MDN) |
+| Actualizaciones de Chrome en Android | — | — | Chrome 139+ exige **Android 10** | [Seguro] anuncio de Chromium |
+| Modo kiosco | §2.2 | Acceso Guiado (todas las versiones) | Fijación de pantalla (Android 5+); en Windows, Acceso asignado | [Seguro] |
+
+**Conclusión.** El piso técnico real lo fijan `estimate()` en iPadOS (17.0) y la política de Chrome en Android (Android 10). Todo lo demás queda por debajo de esos dos pisos. La **detección de capacidades** de B6, no la versión declarada por el agente de usuario, decide si un equipo concreto puede activar el modo.
+
+### B2 · Ficha del equipo mínimo soportado
+
+| Rasgo | Mínimo (por debajo: modo offline no disponible) | Recomendado | Certeza |
+|---|---|---|---|
+| iPad | **iPadOS 17.0** con Safari, CheckIn añadido a la pantalla de inicio. Entre 17.0 y 18.3, sin Wake Lock en la app: «Bloqueo automático» en «Nunca» (aviso, no bloqueo) | iPadOS 18.4 o posterior, con parches de seguridad vigentes | [Seguro] piso (B1); [Probable] la política de aviso |
+| Android | **Android 10** con Chrome estable actualizado, servicios de Google Play (instalación como app, WebAPK) y CheckIn instalado | Android 13 o posterior, con al menos 2 años de parches por delante | [Seguro] Android 10; [Probable] la necesidad de Play para la instalación |
+| Windows | Windows 10 22H2 u 11 **Pro** (Acceso asignado) con Chrome o Edge estable, PWA instalada y webcam. Nivel B (compatible, no pilotado) | Windows 11 Pro | [Probable] |
+| ChromeOS | Chromebook dentro de su fecha de fin de actualizaciones. Nivel B. El modo kiosco gestionado exige licencia de administración (gasto, Nivel 3) | — | [Probable] |
+| RAM | **3 GB** | 4 GB | [Probable], pendiente de S-2 (WASM + modelo + vídeo + página abierta todo el día) |
+| Almacenamiento | Cuota libre del origen ≥ **512 MiB** (B3) y ≥ **2 GB libres** en el equipo | 64 GB en total, ≥ 4 GB libres | [Seguro] la aritmética de B3; [Probable] el margen de disco |
+| Cámara | Una cámara orientada a la persona (frontal o webcam) que entregue **640×480 a 15 fps o más**. Sin ella, no hay marca sin conexión (P-UX-15) | Frontal de 2 MP o más; en tabletas, frontal en el borde horizontal si el soporte es horizontal | [Seguro] el mínimo (E-4); [Probable] lo recomendado |
+| Pantalla | 8″ y 1280×800, táctil | 10-11″ | [Probable] (objetivos de 44 px, K0-K4 pensadas para tableta) |
+| Procesador | 64 bits, 4 núcleos o más | Chip de gama baja de 2022 o posterior, 8 núcleos | [Probable], lo confirma S-2 |
+| Alimentación | Batería propia (cubre la mayoría de los cortes, §8.1) | Cargador fijo y soporte antirrobo | [Seguro] (ADR §8.1) |
+| Rendimiento exigido en el equipo | Detección ≤ 300 ms (p95); sellado + firma + escritura ≤ 400 ms; marca completa ≤ 3,5 s (p95); 1.000 sobres de ≈ 110 KiB escritos sin `STORAGE_FULL` | — | [Seguro] los umbrales (ADR §3, spec §6); [Probable] que el equipo de B4 los cumpla, pendiente de S-1 y S-2 |
+
+**Teléfonos.** Cumplen los mismos mínimos y la app no los bloquea, pero no se recomiendan como quiosco (pantalla < 8″, cámara y soporte poco estables). [Probable]
+
+**Niveles de soporte** (requieren aprobación, B10):
+- **Nivel A · certificado:** clase de equipo que pasó S-1, S-2, S-3 y S-4 en el piloto. Se puede activar sin aviso.
+- **Nivel B · compatible:** pasa la detección de B6, pero esa clase de equipo no se ha medido. Se puede activar; D1 muestra «Compatible sin certificar».
+- **No soportado:** no pasa B6. El modo offline no está disponible; el marcaje con internet funciona como hoy.
+
+### B3 · Ajuste de elegibilidad (cambia el §2.2; requiere aprobación)
+
+- [Seguro] 1.000 sobres × 110 KiB = 107,4 MiB. Con la regla del 25 % hacen falta 429,7 MiB disponibles para el piso de 1.000. El umbral actual de 150 MiB da unas 349 marcas (E-6).
+- **Propuesta:** `MIN_FREE_QUOTA_BYTES` = **512 MiB** (`policy.ts`) y, en el cliente, `meetsMinimum = false` también produce `LOW_QUOTA`. Se mantiene la excepción de D-2 para iPads sin `persist()` (≥ 2 GB libres, solo piloto).
+- [Probable] En los equipos de B2 la cuota por origen supera con holgura 512 MiB (Chrome y Safari 17+ asignan cerca del 60 % del disco). Lo confirma S-1.
+
+### B4 · Equipo de referencia de gama baja para el piloto
+
+Es la clase de equipo que se compra para certificar el piso (nivel A). No hace falta fijar una marca; sí estas características.
+
+| Equipo | Características | Presupuesto orientativo por unidad |
+|---|---|---|
+| **Tableta Android de referencia (piso)** | 10-11″, Android 14 o posterior con servicios de Google Play y al menos 2 años de parches por delante, 4 GB de RAM, 64 GB, cámara frontal ≥ 5 MP, chip de 8 núcleos de gama baja de 2022 o posterior, Wi-Fi 5 GHz | USD 150-220, más USD 30-60 de soporte antirrobo y cargador [Especulando: precios no verificados en el mercado dominicano] |
+| **iPad de referencia** | iPad de entrada de la generación vigente o la anterior, que reciba la versión actual de iPadOS; 64 GB o más | USD 350-450, más el soporte [Especulando: precio orientativo] |
+
+- El ADR §7.0 ya preveía un iPad y una tableta Android de gama baja: esta adenda solo concreta la clase.
+- **No comprar** para el piloto: tabletas de 2 GB o con Android Go, tabletas sin Google Play ni Chrome (sistemas derivados de Android), equipos con Android 9 o anterior, iPads que no lleguen a iPadOS 17.
+- Comprar es un gasto mayor que cero: **compuerta de Nivel 3 del dueño**.
+
+### B5 · Lo que no se soporta (modo offline no disponible; con internet sigue funcionando)
+
+- iPadOS anterior a 17 y Android anterior a 10.
+- En iPad, cualquier navegador que no sea Safari añadido a la pantalla de inicio (Chrome, Edge o Firefox para iOS usan WebKit, pero con almacenamiento propio y sin el endurecimiento probado).
+- **Navegadores integrados en otras apps** (WhatsApp, Instagram, Facebook, TikTok, Gmail, Telegram) y WebView de Android.
+- **Firefox para Android**, Samsung Internet, Opera, Mi Browser y Huawei Browser: no validados. Su política de persistencia e instalación difiere de la de Chrome.
+- Navegación privada o de incógnito (el almacenamiento se borra al cerrar).
+- Equipos sin cámara orientada a la persona, o cuya cámara no entregue 640×480.
+- Equipos con menos de 512 MiB de cuota libre o sin persistencia concedida (salvo D-2 en el piloto).
+- Ejecutar CheckIn en una pestaña normal en lugar de la app instalada (§2.2 exige app de pantalla de inicio).
+
+### B6 · Qué hace la app con un equipo por debajo del mínimo
+
+**Detección por capacidades** (nueva función pura `assessKioskDevice(probe)` en `src/lib/kiosk-offline/device-check.ts`; el sondeo real va en un adaptador aparte para poder probarla):
+
+| Código | Comprobación | Resultado |
+|---|---|---|
+| `INSECURE_CONTEXT` | `isSecureContext` falso | No soportado |
+| `NO_WEBCRYPTO_P256` | Generar un par ECDSA P-256 y una clave ECDH no exportables y guardar/leer una `CryptoKey` en un almacén de prueba de IndexedDB | No soportado |
+| `NO_INDEXEDDB` | Abrir y borrar una base de prueba | No soportado |
+| `NO_STORAGE_API` | Faltan `persist` o `estimate` | No soportado |
+| `NO_WASM_SIMD` | `WebAssembly.validate` sobre un módulo SIMD mínimo (mismo criterio que `FilesetResolver`) | No soportado |
+| `NO_CAMERA` | Sin `getUserMedia`, sin `videoinput` o pista por debajo de 640×480 | No soportado |
+| `NO_SERVICE_WORKER` | Sin `serviceWorker` | No soportado |
+| `NOT_INSTALLED` | Ni `display-mode: standalone` ni `navigator.standalone` | No soportado (con instrucción) |
+| `UNSUPPORTED_BROWSER` | Agente de usuario de app integrada, WebView, Firefox, Samsung Internet o iPad fuera de Safari (solo para casos que las capacidades no delatan) | No soportado |
+| `LOW_QUOTA` / `NOT_PERSISTED` | Reglas de B3 y §2.2 | No elegible (ya existe) |
+| `NO_WAKE_LOCK` | Sin `navigator.wakeLock` | Aviso |
+| `LOW_MEMORY` | `navigator.deviceMemory` < 3 (solo Chrome lo expone) | Aviso |
+| — | Sin `BarcodeDetector` | Nada: usa el lector de respaldo (B7) |
+
+**Cuándo se ejecuta:**
+- Al terminar la vinculación (`activation-view`, `/pair` y OTP).
+- En cada `bootstrapOffline`, **antes** de generar la clave.
+- El resultado se guarda en `meta`, junto con un hash del agente de usuario, para repetir el sondeo si cambia el navegador o el sistema.
+
+**Efectos:**
+1. Si el equipo **no está soportado**, no se genera clave ni se pide `device-key`. `bootstrapOffline` devuelve `UNSUPPORTED` (deja de confundirse con `NETWORK`, E-7). K0 muestra el estado 5 «Marcaje offline no disponible» con una línea de detalle.
+2. **Telemetría al servidor (cambio aditivo de contrato):** el latido (§5.7, también en modo cookie de la Adenda 1) admite el campo opcional `capability: { level: "OK" | "WARN" | "UNSUPPORTED", reasons: string[] ≤ 12 }`. El servidor guarda `offlineEligible = false` y `offlineIneligibleReason = "UNSUPPORTED_DEVICE"` con los códigos; el enum de §5.3 suma `UNSUPPORTED_DEVICE`. D1 lo muestra al ADMIN.
+3. **Equipo con aviso:** puede activar el modo. D1 muestra «Compatible sin certificar» y el motivo.
+4. El quiosco con internet **nunca** se bloquea por esta comprobación.
+
+**Textos** (en «usted»; los valida `ux-designer` antes de implementarlos):
+
+*Vinculación, solo si la sucursal tiene el modo offline activo:*
+- Título: «Este equipo no puede marcar sin conexión».
+- Cuerpo: «Puede usarlo para marcar con internet, como siempre. Si se va la conexión, este equipo no guardará marcas.»
+- Línea «Motivo:» con uno de estos textos:
+  - `UNSUPPORTED_BROWSER`: «Abra CheckIn en Safari (iPad) o en Chrome (Android) y añádalo a la pantalla de inicio.»
+  - `NOT_INSTALLED`: «Abra CheckIn desde su icono en la pantalla de inicio, no desde el navegador.»
+  - `NO_STORAGE_API`, `NO_WASM_SIMD`, `NO_WEBCRYPTO_P256`, `NO_INDEXEDDB`, `NO_SERVICE_WORKER`, `INSECURE_CONTEXT`: «El sistema o el navegador de este equipo es demasiado antiguo. Actualícelo a iPadOS 17 o Android 10, o a una versión posterior.»
+  - `NO_CAMERA`: «Este equipo no tiene una cámara frontal disponible.»
+  - `LOW_QUOTA`: «Este equipo tiene poco espacio libre. Libere al menos 2 GB y vuelva a abrir CheckIn.»
+  - `NOT_PERSISTED`: «Este equipo no garantiza conservar las marcas guardadas. Abra CheckIn desde la pantalla de inicio y vuelva a intentarlo.»
+- Pie: «Pida a su administrador la lista de equipos compatibles.» Botón: «Entendido».
+
+*Aviso (nivel B o `WARN`):*
+- «Este equipo puede marcar sin conexión, pero aún no está en la lista de equipos probados.»
+- `NO_WAKE_LOCK`: «Configure el bloqueo automático de la pantalla en "Nunca".»
+- `LOW_MEMORY`: «Este equipo tiene poca memoria; las marcas sin conexión pueden tardar más.»
+
+*Línea de detalle en K0 (estado 5):* «Este equipo no es compatible con el marcaje sin conexión.»
+
+*D1 (ADMIN):* «No compatible con el marcaje sin conexión: {motivo}» o «Compatible sin certificar».
+
+### B7 · Lector QR multiplataforma (K4)
+
+**Opciones evaluadas**
+
+| Opción | Licencia | Tamaño | Mantenimiento | Red | Juicio |
+|---|---|---|---|---|---|
+| **`jsqr` 1.4.0** | Apache-2.0 [Seguro] | ≈ 127 KB minificado, ≈ 45 KB gzip, 0 dependencias [Probable] | Sin versiones desde 2021 [Seguro]; muy usado (≈ 1 M descargas semanales) | Ninguna: JS puro, sin WASM | **Elegida** |
+| `barcode-detector` 3.x (polyfill de ZXing en WASM) | MIT, con `zxing-wasm` Apache-2.0 [Seguro] | 264 KB de JS sin empaquetar más un `.wasm` de ZXing de tamaño no medido (por encima de 1 MB) [Probable] | Activo [Seguro] | **Descarga el `.wasm` de jsDelivr por defecto** [Seguro]: habría que autoalojarlo y fijar su SHA-256 | Plan B |
+| `qr-scanner` (Nimiq) | MIT | ≈ 13 KB gzip más un worker | Poca actividad reciente [Probable] | Worker que hay que autoalojar | Descartada: su motor es un derivado de jsQR con más piezas que servir |
+
+**Decisión**
+1. **Primero el nativo:** si `"BarcodeDetector" in window` y `BarcodeDetector.getSupportedFormats()` incluye `qr_code`, se usa `BarcodeDetector` (Android y ChromeOS). Si el constructor falla, se pasa al respaldo.
+2. **Respaldo `jsqr`** (iPadOS, Windows y cualquier otro): `import("jsqr")` **dinámico, solo dentro de K4**, con la cola > 0 y la autorización de borrado disponible (la misma condición que hoy activa `useQrScan`). Cada 500 ms se dibuja un fotograma del `<video>` existente en un `canvas` de 640 px de ancho como mucho y se decodifica con `inversionAttempts: "dontInvert"`. Se reutiliza la cámara de la estación: no se pide otra.
+3. **Funcionamiento sin red (crítico):** K4 con QR se usa precisamente sin red. Por E-9, el fragmento de `jsqr` debe entrar en el shell: al calentar el shell con red (F8), la estación precarga ese fragmento (sin ejecutar el lector) y lo incluye en la lista que envía al service worker. Sin esto, el QR fallaría en un iPad sin conexión [Seguro] (E-9).
+4. **Entrada no confiable:** antes de verificar, el texto leído debe medir ≤ 2.048 caracteres y tener forma de JWS compacto (`^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$`). Después se aplica la verificación sin red existente (`verifyJwsEs256`, un solo uso). Si el mismo texto se lee varias veces seguidas, solo se procesa una vez.
+5. **Resolución:** [Probable] un QR de 65-77 módulos (E-12) se lee a 640×480 con el código ocupando la mitad del encuadre. Si S-4 falla, al abrir K4 se pide `applyConstraints({ width: { ideal: 1280 }, height: { ideal: 720 } })` y al cerrarlo se vuelve a 640×480.
+6. **Interfaz:** un puerto `QrReaderPort` (`detect(video) → string | null`, `close()`) en `src/lib/kiosk-offline/qr-reader.ts` aísla la librería. Pasar a `barcode-detector` cambiaría un solo archivo.
+7. Se mantiene «pegar el código» como alternativa accesible y ante un fallo de la cámara.
+
+**Autorización explícita de dependencias para `frontend-dev`** (sujeta a la aprobación del dueño):
+- `jsqr`, versión exacta `1.4.0`, en `dependencies`, cargada solo por `import()` dinámico desde `qr-reader.ts`.
+- `qrcode` (MIT), versión exacta, solo en `devDependencies`, para generar en las pruebas el QR de la autorización del fixture.
+- Sigue prohibida cualquier otra (§3).
+
+**Alternativas descartadas**
+- **Solo pegar el código en iPad** (lo actual): obliga a llevar el JWS al iPad sin red (por ejemplo, con AirDrop o escribiéndolo a mano). No es viable en la operación.
+- **Polyfill de ZXing como solución principal:** más peso, otro WASM que autoalojar y verificar, y por defecto descarga de un CDN. Queda como plan B si `jsqr` no lee el QR en S-4.
+- **Activar el `BarcodeDetector` experimental de Safari:** está desactivado por defecto, hay reportes de que falla desde iOS 18 y el usuario no puede activarlo bajo Acceso Guiado.
+
+### B8 · Tareas
+
+**`frontend-dev`**
+1. **F17 · Comprobación del equipo:** `device-check.ts` (función pura + adaptador de sondeo); integrarla en `bootstrapOffline` (nuevo estado `UNSUPPORTED`, sin generar clave), en `activation-view` y en los flujos `/pair` y OTP; detalle en K0 estado 5; campo `capability` en `sendHeartbeat`; `meetsMinimum` falso → `LOW_QUOTA` en el cliente.
+2. **F18 · Lector QR:** `qr-reader.ts` (`QrReaderPort`, nativo primero y `jsqr` diferido); `useQrScan` lo usa; validación de forma y longitud; una sola lectura por texto; `applyConstraints` si S-4 lo exige.
+3. **F19 · Shell:** incluir el fragmento de `jsqr` en el calentamiento del shell (F8) y comprobar que el service worker lo sirve sin red.
+4. **F20 · Textos y D1:** textos de B6 (tras validarlos `ux-designer`) en `station-texts.ts`, en la vinculación y en `device-offline-parts` («No compatible…», «Compatible sin certificar»).
+
+**`backend-dev`**
+1. **B13 · Contratos:** `MIN_FREE_QUOTA_BYTES` = 512 MiB; esquema del latido con `capability` opcional y estricto (≤ 12 códigos de un catálogo cerrado); `ineligibleReason` con `UNSUPPORTED_DEVICE`; persistencia en `offlineIneligibleReason` y en un nuevo `offlineCapabilityJson Json?` (migración aditiva que aplica el dueño, o, si se prefiere sin migración, codificado en `offlineIneligibleReason`); D1 lo lee.
+2. **B14 · Despliegue:** en `DESPLIEGUE`, la ficha de B2, la lista de B5 y la preparación del equipo (instalar como app, Acceso Guiado o fijación de pantalla, bloqueo automático en «Nunca» si no hay Wake Lock).
+
+**`qa-engineer`**
+1. Pruebas de B9.
+2. **Spikes en el equipo de referencia de B4:** S-1 (con el umbral de 512 MiB), S-2 (detector ≤ 300 ms p95, 30 capturas, tiempo de carga del WASM, memoria), S-3, y **S-4 nuevo**: QR de borrado sin red, en modo avión, desde la pantalla de D1 a 20-40 cm; ≥ 9 lecturas correctas de 10 en ≤ 5 s cada una, en el iPad (`jsqr`) y en la tableta Android (nativo). Resultado en `QA/QA - spike-almacenamiento-quiosco-offline.md`, con la ficha de B2 confirmada o corregida.
+3. README y `package.json` con la versión que asigne el orquestador (propuesta: 0.7.0, por ser comportamiento nuevo).
+
+### B9 · Pruebas
+
+- `device-check.test.ts`: tabla con cada código de B6 (presente o ausente), niveles OK, WARN y UNSUPPORTED; agentes de usuario de apps integradas, Firefox, Samsung Internet, Chrome para iOS y Safari de iPadOS en modo escritorio (`Macintosh` con pantalla táctil); un equipo que solo carece de `BarcodeDetector` sale OK.
+- `bootstrap.test.ts`: con capacidades insuficientes devuelve `UNSUPPORTED`, no llama a `device-key` ni a `generateKey`; un error de red sigue dando `NETWORK`.
+- `store.test.ts` / `telemetry.test.ts`: 511 MiB → `LOW_QUOTA`, 512 MiB → elegible; `meetsMinimum = false` → `LOW_QUOTA`.
+- Rutas: latido con `capability` válido (con firma y con cookie), con código desconocido (400) y con más de 12 códigos (400); `device-key` y `config` con `UNSUPPORTED_DEVICE`.
+- `qr-reader.test.ts`: elige el nativo si existe y anuncia `qr_code`; usa el respaldo si falta, si no anuncia `qr_code` o si el constructor lanza; `jsqr` decodifica el QR (generado con `qrcode`) del JWS del fixture en un fotograma de 640×480, también girado 90°; devuelve null con un fotograma vacío; rechaza un texto de más de 2.048 caracteres o con otra forma sin llamar a la verificación.
+- Carga diferida: prueba estática de que `jsqr` solo se importa con `import()` en `qr-reader.ts`, y de que ningún módulo de la estación lo importa de forma estática.
+- `shell-warmup.test.ts`: la lista de calentamiento incluye el fragmento de `jsqr`; `kiosk-offline-sw-shell.test.ts`: se sirve desde la caché sin red.
+- `useQrScan` (lógica): un solo `applyToken` por texto repetido; el sondeo se detiene al cerrar K4.
+- `kiosk-offline-station.test.tsx` y vinculación: textos de B6 exactos y en «usted»; el campo para pegar el código sigue presente.
+- Manuales (S-1, S-2, S-4) en el equipo de B4, con evidencia.
+
+### B10 · Qué necesita al dueño
+
+| Punto | ¿Cambia lo aprobado? | Qué se pide |
+|---|---|---|
+| B2 · Ficha del equipo mínimo y niveles A/B | Concreta el §2.2 y el §7.0 | Aprobar; en particular, que un equipo de nivel B se pueda activar con el aviso «Compatible sin certificar» |
+| B3 · Umbral de 512 MiB | Sí: §2.2 (150 MiB) | Aprobar |
+| B4 · Compra de una tableta Android y un iPad de referencia | Gasto > $0 | **Nivel 3**: aprobar el presupuesto |
+| B6 · `capability` en el latido y `UNSUPPORTED_DEVICE` | Sí: §5.3 y §5.7 (aditivo) y, si se elige, una columna nueva | Aprobar; la migración la aplica el dueño. Textos: los valida `ux-designer` |
+| B7 · `jsqr` 1.4.0 y `qrcode` (solo pruebas) | Sí: §3 (dependencias autorizadas) | Aprobar las dos dependencias |
+| ChromeOS en modo kiosco gestionado | Solo si se usa | **Nivel 3** (licencia) |
+
+Mientras no haya aprobación, nada de esta adenda se implementa. El piloto no debe empezar en iPad sin B7 ni en ningún equipo sin S-1 y S-2 hechos en el equipo de B4.
+
+### B11 · Riesgos y consecuencias
+
+| Riesgo | Certeza | Mitigación |
+|---|---|---|
+| `jsqr` sin mantenimiento | [Seguro] | Versión exacta, puerto `QrReaderPort`, plan B `barcode-detector`; superficie pequeña (solo píxeles de la propia cámara, sin red) |
+| QR denso ilegible a 640×480 | [Probable] que se lea; sin medir | S-4 y `applyConstraints` a 1280×720 solo en K4 |
+| Las heurísticas por agente de usuario fallan con navegadores nuevos | [Probable] | Las capacidades deciden; el agente solo cubre apps integradas y navegadores no validados |
+| `deviceMemory` solo existe en Chrome | [Seguro] | Solo genera aviso; S-2 mide la memoria real |
+| `persist()` en iPadOS (D-2) | [Probable] | Sin cambios: S-1 y D-2 |
+| Un equipo de nivel B rinde por debajo de 3,5 s por marca | [Probable] en gama muy baja | Aviso «Compatible sin certificar» y telemetría; certificar la clase en el piloto |
+
+- **Positivas:** criterio verificable de «gama más baja» (por capacidades, no por marca); un equipo por debajo del mínimo deja de fallar en silencio como «sin red»; el borrado por QR funciona en iPad y en Windows; la capacidad mínima de 1.000 marcas queda garantizada por la elegibilidad.
+- **Negativas:** una dependencia más en el cliente (≈ 45 KB gzip, cargada solo en K4); una comprobación más en la vinculación; más estados en D1; el piloto necesita comprar dos equipos.
+
+### Fuentes (Adenda 2)
+- [caniuse — BarcodeDetector](https://caniuse.com/mdn-api_barcodedetector_barcodedetector) · [MDN — Barcode Detection API](https://developer.mozilla.org/docs/Web/API/Barcode_Detection_API) · [Apple Developer Forums — Shape Detection API en Safari 18](https://developer.apple.com/forums/thread/767761)
+- [MDN — IDBTransaction.durability](https://developer.mozilla.org/docs/Web/API/IDBTransaction/durability) · [Chrome — IndexedDB durability ahora relaxed por defecto](https://developer.chrome.com/blog/indexeddb-durability-mode-now-defaults-to-relaxed.md.txt)
+- [caniuse — StorageManager.persist](https://caniuse.com/mdn-api_storagemanager_persist) · [caniuse — StorageManager.estimate](https://caniuse.com/mdn-api_storagemanager_estimate) · [WebKit — Updates to Storage Policy](https://webkit.org/?p=14403)
+- [caniuse — WebAssembly SIMD](https://caniuse.com/wasm-simd) · [MediaPipe — FilesetResolver](https://developers.google.com/edge/api/mediapipe/js/tasks-vision.filesetresolver)
+- [Notas de Safari 18.4 (Wake Lock en apps de pantalla de inicio)](https://developer.apple.com/documentation/safari-release-notes/safari-18_4-release-notes.md) · [WebKit Bug 254545](https://bugs.webkit.org/show_bug.cgi?id=254545)
+- [Chromium — Android 8 y 9 obsoletos; Chrome 139 exige Android 10](https://groups.google.com/a/chromium.org/g/chromium-dev/c/vEZz0721rUY)
+- [MacRumors — iPadOS 27 y modelos retirados](https://www.macrumors.com/2026/06/08/ipados-27-drops-support-for-a-wave-of-ipads/)
+- [jsQR (GitHub)](https://GitHub.com/cozmo/jsQR) · [Snyk — jsqr](https://snyk.io/advisor/npm-package/jsqr) · [barcode-detector (npm)](https://npmjs.com/package/barcode-detector)

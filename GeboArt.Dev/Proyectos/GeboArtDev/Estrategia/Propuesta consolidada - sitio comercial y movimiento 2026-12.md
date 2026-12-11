@@ -31,3 +31,10 @@ Fuentes: [[Diagnostico comercial sitio 2026-12]] · [[Direccion de arte - comerc
 
 ## Siguiente paso tras aprobación
 /dev: product-owner (spec) → ux-designer → architect (ADR movimiento: scroll-driven animations, view transitions) → frontend-dev → QA → review. Versión 1.3.0.
+
+## Decisiones (2026-12-11)
+- D1 Estilo: A "producto sobrio" + galería de casos de B (decidido por el orquestador por delegación del dueño).
+- D2 Mensaje: el dueño NO quiere centrarse en WordPress ("solo una herramienta, beneficiosa o no según el proyecto"). El hero habla a pymes, agencias y empresas en términos agnósticos de tecnología (web, apps, software a medida, llevar a producción lo hecho con IA); WordPress pasa a ser una herramienta más de la lista. Enmienda la decisión 2026-11-28 en lo que corresponda.
+- D3 Precios "desde" y plazos: el dueño pide propuesta basada en el mercado LATAM → strategy-consultant; requiere aprobación del dueño antes de publicarse.
+- D4 Franja de tecnologías en movimiento: SÍ (con pausa y prefers-reduced-motion); enmienda MASTER §8 (orquestador por delegación).
+- D5 Portada solo con los 6 sitios vivos; retirar del copy los caídos o "próximamente" (orquestador por delegación).

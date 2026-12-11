@@ -1,9 +1,10 @@
 ---
 tipo: design-system
 proyecto: GeboArtDev
-estado: vigente-v1.1
-version: 1.1
-fecha: 2026-12-08
+estado: vigente-v1.2
+version: 1.2
+fecha: 2026-12-11
+fecha_v1_1: 2026-12-08
 fecha_v1_0: 2026-11-30
 autor: ux-designer
 tags: [GeboArtDev, design-system]
@@ -11,9 +12,19 @@ tags: [GeboArtDev, design-system]
 
 # Design system MASTER: GeboArt.Dev (tema WordPress FDE)
 
-Proyecto: [[Proyectos/GeboArtDev/GeboArtDev]] · UX: [[UX - tema WordPress FDE]] y [[UX - rediseno visual tema FDE]] · Spec: [[Spec - tema WordPress FDE]] · Decisiones: [[Decision - tema WordPress Stitch 2026-11-30]] y [[Decision - rediseno visual tema 2026-12-08]] · Dirección de arte: [[Direccion de arte - rediseno visual tema FDE]]
+Proyecto: [[Proyectos/GeboArtDev/GeboArtDev]] · UX: [[UX - tema WordPress FDE]], [[UX - rediseno visual tema FDE]] y [[UX - sitio comercial y movimiento 1_3_0]] · Spec: [[Spec - tema WordPress FDE]] y [[Spec - sitio comercial y movimiento 1_3_0]] · Decisiones: [[Decision - tema WordPress Stitch 2026-11-30]], [[Decision - rediseno visual tema 2026-12-08]] y D1-D5 de [[Propuesta consolidada - sitio comercial y movimiento 2026-12]] · Dirección de arte: [[Direccion de arte - rediseno visual tema FDE]] y [[Direccion de arte - comercial y movimiento 2026-12]]
 
 ## Nota de versión
+
+**Versión 1.2 (2026-12-11): sitio comercial y movimiento (tema 1.3.0).** Base: decisión D4 (franja de tecnologías en movimiento, enmienda de §8, aprobada por el orquestador por delegación del dueño) y spec 1.3.0 aprobada.
+- Cambia §8: se **recupera la franja de tecnologías en movimiento** con botón de pausa visible, pausa con hover y foco, y lista estática con `prefers-reduced-motion: reduce` o sin JS. Revoca el punto "se retira la cinta animada" de v1.1.
+- Nuevo §8.1: **tokens de movimiento** `mov-*` (estado, pulsación, hover, entrada, entrada-hijo, escalonado, acordeón, recorrido, recorrido-vuelta, cinta, página y distancias). Se retira `fade-in-up` (1.000 ms, 40 px): lo sustituye `mov-entrada` (500 ms, 16 px), que ya era `custom.gad.motion.entrada` desde v1.1.1.
+- Nuevo §8.2: catálogo de animaciones permitidas y reglas de límite (máx. 2 activas, sin contadores, H1 y LCP sin animar, logo intocable).
+- Cambia §10: **tecnologías solo como texto**; se suspende el sprite de logos de stack (Simple Icons). Sin logos de terceros.
+- Cambia §2.5 y §3.2: los **precios de paquetes van en `text`** (no en `accent-text`) con cifras tabulares; `cifra` queda para numeración y cifras sueltas aprobadas.
+- Nuevo en §2.5: el **selector de modo de la cabecera** se presenta compacto (botón de icono `control` + menú) para que el único naranja de la cabecera sea el CTA.
+- Cambia §4.1: objetivo de altura de portada **≤6.000 px a 1440 y ≤10.000 px a 390** (antes 7.000 / 12.000).
+- Sin cambios: primitivas, tokens semánticos, bandas, escala tipográfica (salvo el uso de `cifra`), radios, sombras, z-index, logo e iconos Lucide. **0 colores nuevos.**
 
 **Versión 1.1.1 (2026-12-09), erratas de implementación (ADR 003):** se registran en §11.2 los tokens de `theme.json` que la implementación añadió y que MASTER no listaba: `custom.gad.mode.<modo>.reticula` y `custom.gad.common.brillo` (retícula D9 y brillo del hero), `custom.gad.layout` (`indice-movil` 44 px, `scroll-padding-indice` 140 px, `icono-circulo` 48 px y `icono-circulo-lg` 56 px) y `custom.gad.motion.entrada` (500 ms, 16 px, `cubic-bezier(0.16, 1, 0.3, 1)`, la propuesta de §8). Desviación de altura: el padding de banda se aplica a 60 % de los tokens de §4.1 mediante CSS (palanca L1), sin cambiar los tokens publicados.
 
@@ -23,8 +34,8 @@ Proyecto: [[Proyectos/GeboArtDev/GeboArtDev]] · UX: [[UX - tema WordPress FDE]]
 - Nuevo: regla de uso del acento naranja 60-30-10 con sus prohibiciones (§2.5) y las razones de contraste de todos los pares nuevos en los 3 modos (§2.6).
 - Nuevo: padding de sección por densidad (`seccion-aire`, `seccion-modular` y `seccion-detalle`) (§4.1).
 - Cambia: los enlaces de texto dejan de ser naranjas (pasan a `text` con flecha y subrayado). `accent-text` se reserva para el énfasis, la numeración, el motivo "/" y los errores (§2.5).
-- Cambia: iconografía con Lucide en un sprite autoalojado y trazo de 1,5 px; logos de stack de Simple Icons (§10).
-- Se retira: la cinta animada de tecnologías y su botón de pausa (§8). La sustituye una fila estática.
+- Cambia: iconografía con Lucide en un sprite autoalojado y trazo de 1,5 px; logos de stack de Simple Icons (§10). *(Logos de stack suspendidos en v1.2.)*
+- Se retira: la cinta animada de tecnologías y su botón de pausa (§8). La sustituye una fila estática. *(Revocado en v1.2.)*
 - Sin cambios: primitivas de color, tokens semánticos de §2.2, `display-*` y el resto de la escala, radios, sombras, z-index y logo.
 
 **Versión 1.0 (2026-11-30):** tokens del manual para los 3 modos con contraste AA, escala, espaciado, radios, sombras, z-index, movimiento, logo e iconografía.
@@ -93,7 +104,7 @@ Selector: `html[data-theme="oscuro|medio|claro"]`. Modo por defecto: el que conf
 | `--gad-color-accent` | `flush-orange` #FF7B00 | `flush-orange` #FF7B00 | `flush-orange` #FF7B00 | Relleno del CTA principal, punto del eyebrow, detalles decorativos |
 | `--gad-color-on-accent` | `ink` #031217 | `ink` #031217 | `ink` #031217 | Texto sobre el CTA naranja |
 | `--gad-color-accent-hover` | #FF9433 | #FF9433 | #FF9433 | Hover del CTA |
-| `--gad-color-accent-text` | `flush-orange` #FF7B00 | `flush-orange-300` #FFB066 | `flush-orange-ink` #A84F00 | Texto naranja: énfasis del H1, numeración de pasos, motivo "/" del eyebrow, cifras, mensajes de error. **Desde v1.1, ya no se usa para enlaces** (§2.5) |
+| `--gad-color-accent-text` | `flush-orange` #FF7B00 | `flush-orange-300` #FFB066 | `flush-orange-ink` #A84F00 | Texto naranja: énfasis del H1, numeración de pasos, motivo "/" del eyebrow, cifras, mensajes de error. **Desde v1.1, ya no se usa para enlaces** (§2.5). **Desde v1.2, tampoco para precios** |
 | `--gad-color-brand` | `orient` #006884 | `orient` #006884 | `orient` #006884 | Relleno de marca (botón de marca, banda CTA) |
 | `--gad-color-on-brand` | `white` | `white` | `white` | Texto sobre Orient o Blue Stone |
 | `--gad-color-border-subtle` | `rgba(61,139,163,.28)` (orient-400) | `rgba(255,255,255,.18)` | `rgba(0,104,132,.18)` (orient) | Líneas decorativas, divisores, borde de tarjetas (no exige 3:1) |
@@ -218,6 +229,8 @@ Reglas:
 | Texto naranja sobre `control` en el modo medio | 3,52:1 |
 | Enlaces de texto en naranja | Diluye el acento; desde v1.1, los enlaces van en `text` con flecha "→" y subrayado al pasar el puntero o con foco |
 | Más de un botón naranja en la misma banda | Compiten entre sí; la excepción es el primer viewport (cabecera + hero, mismo destino) |
+| **(v1.2)** Precios de paquetes en naranja | Con 4 a 10 precios por pantalla el acento supera el 10 % y compite con el CTA. Los precios van en `text` con `tabular-nums`; "Desde" y la unidad en `text-muted` |
+| **(v1.2)** Opción activa del selector de modo visible en naranja en la cabecera | Duplica el naranja del CTA. En la cabecera el selector es un botón de icono `control` + borde `border-strong` (3,47 / 4,64 / 6,63 frente a `control`) que abre un menú; `selected-bg` solo se ve dentro del menú abierto |
 
 ### 2.6 Contraste de los pares nuevos de v1.1
 
@@ -241,6 +254,8 @@ Todos los valores se calculan con las luminancias de §2.3. El hover del botón 
 | `on-accent` / CTA naranja sobre banda marca | 7,33 | igual | igual | AA (el borde del botón frente al degradado, 2,44, no aplica: se identifica por su texto) |
 | `text-muted` (primer tramo del H1) / banda base | 13,94 | 8,91 | 7,18 | AA incluso como texto normal |
 | Referencia prohibida: #FF7B00 / banda marca | 2,44 · 3,28 | igual | igual | Falla: prohibido (§2.5) |
+
+**v1.2:** la 1.3.0 no crea pares nuevos; la tabla de pares que usa (franja, tarjetas de paquete, tabla comparativa, selector compacto, rótulo "Interfaz ilustrativa") está en [[UX - sitio comercial y movimiento 1_3_0]] §10 y sale de §2.3 y §2.6.
 
 ---
 
@@ -272,15 +287,15 @@ Nota: el texto corrido del propio manual parece estar compuesto en Poppins y los
 | `display-md-mobile` | 30 / 34 px | 500 | -0.6 px | idem móvil |
 | `headline-lg` | 48 / 54 px | 600 | -0.8 px | H1 de páginas interiores y H2 de secciones (máximo 20ch y `text-wrap: balance`) |
 | `headline-lg-mobile` | 28 / 34 px | 600 | -0.5 px | idem móvil |
-| `headline-md` | 36 / 42 px | 600 | -0.5 px | H2 de páginas y de la entrada |
-| `headline-md-mobile` | 24 / 30 px | 600 | -0.3 px | idem móvil, H3 de tarjetas |
+| `headline-md` | 36 / 42 px | 600 | -0.5 px | H2 de páginas y de la entrada. **v1.2:** precio de las tarjetas de paquete de Inicio (`text`, `tabular-nums`) |
+| `headline-md-mobile` | 24 / 30 px | 600 | -0.3 px | idem móvil, H3 de tarjetas. **v1.2:** precio de las fichas de Servicios |
 | `emphasis` (antes `editorial-serif`) | 72 / 78 px | 500 italic | -1.0 px | Palabra destacada dentro de un H1/H2 (hereda tamaño del título) |
 | `emphasis-mobile` | 32 / 36 px | 500 italic | -0.5 px | idem móvil |
 | **`statement`** (v1.1) | **48 / 54 px** | **600** | **-0.02 em** | Frases ancla: cierre del Problema, última fila de D1, frase de Sobre mí, cita de la entrada. Máximo 28ch |
 | **`statement-mobile`** (v1.1) | **28 / 34 px** | 600 | -0.02 em | idem (< 768 px) |
 | **`lead`** (v1.1) | **20 / 30 px** | **400** (600 en promesas) | 0 | Apoyo de sección, subtítulo del hero, promesa de pilar y resultado de paquete. **Color `text`, no `text-muted`.** Sustituye a la clase `gad-lead` gris de 14-16 px |
 | **`lead-mobile`** (v1.1) | **18 / 28 px** | 400 | 0 | idem (< 768 px) |
-| **`cifra`** (v1.1) | **64 / 64 px** | **700** | -0.02 em, `font-variant-numeric: tabular-nums` | 45 %, precios (US$700…), "+10 años". Color `accent-text` sobre banda base o superficie; `white` sobre banda marca |
+| **`cifra`** (v1.1) | **64 / 64 px** | **700** | -0.02 em, `font-variant-numeric: tabular-nums` | 45 %, "+10 años", numeración de pasos. Color `accent-text` sobre banda base o superficie; `white` sobre banda marca. **v1.2: ya no se usa para precios de paquetes** (§2.5) |
 | **`cifra-mobile`** (v1.1) | **44 / 44 px** | 700 | igual | idem (< 768 px) |
 | `body-lg` | 16 / 26 px | 400 | 0 | Cuerpo general, texto de tarjeta (v1.1: el texto de tarjeta sube de 14 a 16) y contenido del blog |
 | `body-md` | 14 / 22 px | 400 | 0 | Pie, metadatos, notas |
@@ -317,7 +332,7 @@ Reglas: un solo H1 por página; tamaño mínimo de texto 12 px y solo en `mono-s
 | `section-pad-y` | 96 px (móvil 64 px) | Padding vertical de sección (v1.0; en v1.1 lo sustituyen los 3 tokens de §4.1 y queda como alias de `seccion-aire`) |
 | `page-margin` | 24 px (móvil 16 px en < 390 px opcional) | Margen lateral |
 
-Constantes de layout: contenedor `1280px` · prosa `72ch` (≈ 720 px) · cabecera `80px` (móvil `64px`) · `scroll-padding-top: 96px` para que las anclas y el foco no queden bajo la cabecera fija (+44 px cuando hay barra de anclas en móvil). Breakpoints: `sm 640` · `md 768` · `lg 1024` · `xl 1280`. Rejilla: 1 columna móvil → 2 columnas en `md` → 12 columnas en `lg` (casos 6/6, contratar 5/7, pie 4 columnas). Puntos de control de diseño: 360, 768, 1280 y 1440.
+Constantes de layout: contenedor `1280px` · prosa `72ch` (≈ 720 px) · cabecera `80px` (móvil `64px`; **v1.2:** compacta a 64 px tras 80 px de scroll sin cambiar el espacio reservado) · `scroll-padding-top: 96px` para que las anclas y el foco no queden bajo la cabecera fija (+44 px cuando hay barra de anclas en móvil). Breakpoints: `sm 640` · `md 768` · `lg 1024` · `xl 1280`. Rejilla: 1 columna móvil → 2 columnas en `md` → 12 columnas en `lg` (casos 6/6, contratar 5/7, pie 4 columnas). Puntos de control de diseño: 360, 768, 1280 y 1440 (**v1.2:** se añaden 320 y 390).
 
 ### 4.1 Padding de sección por densidad (v1.1)
 
@@ -327,7 +342,7 @@ Constantes de layout: contenedor `1280px` · prosa `72ch` (≈ 720 px) · cabece
 | `seccion-modular` | 72 px | 48 px | Bento, rejillas de tarjetas, oferta |
 | `seccion-detalle` | 56 px | 40 px | Acordeones, listas, FAQ |
 
-Se publican como `spacingSizes` de theme.json (seleccionables en el padding del Grupo). Objetivo asociado: portada ≤ 7.000 px en escritorio y ≤ 12.000 px en móvil (ver [[UX - rediseno visual tema FDE]] §0).
+Se publican como `spacingSizes` de theme.json (seleccionables en el padding del Grupo). Objetivo asociado: **v1.2: portada ≤ 6.000 px a 1440 px y ≤ 10.000 px a 390 px** (presupuesto por banda en [[UX - sitio comercial y movimiento 1_3_0]] §4.1 y §4.5). Antes (v1.1): ≤ 7.000 / ≤ 12.000 px (ver [[UX - rediseno visual tema FDE]] §0).
 
 ## 5. Radios [DS]
 
@@ -364,19 +379,45 @@ En los modos oscuro y medio la profundidad se marca con superficies y bordes fin
 
 Valores bajos a propósito: los widgets de terceros (Chatway, Pojo Accessibility, GTranslate flotante) usan z-index muy altos y deben quedar por encima del tema, no competir con él (H-08).
 
-## 8. Movimiento [DS]
+## 8. Movimiento [DS] (v1.2)
 
-| Token | Duración | Curva | Uso |
+Histórico v1.0 (se conserva como referencia): `fade-in-up` 1000 ms, 40 px, `cubic-bezier(0.16, 1, 0.3, 1)` (**retirado en v1.2**); `accordion-toggle` 300 ms `cubic-bezier(0.2, 0, 0, 1)` (= `mov-acordeon`); `state-change` 150 ms `ease-out` (= `mov-estado`). Histórico v1.1: se retiró la cinta animada (**revocado en v1.2 por D4**).
+
+Reglas generales (vigentes): el contenido es visible por defecto y toda animación se declara dentro de `@media (prefers-reduced-motion: no-preference)`; sin JS o sin soporte del navegador, estado final visible. El H1 del hero y la imagen LCP no se animan ni empiezan invisibles. Con `prefers-reduced-motion: reduce`: 0 desplazamientos, escalas o animaciones ligadas al scroll; solo cambios de color u opacidad de ≤ 150 ms; `scroll-behavior: auto`. Solo se animan `transform`, `opacity` y `clip-path`. **Máximo 2 animaciones activas por pantalla** (la franja cuenta como una; un grupo escalonado cuenta como una). Ninguna animación en bucle de más de 5 s sin pausa salvo la franja. 0 efectos de más de 3 destellos por segundo. 0 contadores ni cifras animadas. Logo sin animación, opacidad ni escalado (manual 2.3), también en transiciones de página. Sin librerías de animación ni CDN (GSAP, AOS, Lottie, Swiper, Lenis prohibidos; scroll suavizado por JS prohibido).
+
+### 8.1 Tokens de movimiento (v1.2)
+
+| Token | Valor | Curva | Uso |
 |---|---|---|---|
-| `fade-in-up` | 1000 ms, delay 0 | `cubic-bezier(0.16, 1, 0.3, 1)` | Entrada de secciones bajo el primer viewport (desplazamiento 40 px) |
-| `accordion-toggle` | 300 ms | `cubic-bezier(0.2, 0, 0, 1)` | FAQ y "Ver más" (`grid-template-rows 0fr→1fr`, icono + gira 45°) |
-| `state-change` | 150 ms | `ease-out` | Hover, foco, cambio de modo, chips |
+| `mov-estado` (= `state-change`) | 150 ms | `ease-out` | Color, borde, subrayado, foco. Único permitido con `reduce` |
+| `mov-pulsacion` | 100 ms | `ease-out` | `:active` de botones y tarjetas (`scale(.98)`) |
+| `mov-hover` | 240 ms | `cubic-bezier(0.2, 0, 0, 1)` | Elevación de tarjeta, flecha "→" +4 px, cabecera compacta, menú móvil |
+| `mov-entrada` (= `custom.gad.motion.entrada`) | 500 ms | `cubic-bezier(0.16, 1, 0.3, 1)` | Aparición de un bloque al entrar en el viewport (por tiempo, una vez; no arrastrada por el scroll) |
+| `mov-entrada-hijo` | 320 ms | `cubic-bezier(0.16, 1, 0.3, 1)` | Cada hijo de un grupo escalonado |
+| `mov-escalonado` | 36 ms entre hijos, máx. 6 hijos | — | Rejillas (320 + 5 × 36 = 500 ms en total) |
+| `mov-acordeon` (= `accordion-toggle`) | 300 ms | `cubic-bezier(0.2, 0, 0, 1)` | `details`, FAQ, "+" que gira 45° |
+| `mov-recorrido` | 6.000 ms | `cubic-bezier(0.45, 0, 0.55, 1)` | Captura de página completa que se desplaza dentro del marco al hover/foco; no se repite |
+| `mov-recorrido-vuelta` | 600 ms | `cubic-bezier(0.2, 0, 0, 1)` | Regreso de la captura al retirarse |
+| `mov-cinta` | 40 s por ciclo (≈ 40 px/s) | `linear` | Franja de tecnologías |
+| `mov-pagina` | 220 ms | `cubic-bezier(0.2, 0, 0, 1)` | Transición entre páginas y de modo de color |
+| `mov-desplazamiento-entrada` | 16 px | — | Distancia vertical de `mov-entrada` |
+| `mov-elevacion` | −4 px | — | Desplazamiento de tarjeta en hover/foco |
 
-Reglas: el contenido es visible por defecto y la animación de entrada solo se activa si hay JS (clase `js` en `<html>`) y no hay `prefers-reduced-motion: reduce`; el hero no se anima (LCP). Con `prefers-reduced-motion: reduce`: todas las duraciones a 0,01 ms, canvas sustituido por un fondo estático, `scroll-behavior: auto`.
+### 8.2 Animaciones permitidas (v1.2)
 
-**v1.1:** se retira la cinta animada de tecnologías (pasa a una fila estática con wrap, sin botón de pausa). Las animaciones ligadas al scroll (líneas de tiempo, barras de D1 y capa activa de D3) solo existen dentro de `@supports (animation-timeline: view())` y se desactivan con `reduce` (estado final visible). Máximo 1-2 animaciones activas por pantalla. Propuesta pendiente de validar al medir: reducir `fade-in-up` a 16 px y 500 ms (dirección de arte §5.4).
+| Animación | Disparador | Token | Con `reduce` |
+|---|---|---|---|
+| Aparición de bloques | Entrada en el viewport, una vez | `mov-entrada` / `mov-entrada-hijo` + `mov-escalonado` | Estado final |
+| Hover/foco de tarjeta | `:hover` (solo `hover: hover`) y `:focus-visible`/`:focus-within`, mismo efecto | `mov-hover` | Solo borde con `mov-estado` |
+| Recorrido de captura | Hover o foco, ≥ 1024 px, puntero fino, con captura de página completa | `mov-recorrido` / `mov-recorrido-vuelta` | Estática |
+| Franja de tecnologías | Carga, solo con JS y `no-preference` | `mov-cinta` | Lista estática con wrap, sin botón |
+| Cabecera compacta | Scroll > 80 px | `mov-hover` | Cambio instantáneo |
+| Acordeones | Abrir/cerrar | `mov-acordeon` | Instantáneo |
+| Botones | `:active`, `:hover`, `:focus-visible` | `mov-pulsacion`, `mov-hover`, `mov-estado` | Solo color |
+| Menú móvil | Abrir/cerrar | `mov-hover` | Opacidad ≤ 150 ms o instantáneo |
+| Transición de página y de modo (opcionales) | Navegación interna / cambio de `data-theme` | `mov-pagina` | Sin transición |
 
----
+**Franja de tecnologías (reintroducida por D4).** Reglas: (1) lista semántica única leída una vez por el lector de pantalla; la copia visual lleva `aria-hidden="true"` e `inert`; (2) la pista no contiene enlaces ni elementos enfocables; (3) botón "Pausar"/"Reanudar" visible, fuera de la pista, ≥ 44 × 44 px, con `aria-pressed`; (4) se pausa con hover, con foco dentro de la franja, con el botón, fuera de pantalla y con la pestaña oculta; (5) con `reduce` o sin JS: lista estática completa, sin botón; (6) **tecnologías solo como texto** en `text-muted` (§10), sin máscara de fundido en los bordes (bajaría el contraste del texto); (7) WordPress u otra tecnología no se destaca sobre las demás.
 
 ## 9. Logo
 
@@ -404,20 +445,20 @@ Reglas: el contenido es visible por defecto y la animación de entrada solo se a
 
 - Entrega: **SVG recortado al contenido**, exportado del `.ai`/`.pdf`, subido a la Biblioteca de medios (variante fondo oscuro y variante fondo claro, H-02). PNG de respaldo solo para OG y favicon.
 - `alt="GeboArt.Dev"` y enlace a la portada (no a `#about` como en Stitch).
-- **Área de respeto (decisión 8 del 2026-11-30):** alrededor del logotipo, un espacio libre igual al diámetro del punto naranja × 2 (≈ la altura de la "e"). **Tamaño mínimo:** logotipo horizontal 120 px de ancho en pantalla; isotipo 32 px de alto; miniatura 16 px (favicon). En cabecera: 28 px de alto en escritorio y 24 px en móvil (≈ 186-216 px de ancho, igual que Stitch).
+- **Área de respeto (decisión 8 del 2026-11-30):** alrededor del logotipo, un espacio libre igual al diámetro del punto naranja × 2 (≈ la altura de la "e"). **Tamaño mínimo:** logotipo horizontal 120 px de ancho en pantalla; isotipo 32 px de alto; miniatura 16 px (favicon). En cabecera: 28 px de alto en escritorio y 24 px en móvil (≈ 186-216 px de ancho, igual que Stitch). **v1.2:** la cabecera compacta (64 px) conserva el logo a 28 px, sin escalarlo.
 - Prohibido (manual 2.3): recolorear, aplicar opacidad (incluido el `group-hover:scale` y transparencias de Stitch sobre el logo: se retira el escalado), deformar, alterar el espaciado, recortar, cambiar la tipografía del logotipo. El punto naranja siempre `#FF7B00`, también en el modo claro (es gráfico, no texto: no aplica 1.4.3). El isotipo **no** se usa como marca de agua ni sobre la retícula o los brillos (v1.1).
 - Sobre fotografía: blanco o negro según la luminosidad del fondo (manual 2.2).
 
 ## 10. Iconografía
 
 - **Set (v1.1, decisión 5 del 2026-12-08):** **Lucide** (licencia ISC; algunos iconos derivados de Feather son MIT), sin mezclar con otro set. La licencia está en `assets/icons/LICENSE`.
-- **Entrega:** un **sprite SVG autoalojado** (`assets/icons/sprite.svg`) con solo los iconos usados (unos 55; lista en [[UX - rediseno visual tema FDE]] §14), referenciado con `<use href>`. Sin librería en tiempo de ejecución ni CDN. Hay que fijar la versión de Lucide, porque cambian nombres entre versiones.
+- **Entrega:** un **sprite SVG autoalojado** (`assets/icons/sprite.svg`) con solo los iconos usados (unos 55; lista en [[UX - rediseno visual tema FDE]] §14), referenciado con `<use href>`. Sin librería en tiempo de ejecución ni CDN. Hay que fijar la versión de Lucide, porque cambian nombres entre versiones. **v1.2** añade, si no están ya: `message-circle`, `calendar`, `phone`, `pause`, `play`, `store`, `handshake`, `server-cog`, `clock`, `external-link`, `triangle-alert`, `sun-moon`.
 - **Estilo:** trazo de 1,5 px (v1.1; antes 1,6-1,75), extremos redondeados, caja de 24×24 y `currentColor`.
 - **Tamaños:** 16 px en chips, 20 px en botones y en línea, 24 px en tarjetas, navegación y modales, y 32-40 px dentro de un círculo `control` de 48-56 px en las rejillas de icono + título.
 - Iconos decorativos con `aria-hidden="true"`; botones solo de icono con `aria-label` en español (menú, cerrar).
 - Prohibidos los emojis como iconos y el carácter "●" como único indicador (se acompaña siempre de texto).
 - Las "lógicas" del isotipo (punto, slash, `<>`) pueden usarse como motivos gráficos decorativos (eyebrow con "/", motivo "<>" del CTA final), nunca deformando el logo.
-- **Logos de stack (v1.1):** Simple Icons (CC0), en un segundo sprite `assets/icons/stack.svg`, monocromos en `text-muted` a 20 px y siempre con el nombre en texto. Uso nominativo, sin sugerir patrocinio; se verifica la licencia y la guía de marca de cada tecnología antes de publicar.
+- **Logos de stack: suspendidos en v1.2.** Las tecnologías se muestran **solo como texto** (franja de §8 y listas de stack). Sin logos de terceros ni de clientes en ningún lugar del sitio. El sprite `assets/icons/stack.svg` (Simple Icons, v1.1) deja de usarse en la interfaz; retirarlo o conservarlo sin uso lo decide el arquitecto.
 
 ---
 
@@ -487,8 +528,9 @@ html[data-theme="claro"] .is-style-banda-superficie { --gad-color-panel:var(--ga
 - `settings.spacing.spacingSizes`: los 8 tokens de la sección 4. **v1.1:** se añaden `seccion-aire` (56 → 96 px), `seccion-modular` (48 → 72 px) y `seccion-detalle` (40 → 56 px) con `clamp()`. `settings.layout`: `contentSize: 72ch`, `wideSize: 1280px`.
 - `settings.custom`: `radius` (sm, default, md, lg, full), `shadow` (sm, md, lg; en `styles` por modo vía CSS), `z` y `motion` (duraciones y curvas) → se publican como `--wp--custom--…`.
 - **v1.1.1:** `custom.gad.mode.<modo>.reticula` (oscuro y medio: `border-subtle`; claro: `rgba(0,104,132,.10)`), `custom.gad.common.brillo` (`rgba(0,104,132,.16)`), `custom.gad.layout.{indice-movil, scroll-padding-indice, icono-circulo, icono-circulo-lg}` (44, 140, 48 y 56 px) y `custom.gad.motion.entrada` (500 ms, 16 px, `cubic-bezier(0.16, 1, 0.3, 1)`).
+- **v1.2:** `custom.gad.motion.{estado, pulsacion, hover, entrada-hijo, escalonado, acordeon, recorrido, recorrido-vuelta, cinta, pagina, desplazamiento-entrada, elevacion}` con los valores de §8.1 (duración, curva y distancia por separado). Se retira el token `fade-in-up` si existe en `theme.json`. Nombres exactos de claves: decisión del arquitecto, manteniendo la correspondencia 1:1 con §8.1.
 - Los 3 modos no existen en theme.json: se resuelven con el bloque CSS de 11.1 sobre `html[data-theme]`.
-- **v1.1:** las bandas se aplican como estilos de bloque del Grupo (`is-style-banda-base`, `-superficie` y `-marca`); la lista completa de estilos nuevos está en [[UX - rediseno visual tema FDE]] §21 y la decide el arquitecto.
+- **v1.1:** las bandas se aplican como estilos de bloque del Grupo (`is-style-banda-base`, `-superficie` y `-marca`); la lista completa de estilos nuevos está en [[UX - rediseno visual tema FDE]] §21 y la decide el arquitecto. **v1.2:** estilos nuevos propuestos `is-style-tarjeta-ruta`, `is-style-tarjeta-paquete`, `is-style-caso` (evolución de `is-style-navegador`) e `is-style-cinta` (ver [[UX - sitio comercial y movimiento 1_3_0]] §5).
 
 ---
 
@@ -510,5 +552,13 @@ Comandos `search.py` (ui-ux-pro-max) de esta sesión, sin datos privados en las 
 - `"statement large type scale" --domain typography` → Bebas Neue / Inter por CDN: **descartado** (manda la familia única autoalojada).
 - Fallback sin coincidencia (tras reintento): `"outline line icons svg"` y `"lucide icons"` (icons), `"accordion expand collapse"` y `"accordion"` (ux), `"timeline steps process"` (ux). Se aplican la decisión 5 (Lucide) y el patrón WAI-ARIA.
 - Contraste: los pares nuevos de §2.6 se calculan con las luminancias de §2.3. El único tono resultante nuevo es #1F7A93 (luminancia 0,1633), del hover del secundario sobre la banda marca.
+
+**v1.2 (2026-12-11):**
+- `"marquee pause motion" --domain ux` → Reduced Motion y Excessive Motion (1-2 elementos animados por vista). Base de las reglas de §8.
+- `"animation duration easing" --domain ux` → Duration Timing (tokens compartidos, no una duración única) y Easing (desaceleración al entrar, lineal en progreso constante). Base de §8.1; `linear` solo en la franja.
+- `"hover focus card" --domain ux` → Hover vs Tap y Hover States: el hover nunca es la única vía; mismo efecto con foco.
+- `"sticky header shrink" --domain ux` → Sticky Navigation: compensar la altura de la cabecera; la cabecera compacta no cambia el espacio reservado.
+- `"Conversion + Trust" --domain landing` (reintento tras `"service agency trust"` sin coincidencia) → Trust & Authority + Conversion: pausar el carrusel con foco/hover y estado estático con reduced motion. Base de las reglas de la franja. Logos y paleta navy: descartados.
+- Detalle completo de las consultas de la 1.3.0 en [[UX - sitio comercial y movimiento 1_3_0]] §16.
 
 [[Proyectos/GeboArtDev/GeboArtDev]]
