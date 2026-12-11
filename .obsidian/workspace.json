@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "GeboArt.Dev/Proyectos/Smart Logic Solutions/ADR/ADR 005 - Bot WhatsApp coordinacion de entrega.md",
+                "file": "GeboArt.Dev/Proyectos/Liga Municipal Dominicana/Portal Institucional/ADR/Ejecucion - ADR 010 Fase 0 parcial.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "ADR 005 - Bot WhatsApp coordinacion de entrega"
+              "title": "Ejecucion - ADR 010 Fase 0 parcial"
             }
           }
         ]
@@ -186,8 +186,9 @@
       "bases:Crear nueva base": false
     }
   },
-  "active": "a6a512fda6fb9abe",
+  "active": "69eb290ff7ecd661",
   "lastOpenFiles": [
+    "GeboArt.Dev/Proyectos/Smart Logic Solutions/ADR/ADR 005 - Bot WhatsApp coordinacion de entrega.md",
     "GeboArt.Dev/Proyectos/Liga Municipal Dominicana/Portal Institucional/sedeI5qyv",
     "GeboArt.Dev/Proyectos/Liga Municipal Dominicana/Portal Institucional/QA/QA - adr-010-php84-wordpress-transparencia-php74.md",
     "GeboArt.Dev/Proyectos/Liga Municipal Dominicana/Portal Institucional/QA/QA - adr-010-php84-wordpress-transparencia-php74.md.tmp.32096.4eefbafc2642",
@@ -204,7 +205,6 @@
     "GeboArt.Dev/Proyectos/Liga Municipal Dominicana/Servidor/Inventario - contenido Joomla transparencia.md",
     "GeboArt.Dev/Proyectos/Liga Municipal Dominicana/Servidor/Inventario - contenido Joomla transparencia.md.tmp.33908.d335bb194f45",
     "GeboArt.Dev/Proyectos/Liga Municipal Dominicana/Portal Institucional/Decisiones/Analisis - migrar transparencia a WordPress.md",
-    "GeboArt.Dev/Proyectos/Liga Municipal Dominicana/Portal Institucional/Decisiones/Analisis - migrar transparencia a WordPress.md.tmp.33908.df45af6b586b",
     "GeboArt.Dev/Proyectos/Liga Municipal Dominicana/Servidor/PoC - transparencia en PHP 74 con dominio en PHP 84.md",
     "GeboArt.Dev/Proyectos/Liga Municipal Dominicana/Servidor/Inventario - transparencia PHP 74.md",
     "GeboArt.Dev/Proyectos/Liga Municipal Dominicana/Portal Institucional/ADR/ADR 010 - PHP 8 para WordPress con transparencia en PHP 74.md",

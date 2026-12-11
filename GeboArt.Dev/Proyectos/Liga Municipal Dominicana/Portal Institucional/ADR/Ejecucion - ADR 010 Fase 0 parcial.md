@@ -151,3 +151,6 @@ Joomla (clon en `/transparencia/` sobre phpstg74 7.4):
 | Paso 8 superado | CUMPLIDO en lo automatizable; `com_uniform` y descarga por UI pendientes |
 
 **Veredicto: CUMPLIDO CON PENDIENTES.** El criterio tecnico (sin fatales, paginas, Elementor, WPForms, subida de 20 MB, cron, Joomla en 7.4) pasa. Antes de pedir G1/G2, qa-engineer debe cerrar R2.4 (navegador), en particular wpForo, com_uniform y el login con WP_DEBUG false. Ningun plugin fallo en 8.4; no hizo falta repetir con 8.3 ni actualizar nada.
+
+## Ajuste posterior (2026-12-11)
+- `WP_DEBUG` del clon pasado a `false` para la revisión visual del dueño: con `true`, `wp-login.php` daba 502 (upstream sent too big header). Verificado: wp-login 200, wp-admin 302. Producción sin cambios.
