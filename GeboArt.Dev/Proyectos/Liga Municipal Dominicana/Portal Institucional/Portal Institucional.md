@@ -82,6 +82,7 @@ tags: [portal-institucional-lmd, inicio]
 - [[ADR 010 - PHP 8 para WordPress con transparencia en PHP 74]] (architect, infraestructura srvadm01, SEC-11: `lmd.gob.do` a PHP 8.4 y solo `/transparencia` (Joomla 3.10) en un pool PHP 7.4 de un subdominio auxiliar gestionado por Plesk, enrutado con nginx `location ^~` + Apache `<Directory>`, misma URL; PoC aprobada técnicamente; plan en fases 0 a 4 con rollback y retirada futura de 7.4; estado Aceptado 2026-12-10, ejecución pendiente de autorizar la Fase 0)
 - [[Analisis - migrar transparencia a WordPress]] (architect, 2026-12-10: comparativa ADR 010 / Joomla 4-5 / migración a WordPress con plugin `lmd-transparencia` + tema; recomendada ADR 010 ahora + migración a WordPress tras renovar la A3; estado Decidido 2026-12-10: opción (d))
 - [[Ejecucion - ADR 010 Fase 0 parcial]] (backend-dev, 2026-12-10: Fase 0 cumplida con pendientes de navegador para qa-engineer; 0 errores fatales en PHP 8.4; producción intacta)
+- [[QA - adr-010-php84-wordpress-transparencia-php74]] (qa-engineer, 2026-12-11: Fase 0 APROBADO; pendiente verificación visual del dueño en navegador; hallazgos H-1 a H-4 de severidad baja)
 
 ## Implementación
 - [[Sprint 4 - Registro de Implementacion]]

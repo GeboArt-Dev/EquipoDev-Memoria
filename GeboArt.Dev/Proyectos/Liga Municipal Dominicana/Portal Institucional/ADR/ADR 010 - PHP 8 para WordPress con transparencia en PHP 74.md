@@ -576,3 +576,4 @@ Objetivo: `[Probable]` eliminar el pool 7.4 antes de que Plesk retire el paquete
   - Paso 8: excluir `configuration.php` del rsync del Joomla y crearlo editado aparte (evita una ventana con el clon apuntando a la BD de producción y `mailonline=1`).
   - Paso 1b: `opcache.*`, `error_log` y `upload_tmp_dir` van con `-additional-settings`, no con `-settings`.
   - Paso 5: hacer el login de QA con `WP_DEBUG` false (con true, nginx da 502 "upstream sent too big header").
+- QA de Fase 0 (2026-12-11): APROBADO, sin bloqueantes. Ver [[QA - adr-010-php84-wordpress-transparencia-php74]]. Pendiente: verificación visual del dueño en navegador antes de la compuerta G1.
