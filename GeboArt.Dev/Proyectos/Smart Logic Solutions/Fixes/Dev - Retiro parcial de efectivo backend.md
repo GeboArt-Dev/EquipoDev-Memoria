@@ -68,3 +68,22 @@ Códigos de error nuevos (campo `codigo`; datos extra entre paréntesis): `RETIR
 ## Pendiente para otros roles
 
 Vistas `.cshtml`, JS y estilos (frontend-dev), novedades en `Js/Notas_Version.js`, aviso `NOVEDADES` de `Js/Tutor.js`, README y versión, y la nueva columna de retiros en el reporte de conciliación y en el ticket del cierre.
+
+## Correcciones de la revisión
+
+Sobre `Review - Retiro parcial de efectivo`. Sin commit ni push. El CSRF no se toca (riesgo transversal R7 aceptado).
+
+1. **Aviso de retiros que superan el efectivo** (ADR §4.3, §6.2, §7.6, R-R1): `Cierre_CajaVista.Generacion` añade `totales.retirosSuperanEfectivo = EFECTIVO_ESPERADO < 0`. Regla pura nueva `Cierre_Caja_Reglas.retirosSuperanEfectivo(efectivo, retirosMonto)`. La pantalla muestra «Atención: los retiros superan el efectivo del sistema» (`#ccRetirosAviso`, bajo «Retiros del día», oculto por defecto y al limpiar; se calcula con los retiros actuales, incluido el cambio pendiente de un rehecho). El ticket (`armarModelo` -> `retirosSuperanEfectivo`, `renderRetiros`) imprime la misma línea; el borrador envía `cierre.efectivo`, y sin ese dato (cierres antiguos) no avisa. Novedad añadida a `Notas_Version.js` y README (v2.13.0). Pruebas: C# (RU10 comprueba false sin exceso y true con efectivo esperado negativo) y JS RJ30, RJ31, RJ32.
+2. **Nombres nulos**: en la 033, `sp_Cierre_Caja_Retiro_Insertar_Interno` (entrega y recibe interno) y `sp_Cierre_Caja_Retiro_Usuarios` usan `COALESCE(NULLIF(LTRIM(RTRIM(U.NOMBRE)), ''), NULLIF(LTRIM(RTRIM(U.USUARIO)), ''), N'Usuario ' + CAST(U.CODIGO_ID AS NVARCHAR(12)))` (superconjunto de lo pedido: también cubre USUARIO nulo o vacío). Volcados actualizados (Insertar_Interno, Usuarios). Casos SQL RC18a y RC18b con un usuario de NOMBRE NULL y otro en blanco.
+3. **Comprobante**: se relee `ESTADO` dentro de la transacción, tras `sp_getapplock` y antes de calcular `@MARCA` (033 y volcado).
+4. **Test 031**: `RETIROS_MONTO` movido tras `TOTAL_RECOLECTADO` en `#LR2`.
+5. **README**: pruebas JS 564 -> 572 (única mención en la entrada v2.13.0); C# sigue en 2099 (las comprobaciones nuevas entran en RU10).
+
+### Resultados
+- MSBuild Debug de `SLS_MVC.sln`: sin errores (exit 0).
+- C# (csc + lista del workflow): `RESULTADOS QA: 2099 APROBADOS, 0 FALLIDOS`.
+- Node (Etiquetas, Notas, Liquidacion, WhatsAppBot, Mensajero, Recogida, Recepcion, CierreCaja): tests 572, pass 572, fail 0.
+- LocalDB desechable (restaurada de la base anterior a la 031 + baseline 030): up 031/032/033, down 033, up, up repetido (0 aplicadas), y down de las 3 + up: todos EXITO.
+- Casos SQL: 031 `OK: casos 031 (106 comprobaciones)`; 032 `Casos 032: todos correctos`; 033 `OK: casos 033 (67 comprobaciones)`.
+- Integración QA: `QA 033: 61 comprobaciones, 0 fallidas`; `QA 031: 106 comprobaciones, 0 fallidas`.
+- Bases desechables eliminadas.

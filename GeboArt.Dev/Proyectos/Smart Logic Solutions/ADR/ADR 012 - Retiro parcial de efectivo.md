@@ -506,6 +506,8 @@ Convención de `BaseController.ErrorJson` (ADR 011 §5): éxito `{ success:true,
 
 ### 6.2 Endpoints (`Cierre_CajaController`, detrás de `OnActionExecuting` §2.4 del ADR 011)
 
+> **Sustituido como referencia por el [[#Anexo A - Contrato implementado (12/12/2026)|Anexo A - Contrato implementado (12/12/2026)]]** (desviación 8 de §15). La tabla y los esquemas siguientes se conservan como diseño aprobado; los nombres de campos reales son los del anexo.
+
 | Método y ruta | Request | Response `data` |
 |---|---|---|
 | `POST Cierre_Caja_Retiro_Formulario` | `{}` | `{ hoy, disponible:{recibido, retirosCantidad, retirosMonto, disponible, calculadoEn}, cierreHoy:{cierreId, guardadoPor, guardadoA}\|null, usuarios:[{id, nombre}], actual:{id, nombre}, destinos:[{codigo, texto}], capacidades }` |
@@ -887,3 +889,113 @@ Decisiones del arquitecto que no necesitan confirmación (no cambian ninguna reg
 > **12/12/2026:** la migración 032 la ocupa el issue #134 (aviso de la Torre «con faltante», que también modifica `sp_Dashboard_Administrativo`). El retiro parcial usará la **033** y debe partir del SP del dashboard de la 032.
 
 - **12/12/2026:** APROBADO por el dueño con los siete supuestos. Desarrollo tras publicar la 2.12.2; saldrá como 2.13.0.
+- **12/12/2026:** alineación documental con la implementación (hallazgo Importante 2 de [[GeboArt.Dev/Proyectos/Smart Logic Solutions/QA/Review - Retiro parcial de efectivo|Review - Retiro parcial de efectivo]]). Se añaden §15 «Desviaciones de la implementación» y el Anexo A con el contrato real, verificado contra `Cierre_CajaController.cs`, `Cierre_CajaVista.cs`, `Cierre_Caja_Retiro.cs` y `TraductorErroresSql.cs` del worktree `SLS-wt-130` (solo lectura). No cambia ninguna decisión aprobada ni el código.
+
+---
+
+## 15. Desviaciones de la implementación
+
+Fuente: [[GeboArt.Dev/Proyectos/Smart Logic Solutions/Fixes/Dev - Retiro parcial de efectivo backend|Dev - Retiro parcial de efectivo backend]] (desviaciones declaradas por `backend-dev`) y Review, hallazgo Importante 2. Ninguna cambia una regla del dueño ni una decisión de §2.
+
+| # | Desviación | Dónde se aparta del ADR | Motivo |
+|---|---|---|---|
+| 1 | **Migración 033** en lugar de 032 (`033_retiro_parcial_efectivo.up.sql`/`.down.sql`, casos `033_retiro_parcial_efectivo_casos.sql`, referencias `Tests/Referencias/*.pre033.sql`). La compuerta 51330 exige además la 032, y el `down` restaura los 10 objetos con el texto de la 031/032 | §3, §3.7, §9, §11, §12 (todas las menciones a «032» de este ADR se leen como «033») | [Seguro] La 032 la ocupa #134 (`032_cierre_caja_torre_faltante`), que también modifica `sp_Dashboard_Administrativo` |
+| 2 | **Sin monto en letras**: no existen `ReglasRetiro.MontoEnLetras` ni el campo `montoEnLetras` del comprobante; se omite RU5 y una prueba comprueba que no existe | R12, §6.2 (`comprobante`), §7.6, §9, §10.1 RU5, RJ6, RM3 | [Seguro] Decisión del dueño en §13 D-R12: «No es necesario ponerlo en letras.» |
+| 3 | **Parámetros de texto `NVARCHAR(4000)` y monto `DECIMAL(19,4)`** en los SP (en lugar de 100/50/500 y 18,2) | §5.3 (tabla de parámetros), §6.1 | [Seguro] El SP detecta el exceso o el tercer decimal y rechaza (51150, 51161, 51162, 51164) en vez de truncar en silencio. Las columnas de las tablas conservan los tipos de §3.2 |
+| 4 | **SP interno extra `sp_Cierre_Caja_Retiro_Validar_Interno`**, con la validación de datos compartida por Registrar y Rehacer: **9 SP nuevos** en lugar de 8 | §3.6, §3.7 paso 4, §9, §11.4 (Negativo) | [Seguro] Una sola implementación de VALIDAR_DATOS (§5.1) para las dos rutas |
+| 5 | **Permiso antes de buscar el retiro**: Registrar, Anular y Comprobante comprueban 51136 antes de 51155. **Candado por retiro en Comprobante**: `CIERRE_CAJA_RETIRO|IMPRESION|<id>` | §5.2 (orden `RETIRO` → `PUEDE_OPERAR`), §5.4 | [Seguro] No revela si un retiro existe a quien no tiene permiso; el candado garantiza un solo original aunque dos personas impriman a la vez (R11) |
+| 6 | **Ajuste de las pruebas de volcados de la 030/031**: `CierreCajaAutorizacionTests.cs` y `CierreFechaRecepcionTests.cs` comparan los volcados con la 033 para los objetos que ella redefine | §10.2 RS9 (decía «032»), R-R5 | [Seguro] Mitigación prevista en R-R5, aplicada con el número real de migración |
+| 7 | **Aclaraciones declaradas sin cambio de diseño**: `MOTIVO_ANULACION` usa la misma expresión de blancos Unicode que el CHECK del faltante de la 031; el tope también se comprueba dentro de la transacción de Rehacer, que inserta primero el cierre nuevo y después el retiro (para enlazar `CIERRE_REHECHO_ID`/`ANULACION_CIERRE_ID`) | §3.2 (`CK_CIERRE_CAJA_RETIRO_ANULADO`), §5.3 (nota de implementación) | [Seguro] Coinciden con lo ya previsto; se registran para trazabilidad |
+| 8 | **Nombres de campos del contrato de endpoints** distintos de §6.2 (Retiro, Listado, CierreDeHoy, Disponible y Comprobante en `Cierre_CajaVista.cs`) | §6.2 completo | [Seguro] Backend y pantalla usan los mismos nombres; el contrato vigente es el **Anexo A**, que sustituye a §6.2 como referencia |
+
+Hallazgo Importante 1 de la Review (`retirosSuperanEfectivo`, §4.3, §6.2, §7.6, R-R1): **corregido el 12/12/2026**. `Cierre_CajaVista.Generacion` devuelve `totales.retirosSuperanEfectivo = EFECTIVO_ESPERADO < 0`; la pantalla y el ticket muestran el aviso. No es una desviación.
+
+---
+
+## Anexo A - Contrato implementado (12/12/2026)
+
+**Sustituye a §6.2 como referencia.** Verificado leyendo `CapaPresentacionAdmin/Controllers/Cierre_CajaController.cs`, `CapaPresentacionAdmin/Controllers/Cierre_CajaVista.cs`, `CapaEntidad/Cierre_Caja_Retiro.cs` y `CapaDatos/TraductorErroresSql.cs` en el worktree de `feat/130-retiro-parcial-efectivo`.
+
+### A.1 Convenciones
+- [Seguro] Todas las acciones nuevas son `POST` en `Cierre_Caja/` y pasan por `OnActionExecuting` (Interno con «Cierre de caja» o administrador). Sin permiso: **HTTP 403 sin cuerpo** (`AccesoDenegado()`) y `ACCESO_DENEGADO` auditado.
+- [Seguro] Éxito: `{ success: true, data }`. Error de negocio: HTTP 200 `{ success: false, codigo, message, ...datos }` (`BaseController.ErrorJson`). Error técnico: mensaje genérico, sin detalle.
+- [Seguro] JSON en camelCase. Fechas `dd/mm/yyyy`; fecha y hora `dd/mm/yyyy HH:mm` (sin segundos). Montos como número.
+- [Seguro] El ejecutor sale de la sesión (`IdentificarRetiro`): el servidor sobrescribe `EjecutorId` y `EjecutorRealId` y anula `autorizacion.claveHash`. El hash lo calcula solo el servidor.
+- [Seguro] El enlace de parámetros de MVC no distingue mayúsculas: el cliente envía camelCase y se lee en `Cierre_Caja_Retiro_Solicitud` (`Monto`, `EntregaId`, `Recibe{Tipo, UsuarioId, Nombre, Documento}`, `Destino`, `Referencia`, `Motivo`, `Fecha`, `RetiroId`, `Operacion`, `Autorizacion`).
+
+### A.2 Objetos comunes
+
+```json
+{
+  "disponible": {
+    "hoy": "dd/mm/yyyy", "recibido": "number", "retirosCantidad": "integer",
+    "retirosMonto": "number", "disponible": "number", "calculadoEn": "dd/mm/yyyy HH:mm"
+  },
+  "cierreHoy": "{ cierreId: integer, usuario: string, hora: string } | null",
+  "retiro": {
+    "retiroId": "integer", "fechaDia": "dd/mm/yyyy", "fechaHora": "dd/mm/yyyy HH:mm", "monto": "number",
+    "destino": "CAJA_FUERTE|DEPOSITO|OFICINA", "destinoTexto": "string", "referencia": "string|null", "motivo": "string|null",
+    "entrega": "string", "recibeTipo": "I|E", "recibe": "string",
+    "recibeDocumento": "string|null (enmascarado: •••• + 4 últimos; nunca completo)",
+    "registradoPor": "string", "autorizo": "string", "autorizacionPropia": "boolean", "estado": "V|A",
+    "anuladoEn": "dd/mm/yyyy HH:mm|null", "anuladoPor": "string|null", "anulacionAutorizo": "string|null", "motivoAnulacion": "string|null",
+    "puedeAnularPlazo": "boolean (dentro de 0-31 días; el estado se evalúa aparte con 'estado')",
+    "cierreRehechoId": "integer|null", "anulacionCierreId": "integer|null"
+  },
+  "retiroGuardado": {
+    "cierreId": "integer|null", "retiroId": "integer", "fechaHora": "dd/mm/yyyy HH:mm", "monto": "number",
+    "destino": "string|null", "destinoTexto": "string|null", "referencia": "string|null",
+    "entrega": "string|null", "recibeTipo": "I|E|null", "recibe": "string|null"
+  },
+  "capacidades": {
+    "operar": "boolean", "autorizaPropioFaltante": "boolean", "autorizaPropioFechaPasada": "boolean",
+    "verAuditoria": "boolean", "verSeguridad": "boolean"
+  }
+}
+```
+
+### A.3 Endpoints nuevos
+
+| Acción | Parámetros | `data` de éxito | Errores (`codigo`) |
+|---|---|---|---|
+| `POST Cierre_Caja/Cierre_Caja_Retiro_Formulario` | Ninguno | `{ hoy, disponible: disponible, cierreHoy: cierreHoy, usuarios: [{ id, nombre }], actual: { id, nombre }, destinos: [{ codigo, texto }], capacidades }` | `SIN_PERMISO` (51136); 403 |
+| `POST Cierre_Caja/Cierre_Caja_Retiro_Disponible` | Ninguno | `{ disponible: disponible, cierreHoy: cierreHoy }` | `SIN_PERMISO` (51136); 403 |
+| `POST Cierre_Caja/Cierre_Caja_Retiro_Listar` | `fecha?` (`dd/mm/yyyy`; vacío = hoy RD) | `{ fecha, hoy, retiros: [retiro], retirosCantidad, retirosMonto, disponible: number\|null (solo si la fecha es hoy), cierre: { cierreId, usuario, hora }\|null, anulacion: { dentroPlazo: boolean, nivel: "SUPERVISOR"\|"ADMIN"\|"NINGUNO", autorizaPropia: boolean } }` | Fecha inválida (51110); 403 |
+| `POST Cierre_Caja/Cierre_Caja_Retiro_Registrar` | `{ monto, entregaId, recibe: { tipo: "I"\|"E", usuarioId?, nombre?, documento? }, destino, referencia?, motivo?, fecha?, autorizacion: { propia, usuario?, clave } }` (esquema `RetiroSolicitud` de §6.2, vigente) | `{ retiroId, monto, fechaHora, disponible }` (`disponible` = lo que queda tras el retiro) | `RETIRO_MONTO_INVALIDO`, `RETIRO_SUPERA_DISPONIBLE` (`disponible`), `RETIRO_CIERRE_GUARDADO` (`guardadoPor`, `guardadoA`, `cierreId`), `RETIRO_FECHA_NO_HOY`, `RETIRO_ENTREGA_INVALIDA`, `RETIRO_RECIBE_INVALIDO`, `RETIRO_MISMA_PERSONA`, `RETIRO_EXTERNO_NOMBRE`, `RETIRO_EXTERNO_DOCUMENTO`, `RETIRO_DESTINO_INVALIDO`, `RETIRO_TEXTO_LARGO`, `RETIRO_OCUPADO`, `REQUIERE_AUTORIZACION`, `AUTORIZACION_NO_VALIDA`, `AUTORIZACION_BLOQUEADA`, `SIN_PERMISO`; 403 |
+| `POST Cierre_Caja/Cierre_Caja_Retiro_Anular` | `{ retiroId, motivo (10 a 500), autorizacion }` | `{ retiroId, fecha, disponible: number\|null }` | `RETIRO_NO_ENCONTRADO`, `RETIRO_YA_ANULADO` (`anuladoPor`, `anuladoA`), `RETIRO_FUERA_PLAZO`, `RETIRO_REHACER_CIERRE` (`cierreId`), `MOTIVO_CORTO`, `RETIRO_OCUPADO`, `REQUIERE_AUTORIZACION`, `AUTORIZACION_NO_VALIDA`, `AUTORIZACION_BLOQUEADA`, `SIN_PERMISO`; 403 |
+| `POST Cierre_Caja/Cierre_Caja_Retiro_Comprobante` | `retiroId` (entero) | Objeto plano: todos los campos de `retiro` salvo `puedeAnularPlazo`, con `recibeDocumento` **completo**, más `marca: null\|"COPIA"\|"ANULADO"`, `impresoPor`, `impresoEn` (`dd/mm/yyyy HH:mm`). Sin `montoEnLetras` (desviación 2) | `SIN_PERMISO` (51136, antes de buscar), `RETIRO_NO_ENCONTRADO`; 403 |
+
+- [Seguro] `marca` la decide el servidor y cada llamada audita `RETIRO_IMPRESION` antes de responder; el cliente no debe cachear el comprobante ni imprimir sin llamar.
+- [Seguro] El monto que supera el disponible se rechaza antes de llamar al verificador: no cuenta como intento fallido.
+
+### A.4 Endpoints existentes ampliados
+
+| Acción | Cambio real en `data` |
+|---|---|
+| `POST Cierre_Caja/Cierre_Caja_Generar` | `totales` añade `retirosCantidad`, `retirosMonto`, `efectivoEsperado`, `totalEsperado` (`totalRecolectado` sigue bruto). Listas **en la raíz**: `retiros: [retiroGuardado]` (VÁLIDOS de la fecha) y `retirosGuardados: [retiroGuardado]` (los del cierre vigente). Cada `cierre` (`vigente`, `validos[]`) añade `retirosCantidad`, `retirosMonto`. `totales.retirosSuperanEfectivo` (`EFECTIVO_ESPERADO < 0`; corregido tras la Review, ver §15) |
+| `POST Cierre_Caja/Cierre_Caja_Detalle` (`cierreId`, `modo?`) | Añade `retiros: [retiroGuardado]`. [Probable] `destino`, `destinoTexto`, `referencia`, `entrega`, `recibeTipo` y `recibe` solo llegan con valor en `DETALLE_ANTERIORES` (lo declara `backend-dev`; la vista siempre proyecta las claves) |
+| `GET Cierre_Caja/Cierre_Caja_Historial` (`desde`, `hasta`, `estado = "V"`) | `filas[].retirosCantidad`, `filas[].retirosMonto`, `indicadores.retirosMonto` |
+| `POST Cierre_Caja/Cierre_Caja_Rehacer` | Solicitud: `retiro?` = `{ operacion: "REGISTRAR", ...campos de Registrar sin autorizacion }` o `{ operacion: "ANULAR", retiroId }`; usa la autorización y el motivo del cierre. Respuesta: `{ cierreId, reemplazaA, anuladosJunto, retiroId: integer\|null }`. Errores añadidos: `RETIRO_OPERACION_INVALIDA`, `RETIRO_FECHA_DISTINTA` y los de Registrar/Anular |
+| `Factura_Reporte` Conciliación | Filas con `RETIROS_CANTIDAD`, `RETIROS_MONTO`; `ESTADO_CUADRE` neto (sin cambio respecto a §6.2) |
+| Torre (`Dashboard`, conjunto ATENCIÓN) | `RETIROS_ANULADOS_24H`, `RETIRO_ANULADO_ULTIMO_ID`, `RETIRO_ANULADO_ULTIMO_FECHA` (`dd/mm/yyyy`) (sin cambio respecto a §6.2) |
+
+### A.5 Equivalencia de nombres (§6.2 → implementado)
+
+| Objeto | Diseño §6.2 | Implementado |
+|---|---|---|
+| Formulario / Disponible | `cierreHoy.{guardadoPor, guardadoA}` | `cierreHoy.{usuario, hora}` |
+| Disponible | campos planos en `data` | `data.disponible.{hoy, recibido, retirosCantidad, retirosMonto, disponible, calculadoEn}` + `data.cierreHoy` |
+| Listar | `esHoy` (boolean) | `hoy` (fecha de hoy `dd/mm/yyyy`; se compara con `fecha`) |
+| Listar | `totalValido.{cantidad, monto}` | `retirosCantidad`, `retirosMonto` |
+| Listar | `cierreValido.{cierreId, guardadoPor, guardadoA}` | `cierre.{cierreId, usuario, hora}` |
+| Listar | — | `anulacion.{dentroPlazo, nivel, autorizaPropia}` (añadido) |
+| `retiro` | `hora` (`HH:mm`) | `fechaHora` (`dd/mm/yyyy HH:mm`) |
+| `retiro` | `recibeExterno` (boolean) | `recibeTipo` (`"I"`/`"E"`) |
+| `retiro` | `documentoMascara` | `recibeDocumento` (enmascarado) |
+| `retiro` | `ejecutor` | `registradoPor` |
+| `retiro` | `puedeAnular` (VÁLIDO y en plazo) | `puedeAnularPlazo` (solo plazo; el estado se lee de `estado`) |
+| Comprobante | `{ retiro: {...}, documento, montoEnLetras, marca, impresoPor, impresoEn (HH:mm:ss) }` | Objeto plano con `recibeDocumento` completo, `marca`, `impresoPor`, `impresoEn` (`HH:mm`); sin `montoEnLetras` |
+| Generar | `retiros[].{hora, externo}`, `vigente.retirosGuardados` | `retiros[].{fechaHora, recibeTipo}` (+ `cierreId`, `destinoTexto`), `retirosGuardados` en la raíz |
+| Detalle | `retiros[].hora` | `retiros[].fechaHora` (forma `retiroGuardado`) |
+
+- [Seguro] Los datos extra de los errores coinciden con §6.3: 51152 → `guardadoPor`, `guardadoA`, `cierreId`; 51156 → `anuladoPor`, `anuladoA`; 51151 → `disponible`; 51153 → `cierreId`. Solo cambian los nombres en las respuestas de éxito.

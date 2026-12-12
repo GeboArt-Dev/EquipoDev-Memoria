@@ -122,3 +122,7 @@ Repo: `D:\GeboArt.Dev\Smart Logic Soluctions (SLS)`.
 - [[Fixes/Fix - Autorizacion con usuario y clave]] - issue #134 (2.12.2): credenciales en un segundo paso del modal con usuario prellenado; aviso de Torre «(N con faltante)»; migración 032 (12/12/2026)
 - [[QA/QA - Autorizacion con usuario y clave]] - issue #134: APROBADO (2078 C#, 541 node, aspnet_compiler OK, cadena 030-032 con down/up en LocalDB); pendiente pasada manual en navegador
 - [[QA/Review - Autorizacion con usuario y clave]] - issue #134: APROBADO (1 Importante: login del ticket desde la base; 3 menores de accesibilidad y bloqueo)
+- [[Fixes/Dev - Retiro parcial de efectivo backend]] - issue #130 (2.13.0): migración 033, tablas de retiros inmutables, 9 SP nuevos y 9 ajustados, 6 acciones del Cierre de caja; correcciones de la revisión (aviso de retiros > efectivo, nombres nulos, estado bajo candado en comprobante) (12/12/2026)
+- [[Fixes/Dev - Retiro parcial de efectivo frontend]] - issue #130: formulario de retiro, lista del día, comprobante 80 mm, columna Retiros en Historial y Conciliación, aviso en la Torre, novedades 2.13.0 (12/12/2026)
+- [[QA/QA - Retiro parcial de efectivo]] - issue #130: APROBADO (2099 C#, 572 node tras correcciones, migración 031-033 up/down/up, concurrencia con 2 conexiones); pendiente pasada manual en navegador e impresión 80 mm
+- [[QA/Review - Retiro parcial de efectivo]] - issue #130: APROBADO (3 Importantes corregidos; CSRF del controlador pendiente como riesgo transversal R7)
