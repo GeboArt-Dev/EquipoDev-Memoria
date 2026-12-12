@@ -4,7 +4,7 @@ proyecto: Smart Logic Solutions
 feature: modificar-cierre-de-caja-con-autorizacion
 issue: "#122"
 fecha: 2026-12-12
-veredicto: APROBADO (Re-QA 12/12/2026)
+veredicto: APROBADO (Re-QA Anexo A 12/12/2026)
 tags: [Smart Logic Solutions, qa]
 ---
 
@@ -344,3 +344,75 @@ Apliqué una copia de la migración (`D:\tmp-qa-122\mut.sql`, fuera del repo) si
 ### Pendiente
 
 Solo la lista manual de la sección 6 (foco del modal, 80 mm, permisos con un no administrador, móvil), que requiere navegador y le corresponde al dueño.
+
+## 9. Re-QA Anexo A (duplicados históricos) - Veredicto final: **APROBADO**
+
+Alcance: Anexo A del ADR 011 (la 031 no anula ni modifica ningún cierre; columna `LEGADO`; Rehacer con casilla; insignia y nota SA-2), spec P18 y sección 6 de la nota del backend. Sin commit, en LocalDB con bases `qa122_*` desechables (reconstruí el respaldo del esquema anterior a la 031). Comprobé cada punto con pruebas propias, no solo con las del dev.
+
+### Ejecución completa
+
+| Suite | Resultado |
+|---|---|
+| MSBuild Debug | 0 errores |
+| C# como el CI | **2071 aprobadas, 0 fallidas** |
+| Node, 8 carpetas | **533 aprobadas, 0 fallidas** |
+| Casos SQL del dev | **106 comprobaciones, 0 fallidas** |
+| Mi integración | **106 comprobaciones, 0 fallidas** (98 del dev más 8 mías `QA-ANEXOA-QA-*`) |
+| Mi migración (DbMigrator) | **26 de 26** (incluye el patrón real de 88 filas, up/down/up) |
+| Validador de notas (nota 2.12.0 regenerada desde `Notas_Version.js`, con la novedad nueva) | válida, 0 infracciones |
+
+### Verificación por punto
+
+1. **Migración con el patrón real.**
+   - Con 88 filas (36 fechas duplicadas: 30 con 2 cierres y 6 con 3, más 1230/1231 iguales) el `up` marca 78 filas en 36 fechas.
+   - Las fechas con un solo cierre quedan en `LEGADO=0`. Ningún cierre cambia de estado, tampoco el 1231, y la auditoría queda con 0 filas.
+   - El índice se crea con el filtro `ESTADO='V' AND LEGADO=0`.
+   - El `down` restaura los 9 SP de la 030 y quita la columna. El ciclo up/down/up da el mismo resultado y los datos quedan idénticos.
+   - Con el índice de la 031 antigua, el `up` lo recrea con el filtro nuevo.
+2. **Indicadores sin cambio.** Restauré el esquema anterior, inserté los duplicados, ejecuté los SP de antes de la 031 (Historial y Conciliación), apliqué la 031 con DbMigrator y los volví a ejecutar.
+   - Las 86 filas de Historial y las 86 de Conciliación son idénticas (mismos N.º, totales, recibido y diferencia).
+   - Los indicadores del Historial coinciden con la suma de esas filas: 431 292,00 de sistema, 430 431,00 recibido y -861,00 de diferencia, con 76 cierres con faltante.
+3. **Guardar en una fecha con legados.** Devuelve 51127 y no cambia nada; el SP de compatibilidad `sp_Cierre_Caja_Insertar` también lo rechaza.
+4. **Rehacer una fecha duplicada.**
+   - Sin la casilla da 51142 con los N.º de los otros cierres, antes de verificar la autorización: no consume intentos y no cambia nada.
+   - Con la casilla y un administrador, dentro de los 31 días (probado a 25): 1 VÁLIDO nuevo con `LEGADO=0`, los 3 anteriores ANULADOS con enlace al nuevo, 1 MODIFICACION y 2 ANULACION con autorizador (una por cada otro cierre).
+   - A los 33 días, con casilla y administrador, da 51134 y no cambia nada; Anular fuera del plazo también.
+   - Un supervisor no puede corregir una fecha antigua (51130) y no cambia nada.
+   - Anular uno solo de dos cierres duplicados deja el otro VÁLIDO.
+   - Cuando ya no quedan otros VÁLIDOS, no se exige la casilla.
+   - **Concurrencia:** dos Rehacer a la vez sobre los legados de una fecha: 1 gana, el otro recibe 51132, queda 1 VÁLIDO y 1 sola fila de ANULACION por el perdedor.
+5. **Pantalla (lectura de código y pruebas Node).**
+   - La insignia «Duplicado anterior a 2.12.0» sale de una única constante y aparece en el Historial, el detalle, el aviso B-EXISTE y la Conciliación, solo en cierres VÁLIDOS con duplicado, nunca en el ticket.
+   - La nota SA-2 (`lblNotaDuplicadosLegado`) está oculta por defecto y solo sale si el rango consultado trae `FECHAS_DUPLICADO_LEGADO > 0`; en el rango sin duplicados el servidor devuelve 0.
+   - `accionesCierre` aplica el plazo primero: fuera de los 31 días solo Ver y Reimprimir; dentro, Rehacer y Anular por cada cierre. La casilla del modal es obligatoria y nombra los N.º que se anularán.
+   - El servidor vuelve a validar todo (51134 y 51142), así que la pantalla no es la única barrera.
+
+### Mutaciones (las pruebas del anexo fallan sin la corrección)
+
+| Mutación aplicada en copia fuera del repo | Resultado |
+|---|---|
+| Quitar el 51142 de Rehacer (las dos comprobaciones) | 4 fallidas: `QA-ANEXOA-rehacer-51142` y 3 de las mías |
+| Guardar ignora los legados (`AND LEGADO = 0` en el `EXISTS`) | 6 fallidas, entre ellas `QA-ANEXOA-guardar`, `generar-rs4`, `detalle`, `conciliacion`, `rehacer-ok` |
+| No anular los otros VÁLIDOS | 4 fallidas: `rehacer-ok`, `concurrencia`, `anular` y la mía |
+| No escribir la auditoría de cada otro anulado | 3 fallidas: `rehacer-ok` (3/0), `concurrencia` y la mía |
+| `up` que marca todo como legado | detectado: 86 filas marcadas en vez de 78; la prueba del patrón real espera 78 filas en 36 fechas |
+| `up` que no marca ninguno | detectado: falla con 51304 al crear el índice |
+| Índice sin `LEGADO` en el filtro | detectado: no se pueden crear los legados (violación del índice) |
+| JS: quitar el plazo de `accionesCierre` | 3 fallidas (A1, J-A2b, R13) |
+| JS: nota SA-2 permanente | 1 fallida (A3) |
+| JS: insignia también en anulados | 2 fallidas (A2, J-A3) |
+
+Con el código del dev, todas pasan. No ejecuté mutaciones sobre las pruebas C# estructurales del anexo (U-A1, U-A2, S-A1), que ya pasan en la suite.
+
+### Hallazgos nuevos
+
+- **Menor (M-1):** `FECHAS_DUPLICADO_LEGADO` (`up.sql` líneas 1401-1403) no mira el filtro de estado. Con el filtro «Anulados» la nota SA-2 puede aparecer aunque la lista no incluya esos cierres. No cambia ninguna suma. Conviene mostrarla solo con «Válidos» o «Todos».
+- Sin hallazgos Bloqueantes ni Importantes. README (2071 pruebas C#) y novedad de la 2.12.0 coherentes con la suite.
+
+### Pendiente para el dueño (navegador)
+
+Se mantiene la lista manual de la sección 6, más estas comprobaciones de la fecha duplicada, ya con datos reales de staging:
+1. Abrir el Historial de un rango con fechas duplicadas: la nota SA-2 aparece una vez con el número de fechas y las filas llevan la insignia; en un rango sin duplicados, no aparece.
+2. En una fecha duplicada de los últimos 31 días, pulsar Rehacer: la casilla pide aceptar los N.º que se anularán, y tras guardar queda un solo cierre válido.
+3. En una fecha duplicada de más de 31 días, solo se ven Ver y Reimprimir.
+4. Revisar la Conciliación de una fecha duplicada: dos o tres filas con la insignia y los totales iguales a los de antes de actualizar.
