@@ -41,6 +41,7 @@ Repo: `D:\GeboArt.Dev\Smart Logic Soluctions (SLS)`.
 - [[GeboArt.Dev/Proyectos/Smart Logic Solutions/Fixes/Fix - Bot WhatsApp hallazgos de revision|Fix - Bot WhatsApp hallazgos de revision]] — I1–I4, O1, D1, D3 y M1–M6 corregidos (OWIN 4.2.3, 1174 C#); D2 descartado por el dueño (no se reconstruyen trazas de facturas anteriores al bot, decisión 158)
 - [[GeboArt.Dev/Proyectos/Smart Logic Solutions/ADR/ADR 005 - Anexo B9 ajustes 019 y agrupacion|ADR 005 - Anexo B9 ajustes 019 y agrupacion]] — FALLIDA_REINTENTABLE (reintentos a 5 min y tras error de plantilla), Liberar_Reserva, agrupación por celular (HU-19) en B11; sustituye las decisiones 39–41
 - [[GeboArt.Dev/Proyectos/Smart Logic Solutions/Decisiones/Decision - Bot WhatsApp elecciones de implementacion|Decision - Bot WhatsApp elecciones de implementacion]] — elecciones conservadoras del backend del bot donde el ADR 005 no precisaba (regex z, NANP, códigos de config, +24 h sin feriados, formato de fecha, 131051 DEFINITIVO, autor sin HttpContext)
+- [[GeboArt.Dev/Proyectos/Smart Logic Solutions/ADR/ADR 011 - Modificar cierre de caja con autorizacion|ADR 011 - Modificar cierre de caja con autorizacion]] — issue #122: un solo cierre válido por día (índice único filtrado), rehacer/anular con autorización (5 fallos/15 min), auditoría propia, permisos "Cierre de caja" y "Autorizar cierres de caja", facturas de días anteriores en CIERRE_CAJA_FACTURA, impresión resumen/detalle; migración 031 (APROBADO 12/12/2026)
 
 ## QA
 - [[QA/QA - Ocultar errores tecnicos en controladores]] - issue #96: RECHAZADO en 1a pasada (B1/B2); Re-QA APROBADO (1857 C# en verde; B3 baja en TestSend de WhatsApp) (11/12/2026)
@@ -56,6 +57,7 @@ Repo: `D:\GeboArt.Dev\Smart Logic Soluctions (SLS)`.
 ## Fixes
 
 ## Decisiones
+- [[GeboArt.Dev/Proyectos/Smart Logic Solutions/Decisiones/Decision - Backend cierre con autorizacion|Decision - Backend cierre con autorizacion]] — issue #122: implementación backend del ADR 011 (migración 031, permisos iniciales, autorización con bloqueo, control de acceso, contratos JSON); 2058 C# y 456 node en verde; desviaciones del ADR (12/12/2026)
 
 ## Aprendizaje
 
@@ -64,6 +66,7 @@ Repo: `D:\GeboArt.Dev\Smart Logic Soluctions (SLS)`.
 - Feature futura (pedida por el dueño 05/12/2026): vista de liquidaciones para los usuarios Cliente (empresas), donde cada empresa vea solo sus liquidaciones con su estado actual (pendiente, facturada, pagada, deuda, anticipo), más notificación por correo y notificación push cuando se genere una liquidación. Hoy las pantallas de liquidación son solo para usuarios Internos (ADR 004).
 - Unificar el estado 'FACTURADO' (sp_Factura_Insertar) vs 'FACTURADA' (filtro de consulta y vista) con un /fix aparte (hallazgo del ADR 004).
 - Pendientes de verificar del bot WhatsApp (09/12/2026), en [[Pendientes]]: permiso de escritura en `App_Data\Comprobantes`, copias de seguridad de esa carpeta, publicar la app de Meta, prueba en producción con teléfonos permitidos, retención de comprobantes y evaluar WhatsApp Flows (empezando por la encuesta de satisfacción).
+- Seguridad (pedido del dueño 12/12/2026, hallazgo del ADR 011): las contraseñas se guardan con SHA-256 sin sal (`CN_Recursos.ConvertirSha256`) y el inicio de sesión no tiene bloqueo por intentos. Reforzar con un hash con sal y coste (PBKDF2) y migración progresiva al iniciar sesión, en un trabajo aparte del #122.
 
 - [[Fixes/Fix - Invitaciones empresa y mensajero]] - diagnostico: SMTP lee SLS_SMTP_* pero secretos definen Correo/Clave
 - [[QA/QA - Invitaciones empresa y mensajero]] - APROBADO (95 C# y 106 node en verde)
