@@ -14,7 +14,7 @@ tags: [Smart Logic Solutions, spec]
 
 Proyecto: [[Proyectos/Smart Logic Solutions/Inicio]] · Issue base: **#122** (se completa con esta spec) · Relacionados: #124, #125 · Antecedentes: [[Fixes/Fix - Cierre de caja por fecha de recepcion]], [[Fixes/Fix - Cobro pago parcial y cierre de caja]]
 
-Estado: **APROBADA** por el dueño el 12/12/2026, con las decisiones de la sección 7 incorporadas (P9 confirmada; HU-14, P16 y P17 añadidas por el dueño el 12/12/2026).
+Estado: **APROBADA** por el dueño el 12/12/2026, con las decisiones de la sección 7 incorporadas (P9 confirmada; HU-14, P16, P17 y P18 añadidas por el dueño el 12/12/2026; P18 reemplaza a la P6).
 
 Pedido literal del dueño: «Con respecto al cierre de caja, se debe permitir la posibilidad de modificarlo con una contraseña de un supervisor o administrador.»
 
@@ -22,7 +22,7 @@ Pedido literal del dueño: «Con respecto al cierre de caja, se debe permitir la
 
 - [Seguro] Los mensajeros entregan el dinero a la mañana siguiente. Desde la 2.11.11 (#125) el cierre de un día toma las facturas RECIBIDAS ese día (fecha de recepción) y el sistema rechaza un segundo cierre para la misma fecha.
 - [Seguro] Un cierre guardado no se puede modificar ni anular. Las recepciones registradas después de guardar el cierre del día quedan fuera de todo cierre.
-- [Seguro] El 11/12/2026 hay dos cierres idénticos (N.º 1230 y N.º 1231). El Historial suma ambos en sus indicadores.
+- [Seguro] En producción hay **36 fechas con 2 o 3 cierres**, de junio a diciembre de 2026 (entre ellas el 11/12/2026, con los N.º 1230 y N.º 1231). El Historial suma todos en sus indicadores.
 - [Seguro] El cierre guarda: totales del sistema, lo contado físicamente (efectivo y transferencias), la diferencia, las observaciones y quién lo guardó. No guarda la lista de sus facturas (eso es el #124). El guardado con faltante está bloqueado en pantalla.
 - [Seguro] No existe rol "Supervisor" ni "Cajero": los usuarios internos tienen permisos individuales. "Administrador" = usuario interno con permiso de panel administrativo. No existe un permiso específico de cierre de caja: cualquier usuario interno ve el módulo.
 - [Seguro] **Hallazgo de seguridad:** el servidor del Cierre de caja no comprueba quién llama. Cualquier usuario con sesión iniciada (incluidos mensajeros y clientes) podría generar o guardar un cierre llamando directamente al servidor.
@@ -34,7 +34,7 @@ Pedido literal del dueño: «Con respecto al cierre de caja, se debe permitir la
 
 ## 1. Objetivo
 
-Hoy un cierre mal hecho o incompleto (por recepciones tardías, conteo erróneo o duplicado) no se puede corregir, y cualquier usuario con sesión podría crear cierres. Esta feature permite rehacer, modificar o anular un cierre solo con la autorización de un supervisor o administrador y un motivo, mantiene **un único cierre válido por día**, deja la historia completa y visible (quién, quién autorizó, cuándo, por qué y qué cambió), cierra el acceso al módulo a quien no tenga permiso y señala qué parte del cierre corresponde a facturas asignadas en días anteriores. Beneficiarios: administración y supervisión de SLS (control del dinero y auditoría) y el personal de caja (corrige sin pedir intervención técnica).
+Hoy un cierre mal hecho o incompleto (por recepciones tardías, conteo erróneo o duplicado) no se puede corregir, y cualquier usuario con sesión podría crear cierres. Esta feature permite rehacer, modificar o anular un cierre solo con la autorización de un supervisor o administrador y un motivo, mantiene **un único cierre válido por día a partir de la versión 2.12.0**, deja la historia completa y visible (quién, quién autorizó, cuándo, por qué y qué cambió), cierra el acceso al módulo a quien no tenga permiso y señala qué parte del cierre corresponde a facturas asignadas en días anteriores. Beneficiarios: administración y supervisión de SLS (control del dinero y auditoría) y el personal de caja (corrige sin pedir intervención técnica).
 
 ## 2. Actores y permisos
 
@@ -59,14 +59,15 @@ Hoy un cierre mal hecho o incompleto (por recepciones tardías, conteo erróneo 
 
 ## 3. Reglas de negocio
 
-- **RN-1 Un solo cierre válido por fecha.** Para cada fecha de cierre existe como máximo un cierre en estado VÁLIDO. Nunca se borra un cierre.
-- **RN-2 Estados.** Un cierre está VÁLIDO o ANULADO. Un VÁLIDO de una fecha anterior a hoy se muestra además como **Bloqueado** (no se cambia sin la autorización de RN-5). Un ANULADO indica si fue "Reemplazado por N.º X" (rehecho/modificado) o "Anulado sin reemplazo".
+- **RN-1 Un solo cierre válido por fecha, desde la 2.12.0 (P18).** Desde la versión 2.12.0, el sistema no deja guardar un cierre para una fecha que ya tiene al menos un cierre VÁLIDO; para cambiarla se usa Rehacer o Anular. Nunca se borra un cierre.
+- **RN-1b Cierres históricos (P18).** Los cierres guardados antes de la 2.12.0 se dejan como están: la actualización no anula, no modifica y no borra ninguno (tampoco el N.º 1231). Las fechas históricas que tienen 2 o 3 cierres siguen así y todos ellos quedan VÁLIDOS. Solo se corrigen a mano con Rehacer o Anular, con autorización y dentro de los plazos de RN-5.
+- **RN-2 Estados.** Un cierre está VÁLIDO o ANULADO. Un VÁLIDO de una fecha anterior a hoy se muestra además como **Bloqueado** (no se cambia sin la autorización de RN-5). Un ANULADO indica si fue "Reemplazado por N.º X" (rehecho/modificado) o "Anulado sin reemplazo". Al desplegar, todos los cierres existentes quedan VÁLIDOS.
 - **RN-3 Modificar = rehacer con versión nueva.** Modificar o rehacer un cierre crea un cierre nuevo VÁLIDO para la misma fecha; el anterior pasa a ANULADO, enlazado al nuevo ("Reemplazado por N.º X" / "Reemplaza al N.º Y"). Ambos quedan consultables.
 - **RN-4 Autorización y motivo obligatorios, también el mismo día (P1).** Toda modificación, rehecho o anulación exige: (a) usuario y contraseña de un autorizador válido (RN-6) y (b) motivo escrito de al menos 10 caracteres sin contar espacios al inicio y al final (P11). Sin ambos, nada cambia.
 - **RN-5 Alcance en el tiempo (P4, P5).**
   - Mismo día (la fecha del cierre es hoy): autoriza un supervisor o un administrador.
   - De 1 a 31 días atrás: solo autoriza un administrador.
-  - Más de 31 días atrás: no se modifica, no se anula ni se crea; el servidor lo rechaza.
+  - Más de 31 días atrás: no se modifica, no se anula ni se crea; el servidor lo rechaza. Esto incluye los cierres históricos duplicados de más de 31 días, que quedan como están.
   - Crear el cierre de una fecha pasada (1 a 31 días) que no tiene cierre VÁLIDO (nunca se hizo o quedó "Anulado sin reemplazo") exige motivo y autorización de un administrador.
 - **RN-6 Autorizador válido (P2).** Es válido solo si: el usuario existe, está **activo**, la contraseña es correcta, no está bloqueado (RN-7) y tiene facultad de autorizar para ese caso (RN-5).
   - Si quien ejecuta la operación tiene "Autorizar cierres de caja" (o es administrador) y tiene facultad para ese caso, puede autorizarse a sí mismo ingresando **su propia contraseña**.
@@ -78,7 +79,7 @@ Hoy un cierre mal hecho o incompleto (por recepciones tardías, conteo erróneo 
 - **RN-9 Faltante (P7).** Un cierre con faltante (nuevo, rehecho o de fecha pasada) solo se guarda con autorización válida (RN-6, con el alcance de RN-5) y con **observación obligatoria**. Sin autorización o sin observación, no se guarda. Un cierre sin faltante del día, guardado por primera vez, no requiere autorización (comportamiento actual).
 - **RN-10 Datos frescos.** Si entre generar el cierre en pantalla y guardarlo cambiaron los totales del sistema de esa fecha o el cierre vigente de la fecha, el guardado se rechaza con "Los datos cambiaron desde que generó el cierre; vuelva a generarlo" y nada cambia.
 - **RN-11 Auditoría.** Cada acción (crear, crear con faltante, crear fecha pasada, modificar/rehacer, anular, intento fallido, bloqueo, acceso denegado) queda registrada con: acción, cierre afectado, usuario que la ejecutó, usuario que autorizó, fecha y hora, motivo, observación (si hubo faltante) y, para modificaciones, valores antes y después de cada campo que cambió. El registro no se puede editar ni borrar desde el sistema. Intentos fallidos y bloqueos solo los ven los administradores (P12).
-- **RN-12 Lecturas solo de válidos.** Indicadores del Historial, Conciliación de pagos y aviso de la Torre de control usan solo cierres VÁLIDOS.
+- **RN-12 Lecturas solo de válidos.** Indicadores del Historial, Conciliación de pagos y aviso de la Torre de control usan solo cierres VÁLIDOS. Como los cierres históricos quedan VÁLIDOS (RN-1b), los indicadores de las fechas antiguas con 2 o 3 cierres **siguen sumando como hoy**, salvo que un autorizado anule alguno dentro de los plazos de RN-5 (P18).
 - **RN-13 Control en el servidor.** Todas las reglas de acceso y autorización se aplican en el servidor, no solo en pantalla.
 - **RN-14 Día del cierre (P13).** El día es el día calendario (00:00 a 23:59) según la fecha de recepción de las facturas. "Mismo día" significa que la fecha del cierre es la fecha de hoy.
 - **RN-15 Aviso al administrador (P8).** Toda modificación, anulación, guardado con faltante o creación de fecha pasada genera un aviso visible para administradores en la Torre de control durante 24 horas.
@@ -146,6 +147,13 @@ Escenario: Fecha con cierre válido
   Y veo sus datos guardados (totales del sistema, contado, diferencia, observaciones, quién lo guardó y cuándo)
   Y el botón Guardar está deshabilitado
   Y está disponible la acción "Modificar / rehacer" (y "Anular")
+
+Escenario: Fecha histórica con varios cierres válidos (P18)
+  Dado que la fecha 11/12/2026 tiene los cierres VÁLIDOS N.º 1230 y N.º 1231, guardados antes de la 2.12.0
+  Cuando genero el cierre de esa fecha
+  Entonces veo el aviso "Ya existen 2 cierres para el 11/12/2026: N.º 1230 y N.º 1231"
+  Y el botón Guardar está deshabilitado
+  Y cada cierre ofrece sus acciones "Modificar / rehacer" y "Anular" según RN-5
 
 Escenario: Totales actuales distintos de los guardados (recepciones tardías)
   Dado el cierre N.º 1240 del 12/12/2026 con 30 facturas y RD$ 40,000.00
@@ -282,7 +290,7 @@ Escenario: Anular con autorización
   Cuando un usuario con permiso pulsa "Anular", escribe el motivo y un autorizador válido (RN-5, RN-6) ingresa sus credenciales
   Entonces el N.º 1240 pasa a ANULADO, marcado "Anulado sin reemplazo", sin borrarse
   Y la auditoría registra ejecutor, autorizador, fecha y hora y motivo
-  Y la fecha queda sin cierre VÁLIDO
+  Y si era el único cierre VÁLIDO de la fecha, la fecha queda sin cierre VÁLIDO
 
 Escenario: Efecto en la Torre de control
   Dado que se anula sin reemplazo el único cierre de ayer
@@ -310,6 +318,11 @@ Escenario: Indicadores solo con válidos
   Dado un rango con 5 cierres VÁLIDOS y 2 ANULADOS
   Cuando veo los indicadores del Historial
   Entonces cantidad y montos suman exactamente los 5 VÁLIDOS (diferencia 0.00 contra la suma manual)
+
+Escenario: Fechas históricas con varios cierres (P18)
+  Dado un rango que incluye fechas anteriores a la 2.12.0 con 2 o 3 cierres VÁLIDOS
+  Cuando veo los indicadores del Historial
+  Entonces esas fechas suman todos sus cierres, igual que antes de la actualización (diferencia 0.00 contra los indicadores previos al despliegue)
 
 Escenario: Filtro de anulados
   Dado el Historial
@@ -430,23 +443,43 @@ Escenario: El bloqueo no afecta el resto del sistema
   Entonces B puede seguir iniciando sesión y usando el resto del sistema
 ```
 
-### HU-10 Tratamiento del duplicado histórico del 11/12/2026 — **Must**
+### HU-10 Cierres históricos con varios cierres por fecha — **Must** (redefinida por la decisión P18, que reemplaza a la P6)
 
-Como administrador, quiero que el duplicado del 11/12/2026 deje de sumar dos veces, para que el Historial y la Conciliación cuadren.
+Como dueño, quiero que los cierres guardados antes de esta versión se queden como están y que la regla de un cierre por día rija desde la implementación, para no alterar datos históricos sin una revisión caso por caso.
+
+Decisión literal del dueño: «Yo dejaría lo que está como está y considerar a partir de la implementación».
 
 ```gherkin
-Escenario: Anular el duplicado (P6)
-  Dado los cierres idénticos N.º 1230 y N.º 1231 del 11/12/2026
-  Cuando un administrador anula el N.º 1231 con el motivo "Duplicado del cierre N.º 1230"
-  Entonces el N.º 1231 queda ANULADO "Anulado sin reemplazo", sin borrarse, y el N.º 1230 queda VÁLIDO
-  Y los indicadores del Historial y la Conciliación del 11/12/2026 cuentan una sola vez sus montos
+Escenario: La actualización no toca los cierres existentes
+  Dado que en producción hay 36 fechas con 2 o 3 cierres, de junio a diciembre de 2026
+  Cuando se instala la versión 2.12.0
+  Entonces ningún cierre existente se anula, se modifica ni se borra (tampoco el N.º 1231)
+  Y todos los cierres existentes quedan en estado VÁLIDO
+  Y la cantidad de cierres y sus montos son idénticos antes y después de la actualización (diferencia 0)
+
+Escenario: Indicadores de fechas antiguas sin cambios
+  Dado una fecha anterior a la 2.12.0 con 2 o 3 cierres VÁLIDOS
+  Cuando se consulta el Historial o la Conciliación de pagos de esa fecha
+  Entonces suman como hoy, con todos sus cierres
+
+Escenario: La regla de un cierre por día rige desde la 2.12.0
+  Dado la versión 2.12.0 instalada
+  Cuando alguien intenta guardar un segundo cierre para una fecha que ya tiene al menos un cierre VÁLIDO
+  Entonces se rechaza y se le indica usar "Modificar / rehacer" o "Anular"
+  Y toda fecha cerrada desde la 2.12.0 tiene como máximo 1 cierre VÁLIDO
+
+Escenario: Corrección manual dentro del plazo (ejemplo del N.º 1231)
+  Dado los cierres VÁLIDOS N.º 1230 y N.º 1231 del 11/12/2026 y hoy dentro de los 31 días siguientes
+  Cuando un administrador anula el N.º 1231 desde la pantalla con el motivo "Duplicado del cierre N.º 1230" y su autorización
+  Entonces el N.º 1231 queda ANULADO "Anulado sin reemplazo", sin borrarse, y el N.º 1230 sigue VÁLIDO
+  Y desde ese momento los indicadores del 11/12/2026 cuentan solo el N.º 1230
   Y la acción queda en la auditoría
 
-Escenario: Ninguna otra fecha con más de un válido
-  Dado el paso a producción de esta funcionalidad
-  Cuando se revisan todas las fechas con cierres
-  Entonces 0 fechas tienen más de un cierre VÁLIDO
-  Y si aparece otra fecha duplicada, se informa al dueño antes de resolverla con el mismo criterio
+Escenario: Fechas históricas fuera de plazo
+  Dado una fecha histórica con 2 cierres VÁLIDOS de hace más de 31 días
+  Cuando un administrador intenta anular o rehacer alguno
+  Entonces la acción no está disponible y el servidor la rechaza (RN-5)
+  Y esa fecha sigue sumando sus 2 cierres
 ```
 
 ### HU-11 Aviso al administrador de modificaciones — **Should** (incluida por decisión del dueño, P8)
@@ -583,6 +616,7 @@ Escenario: El desglose no cambia qué facturas entran
 
 - Detalle de facturas por cierre y que el cierre siguiente tome lo recibido y aún no cerrado (#124). Esta spec solo permite rehacer el cierre de la fecha para incluir recepciones tardías.
 - Imprimir el detalle completo de todas las facturas de un cierre, y el detalle de facturas en reimpresiones de cierres guardados: depende del #124 (P17). En esta iteración solo se garantiza el detalle de días anteriores al imprimir el cierre recién generado.
+- Anular, modificar o depurar de forma automática los cierres históricos duplicados (36 fechas): se dejan como están (P18). Las fechas históricas de más de 31 días no se pueden corregir.
 - Cambiar el criterio de fecha de recepción ni el cálculo de los totales del sistema (#125, ya entregado en 2.11.11).
 - Borrar cierres o registros de auditoría.
 - Cambiar la fecha de un cierre existente.
@@ -597,7 +631,9 @@ Escenario: El desglose no cambia qué facturas entran
 
 ## 6. Métricas de éxito
 
-- 0 fechas con más de un cierre VÁLIDO (incluida la del 11/12/2026 tras HU-10), verificable con consulta de solo lectura.
+- 0 fechas con más de un cierre VÁLIDO entre las cerradas desde la 2.12.0, verificable con consulta de solo lectura.
+- 0 cierres existentes anulados, modificados o borrados por la actualización: cantidad de cierres, estados y montos idénticos antes y después de instalar la 2.12.0 (las 36 fechas históricas con 2 o 3 cierres siguen igual).
+- Indicadores del Historial de fechas anteriores a la 2.12.0 sin anulaciones manuales: diferencia 0.00 contra los mismos indicadores antes del despliegue.
 - 100 % de las llamadas al servidor del cierre hechas por Delivery, Cliente, internos sin permiso o sin sesión son rechazadas (prueba con al menos 1 usuario de cada tipo y todas las acciones).
 - 100 % de las modificaciones, anulaciones, guardados con faltante y creaciones de fecha pasada tienen ejecutor, autorizador registrado (aunque sea el mismo), fecha y hora y motivo de al menos 10 caracteres; en modificaciones, antes/después.
 - 100 % de los cierres VÁLIDOS con faltante tienen autorización y observación no vacía.
@@ -619,7 +655,7 @@ Escenario: El desglose no cambia qué facturas entran
 3. **P3 Qué se cambia:** se recalculan los totales del sistema y se pueden cambiar lo contado y las observaciones; la fecha nunca (RN-8).
 4. **P4 Hasta cuándo:** supervisor solo el mismo día; administrador hasta 31 días atrás (RN-5, HU-4).
 5. **P5 Fecha pasada sin cierre:** crearla requiere autorización de un administrador (RN-5, HU-4).
-6. **P6 Duplicado del 11/12:** se anula el N.º 1231 con un motivo, sin borrarlo (HU-10).
+6. **P6 Duplicado del 11/12:** ~~se anula el N.º 1231 con un motivo, sin borrarlo~~. **Reemplazada por la P18 (12/12/2026).**
 7. **P7 Faltante:** con autorización sí se puede guardar un cierre con faltante, y en ese caso la observación es obligatoria (RN-9, HU-3, HU-13). Cambia la recomendación inicial (mantener el bloqueo).
 8. **P8 Aviso:** sí, aviso de 24 horas en la Torre de control para administradores (RN-15, HU-11, que pasa de Could a Should).
 9. **P9 Permisos al desplegar (confirmada):** Stiven (JOSE STIVEN HERNANDEZ PEREZ) recibe solo "Cierre de caja", sin "Autorizar cierres de caja"; Kelvin (kelvin de los santos) y GeboArt (GeboArt Dev) reciben los dos permisos. Cuando Stiven necesite modificar, rehacer, anular o guardar con faltante, autoriza Kelvin o GeboArt (sección 2, HU-1).
@@ -631,15 +667,17 @@ Escenario: El desglose no cambia qué facturas entran
 15. **P15 Facturas de días anteriores (requisito añadido el 12/12/2026):** «Si facturas asignadas del día anterior pasan al siguiente cierre, se debe indicar que son facturas del día anterior que se están recibiendo en el cierre de hoy.» En la pantalla de cierre se muestran cantidad y monto de días anteriores separados de los asignados hoy, con la lista de esas facturas (fecha de asignación y mensajero); el ticket y el Historial muestran el desglose; al rehacer se recalcula (RN-16, HU-14, Must).
 16. **P16 Cualquier fecha anterior (12/12/2026):** el desglose "de días anteriores" agrupa cualquier fecha de asignación anterior a la del cierre, no solo el día anterior, con una línea por fecha (cantidad y monto). El texto es "de días anteriores" (RN-16, HU-14).
 17. **P17 Opciones de impresión (12/12/2026):** al imprimir o reimprimir, el usuario elige "Solo resumen" (por defecto) o "Resumen con detalle de facturas". El detalle completo de todas las facturas del cierre depende del #124; el detalle de días anteriores debe estar disponible al menos al imprimir el cierre recién generado (RN-17, HU-8, que pasa de Should a Must).
+18. **P18 Cierres históricos (12/12/2026, reemplaza a la P6):** en producción hay 36 fechas con 2 o 3 cierres, de junio a diciembre de 2026. Decisión literal: «Yo dejaría lo que está como está y considerar a partir de la implementación». La actualización no anula ni modifica ningún cierre existente, tampoco el N.º 1231. La regla de un solo cierre válido por fecha se aplica a los cierres guardados desde la versión 2.12.0. Una fecha histórica solo se corrige con Rehacer o Anular, con autorización y dentro de los plazos de P4 (31 días para el administrador); por ejemplo, un administrador puede anular el N.º 1231 desde la pantalla. Los indicadores del Historial de esas fechas antiguas siguen sumando como hoy (RN-1, RN-1b, RN-2, RN-5, RN-12, HU-2, HU-6, HU-10).
 
 ### Pendiente de confirmar
 
 - [Probable] Un administrador puede autorizar sus propias operaciones (aplicación de P2 a quien ya tiene facultad de autorizar). Confirmar si el dueño opina distinto.
 - [Probable] Antes del #124, al reimprimir un cierre guardado con "Resumen con detalle de facturas" el sistema avisa que el detalle no está disponible y ofrece imprimir solo el resumen (HU-8). Confirmar si el dueño prefiere otra salida.
+- [Especulando] Rehacer en una fecha histórica que tiene 2 o 3 cierres VÁLIDOS: la decisión P18 no precisa si el cierre nuevo reemplaza solo al cierre elegido o a todos los VÁLIDOS de esa fecha. Recomendación: que reemplace a todos los VÁLIDOS de la fecha (todos pasan a ANULADO "Reemplazado por N.º X"), para que la fecha quede con un solo cierre. Pendiente de decisión del dueño.
 
 ## 8. Relación con issues
 
-- **#122 (abierto):** issue de trabajo de esta spec; se completa con ella. Esta spec concilia su propuesta (rehacer con motivo, días anteriores solo administrador, estados y filtros) con el pedido del dueño (autorización de supervisor o administrador), y añade el control de acceso del servidor (hallazgo de seguridad), la protección por intentos, el faltante autorizado, la auditoría visible, el desglose de facturas de días anteriores y las opciones de impresión.
+- **#122 (abierto):** issue de trabajo de esta spec; se completa con ella. Esta spec concilia su propuesta (rehacer con motivo, días anteriores solo administrador, estados y filtros) con el pedido del dueño (autorización de supervisor o administrador), y añade el control de acceso del servidor (hallazgo de seguridad), la protección por intentos, el faltante autorizado, la auditoría visible, el desglose de facturas de días anteriores y las opciones de impresión. Los duplicados históricos no se depuran (P18).
 - **#125 (entregado, 2.11.11):** cierre por fecha de recepción y rechazo de un segundo cierre por fecha. Esta spec mantiene la regla de un solo cierre válido y abre la vía controlada para rehacerlo. HU-14 hace visible el efecto de ese criterio (facturas de días anteriores recibidas hoy).
 - **#124 (priorizado):** detalle de facturas por cierre y arrastre de lo pendiente. Queda fuera; mientras tanto, rehacer con autorización es el remedio para las recepciones tardías. Cuando se haga #124, deberá definir cómo se comporta el detalle de un cierre ANULADO y de su reemplazo, habilitar el detalle completo de facturas en la impresión y la reimpresión (P17) y podrá apoyar la lista de HU-14 en el detalle guardado.
 

@@ -32,3 +32,4 @@ Proyecto: [[Proyectos/Smart Logic Solutions/Inicio]] · Rama `fix/122-cierre-caj
 
 ## Seguimiento
 - 12/12/2026: el orquestador manda corregir el Importante 1 y los 4 Menores antes del commit (la 031 no está aplicada en ningún entorno). El Importante 2 queda como paso previo al merge (consultas C-PRE-1 y C-PRE-2 en staging).
+- 12/12/2026: verificación del delta APROBADA (Importante 1 y Menores 3-6 resueltos; CHECK con WITH CHECK segura porque FALTANTE_AUTORIZADO nace en 0; volcados UTF-16 con BOM). C# 2068 y node 516 en verde. Queda el Importante 2 (C-PRE-1 y C-PRE-2 en staging) antes del merge.

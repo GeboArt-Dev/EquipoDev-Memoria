@@ -3,11 +3,12 @@ tipo: adr
 proyecto: Smart Logic Solutions
 feature: modificar-cierre-de-caja-con-autorizacion
 estado: APROBADO
-revision: 1
+revision: 2
 fecha: 2026-12-12
 issue: "#122"
 rama: fix/122-cierre-caja-unico (rebasar o recrear desde development v2.11.11)
 relacionados: ["#124", "#125", "#116"]
+anexos: ["Anexo A - Duplicados historicos (12/12/2026)"]
 tags: [Smart Logic Solutions, adr]
 ---
 
@@ -17,8 +18,10 @@ Proyecto: [[Proyectos/Smart Logic Solutions/Inicio]] · Spec: [[GeboArt.Dev/Proy
 
 > **Estado: APROBADO** (12/12/2026) por el dueño, con todos los supuestos de §12 (D-1, D-2, D-4, D-5, D-6, D-7, D-10, S-1 a S-5, HU-14, HU-15 y la opción (a) más (c)).
 >
+> **Anexo A (12/12/2026), APROBADO POR DECISIÓN DEL DUEÑO:** la 031 ya no anula ningún cierre (tampoco el 1231). Los duplicados históricos siguen VÁLIDOS y la regla de un solo cierre válido por fecha se aplica a los cierres creados desde la 2.12.0. Sustituye a P6, S-4, §3.6 y a C-PRE-1 como bloqueo. Ver Anexo A.
+>
 > **Solución**
-> - **Estados y enlace.** Cada cierre queda como VÁLIDO o ANULADO, enlazado con el cierre que lo reemplaza. Un índice único filtrado garantiza un solo VÁLIDO por día.
+> - **Estados y enlace.** Cada cierre queda como VÁLIDO o ANULADO, enlazado con el cierre que lo reemplaza. Un índice único filtrado garantiza un solo VÁLIDO por día (el filtro excluye los duplicados históricos: ver Anexo A).
 > - **Operaciones autorizadas.** Rehacer, anular, guardar con faltante y crear el cierre de una fecha pasada se hacen en SP transaccionales que:
 >   - recalculan los totales en el servidor;
 >   - verifican al autorizador (activo, con permiso, dentro del plazo y sin bloqueo 5/15);
@@ -94,7 +97,7 @@ Proyecto: [[Proyectos/Smart Logic Solutions/Inicio]] · Spec: [[GeboArt.Dev/Proy
 | HU-7 Auditoría visible (P12, D-5) | Must | §3.3, §5 |
 | HU-8 Reimpresión con marcas (P14) | Should | §6 |
 | HU-9 Bloqueo 5/15 (P10, D-3) | Must | §4.3 |
-| HU-10 Duplicado 1230/1231 (P6) | Must | §3.6 |
+| HU-10 Duplicado 1230/1231 (P6) | Must | §3.6 (ver Anexo A: P6 queda sustituida por la decisión del dueño) |
 | HU-11 Aviso de 24 h en la Torre (P8, D-6) | Should | §6 |
 | HU-12 Notas de versión | Must | §11 F9 |
 | HU-13 Faltante con autorización (P7, D-1, D-2) | Must | §4 |
@@ -137,7 +140,7 @@ Escenario: Reimprimir un cierre guardado antes de esta versión
 | # | Decisión | Por qué |
 |---|---|---|
 | A1 | **Versionado sin edición en sitio.** Rehacer crea una fila nueva VÁLIDA y pasa la anterior a ANULADA, con enlace en los dos sentidos. No hay `UPDATE` de importes ni `DELETE` | RN-1 y RN-3 |
-| A2 | **Índice único filtrado** `UX_CIERRE_CAJA_FECHA_VALIDO (FECHA_DIA) WHERE ESTADO='V'`, más `sp_getapplock` por fecha | Garantiza un solo VÁLIDO por día en la base. El error 51127 pasa a significar «no puede haber dos VÁLIDOS» |
+| A2 | **Índice único filtrado** `UX_CIERRE_CAJA_FECHA_VALIDO (FECHA_DIA) WHERE ESTADO='V'`, más `sp_getapplock` por fecha (el filtro pasa a `ESTADO='V' AND LEGADO=0`: ver Anexo A) | Garantiza un solo VÁLIDO por día en la base. El error 51127 pasa a significar «no puede haber dos VÁLIDOS» |
 | A3 | **El servidor recalcula los totales** al guardar, con la misma función que Generar. El cliente solo envía lo contado, las observaciones, el motivo, `SELLO_TOTALES` y el vigente esperado | RN-8 y RN-10. Los totales no se pueden manipular desde el navegador |
 | A4 | **Auditoría en una tabla propia** de solo inserción, con el antes y el después en JSON. **No se usa `LOG_EVENTOS`** | §2.3 C |
 | A5 | **El autorizador se verifica en la base** (`sp_Cierre_Caja_Autorizacion_Verificar`), en una transacción propia que se confirma antes de la operación | El intento fallido y el bloqueo quedan registrados aunque la operación falle |
@@ -150,7 +153,7 @@ Escenario: Reimprimir un cierre guardado antes de esta versión
 | A12 | **«Hoy» es el día de República Dominicana (UTC-4)** y se calcula en el servidor | P13 y P4 |
 | A13 | **HU-14.** Se separan los grupos «asignadas en la fecha» y «de días anteriores» (`DA.FECHA < fecha del cierre`, cualquier fecha anterior), con el desglose **por fecha de asignación**. Los subtotales se guardan en `CIERRE_CAJA` y la **lista de facturas de días anteriores** en `CIERRE_CAJA_FACTURA` (§3.4) | Reimpresión, Historial y auditoría quedan exactos |
 | A14 | **Un solo render del ticket** (`Cierre_Caja_Ticket.js`), alimentado por el servidor | Hoy se dibuja en tres sitios (H12) |
-| A15 | **Duplicado 1230/1231.** La 031 anula el 1231 solo si se cumplen condiciones exactas | P6 y HU-10 |
+| A15 | **Duplicado 1230/1231.** La 031 anula el 1231 solo si se cumplen condiciones exactas. **Sustituida: ver Anexo A** (la 031 no anula ningún cierre) | P6 y HU-10 |
 | A16 | **HU-15.** El contrato de impresión lleva el parámetro `modo` con tres valores: `RESUMEN` (por defecto), `DETALLE_ANTERIORES` y `DETALLE_COMPLETO` (reservado para el #124). **Se recomienda la alternativa (a)**: guardar ya la lista de días anteriores. Para los cierres sin lista guardada se aplica la propuesta del product owner (c): avisar y ofrecer solo el resumen | §2.3 I-K, §2.6 |
 
 ### 2.2 Flujo de rehacer
@@ -268,7 +271,7 @@ Archivos: `mssql_database/migrations/031_cierre_caja_autorizacion.up.sql` y `.do
 | `DETALLE_GUARDADO` | `bit` | NOT NULL | DEFAULT 0. Vale 1 en todo cierre creado por los SP nuevos | HU-15 |
 
 - CHECK `CK_CIERRE_CAJA_ANULADO` y `CK_CIERRE_CAJA_FALTANTE`. Este último exige autorizador y observación de 10 o más caracteres.
-- Índices `UX_CIERRE_CAJA_FECHA_VALIDO` (único, filtrado `ESTADO='V'`) e `IX_CIERRE_CAJA_FECHA_DIA (FECHA_DIA, ESTADO)`.
+- Índices `UX_CIERRE_CAJA_FECHA_VALIDO` (único, filtrado `ESTADO='V'`; con el Anexo A, `ESTADO='V' AND LEGADO=0`, más la columna `LEGADO` y el CHECK `CK_CIERRE_CAJA_LEGADO`) e `IX_CIERRE_CAJA_FECHA_DIA (FECHA_DIA, ESTADO)`.
 - Trigger `TR_CIERRE_CAJA_NO_BORRAR` (`INSTEAD OF DELETE`), que lanza 51146.
 - [Probable] Los índices filtrados exigen `QUOTED_IDENTIFIER ON` y `ANSI_*` (prueba S8).
 
@@ -325,6 +328,8 @@ Archivos: `mssql_database/migrations/031_cierre_caja_autorizacion.up.sql` y `.do
 
 ### 3.6 Duplicado 1230/1231 (P6, HU-10)
 
+> **Sustituida por el Anexo A (12/12/2026), por decisión del dueño.** La 031 no anula el 1231 ni ningún otro cierre; los pasos 1 a 4 siguientes y las compuertas 51303 y 51304 de esta sección ya no se aplican. Ver Anexo A.
+
 Orden dentro del `up`: columnas, relleno de `FECHA_DIA`, duplicado, comprobación e índice.
 
 1. Si existen el 1230 y el 1231 con fecha 11/12/2026 e importes idénticos, el 1231 pasa a `'A'` con `ANULADO_POR_ID=0` y el motivo «Duplicado del cierre N.º 1230». Se registra en la auditoría como `ANULACION`, con `ORIGEN='MIGRACION'` y el detalle «Decisión del dueño P6 (12/12/2026)».
@@ -332,7 +337,7 @@ Orden dentro del `up`: columnas, relleno de `FECHA_DIA`, duplicado, comprobació
 3. Si no existen, no se hace nada.
 4. Si queda otra fecha con más de un `'V'`, THROW con la lista y no se crea el índice.
 
-**Gobernanza:** requiere la aprobación de este ADR, la consulta C-PRE-1 y una copia de seguridad (§10).
+**Gobernanza:** requiere la aprobación de este ADR, la consulta C-PRE-1 y una copia de seguridad (§10). (Ver Anexo A: C-PRE-1 pasa a ser informativa; la copia de seguridad sigue siendo obligatoria.)
 
 ### 3.7 Programación de la 031 (up)
 
@@ -356,7 +361,7 @@ Orden dentro del `up`: columnas, relleno de `FECHA_DIA`, duplicado, comprobació
 - **Compuerta de datos:** si hay auditoría `ORIGEN='APP'` de acciones de cambio, THROW; antes hay que exportarla y que el dueño decida.
 - Se eliminan los triggers, los índices y restricciones, las 3 tablas nuevas, los SP y funciones nuevos y las columnas añadidas.
 - Se restauran exactamente los `Tests/Referencias/<sp>.pre031.sql`.
-- Riesgo aceptado: se pierde el estado ANULADO del 1231.
+- Riesgo aceptado: se pierde el estado ANULADO del 1231. (Ver Anexo A: la 031 ya no anula el 1231, así que este riesgo desaparece; el down quita además la columna `LEGADO`.)
 
 ---
 
@@ -602,7 +607,7 @@ Límites de los campos:
 | Detalle de facturas | Detrás de §2.4. Solo contiene N.º, mensajero y montos |
 | CSRF | [Probable] Sin token antiforgery (H19). Se abre un issue transversal (R7) |
 | Integridad | Índice único filtrado, 3 triggers y restricciones CHECK |
-| Gobernanza nivel 3 | La anulación del 1231 requiere aprobación, C-PRE-1 y copia de seguridad. P9 se aplica con un script con confirmación. Sin gastos |
+| Gobernanza nivel 3 | La anulación del 1231 requiere aprobación, C-PRE-1 y copia de seguridad (ver Anexo A: la 031 ya no anula nada; sigue siendo obligatoria la copia de seguridad). P9 se aplica con un script con confirmación. Sin gastos |
 
 ---
 
@@ -727,7 +732,7 @@ Límites de los campos:
 | C14 | Triggers sobre `CIERRE_CAJA` y la auditoría |
 | C15 | Índice único |
 | **C16** | Facturas de D-3 (1) y D-1 (3), y de D (2):<br>• `ANT_CANTIDAD=4`, `DIA_CANTIDAD=2`;<br>• RS2 con 2 filas;<br>• RS3 con 4 filas y el mensajero.<br>Al guardar: `ANT_*`, 4 filas `GRUPO='A'` y `DETALLE_GUARDADO=1`.<br>Al rehacer tras una de D-5: 5 filas y `ANT_FECHA_DESDE=D-5`; el anulado conserva sus 4 |
-| C17 | Duplicado en la migración: iguales, distintos y otra fecha |
+| C17 | Duplicado en la migración: iguales, distintos y otra fecha (ver Anexo A: se sustituye por los casos L1-L6) |
 | C18 | Conciliación e Historial solo con cierres válidos |
 | C19 | Dashboard: ventana de 24 h |
 | C20 | Permiso leído en el momento |
@@ -757,7 +762,7 @@ Límites de los campos:
 ## 10. Despliegue y asignación de permisos (P9)
 
 ### Consultas previas (solo lectura, en producción)
-- **C-PRE-1:** fechas con más de un cierre. Se espera solo el 11/12, con 1230 y 1231 iguales.
+- **C-PRE-1:** fechas con más de un cierre. Se espera solo el 11/12, con 1230 y 1231 iguales. (Ver Anexo A: ya no es un bloqueo, solo información; el resultado real son 36 fechas.)
 - **C-PRE-2:** fechas que no se pueden convertir. Se espera 0.
 - **C-PRE-3:** candidatos de P9:
   ```sql
@@ -780,7 +785,7 @@ Límites de los campos:
 
 ### Orden
 1. Trabajar en `fix/122-cierre-caja-unico`, rebasada o recreada desde `development` (o en una rama nueva vinculada al #122). Hacer la PR a `development` con QA y revisión aprobados. Pasar a `production` solo desde `development`.
-2. Ejecutar C-PRE-1 a C-PRE-4 y obtener la confirmación del dueño.
+2. Ejecutar C-PRE-1 a C-PRE-4 y obtener la confirmación del dueño. (Ver Anexo A: C-PRE-1 es informativa y sirve de referencia para comprobar el marcado `LEGADO`.)
 3. **Hacer una copia de seguridad completa.**
 4. Desplegar **después de guardar el cierre del día**.
 5. CI: migración 031 y luego la app. [Probable] El mismo flujo aplica la migración y publica; backend-dev lo confirma. Mientras tanto, la app anterior sigue funcionando gracias a la compatibilidad.
@@ -788,10 +793,10 @@ Límites de los campos:
 7. Pruebas de humo:
    - Stiven no puede autorizarse a sí mismo; Kelvin sí autoriza;
    - Delivery recibe 403;
-   - el 1231 aparece anulado y la Conciliación del 11/12 muestra un solo cierre;
+   - el 1231 aparece anulado y la Conciliación del 11/12 muestra un solo cierre (ver Anexo A: ahora el 1230 y el 1231 siguen VÁLIDOS, con la insignia de duplicado anterior, y la Conciliación del 11/12 muestra los dos como antes);
    - impresión en los dos modos;
    - un cierre antiguo muestra el aviso y solo el resumen.
-8. Comprobar que quedan 0 fechas con más de un cierre válido.
+8. Comprobar que quedan 0 fechas con más de un cierre válido. (Ver Anexo A: 0 fechas con más de un cierre válido **no legado**.)
 
 ### Reversión
 - `down` de la 031 y volver a la app anterior, solo antes de usar las funciones nuevas.
@@ -857,7 +862,7 @@ Límites de los campos:
 | S-1 | **Nuevo:** límite de 10 fallos por ejecutor cada 15 min | §4.3 (se puede quitar) |
 | S-2 | Un administrador puede autorizar sus propias operaciones | §4.3 |
 | S-3 | La Conciliación de pagos solo para quien tiene «Cierre de caja» o es administrador | §2.4, R8 |
-| S-4 | La 031 anula el 1231 con el origen «Sistema (migración)» | §3.6 |
+| S-4 | La 031 anula el 1231 con el origen «Sistema (migración)» (**revocado: ver Anexo A**) | §3.6 |
 | S-5 | «Hoy» = día de RD (UTC-4) | A12 |
 
 ---
@@ -868,7 +873,7 @@ Límites de los campos:
 |---|---|---|
 | R1 | [Seguro] SHA-256 sin sal: si la base se filtra, se exponen las contraseñas débiles | Issue aparte para usar PBKDF2 |
 | R2 | [Probable] Sin la asignación de P9, solo los administradores pueden cerrar la caja | Script inmediato y C-PRE-4 |
-| R3 | [Probable] La migración se detiene si encuentra otro duplicado o una fecha ilegible | C-PRE-1 y C-PRE-2 |
+| R3 | [Probable] La migración se detiene si encuentra otro duplicado o una fecha ilegible | C-PRE-1 y C-PRE-2 (ver Anexo A: los duplicados ya no detienen la migración; solo la fecha ilegible, 51302) |
 | R4 | [Seguro] Cambian los contratos del Historial y de Guardar | Cambiar los 3 JS a la vez y mantener la compatibilidad |
 | R5 | [Probable] La caché de permisos de 2 minutos retrasa lo que se muestra | Avisar al desplegar |
 | R6 | [Probable] `ESTADO_FECHA` sigue llegando del navegador | Fuera de alcance |
@@ -893,3 +898,397 @@ Límites de los campos:
   - HU-15: impresión con solo el resumen o con detalle. Se recomienda (a), y para los cierres sin lista se adopta (c), la propuesta del product owner.
 - **Comprobación del orquestador:** 031 libre (`production` y `development` en la 030), #124 sin implementar, rama `fix/122-cierre-caja-unico` desactualizada en la v2.11.9.
 - **12/12/2026:** el dueño lo APRUEBA con todos los supuestos. Pide registrar en pendientes reforzar el hash de contraseñas (SHA-256 sin sal → PBKDF2) como trabajo aparte.
+- **12/12/2026 (revisión 2):** se añade el Anexo A (duplicados históricos) por decisión del dueño, tras conocer el resultado de C-PRE-1 en staging y producción. Se marcan con «ver Anexo A» las menciones de P6, S-4, la anulación del 1231 y C-PRE-1. El resto del cuerpo no cambia.
+
+---
+
+## Anexo A - Duplicados históricos (12/12/2026)
+
+> **Estado: APROBADO POR DECISIÓN DEL DUEÑO** en lo que es su decisión (A.1). Lo marcado como **supuesto (SA-n)** es una propuesta del arquitecto que el dueño debe confirmar. Si no lo confirma, se aplica la alternativa indicada en cada supuesto.
+>
+> **Sustituye a:** P6, S-4, A15, §3.6 completa, las compuertas 51303 y 51304 tal como estaban, el riesgo del down sobre el 1231, el caso C17 y el uso de C-PRE-1 como bloqueo. **Ajusta:** A2 y §3.1 (filtro del índice), 51142, `sp_Cierre_Caja_Rehacer`, el contrato de Rehacer y las pruebas y el despliegue de la 031.
+>
+> **Por qué cambia:** sin este anexo, la 031 se detiene en producción con 51304 (o 51303) y no se puede desplegar.
+
+### A.0 Hecho nuevo y diagnóstico
+
+- [Seguro] **Resultado de C-PRE-1** en staging y producción, que son copias iguales (lo trasladó el orquestador):
+  - 36 fechas tienen cierres duplicados, entre el 02/06/2026 y el 11/12/2026;
+  - 30 fechas tienen 2 cierres y 6 tienen 3, es decir, **78 filas**;
+  - C-PRE-2 da 0: **no hay fechas ilegibles**.
+- [Seguro] **La 031 del worktree no se puede desplegar.** Leída en `D:\GeboArt.Dev\SLS-wt-122\mssql_database\Migrations\031_cierre_caja_autorizacion.up.sql`:
+  - solo trata el 1230 y el 1231 (líneas 382-404);
+  - con importes distintos lanza 51303;
+  - con cualquier otra fecha duplicada lanza 51304 y no crea el índice (líneas 406-414).
+- [Seguro] **Hay dos puntos del código que tampoco funcionan con duplicados:**
+  - `sp_Cierre_Caja_Rehacer` rechaza con 51142 cualquier fecha con más de un VÁLIDO (líneas 767-768);
+  - dentro del bloqueo, el vigente se calcula con `TOP 1 … ORDER BY CIERRE_ID DESC` (líneas 814-818). Si se rehace el más antiguo de una fecha duplicada, daría un 51132 falso.
+- [Seguro] **El plazo de 31 días sigue vigente (51134).** Solo las fechas duplicadas de los últimos 31 días antes del despliegue (desde el 11/11/2026 si se despliega el 12/12/2026) se pueden rehacer o anular. Las demás quedarán duplicadas para siempre, que es lo que pide el dueño.
+  - [Especulando] No se sabe cuántas de las 36 fechas caen dentro del plazo. Se obtiene con C-PRE-1b (A.9).
+
+### A.1 Decisión del dueño (vinculante; reemplaza P6 y S-4)
+
+> «Yo dejaría lo que está como está y considerar a partir de la implementación».
+
+- **La 031 no anula ni modifica ningún cierre existente**, tampoco el 1231. No cambian importes, estado ni ningún otro dato de negocio. Solo se añaden columnas técnicas.
+- **La regla de un solo cierre válido por fecha se aplica a los cierres creados desde la 2.12.0.**
+- **Los históricos siguen VÁLIDOS** y los indicadores de esas fechas suman como hoy.
+- **Consecuencia sobre HU-10.** El duplicado 1230/1231 deja de resolverse en la migración. Si el dueño quiere, se corrige desde la aplicación con Anular o Rehacer (A.3): es una acción explícita, autorizada y auditada, y está dentro del plazo porque la fecha es el 11/12.
+
+### A.2 Unicidad: columna `LEGADO`
+
+#### Decisión
+
+| Elemento | Definición |
+|---|---|
+| Columna | `CIERRE_CAJA.LEGADO bit NOT NULL`, con `DF_CIERRE_CAJA_LEGADO DEFAULT ((0))` |
+| Significado | 1 = cierre VÁLIDO que, al aplicar la 031, compartía fecha con otro VÁLIDO. Queda exento del índice único. 0 = el resto |
+| Marcado (solo en la 031) | `LEGADO = 1` en las filas `ESTADO='V'` cuya `FECHA_DIA` tiene más de un `'V'`. Se esperan **78 filas** en 36 fechas. El resto, `LEGADO = 0` |
+| Índice | `UX_CIERRE_CAJA_FECHA_VALIDO ON CIERRE_CAJA (FECHA_DIA) WHERE ESTADO = 'V' AND LEGADO = 0` |
+| CHECK nuevo | `CK_CIERRE_CAJA_LEGADO CHECK (LEGADO = 0 OR CREADO_EN IS NULL)` |
+| Escritura | Ningún SP escribe `LEGADO`. Los INSERT nuevos toman el DEFAULT 0 |
+
+- **Por qué el CHECK.** [Seguro] La 031 añade `CREADO_EN` como NULL y no rellena las filas existentes; todos los SP nuevos y el de compatibilidad la rellenan. El CHECK hace que la exención sea un **conjunto cerrado**: ningún cierre creado desde la 2.12.0 puede marcarse como legado, ni por error ni por un script.
+- **Por qué marcar solo las filas duplicadas** y no todas las existentes (la propuesta del orquestador):
+  - el índice sigue protegiendo **todas las fechas históricas con un solo cierre**, que son la gran mayoría;
+  - con «todas las existentes», el índice solo protegería las fechas nuevas. En una fecha antigua con un cierre, solo el SP impediría un segundo VÁLIDO;
+  - el resultado para el usuario es idéntico: Guardar ya rechaza cualquier fecha con un VÁLIDO;
+  - `LEGADO = 1` significa justo «duplicado anterior a la 2.12.0», así que la insignia de A.4 sale directamente de la columna.
+- **Garantía resultante:** como mucho un VÁLIDO con `LEGADO=0` por fecha, garantizado por la base. Además, Guardar y el SP de compatibilidad garantizan que no se añade un VÁLIDO nuevo en una fecha con VÁLIDOS legados.
+
+#### Pasos en el `up` (sustituyen a las líneas 382-414)
+
+Van después del batch que pone `FECHA_DIA` como NOT NULL (líneas 74-76) y antes de las restricciones e índices. Se sigue el mismo patrón idempotente que `FECHA_DIA`:
+
+```sql
+-- batch 1
+IF COL_LENGTH(N'dbo.CIERRE_CAJA', N'LEGADO') IS NULL ALTER TABLE dbo.CIERRE_CAJA ADD LEGADO BIT NULL;
+GO
+-- batch 2: solo toca filas aún sin marcar (NULL); al repetir la migración no cambia nada
+UPDATE C SET LEGADO = CASE WHEN C.ESTADO = 'V' AND EXISTS (SELECT 1 FROM dbo.CIERRE_CAJA X
+        WHERE X.FECHA_DIA = C.FECHA_DIA AND X.ESTADO = 'V' AND X.CIERRE_ID <> C.CIERRE_ID) THEN 1 ELSE 0 END
+  FROM dbo.CIERRE_CAJA C WHERE C.LEGADO IS NULL;
+GO
+-- batch 3: ALTER COLUMN LEGADO BIT NOT NULL (si AllowsNull) + DF_CIERRE_CAJA_LEGADO DEFAULT ((0)) si no existe
+```
+
+- **Sección «3) Restricciones e índices»:**
+  - se añade `CK_CIERRE_CAJA_LEGADO`;
+  - el índice único se crea con el filtro nuevo;
+  - **si el índice ya existe con el filtro anterior** (una base de pruebas con la 031 vieja), se borra y se vuelve a crear. Se comprueba con `sys.indexes.filter_definition`.
+- **Informe:** un `PRINT` con el número de filas `LEGADO=1` y de fechas afectadas. Sirve para comparar con C-PRE-1 (78 y 36).
+- **Cabecera del `up`:** quitar la línea del 1231 y la mención de 51303. Explicar `LEGADO`.
+
+#### Comprobación «ya existe un cierre válido» en Guardar (decisión)
+
+- **No cambia.** `sp_Cierre_Caja_Guardar` (línea 644) y `sp_Cierre_Caja_Insertar` de compatibilidad (línea 1196) siguen comprobando `EXISTS (… FECHA_DIA = @DIA AND ESTADO = 'V')` **sin filtrar por `LEGADO`**.
+- Con uno o varios VÁLIDOS legados, Guardar devuelve **51127**, con el mismo texto y el mismo flujo: la pantalla muestra los cierres existentes y ofrece Rehacer o Anular.
+- Si se anulan todos los VÁLIDOS de la fecha, Guardar vuelve a estar permitido, igual que en cualquier fecha.
+- Prueba estructural: los dos `EXISTS` no deben contener `LEGADO`.
+
+### A.3 Rehacer y Anular en una fecha con varios VÁLIDOS legados
+
+#### Decisión del arquitecto (confirmable como SA-1)
+
+**Rehacer anula el cierre elegido y también los demás VÁLIDOS legados de esa fecha, en la misma transacción.** Al terminar queda un único VÁLIDO, el nuevo, con `LEGADO=0`.
+
+**Justificación:**
+1. **Evita la doble suma.** Rehacer recalcula **todas** las facturas del día. Si quedaran otros VÁLIDOS legados, el cierre nuevo se sumaría con ellos en el Historial, la Conciliación y los indicadores. La duplicación seguiría igual o peor, y con un cierre creado desde la 2.12.0, lo que va contra la regla del dueño.
+2. **No contradice la decisión del dueño.** El dueño prohíbe que la **migración** toque los históricos. Aquí es una persona quien decide rehacer esa fecha: escribe un motivo de 10 o más caracteres, lo autoriza un administrador (todas las fechas duplicadas son de días anteriores) y queda auditado fila por fila.
+3. **Es explícito.** El cliente debe enviar `anularOtrosValidos: true`. Si no lo envía, se responde 51142 **antes** de verificar la autorización, así que no se consume ningún intento. La interfaz lo pide con una casilla obligatoria en el modal, que nombra los N.º que se anularán.
+4. **Alternativa descartada:** mantener 51142 y obligar a anular los sobrantes uno a uno. Con 3 cierres son 2 autorizaciones de administrador más el Rehacer, y entre medias hay estados intermedios. No aporta más control que una sola operación auditada.
+
+> **SA-1 (supuesto):** el dueño confirma que Rehacer en una fecha con duplicados históricos anula también los demás. **Si no lo confirma:** se mantiene 51142 tal como está y hay que anular los sobrantes uno a uno antes de rehacer. En ese caso solo se corrige el cálculo del vigente que se describe más abajo.
+
+#### `sp_Cierre_Caja_Rehacer`: cambios exactos
+
+- **Parámetro nuevo** `@ANULAR_OTROS_VALIDOS BIT = 0`. Es opcional, así que no rompe la firma.
+- **Prevalidación** (sustituye a las líneas 767-768), antes de verificar al autorizador:
+  ```
+  OTROS = VÁLIDOS de @DIA con CIERRE_ID <> @CIERRE_ID
+  si existe alguno de OTROS con LEGADO = 0 -> 51142 (inconsistencia; no debería ocurrir)
+  si hay OTROS y @ANULAR_OTROS_VALIDOS = 0 -> 51142 con la lista de N.º
+  ```
+- **Dentro de la transacción, después del applock** (sustituye a las líneas 813-824, el `TOP 1 … ORDER BY CIERRE_ID DESC`):
+  ```
+  relectura WITH (UPDLOCK, HOLDLOCK) de @CIERRE_ID:
+    si ya no es 'V' -> 51132 (con el nombre y la hora del que lo reemplazó; si no tiene reemplazo, «ya fue anulado por otra persona»)
+  OTROS = VÁLIDOS de @DIA <> @CIERRE_ID, WITH (UPDLOCK, HOLDLOCK)
+    si existe alguno con LEGADO = 0 -> 51132 (otra persona creó o rehízo un cierre de la fecha)
+    si hay OTROS y @ANULAR_OTROS_VALIDOS = 0 -> 51142
+  ```
+- **Escritura:**
+  1. El elegido pasa a `'A'` (sin cambios).
+  2. Cada uno de OTROS pasa a `'A'`:
+     - `ANULADO_EN`, `ANULADO_POR_ID = @EJECUTOR_ID`, `ANULACION_AUTORIZADA_POR_ID` y `ANULACION_PROPIA`, iguales que el elegido;
+     - `MOTIVO_ANULACION` = el motivo escrito;
+     - **`REEMPLAZADO_POR_ID = @NUEVO_ID`**. Con eso, el Historial muestra «Reemplazado por N.º X», y un Rehacer simultáneo sobre ellos recibe 51132 con el nombre y la hora.
+  3. El nuevo cierre se inserta con `REEMPLAZA_A_ID = @CIERRE_ID` (el elegido) y `LEGADO` por defecto 0.
+- **Auditoría:**
+  - `MODIFICACION` del elegido, sin cambios;
+  - **una fila `ANULACION` por cada uno de OTROS**, con `CIERRE_ID` = el anulado, `CIERRE_NUEVO_ID = @NUEVO_ID`, el mismo autorizador y el motivo, y `DETALLE = N'Duplicado anterior a 2.12.0 anulado al rehacer el N.º <elegido>'`.
+  - [Seguro] `sp_Cierre_Caja_Auditoria_Listar` ya incluye las filas cuyo `CIERRE_NUEVO_ID` está en la cadena (línea 1095), así que la auditoría del cierre nuevo muestra esas anulaciones sin cambiar el SP.
+- **Resultado:** `SELECT @NUEVO_ID AS CIERRE_ID, @CIERRE_ID AS REEMPLAZA_A_ID, <lista csv> AS ANULADOS_JUNTO`.
+- **CATCH:** sin cambios. 51142 sale antes de la transacción y no se audita como rechazo de concurrencia.
+- **Nivel de autorización:** el de siempre según los días. Una sola verificación cubre toda la operación.
+
+#### `sp_Cierre_Caja_Anular` (decisión: sin cambios de lógica)
+
+- Anula **solo** el cierre elegido. Es la herramienta para quitar el sobrante, por ejemplo el 1231, sin tocar el otro.
+- Ya no contiene 51142 y no se añade.
+- Si después queda un solo VÁLIDO legado en la fecha, ese pasa a ser el vigente normal y la insignia desaparece sola, porque `DUPLICADO` se calcula.
+- Su `LEGADO` sigue en 1. Es un dato histórico y no impide nada.
+
+#### 51142 redefinido
+
+| THROW | `codigo` | Texto | Datos |
+|---|---|---|---|
+| 51142 | `DUPLICADO_PENDIENTE` (sin cambios) | «Esta fecha tiene varios cierres válidos guardados antes de que el sistema impidiera duplicarlos. Al rehacer este cierre se anularán también los cierres N.º {lista}. Confirme para continuar.» | El SP envía `texto\|\|id1,id2` con el mismo separador que 51132. CD lo convierte en `otrosValidos: [int]` |
+
+- En la interfaz, 51142 solo debería aparecer si el cliente no envió la confirmación o si el conjunto cambió. `Cierre_Caja_Reglas.js` lo trata como hasta ahora (`REGENERAR`).
+
+#### Contrato `POST Cierre_Caja_Rehacer` (ampliado, compatible)
+
+```json
+{ "request": { "type": "object",
+    "required": ["cierreId","fisicoEfectivo","fisicoTransferencia","motivo","selloTotales","autorizacion"],
+    "properties": { "anularOtrosValidos": { "type": "boolean", "default": false } } },
+  "response.data": { "type": "object", "required": ["cierreId","reemplazaA","anuladosJunto"],
+    "properties": { "cierreId": {"type":"integer"}, "reemplazaA": {"type":"integer"},
+                    "anuladosJunto": { "type": "array", "items": {"type":"integer"} } } },
+  "error.DUPLICADO_PENDIENTE": { "success": false, "codigo": "DUPLICADO_PENDIENTE", "message": "string",
+                                 "otrosValidos": { "type": "array", "items": {"type":"integer"} } } }
+```
+
+Los demás campos de la petición no cambian (§5.2 y la Decisión de backend §4).
+
+#### Cuál es el «vigente» en las fechas con varios VÁLIDOS legados (decisión)
+
+| Lugar | Regla |
+|---|---|
+| `Generar` → `vigente` | **`null`** si la fecha tiene más de un VÁLIDO; el único VÁLIDO si tiene uno, sea legado o no. Ya lo hace `Cierre_CajaVista.Generacion`, línea 101: se mantiene. No se elige uno por ID, porque los indicadores suman todos y mostrar uno como «el vigente» sería engañoso |
+| `Generar` → `validos` | Todos los VÁLIDOS de la fecha, ordenados por `CIERRE_ID` ascendente (el más antiguo primero; hoy están en descendente). Cada uno con `legado` y `duplicado` |
+| `Generar` → **nuevo** `duplicadoLegado: bool` | `true` si `validos.length > 1` |
+| Aviso B-EXISTE en Cierre de caja | Con `duplicadoLegado`: «Esta fecha tiene {n} cierres válidos guardados antes de la versión 2.12.0 (N.º a, b[, c]). Los indicadores los suman como siempre.» Por cada cierre: Ver, Reimprimir y, **solo dentro del plazo**, Rehacer (con el aviso de que anula los demás) y Anular. Fuera del plazo, solo Ver y Reimprimir, con el texto de 51134 |
+| `tardias` | Sin vigente no se calcula, igual que ahora |
+| `Cierre_Caja_Detalle` → `cierre` | Añade `legado` (la columna), `duplicado` (calculado igual que en `Listar_Por_Rango`) y `otrosValidos: [int]` (los demás VÁLIDOS de la fecha, vacío si no hay) |
+| `cierre` en general (`vigente`, `validos`, `filas`, `Detalle`) | Añade `legado: bool`. Ya tenía `duplicado` |
+
+- **Corrección necesaria en el frontend.** [Seguro] `accionesCierre` (`Cierre_Caja_Reglas.js:261-269`) devuelve `anularCada` con `duplicado` **sin mirar el plazo**, y nunca permite Rehacer. Hay que:
+  - comprobar el plazo **antes** que el duplicado;
+  - con duplicado y dentro del plazo: `rehacer: true` (con confirmación), `anularCada: true`;
+  - fuera del plazo: `fuera: true`.
+
+### A.4 Historial e indicadores
+
+- **Insignia (decisión):** sí, en los VÁLIDOS con `duplicado = 1` aparece «**Duplicado anterior a 2.12.0**», con el texto secundario «Otro cierre válido el mismo día, guardado antes de esta versión. Los indicadores suman los dos como antes».
+  - Sustituye a la insignia «Duplicado» de `Cierre_Caja_Historial.js:46`.
+  - La misma insignia sale en el detalle del cierre, en el aviso B-EXISTE y en la Conciliación (A.5).
+  - **El ticket no cambia**, para no alterar los comprobantes históricos.
+- **Fuente del texto:** una sola constante en `Cierre_Caja_Reglas.js`, por ejemplo `TEXTO_DUPLICADO_LEGADO`. Si la versión publicada no es la 2.12.0, se corrige en un único sitio (riesgo RA-2).
+- **`DUPLICADO` en `sp_Cierre_Caja_Listar_Por_Rango`:** se mantiene la expresión actual (línea 1327). Por construcción, solo puede valer 1 en fechas con legados. Se añade la columna `LEGADO`.
+- **Indicadores (decisión del dueño):** **se mantienen como hoy**. El RS2 suma todos los VÁLIDOS del rango, incluidos los legados duplicados; no se cambia la línea 1347. Tras un Rehacer o un Anular sobre una fecha duplicada, la suma de esa fecha baja porque cambia el número de VÁLIDOS. Es el efecto esperado de una corrección explícita.
+- **SA-2 (supuesto):** debajo de los indicadores del Historial, una nota informativa: «Incluye {n} fecha(s) con cierres duplicados anteriores a la 2.12.0». Para ello el RS2 añade `FECHAS_DUPLICADO_LEGADO`. No cambia ninguna suma. **Si no se confirma:** no se añade ni la nota ni la columna.
+
+### A.5 Conciliación y Torre de control
+
+- **Conciliación** (`sp_Factura_Reporte_Conciliacion_Pagos`):
+  - [Seguro] ya devuelve una fila por cada cierre VÁLIDO (línea 1398). En una fecha con 2 o 3 legados salen 2 o 3 filas, **igual que antes de la 031** (la 030 devolvía todas las filas). No hay filas nuevas ni que falten;
+  - [Seguro] la fila «SIN CIERRE» solo sale si la fecha no tiene ningún VÁLIDO (línea 1410), así que no se genera para fechas con legados;
+  - cambio: añadir la columna `DUPLICADO` (la misma expresión que en Listar), para que `Conciliacion_Pago.js` muestre la insignia de A.4. Los indicadores, la impresión y el Excel no cambian;
+  - [Probable] `Conciliacion_Pago.js` no agrupa por fecha. Lo debe confirmar frontend-dev, junto con que no use la fecha como clave única (la prueba J-A4 lo cubre).
+- **Torre de control** (`sp_Dashboard_Administrativo`):
+  - [Seguro] `CIERRE_AYER` es `CAST(CASE WHEN EXISTS (… ESTADO='V') …)` (línea 1519). Con varios legados devuelve 1, sin errores ni filas duplicadas. **Sin cambios**;
+  - [Seguro] `CIERRES_CAMBIADOS_24H` cuenta filas de auditoría (línea 1521). Un Rehacer que anula 2 legados suma 3 (1 `MODIFICACION` y 2 `ANULACION`). Es correcto: se cambiaron 3 cierres, y el texto dice «Cierres de caja modificados o anulados: N». **Sin cambios**;
+  - la condición `ORIGEN <> 'MIGRACION'` deja de tener efecto, porque la 031 ya no escribe auditoría. Se mantiene, porque no molesta.
+
+### A.6 Compuertas de la 031
+
+| Compuerta | Antes | Ahora |
+|---|---|---|
+| 51300 | Faltan objetos | Sin cambios |
+| 51301 | Falta la 030 | Sin cambios |
+| 51302 | Fechas ilegibles | **Se mantiene sin cambios** |
+| 51303 | 1230 y 1231 con importes distintos | **Se elimina**, junto con todo el bloque del 1231 (líneas 382-404): no hay `UPDATE` de `ESTADO` ni `INSERT` de auditoría en la migración |
+| 51304 | Otra fecha con más de un VÁLIDO: se detiene | **Se redefine como poscondición defensiva:** después del marcado, si existe una fecha con más de un `ESTADO='V' AND LEGADO=0`, THROW 51304 «Compuerta 031: quedan fechas con más de un cierre válido sin marcar como duplicado histórico: {lista}. Revise el marcado.» Por construcción no debería saltar; sustituye al error genérico 2601 del `CREATE UNIQUE INDEX` por un mensaje claro |
+| 51392, 51393 (down) | | Sin cambios |
+
+- El rango 51300-51304 que comprueba el test de números (`CierreCajaAutorizacionTests.cs:324`) sigue siendo válido. Si se quiere, se puede reducir a 51300-51302 más 51304.
+- `ANULADO_POR_ID = 0` («Sistema (migración 031)»), el `ORIGEN 'MIGRACION'` del CHECK y los `CASE` de los SP de lectura se quedan sin uso. **Se mantienen** para no tocar más objetos. No tienen ningún efecto.
+
+### A.7 Down
+
+- Añadir `LEGADO` a la lista de `ALTER TABLE dbo.CIERRE_CAJA DROP COLUMN IF EXISTS …` (línea 744).
+- Añadir, en el batch de restricciones (líneas 732-741):
+  - `DROP CONSTRAINT IF EXISTS CK_CIERRE_CAJA_LEGADO`;
+  - `DROP CONSTRAINT IF EXISTS DF_CIERRE_CAJA_LEGADO`.
+- [Seguro] Ese batch ya borra `UX_CIERRE_CAJA_FECHA_VALIDO` **antes** del batch de columnas. Ese orden es obligatorio, porque el filtro del índice usa `LEGADO`.
+- La restauración de los 9 SP desde `Tests/Referencias/*.pre031.sql` **no cambia**: sigue dejando exactamente la 030.
+- La cabecera y el comentario de la línea 731 dejan de hablar del 1231. Texto nuevo: «se pierden los estados, la marca LEGADO, la auditoría y las listas».
+- **Consecuencia positiva:** como la 031 ya no cambia datos, un `down` justo después del `up`, antes de usar la aplicación, devuelve la tabla exactamente a como estaba, sin pérdida.
+
+### A.8 Pruebas que hay que cambiar o añadir
+
+**Cambiar (asumían la anulación del 1231 o la parada por duplicados):**
+
+| Prueba | Archivo | Expectativa nueva |
+|---|---|---|
+| `QA-HU10-up-iguales` | `mssql_database/tests/031_cierre_caja_qa_migracion.ps1` | El `up` termina bien. 1230 y 1231 en `V` con `LEGADO=1`. 1229 en `V` con `LEGADO=0`. 0 filas de auditoría |
+| `QA-HU10-up-distintos` | Ídem | El `up` **termina bien** (ya no hay 51303). 1230 y 1231 en `V` con `LEGADO=1` y los importes sin tocar |
+| `QA-HU10-up-otra-fecha` | Ídem | El `up` **termina bien** (ya no hay 51304 por duplicados). Las dos fechas con `LEGADO=1` |
+| `QA-MIG-up-down-up` | Ídem | «0 cierres anulados y 0 filas de auditoría de migración». Después del `down`, `COL_LENGTH('CIERRE_CAJA','LEGADO')` es NULL |
+| C17 | `mssql_database/tests/031_cierre_caja_autorizacion_casos.sql` (cabecera, línea 7) y §9.4 | Se sustituye por L1-L6 |
+| `accionesCierre` con duplicado | `Tests/CierreCaja/cierre-caja-reglas.test.js:193-194` | Dentro del plazo: `rehacer=true`, `anularCada=true`, `duplicado=true`. Fuera del plazo: `fuera=true`, sin Rehacer ni Anular |
+| Texto de la insignia | Prueba del Historial (JS) | «Duplicado anterior a 2.12.0», tomado de la constante |
+| S4 y S5 (estructurales) | `Tests/CierreCaja/CierreCajaAutorizacionTests.cs` | El `up` no contiene `1231`, `51303` ni `UPDATE … SET ESTADO = 'A'` fuera de los SP. El filtro del índice contiene `LEGADO = 0`. Existe `CK_CIERRE_CAJA_LEGADO`. El `down` borra `LEGADO` y `CK/DF_CIERRE_CAJA_LEGADO` |
+
+**Añadir: migración (ps1, base desechable)**
+- **L1 — 3 legados en la misma fecha.** Cierres 1300, 1301 y 1302 del 05/12. El `up` termina bien, los 3 quedan en `V` con `LEGADO=1` y el índice existe.
+- **L2 — índice con legados duplicados.** Tras el `up`:
+  - un INSERT directo con `LEGADO=0` en una fecha que solo tiene legados se admite (comportamiento documentado; los SP lo impiden);
+  - un segundo INSERT con `LEGADO=0` en la misma fecha falla con 2601;
+  - un INSERT con `LEGADO=1` y `CREADO_EN` relleno falla por `CK_CIERRE_CAJA_LEGADO`.
+- **L3 — idempotencia.** `up`, después una creación con el SP (`LEGADO=0`) y después otro `up`: no cambia ningún `LEGADO`.
+- **L4 — fecha ilegible.** Sigue dando 51302 y la base queda sin cambios (se mantiene la M4 actual).
+- **L5 — índice antiguo.** Una base con el índice de la 031 vieja (`WHERE ESTADO='V'`): el `up` nuevo lo vuelve a crear con el filtro nuevo.
+- **L6 — informe.** El `PRINT` informa del número de filas y de fechas legadas.
+
+**Añadir: casos SQL (`031_cierre_caja_autorizacion_casos.sql`)**
+- **C30a** — Guardar en una fecha con 2 legados: 51127 y ninguna fila nueva.
+- **C30b** — Rehacer sin `@ANULAR_OTROS_VALIDOS`: 51142 con la lista de N.º. No se ha llamado al verificador: 0 `INTENTO_FALLIDO` y el contador sin cambios.
+- **C30c** — Rehacer **el más antiguo** de 3 legados con la confirmación:
+  - los 3 quedan en `A`, todos con `REEMPLAZADO_POR_ID` = el nuevo;
+  - el nuevo es `V` con `LEGADO=0` y `REEMPLAZA_A_ID` = el elegido;
+  - hay 1 solo VÁLIDO en la fecha;
+  - la auditoría tiene 1 `MODIFICACION` y 2 `ANULACION`, con `CIERRE_NUEVO_ID`;
+  - `Auditoria_Listar` del nuevo devuelve las 3 filas.
+  - Este caso falla con el `TOP 1 … DESC` actual.
+- **C30d** — Anular 1 de 3 legados: quedan 2 en `V` con `DUPLICADO=1`. Anular otro: queda 1, con `DUPLICADO=0`, y se muestra como `vigente`.
+- **C30e** — Concurrencia:
+  - con la confirmación, si otra persona anuló uno de los otros mientras tanto, el Rehacer termina bien y anula solo los que siguen VÁLIDOS;
+  - si otra persona rehízo el elegido, 51132 con el nombre y la hora.
+- **C30f** — `Listar_Por_Rango`: el RS2 suma los 3 legados (los indicadores, como hoy) y las filas traen `LEGADO=1` y `DUPLICADO=1`.
+- **C30g** — Conciliación: 3 filas para la fecha con 3 legados, sin fila «SIN CIERRE», y `DUPLICADO=1`. Dashboard: `CIERRE_AYER=1` con 2 legados ayer, sin errores.
+- **C30h** — Rehacer fuera del plazo en una fecha duplicada: 51134 antes de verificar la autorización.
+
+**Añadir: C# y JS**
+- **U-A1:** `CodigoDeNumero(51142)` sigue siendo `DUPLICADO_PENDIENTE`. La capa de datos convierte `texto||1301,1302` en `otrosValidos = [1301, 1302]` y deja solo el texto en `message`.
+- **U-A2:** `Cierre_CajaVista.Generacion`: con 2 VÁLIDOS, `vigente=null`, `duplicadoLegado=true` y `validos` en orden ascendente.
+- **S-A1:** los `EXISTS` de Guardar y de Insertar no filtran por `LEGADO`.
+- **J-A1:** modal de Rehacer en una fecha duplicada: la casilla «Entiendo que también se anularán los cierres N.º …» es obligatoria y envía `anularOtrosValidos: true`.
+- **J-A2:** aviso B-EXISTE con `duplicadoLegado`, dentro y fuera del plazo.
+- **J-A3:** la insignia sale en el Historial, en el detalle y en la Conciliación.
+- **J-A4:** la Conciliación pinta 3 filas de la misma fecha sin perder ninguna.
+
+**Integración QA:** `QA-HU10-*` se renombran a `QA-ANEXOA-*` con las expectativas anteriores, más un Rehacer real sobre 2 legados con dos conexiones (como `QA-HU3-concurrencia-anular`).
+
+### A.9 Despliegue
+
+- **C-PRE-1 pasa a ser informativa; ya no bloquea.** Se ejecuta y se guarda el resultado (36 fechas y 78 filas) para compararlo con el `PRINT` del `up` y con:
+  ```sql
+  SELECT COUNT(*) AS FILAS, COUNT(DISTINCT FECHA_DIA) AS FECHAS FROM dbo.CIERRE_CAJA WHERE LEGADO = 1;
+  ```
+- **C-PRE-1b (nueva, informativa):** cuántas fechas duplicadas caen dentro de los 31 días y, por tanto, se pueden corregir desde la aplicación:
+  ```sql
+  … HAVING COUNT(*) > 1 AND MIN(fecha) >= DATEADD(DAY, -31, <hoy RD>)
+  ```
+- **C-PRE-2 sigue siendo un bloqueo** (51302). Hoy da 0.
+- **Antes del despliegue (nuevo):** se toma una foto de los indicadores del Historial de junio a diciembre de 2026 (RS2 de `Listar_Por_Rango` en la 030, o la suma equivalente). Después de desplegar deben dar **el mismo valor**.
+- **Pruebas de humo nuevas** (sustituyen la línea del 1231 en §10.7):
+  - `LEGADO=1` en 78 filas y 36 fechas;
+  - 0 fechas con más de un `V` y `LEGADO=0`;
+  - el 1230 y el 1231 en VÁLIDO con la insignia;
+  - la Conciliación del 11/12 muestra 2 filas, como antes;
+  - los indicadores coinciden con la foto;
+  - Guardar el 11/12 da 51127.
+- **Gobernanza nivel 3:** la migración ya no cambia datos de negocio, pero añade columnas, índices y CHECK. **La copia de seguridad completa sigue siendo obligatoria** (paso 3 de §10).
+  - Rehacer y Anular sobre los legados son acciones de la aplicación, con autorización humana de un administrador y auditadas. No necesitan otra compuerta.
+
+### A.10 Lista exacta de cambios
+
+**backend-dev** (en `D:\GeboArt.Dev\SLS-wt-122`; la 031 sigue sin aplicar en ningún entorno, así que se edita en su sitio):
+1. **`031_…up.sql`:**
+   - 3 batches de `LEGADO` (añadir la columna, marcar, NOT NULL y DEFAULT 0);
+   - borrar el bloque del 1230/1231 y 51303;
+   - 51304 como poscondición (A.6);
+   - `CK_CIERRE_CAJA_LEGADO`;
+   - índice con `AND LEGADO = 0` y nueva creación si tenía el filtro viejo;
+   - `PRINT` del informe;
+   - cabecera.
+2. **`sp_Cierre_Caja_Rehacer`:**
+   - `@ANULAR_OTROS_VALIDOS`;
+   - prevalidación de A.3;
+   - relectura del elegido y de los otros, en lugar del `TOP 1 … DESC`;
+   - anular los otros con `REEMPLAZADO_POR_ID`;
+   - auditoría `ANULACION` por cada uno;
+   - `ANULADOS_JUNTO` en el resultado;
+   - 51142 con `||ids`.
+3. **`sp_Cierre_Caja_Generar` RS4:** añadir `LEGADO` y ordenar por `CIERRE_ID ASC`.
+4. **`sp_Cierre_Caja_Detalle` RS1:** añadir `LEGADO`, `DUPLICADO` y `OTROS_VALIDOS` (csv).
+5. **`sp_Cierre_Caja_Listar_Por_Rango` RS1:** añadir `LEGADO`. RS2: añadir `FECHAS_DUPLICADO_LEGADO` solo si se confirma SA-2.
+6. **`sp_Factura_Reporte_Conciliacion_Pagos`:**
+   - añadir `DUPLICADO` en las dos ramas del `UNION ALL`;
+   - en la rama «SIN CIERRE», `CAST(0 AS BIT)`.
+7. **`031_…down.sql`:**
+   - `CK/DF_CIERRE_CAJA_LEGADO`;
+   - `LEGADO` en el `DROP COLUMN`;
+   - textos de la cabecera y de la línea 731.
+8. **Volcados UTF-16:**
+   - `dbo.CIERRE_CAJA.Table.sql` (columna, DEFAULT, CHECK e índice);
+   - los SP de los puntos 2 a 6.
+9. **C#:**
+   - `Cierre_Caja` con `LEGADO` y `OTROS_VALIDOS`;
+   - la solicitud de Rehacer con `AnularOtrosValidos`;
+   - `CD_Cierre_Caja`: el parámetro, `ANULADOS_JUNTO`, y la conversión de 51142 a `otrosValidos` con el mismo patrón que 51132 en `TraductorErroresSql`;
+   - `Cierre_CajaVista`: `legado`, `duplicadoLegado`, `otrosValidos` y `anuladosJunto`;
+   - el controlador lee `anularOtrosValidos`.
+10. **Pruebas:**
+    - cambiar las de la tabla «Cambiar» de A.8;
+    - añadir L1-L6, C30a-h, U-A1, U-A2 y S-A1;
+    - actualizar el recuento del README cuando QA lo indique.
+
+**frontend-dev:**
+- `accionesCierre`: el plazo va primero; con duplicado se permite Rehacer.
+- Aviso B-EXISTE con `duplicadoLegado`.
+- Casilla obligatoria en el modal de Rehacer, que envía `anularOtrosValidos`.
+- Constante `TEXTO_DUPLICADO_LEGADO` e insignia en el Historial, el detalle y la Conciliación.
+- J-A1 a J-A4.
+- **Novedades de la 2.12.0:** añadir un punto solo para Internos. Por ejemplo, en «Mejorado»: «Las fechas con más de un cierre guardado antes de esta versión se marcan en el Historial y se pueden corregir rehaciendo o anulando.» con «Dónde: Historial de cierres». Pasar el validador `validar-nota.mjs` hasta tener 0 infracciones.
+
+**qa-engineer:**
+- Volver a ejecutar la migración QA con las expectativas nuevas y la integración `QA-ANEXOA-*`.
+- Actualizar `QA - Modificar cierre de caja con autorizacion`.
+
+### A.11 Supuestos del anexo (el dueño debe confirmarlos)
+
+| ID | Supuesto | Si no se confirma |
+|---|---|---|
+| SA-1 | Rehacer en una fecha con duplicados históricos anula también los demás VÁLIDOS legados de esa fecha (con casilla de confirmación, la autorización de un administrador y auditoría por fila) | Se mantiene 51142: hay que anular los sobrantes uno a uno y después rehacer |
+| SA-2 | Nota informativa en los indicadores del Historial: «Incluye {n} fecha(s) con cierres duplicados anteriores a la 2.12.0» | No se añade |
+| SA-3 | La insignia aparece también en la Conciliación de pagos, no solo en el Historial y en Cierre de caja | Solo en el Historial y en Cierre de caja (sin columna `DUPLICADO` en la Conciliación) |
+
+Decisiones técnicas del arquitecto, que no necesitan confirmación porque no cambian ningún resultado visible respecto a la decisión del dueño:
+- marcar como `LEGADO` solo las filas duplicadas y no todas las existentes;
+- el CHECK de conjunto cerrado;
+- `vigente = null` cuando hay varios VÁLIDOS;
+- 51304 como poscondición;
+- mantener 51302.
+
+### A.12 Riesgos del anexo
+
+| # | Riesgo / consecuencia | Mitigación |
+|---|---|---|
+| RA-1 | [Seguro] Las fechas duplicadas con más de 31 días no se pueden corregir nunca desde la aplicación, por 51134 | Es lo que decidió el dueño. La insignia y SA-2 lo dejan a la vista. C-PRE-1b dice cuántas se pueden corregir |
+| RA-2 | [Probable] El texto «anterior a 2.12.0» queda mal si la versión publicada es otra (por ejemplo, si otro `feat` se fusiona antes) | Una sola constante en JS. Los mensajes SQL no llevan el número de versión. Comprobar en la revisión de la PR |
+| RA-3 | [Probable] Un INSERT directo fuera de los SP con `LEGADO=0` en una fecha que solo tiene legados no lo detiene el índice | Ningún SP lo permite (S-A1). Los triggers y CHECK no se saltan con la aplicación. Queda documentado en L2 |
+| RA-4 | [Seguro] Los indicadores de las 36 fechas siguen incluyendo la doble suma histórica | Es la decisión del dueño. Se corrige caso a caso con Rehacer o Anular dentro del plazo |
+| RA-5 | [Probable] Un Rehacer sobre una fecha duplicada suma más de 1 en `CIERRES_CAMBIADOS_24H` | Es correcto (se cambiaron varios cierres). Se explica en las novedades si el dueño lo pide |
+| Positivo | La 031 se puede desplegar sobre los datos reales sin tocar datos de negocio. El `down` inmediato no pierde nada. Desde la 2.12.0, la unicidad está garantizada en la base | |
+| Negativo | Una columna y un CHECK más. Rehacer gana una rama de lógica. La interfaz tiene que explicar la insignia | Pruebas L, C30, U-A, S-A y J-A |
+
+### A.13 Registro del anexo
+- **12/12/2026:** el orquestador traslada el resultado de C-PRE-1 en staging y producción (36 fechas; 30 con 2 cierres y 6 con 3; 0 ilegibles) y la decisión del dueño: «Yo dejaría lo que está como está y considerar a partir de la implementación».
+- **12/12/2026:** el arquitecto redacta el anexo sin tener terminal. Leyó la 031 up y down del worktree `SLS-wt-122` y [[GeboArt.Dev/Proyectos/Smart Logic Solutions/Decisiones/Decision - Backend cierre con autorizacion|Decision - Backend cierre con autorizacion]], y no modificó el repositorio.
+- **Estado:** A.1 está APROBADO POR DECISIÓN DEL DUEÑO. SA-1, SA-2 y SA-3 están pendientes de su confirmación.
+
+- **12/12/2026 (Anexo A):** el dueño aprueba SA-1 (Rehacer una fecha duplicada anula también los otros legados, con casilla, administrador y auditoría por fila) y SA-2 (nota en los indicadores del Historial con el número de fechas duplicadas), pidiendo que la nota **no sea permanente**: solo debe mostrarse cuando el rango consultado incluye fechas con duplicados legados válidos, y desaparece sola cuando ya no los hay. SA-3 (insignia en la Conciliación) se aplica como supuesto (sin objeción del dueño). Acepta que las fechas duplicadas de más de 31 días no se corrijan desde la aplicación.
