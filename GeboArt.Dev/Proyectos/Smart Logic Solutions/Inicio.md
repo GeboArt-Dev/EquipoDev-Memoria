@@ -58,6 +58,7 @@ Repo: `D:\GeboArt.Dev\Smart Logic Soluctions (SLS)`.
 
 ## Decisiones
 - [[GeboArt.Dev/Proyectos/Smart Logic Solutions/Decisiones/Decision - Backend cierre con autorizacion|Decision - Backend cierre con autorizacion]] — issue #122: implementación backend del ADR 011 (migración 031, permisos iniciales, autorización con bloqueo, control de acceso, contratos JSON); 2058 C# y 456 node en verde; desviaciones del ADR (12/12/2026)
+- [[GeboArt.Dev/Proyectos/Smart Logic Solutions/Decisiones/Decision - Frontend cierre con autorizacion|Decision - Frontend cierre con autorizacion]] — issue #122: pantallas del ADR 011 (aviso de cierre existente, modal de autorización, historial con estados y auditoría, ticket único con resumen/detalle, conciliación, Torre, novedades 2.12.0); 2058 C# y 512 node en verde; 6 desviaciones del UX/ADR (12/12/2026)
 
 ## Aprendizaje
 
@@ -108,5 +109,7 @@ Repo: `D:\GeboArt.Dev\Smart Logic Soluctions (SLS)`.
 - [[Fixes/Fix - Ordenes dormidas al cambiar horario]] - al cambiar el horario del bot se despiertan las ordenes NUEVA/PROGRAMADA dormidas; migracion 024 + interruptores del bot (v2.9.1)
 - [[QA/QA - Ocultar errores de base de datos en login]] - RECHAZADO en la primera pasada; Re-QA APROBADO (1833 C# y 38 node en verde)
 - [[QA/QA - Avisos plantillas en pausa]] - APROBADO (1980 C# y 428 node en verde; 0 bloqueantes, 3 menores: cifras del README, nota 'Dónde', nombres con ':'; pendiente prueba manual en navegador)
+- [[QA/QA - Modificar cierre de caja con autorizacion]] - issue #122: RECHAZADO en la primera pasada (H-1 a H-8); Re-QA APROBADO (2064 C#, 513 node, 79 casos SQL, 87+18 comprobaciones QA; 1 menor H-10); pendiente lista manual en navegador (12/12/2026)
+- [[QA/Review - Modificar cierre de caja con autorizacion]] - issue #122: APROBADO (0 bloqueantes, 2 importantes: rechazo 51135 en el CATCH de Anular y consultas previas en staging; 4 menores) (12/12/2026)
 - [[Fixes/Fix - Cobro pago parcial y cierre de caja]] - recepción individual y masiva cobran solo lo pendiente (TOTAL - PAGO) y el cierre de caja espera lo cobrado y guarda la diferencia con signo; migración 029 (v2.11.9, issue #116)
 - [[Fixes/Fix - Cierre de caja por fecha de recepcion]] - el cierre de caja toma las facturas por fecha de recepción (no de asignación) y no deja guardar dos cierres del mismo día; migración 030 (v2.11.11, issue #125, PR #127)

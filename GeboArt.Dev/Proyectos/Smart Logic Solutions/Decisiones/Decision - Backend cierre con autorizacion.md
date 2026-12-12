@@ -77,3 +77,24 @@ Cuerpo de las peticiones POST: JSON (o formulario) con los nombres en camelCase.
 - Puede haber filas duplicadas en `DELIVERY_ASIGNACION` por factura; la lista de dias anteriores las guarda una por asignacion.
 - Frontend: llamar a los contratos de arriba, quitar el uso de `CIERRE_EXISTENTE_ID` y del endpoint `Cierre_Caja_Insertar`, unificar el ticket y escribir novedades, version y README.
 - Antes de aplicar en produccion: aprobacion del dueño, copia de seguridad y ejecucion manual de `031_permisos_cierre_iniciales.sql` con `@CONFIRMAR = 0` primero.
+
+## 7. Correcciones tras QA (12/12/2026)
+
+QA rechazo el issue #122 (ver [[GeboArt.Dev/Proyectos/Smart Logic Solutions/QA/QA - Modificar cierre de caja con autorizacion|QA]]). Correcciones hechas en la migracion 031 (aun sin aplicar en ningun entorno), sin cambiar contratos:
+
+- **H-1 (Bloqueante).** `sp_Cierre_Caja_Rehacer` y `sp_Cierre_Caja_Anular` registran `RECHAZO_CONCURRENCIA` (con `CIERRE_ID`, ejecutor y `DETALLE` Rehacer o Anular) antes de lanzar 51132 o 51135 sobre un cierre ya reemplazado o anulado. La prevalidacion ocurre antes de `BEGIN TRANSACTION`, asi que el THROW no revierte la auditoria. No toca los contadores de intentos fallidos. Volcados UTF-16 de ambos SP actualizados.
+- **H-2 (decision de la spec: RN-15 y HU-11).** `CIERRES_CAMBIADOS_24H` de `sp_Dashboard_Administrativo` suma tambien `CREACION_FECHA_PASADA`. Para no contar dos veces, `FALTANTES_AUTORIZADOS_24H` queda solo con `CREACION` y `CREACION_FALTANTE` con faltante. Volcado actualizado.
+- **H-3.** `cierre-caja-estatico.test.js` ya no fija `2.12.0` ni `v2120`: busca la nota por su contenido y comprueba que la clave del Tutor corresponda a una nota existente.
+- **H-4.** El aviso de la Torre dice «Cierres de caja modificados o anulados: N» (texto de la spec) y enlaza al Historial.
+- **H-5.** El motivo y la observacion de faltante exigen 10 caracteres sin contar espacios en blanco (espacios, tabuladores, saltos de linea) al inicio y al final. Nueva `fn_Cierre_Caja_Largo_Texto` (SQL, usada en Guardar, Rehacer y Anular; el `down` la elimina), `CK_CIERRE_CAJA_FALTANTE` con la misma regla en linea y `CN_Cierre_Caja.Preparar` (parametro `pideMotivo`: Rehacer y Anular usan `ReglasCierre.TextoValido` y lanzan `MOTIVO_CORTO`). El JS ya recortaba con `trim()`; solo se aclaro el comentario. En Guardar el motivo sigue exigiendose solo en fecha pasada (lo valida el SP).
+- **H-6.** `sp_Factura_Reporte_Conciliacion_Pagos` agrega una fila `ESTADO = 'S'`, `ESTADO_CUADRE = 'SIN CIERRE'`, `CIERRE_ID = 0` y todo en cero por cada fecha del rango con solo cierres anulados. `Conciliacion_Pago.js` la muestra con insignia «SIN CIERRE», sin boton de imprimir y sin contarla en los indicadores, la impresion ni el Excel.
+- **H-7.** El validador se invoca asi: `node <skill>/scripts/validar-nota.mjs validar --archivo <nota.md> --audiencia usuario --proyecto "Smart Logic Solutions" --version 2.12.0` (la nota en formato `Versión X.Y.Z` con categorias; `--audiencia` es obligatorio). Nota 2.12.0: 0 infracciones (exit 0).
+- **H-8.** Cabecera del `down`: indica que sin la 031 aplicada se detiene con 51392 sin cambiar nada.
+
+Pruebas nuevas (fallan sin la correccion):
+- H-1: casos SQL C27a-c; C# `Test_Cierre031_Correccion_H1_*`; QA `QA-CONC-audita-rechazo`.
+- H-2: caso SQL C4e; C# `Test_Cierre031_Correccion_H2_*`; JS S9; QA `QA-RN15-fecha-pasada`.
+- H-5: casos SQL C2b2 y C28a-d; C# `Test_Cierre031_Correccion_H5_*` (Rehacer y Anular con tabuladores, saltos de linea y 9 caracteres); JS de reglas; QA `QA-RN4-motivo-tabs`.
+- H-6: caso SQL C18b y C18c; JS S9b; QA `QA-HU6-conciliacion-sin-cierre`.
+
+Resultados tras las correcciones: MSBuild Debug 0 errores y 0 advertencias; C# 2064 aprobadas, 0 fallidas; Node (8 carpetas) 513 aprobadas, 0 fallidas; casos SQL del dev 79 de 79; QA integracion 87 de 87; QA migracion 18 de 18 (LocalDB, bases `qa122_*` desechables ya borradas).
