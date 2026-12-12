@@ -2,7 +2,7 @@
 tipo: adr
 proyecto: Smart Logic Solutions
 feature: retiro-parcial-de-efectivo
-estado: PROPUESTO
+estado: APROBADO
 revision: 1
 fecha: 2026-12-12
 issue: "#130"
@@ -15,7 +15,7 @@ tags: [Smart Logic Solutions, adr]
 
 Proyecto: [[Proyectos/Smart Logic Solutions/Inicio]] · Spec: [[GeboArt.Dev/Proyectos/Smart Logic Solutions/Specs/Spec - Retiro parcial de efectivo|Spec - Retiro parcial de efectivo]] (APROBADA 12/12/2026) · UX: [[GeboArt.Dev/Proyectos/Smart Logic Solutions/UX/UX - Retiro parcial de efectivo|UX - Retiro parcial de efectivo]] · Base: [[GeboArt.Dev/Proyectos/Smart Logic Solutions/ADR/ADR 011 - Modificar cierre de caja con autorizacion|ADR 011]] (con su Anexo A) · Contratos reales: [[GeboArt.Dev/Proyectos/Smart Logic Solutions/Decisiones/Decision - Backend cierre con autorizacion|Decision - Backend cierre con autorizacion]] y [[GeboArt.Dev/Proyectos/Smart Logic Solutions/Decisiones/Decision - Frontend cierre con autorizacion|Decision - Frontend cierre con autorizacion]] · Issue #130
 
-> **Estado: PROPUESTO.** El dueño lo aprueba o lo corrige junto con los supuestos de §13.
+> **Estado: APROBADO (12/12/2026).** El dueño aprobó el ADR con los siete supuestos de §13 (D-R7, D-R10, D-R11, D-R12, D-R3, R11, R13). Ajustes posteriores: migración **033** (la 032 la usa #134) y la autorización usa el modal en dos pasos de la 2.12.2 (usuario prellenado + contraseña).
 >
 > **Solución en una línea.** Una tabla nueva de retiros (`CIERRE_CAJA_RETIRO`) y SP transaccionales que reutilizan el verificador de autorización, el candado por fecha y la auditoría del #122. El tope del efectivo disponible se comprueba dentro del mismo candado `CIERRE_CAJA|fecha` que usan Guardar, Rehacer y Anular. El cierre conserva una sola diferencia total y resta los retiros del esperado (D-R2). La migración es la **032**.
 
@@ -867,15 +867,15 @@ Una sola función `R.textoRetirosDelDia(cantidad, monto)` en `Cierre_Caja_Reglas
 
 ## 13. Supuestos que el dueño debe confirmar
 
-| ID | Supuesto | Dónde se aplica | Si no se confirma |
-|---|---|---|---|
-| D-R7 | El documento del receptor externo se ve enmascarado en pantalla (últimos 4) y completo en el comprobante impreso | R10, §8 | Completo también en pantalla (solo cambia `Cierre_CajaVista.Retiro`) |
-| D-R10 | Quien entrega no puede ser la misma persona que recibe | `CK_CIERRE_CAJA_RETIRO_PERSONAS`, 51160 | Se quita el CHECK y el código |
-| D-R11 | Una persona externa puede recibir con cualquier destino | §5.1 (sin regla de destino) | Externo solo con «Depósito bancario» (código nuevo dentro del rango) |
-| D-R12 | El comprobante lleva el monto en letras | R12, §7.6 | Se omite la línea |
-| D-R3 | La ayuda de seguridad dice «cierres ni retiros» | §2.5 | Se mantiene «cierres» |
-| R11 | Solo la primera impresión es original; todas las demás salen COPIA (también la primera desde la lista si no se imprimió al registrar) | §5.4 | La pantalla decide (original al registrar, COPIA desde la lista) |
-| R13 | La fecha la pone el servidor al confirmar: un formulario abierto a las 23:58 y confirmado a las 00:01 registra el retiro en el día nuevo, con el disponible del día nuevo | §4.4 | La pantalla envía su fecha y el cambio de día se rechaza con 51154 |
+| ID    | Supuesto                                                                                                                                                                  | Dónde se aplica                         | Si no se confirma                                                    | Respuestas del dueño               |
+| ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- | -------------------------------------------------------------------- | ---------------------------------- |
+| D-R7  | El documento del receptor externo se ve enmascarado en pantalla (últimos 4) y completo en el comprobante impreso                                                          | R10, §8                                 | Completo también en pantalla (solo cambia `Cierre_CajaVista.Retiro`) | De acuerdo con la sugerencia       |
+| D-R10 | Quien entrega no puede ser la misma persona que recibe                                                                                                                    | `CK_CIERRE_CAJA_RETIRO_PERSONAS`, 51160 | Se quita el CHECK y el código                                        | De acuerdo con el supuesto         |
+| D-R11 | Una persona externa puede recibir con cualquier destino                                                                                                                   | §5.1 (sin regla de destino)             | Externo solo con «Depósito bancario» (código nuevo dentro del rango) | De acuerdo con el supuesto         |
+| D-R12 | El comprobante lleva el monto en letras                                                                                                                                   | R12, §7.6                               | Se omite la línea                                                    | No es necesario ponerlo en letras. |
+| D-R3  | La ayuda de seguridad dice «cierres ni retiros»                                                                                                                           | §2.5                                    | Se mantiene «cierres»                                                | De acuerdo con la sugerencia       |
+| R11   | Solo la primera impresión es original; todas las demás salen COPIA (también la primera desde la lista si no se imprimió al registrar)                                     | §5.4                                    | La pantalla decide (original al registrar, COPIA desde la lista)     | De acuerdo con el supuesto         |
+| R13   | La fecha la pone el servidor al confirmar: un formulario abierto a las 23:58 y confirmado a las 00:01 registra el retiro en el día nuevo, con el disponible del día nuevo | §4.4                                    | La pantalla envía su fecha y el cambio de día se rechaza con 51154   | De acuerdo con la sugerencia       |
 
 Decisiones del arquitecto que no necesitan confirmación (no cambian ninguna regla del dueño): D-R1 (§2.5), D-R2 (§2.2), D-R4, D-R5 (§2.6), D-R6, D-R8, D-R9 (§2.7), el candado común, la numeración sin huecos y la auditoría en la tabla del #122.
 
@@ -883,3 +883,7 @@ Decisiones del arquitecto que no necesitan confirmación (no cambian ninguna reg
 
 ## 14. Registro
 - **12/12/2026:** el arquitecto deja el ADR en PROPUESTO. Leyó la spec aprobada, la UX con D-R1 a D-R12, el ADR 011 con su Anexo A, las dos notas de decisión y el código del árbol de trabajo de `development` en v2.12.1 (`8058a62`). Sin terminal: no pudo hacer `git fetch` ni inspeccionar las ramas remotas `feat/124-trazabilidad-dinero` y `feat/120-devolver-factura-empresa`, por lo que el número 032 queda [Probable] hasta B0. No modificó el repositorio ni `Inicio.md`.
+
+> **12/12/2026:** la migración 032 la ocupa el issue #134 (aviso de la Torre «con faltante», que también modifica `sp_Dashboard_Administrativo`). El retiro parcial usará la **033** y debe partir del SP del dashboard de la 032.
+
+- **12/12/2026:** APROBADO por el dueño con los siete supuestos. Desarrollo tras publicar la 2.12.2; saldrá como 2.13.0.

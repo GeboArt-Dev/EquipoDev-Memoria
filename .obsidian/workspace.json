@@ -4,21 +4,21 @@
     "type": "split",
     "children": [
       {
-        "id": "86614f3d3f4e21f8",
+        "id": "9af78fe0abe93ea0",
         "type": "tabs",
         "children": [
           {
-            "id": "69eb290ff7ecd661",
+            "id": "dbd12c1446422ff2",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "GeboArt.Dev/Proyectos/Liga Municipal Dominicana/Portal Institucional/ADR/Ejecucion - ADR 010 Fase 0 parcial.md",
+                "file": "GeboArt.Dev/Proyectos/Smart Logic Solutions/Specs/Spec - Trazabilidad del dinero.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Ejecucion - ADR 010 Fase 0 parcial"
+              "title": "Spec - Trazabilidad del dinero"
             }
           }
         ]
@@ -186,23 +186,28 @@
       "bases:Crear nueva base": false
     }
   },
-  "active": "69eb290ff7ecd661",
+  "active": "dbd12c1446422ff2",
   "lastOpenFiles": [
-    "GeboArt.Dev/Proyectos/Smart Logic Solutions/sedgTqhUK",
+    "GeboArt.Dev/Proyectos/Smart Logic Solutions/Inicio.md.tmp.39808.b358c313fd41",
+    "GeboArt.Dev/Proyectos/Smart Logic Solutions/Specs/Spec - Trazabilidad del dinero.md",
+    "GeboArt.Dev/Proyectos/Smart Logic Solutions/Specs/Spec - Trazabilidad del dinero.md.tmp.39808.e5e13e7bb208",
+    "GeboArt.Dev/Proyectos/Smart Logic Solutions/seda2NKAL",
+    "GeboArt.Dev/Proyectos/Smart Logic Solutions/QA/Review - Autorizacion con usuario y clave.md",
+    "GeboArt.Dev/Proyectos/Smart Logic Solutions/sedLet49v",
+    "GeboArt.Dev/Proyectos/Smart Logic Solutions/ADR/sedXbDsEb",
     "GeboArt.Dev/Proyectos/Smart Logic Solutions/ADR/ADR 012 - Retiro parcial de efectivo.md",
-    "GeboArt.Dev/Proyectos/Smart Logic Solutions/ADR/ADR 012 - Retiro parcial de efectivo.md.tmp.41324.e992cc72dc28",
-    "GeboArt.Dev/Proyectos/Smart Logic Solutions/sedaH3R89",
+    "GeboArt.Dev/Proyectos/Smart Logic Solutions/QA/QA - Autorizacion con usuario y clave.md",
+    "GeboArt.Dev/Proyectos/Smart Logic Solutions/QA/QA - Autorizacion con usuario y clave.md.tmp.41324.516a5b03c4a0",
+    "GeboArt.Dev/Proyectos/Liga Municipal Dominicana/Portal Institucional/ADR/Ejecucion - ADR 010 Fase 0 parcial.md",
+    "GeboArt.Dev/Proyectos/Smart Logic Solutions/sed8CWEGx",
+    "GeboArt.Dev/Proyectos/Smart Logic Solutions/Inicio.md.tmp",
+    "GeboArt.Dev/Proyectos/Smart Logic Solutions/sedFQygkC",
+    "GeboArt.Dev/Proyectos/Smart Logic Solutions/Fixes/Fix - Autorizacion con usuario y clave.md",
+    "GeboArt.Dev/Proyectos/Smart Logic Solutions/Fixes/Fix - Autorizacion con usuario y clave.md.tmp.41324.251f41a455a6",
+    "GeboArt.Dev/Proyectos/Smart Logic Solutions/sedgTqhUK",
     "GeboArt.Dev/Proyectos/Smart Logic Solutions/UX/UX - Retiro parcial de efectivo.md",
-    "GeboArt.Dev/Proyectos/Smart Logic Solutions/UX/UX - Retiro parcial de efectivo.md.tmp.41324.cd7dda5d623b",
-    "GeboArt.Dev/Proyectos/Smart Logic Solutions/sedTLc3fD",
     "GeboArt.Dev/Proyectos/Smart Logic Solutions/QA/QA - Menu Razor tras 2-12-0.md",
-    "GeboArt.Dev/Proyectos/Smart Logic Solutions/QA/QA - Menu Razor tras 2-12-0.md.tmp.41324.3cbc43ad1feb",
-    "GeboArt.Dev/Proyectos/Smart Logic Solutions/sed909KZ2",
     "GeboArt.Dev/Proyectos/Smart Logic Solutions/Fixes/Fix - Menu Razor tras 2-12-0.md",
-    "GeboArt.Dev/Proyectos/Smart Logic Solutions/sedp6qhrn",
-    "GeboArt.Dev/Proyectos/Smart Logic Solutions/sedLSlGMS",
-    "GeboArt.Dev/Proyectos/Smart Logic Solutions/Specs/Spec - Retiro parcial de efectivo.md.tmp.41324.582028f72a43",
-    "GeboArt.Dev/Proyectos/Smart Logic Solutions/sedKxt23Z",
     "GeboArt.Dev/Proyectos/Smart Logic Solutions/Specs/Spec - Retiro parcial de efectivo.md",
     "GeboArt.Dev/Proyectos/Smart Logic Solutions/QA/Review - Modificar cierre de caja con autorizacion.md",
     "GeboArt.Dev/Proyectos/Smart Logic Solutions/QA/QA - Modificar cierre de caja con autorizacion.md",
@@ -219,11 +224,6 @@
     "GeboArt.Dev/Proyectos/GeboArtDev/Implementacion/Implementacion - sitio comercial y movimiento 1_3_0.md",
     "GeboArt.Dev/Proyectos/CheckIn/Code-Review/CR - equipo-minimo-quiosco-v0-6-1.md",
     "GeboArt.Dev/Proyectos/Smart Logic Solutions/Fixes/Fix - Mensajeros por nombre y filtro de estado.md",
-    "GeboArt.Dev/Proyectos/Smart Logic Solutions/Fixes/Fix - Hora unica de recogida.md",
-    "GeboArt.Dev/Proyectos/Smart Logic Solutions/Fixes/Fix - Encendido seguro del bot WhatsApp.md",
-    "GeboArt.Dev/Proyectos/GeboArtDev/ADR/ADR 006 - sitio comercial y movimiento 1_3_0.md",
-    "GeboArt.Dev/Proyectos/GeboArtDev/UX/UX - sitio comercial y movimiento 1_3_0.md",
-    "GeboArt.Dev/Proyectos/GeboArtDev/Estrategia/Precios y plazos LATAM 2026-12.md",
     "GeboArt.Dev/Proyectos/Smart Logic Solutions/QA/Evidencias-Etiquetas-despacho/edge-3x4-dom-monto-6cifras-impresion.png",
     "GeboArt.Dev/Proyectos/Smart Logic Solutions/QA/Evidencias-Etiquetas-despacho/edge-3x4-dom-max-cod-impresion.png",
     "GeboArt.Dev/Proyectos/Smart Logic Solutions/QA/Evidencias-Etiquetas-despacho/chrome-3x4-dom-monto-6cifras-impresion.png",
