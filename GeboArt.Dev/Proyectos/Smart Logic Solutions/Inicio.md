@@ -104,3 +104,4 @@ Repo: `D:\GeboArt.Dev\Smart Logic Soluctions (SLS)`.
 - [[QA/QA - Ocultar errores de base de datos en login]] - RECHAZADO en la primera pasada; Re-QA APROBADO (1833 C# y 38 node en verde)
 - [[QA/QA - Avisos plantillas en pausa]] - APROBADO (1980 C# y 428 node en verde; 0 bloqueantes, 3 menores: cifras del README, nota 'Dónde', nombres con ':'; pendiente prueba manual en navegador)
 - [[Fixes/Fix - Cobro pago parcial y cierre de caja]] - recepción individual y masiva cobran solo lo pendiente (TOTAL - PAGO) y el cierre de caja espera lo cobrado y guarda la diferencia con signo; migración 029 (v2.11.9, issue #116)
+- [[Fixes/Fix - Cierre de caja por fecha de recepcion]] - el cierre de caja toma las facturas por fecha de recepción (no de asignación) y no deja guardar dos cierres del mismo día; migración 030 (v2.11.10, issue #125)
