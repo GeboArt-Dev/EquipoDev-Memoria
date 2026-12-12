@@ -103,3 +103,4 @@ Repo: `D:\GeboArt.Dev\Smart Logic Soluctions (SLS)`.
 - [[Fixes/Fix - Ordenes dormidas al cambiar horario]] - al cambiar el horario del bot se despiertan las ordenes NUEVA/PROGRAMADA dormidas; migracion 024 + interruptores del bot (v2.9.1)
 - [[QA/QA - Ocultar errores de base de datos en login]] - RECHAZADO en la primera pasada; Re-QA APROBADO (1833 C# y 38 node en verde)
 - [[QA/QA - Avisos plantillas en pausa]] - APROBADO (1980 C# y 428 node en verde; 0 bloqueantes, 3 menores: cifras del README, nota 'Dónde', nombres con ':'; pendiente prueba manual en navegador)
+- [[Fixes/Fix - Cobro pago parcial y cierre de caja]] - recepción individual y masiva cobran solo lo pendiente (TOTAL - PAGO) y el cierre de caja espera lo cobrado y guarda la diferencia con signo; migración 029 (v2.11.9, issue #116)
