@@ -489,3 +489,5 @@ Ronda 2: corregidas O-1b (`while` en `probeCameraSettings`), O-2b (`close()` del
 - **P-1:** `deactivation-modal.tsx` pone `maxLength={MAX_QR_TEXT_LENGTH}` y valida con `isPlausibleWipeToken` antes de `applyToken`; si no cuadra, muestra `WIPE_INVALID_TEXT`.
 - **Pruebas ajustadas:** el catálogo de `qr-reader.test.ts` admite `deactivation-modal.tsx` como importador, y el de `device-check.test.ts` ya no espera repetidos.
 - **Verificación:** tsc limpio, vitest 342 archivos en verde (14 omitidos, los de base de datos) y build correcto.
+
+- Entrega 0.6.1: commit `a2ba018` en `development` (2026-12-11), autorizado por el dueño. Migración `20261211000100` sin aplicar.

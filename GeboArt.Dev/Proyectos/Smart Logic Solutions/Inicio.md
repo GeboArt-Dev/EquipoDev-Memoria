@@ -71,6 +71,7 @@ Repo: `D:\GeboArt.Dev\Smart Logic Soluctions (SLS)`.
 - [[Fixes/Fix - Encendido seguro del bot WhatsApp]] - issue #99, PR #102 (v2.11.5): encuesta solo con contacto previo, recoordinación con T1 y motivos de traza claros; migración 027; QA y reviewer APROBADO (1875 C#, 408 JS)
 - [[Fixes/Fix - Hora unica de recogida]] - issue #100, PR #103 (v2.11.6): hora única "HH:mm|HH:mm" sin migración; QA y reviewer APROBADO (1882 C#, 410 JS)
 - [[Fixes/Fix - Mensajeros por nombre y filtro de estado]] - issue #101, PR #104 (v2.11.7): mensajeros ordenados por nombre y filtro Activos/Inactivos/Todos; QA y reviewer APROBADO (1868 C#, 410 JS). Fusión #102 -> #103 -> #104
+- [[Fixes/Fix - Avisos plantillas en pausa]] - issue #114 (v2.11.9 prevista): los avisos de plantilla en pausa solo salen de plantillas en uso (no reemplazadas ni pendientes de eliminar en Meta) y se pueden cerrar; 1975 C#, 423 JS en verde
 - [[Release Notes/Nota de version - Smart Logic Solutions v2-11-4 - usuario]] - novedades v2.11.4 para el usuario
 - [[Fixes/Fix - Formulario empresa y mojibake activacion]] - modal de empresas compacto y mojibake de la pagina de activacion (v2.4.3)
 - [[Fixes/Fix - Token de empresa generado en servidor]] - token de API generado por el servidor + Regenerar (v2.4.4, migración 013)
@@ -101,3 +102,4 @@ Repo: `D:\GeboArt.Dev\Smart Logic Soluctions (SLS)`.
 - [[Fixes/Fix - Facturas API Delivery pendiente sin No aplica]] - la factura Delivery aún Pendiente muestra «Por recibir» en vez de «No aplica» en Facturas API (v2.9.1)
 - [[Fixes/Fix - Ordenes dormidas al cambiar horario]] - al cambiar el horario del bot se despiertan las ordenes NUEVA/PROGRAMADA dormidas; migracion 024 + interruptores del bot (v2.9.1)
 - [[QA/QA - Ocultar errores de base de datos en login]] - RECHAZADO en la primera pasada; Re-QA APROBADO (1833 C# y 38 node en verde)
+- [[QA/QA - Avisos plantillas en pausa]] - APROBADO (1980 C# y 428 node en verde; 0 bloqueantes, 3 menores: cifras del README, nota 'Dónde', nombres con ':'; pendiente prueba manual en navegador)
