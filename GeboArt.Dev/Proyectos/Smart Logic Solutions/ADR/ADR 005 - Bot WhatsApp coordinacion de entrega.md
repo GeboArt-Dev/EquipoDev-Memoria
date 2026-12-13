@@ -576,7 +576,7 @@ Queda **solo para `ENCUESTA`** (PK `(CODIGO_ID, TIPO)` + `IGNORE_DUP_KEY`, estad
 | E08 | Mensaje del bot | `{codigo}` (B1–B13, M9–M13) |
 | E09 | Botón pulsado | `{payload, legado}` |
 | E11 / E11b | Ubicación recibida = confirmación / no válida | `{lat, lng, sinBoton, grupo[]}` |
-| E13 | Texto u otro tipo | etiquetas `SIN_RESPUESTA_INTERVALO`, `FUERA_DE_VENTANA`, `UNSUPPORTED` |
+| E13 | Texto u otro tipo | etiquetas `SIN_RESPUESTA_INTERVALO`, `FUERA_DE_VENTANA`, `UNSUPPORTED`, `STICKER`, `REACCION` |
 | E14, E15 | Pide ayuda / resuelta | `{fueraDeHorario}` / `{nota}` |
 | E16, E17, E18, E19, E23, E24, E25 | Como en rev. 7 (E18 con `categoria` y `comentario`) | — |
 | E26, E27 | Datos incompletos / completados | `{faltan[]}` / `{campos:[{campo, nuevo}]}` |
@@ -644,6 +644,7 @@ Antes de cualquier respuesta no plantilla se comprueba la ventana de 24 h (si es
 | 8 | Pin válido (`location`, lat −90..90, lng −180..180), con o sin botón | E11 (`sinBoton`), NOTA con ≥ 6 decimales, aplicado al grupo. PENDIENTE → `LISTA_PARA_RUTA` (`RutaAsignada(ahora)`, E30, E32, aviso `ORDEN_LISTA`). DESPACHADA → `EN_CONVERSACION` con pin. `LISTA_PARA_RUTA` → actualiza el pin, conserva la ruta. `EN_RUTA` → actualiza el pin | **B3 (texto del dueño, §10.6)** con la ruta asignada (hoy u otro día, misma plantilla de texto) / **B4** (paquete aún en DESPACHADA, variante actual) / B3 con la ruta vigente si ya estaba lista / B12 (en ruta) [PROPUESTA ARCH] |
 | 9 | Pin fuera de rango (1.ª vez / repetido) | E11b + WARN | B8 / como fila 14 |
 | 10 | `unsupported` (ubicación en tiempo real u otro tipo no soportado, 131051) | E13 `UNSUPPORTED` | **B9** una vez (solicitud de ubicación: "Envíe su ubicación fija (no en tiempo real)"); después, como fila 14 |
+| 9b | `sticker` o `reaction` con todas las órdenes normales con `TienePin` (LISTA_PARA_RUTA, EN_CONVERSACION con pin esperando almacén, EN_RUTA); se evalúa antes de la fila 10 (issue #154, v2.15.2) | E13 `STICKER` / `REACCION` | Sin respuesta (no B1 ni B9). Si alguna orden normal no tiene pin, sigue la fila 14 |
 | 11 | `NO_DISPONIBLE` (plantilla o `NODISP`) | E39; → `NO_DISPONIBLE_HOY`, sale de las rutas de hoy (se borra la ruta asignada de hoy y se avisa `CAMBIO_MARCA`) | B5. En `EN_RUTA`: E09 + atención automática + M9 [PROPUESTA ARCH] |
 | 12 | `PERSONA` | E14; → `PAUSA_AYUDA` (guarda `ESTADO_ANTERIOR`) | M9 (en horario) / M9b |
 | 13 | B13 `MISMA` / `OTRA` | Copia el último pin válido del celular y aplica la fila 8 / E09 | Fila 8 / B2 |
