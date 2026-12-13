@@ -63,3 +63,21 @@ Cambios en endpoints existentes:
 - DbMigrator: `validate` ok; up 031 a 034 (4 aplicadas), down 034 (1 revertida), up otra vez (1 aplicada) y reaplicado directo del up sin error.
 - SQL: casos 031 `OK: casos 031 (107 comprobaciones).`; 032 `Casos 032: todos correctos.`; 033 `OK: casos 033 (67 comprobaciones).`; 034 `Casos: 72; fallidos: 0`.
 - Integración: `QA 031: 106 comprobaciones, 0 fallidas` (base qa122_*) y `QA 033: 61 comprobaciones, 0 fallidas` (base qa130_*).
+
+## Correcciones de la revisión
+
+Fuente: [[Review - Trazabilidad del dinero]]. Todo dentro de la propia 034 (nunca se aplicó a una base persistente), volcados en `mssql_database/Store Procedure` regenerados desde la migración (UTF-16 CRLF). No se tocaron 001-033 ni las referencias `pre034`. El borrado del código muerto de `CN/CD_Factura_Asignacion` sigue pendiente en un issue aparte.
+
+1. **Orden de candados.** `sp_Caja_Movimiento_Anular_Interno` solo exige el candado de `@FECHA_CANDADO` (`@DIA` en Rehacer) y PENDIENTES. Se eliminó el candado `CIERRE_CAJA|<fecha de la recepción>` que Rehacer tomaba después de PENDIENTES. Ahora Rehacer toma solo la fecha del cierre y PENDIENTES (ADR §4).
+2. **31 días en Rehacer.** `sp_Cierre_Caja_Rehacer` valida `DATEDIFF(DAY, RO.FECHA_DIA, hoy) > 31` con 51181 (misma fecha que la anulación suelta). Casos TC18g (32 días, 51181, nada cambia) y TC18h (31 días exactos, sí).
+3. **README.** Sección 17: párrafo «Despliegue». Entrada v2.14.0: conteo de pruebas (C# 2114, JS 586) y regla de recibir actualizada.
+4. **H-1.** `ReglasRecepcion.FechaListadoPermitida` / `PuedeVerRecepcion`; Listar ignora la fecha si no es administrador y Detalle de otro día responde 403 (con constancia de acceso denegado). Prueba C# TU10.
+5. **Instantánea única.** Nuevo `sp_Cierre_Caja_Instantanea_Interno` (exige transacción y los dos candados, 51189): lee `fn_Cierre_Caja_Ordenes` una sola vez en `#SNAP_ORD` y deriva `#SNAP_MOV`, `#SNAP_REC` y `#SNAP_TOT` (el mismo cálculo de `fn_Cierre_Caja_Totales`). Guardar y Rehacer sacan totales, detalle y punteros de ahí; tras anular un cobro en Rehacer se refrescan solo los cobros por medio (`@RELEER = 0`). El down borra el procedimiento nuevo. Casos TC18b (instantánea = funciones), TC18c/d/e (una recepción confirmada a mitad de Rehacer y de Guardar queda para el siguiente cierre; con el código anterior daba 51133, comprobado).
+6. **FECHA_ASIGNACION NULL.** `sp_Caja_Recepcion_Validar_Interno` ya no da 51174 por fecha de asignación vacía: se acepta `FECHA_COBRO <= hoy` (sin fecha de cobro o futura sigue siendo 51174). Mismo criterio en los reemplazos de `sp_Caja_Movimiento_Anular_Interno`, `sp_Caja_Movimiento_Anular` y Rehacer. Casos TC18i-TC18l.
+7. **Regla única de recibir.** `ReglasCierre.PuedeRecibirDinero`: administrador, o «Cierre de caja» + `FACTURA_DELIVERY_RECIBIR`. `BaseController.PuedeRecibirDinero()` alimenta `ViewBag.PuedeRecibir` (HomeController, Factura_AsignacionController), la vista `_Home_A_Delivery_Asignacion.cshtml` (ya no combina por su cuenta), `capacidades.recibir` y el 403 de `Caja_Recepcion_Consultar` y `Caja_Recepcion_Registrar`. Decisión: el administrador no se bloquea aunque no tenga `FACTURA_DELIVERY_RECIBIR` (antes la vista sí lo ocultaba).
+8. **PracticaFilter.** Se quitó `Factura_Delivery_Asignacion_Consultar_Total` y se añadieron a `CONSULTAS_POST` las 5 consultas (Consultar, Listar, Detalle, Trazabilidad_Orden, Diferencias_Mensajero). Registrar y Cobro_Anular siguen bloqueadas.
+9. **ReglasRecepcion.** ADR y spec no fijan un tope de líneas de reemplazo; el código (4: cada medio con su fecha de cobro) es el que ya usan SP y UI, así que se corrigió el comentario («hasta 4 líneas»).
+
+Otros: las migraciones up y down quedaron en CRLF (lo exige TS1). Pruebas nuevas: TU10 y TS5 (C#), TC18 (SQL, 84 casos en total).
+
+Resultados (bases LocalDB desechables, ya eliminadas): MSBuild Debug sin errores; C# `RESULTADOS QA: 2114 APROBADOS, 0 FALLIDOS`; `node --test` 586 pasan, 0 fallan; DbMigrator 031→034 up, down y up, y up directo repetido sin error; casos 031 (107), 032, 033 (67) y 034 (`Casos: 84; fallidos: 0`); integración QA 031 (106/0), QA 033 (61/0), QA 034 (103/0) y QA migración 031 (26/0).
