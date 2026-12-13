@@ -139,8 +139,10 @@ Repo: `D:\GeboArt.Dev\Smart Logic Soluctions (SLS)`.
 - [[QA/QA - Conteo ciego]] — QA del conteo ciego
 - [[QA/Review - Conteo ciego]] — revisión del conteo ciego (APROBADO, v2.15.0)
 - [[QA/QA - Sticker reabre menu B1]] — issue #154: APROBADO (C# 2151, node 620)
+- [[QA/QA - Menu B1 apagable]] — issue #158: APROBADO (C# 2149, node 628)
 - [[Fixes/Fix - Textos del conteo ciego]] — #136 textos y botones del conteo ciego (v2.15.1)
 - [[Fixes/Fix - Sticker reabre menu B1]] — #154 un sticker o reacción con la orden ya ubicada no reabre el menú B1 (v2.15.2, pendiente de commit)
 - [[Fixes/Review - Sticker reabre menu B1]] — #154 revisión: LISTO PARA MERGE, 0 bloqueantes; ADR 005 y trazas corregidos
 - [[Fixes/Fix - Pausa bot motivo bloqueado]] — hotfix production (2.12.3): el motivo de "Pausar el bot" no se podía escribir por el focus trap del modal Listas por ruta; APROBADO, sin commit
 - [[QA/QA - Hotfix pausa bot motivo]] — QA del hotfix de pausa del bot: APROBADO (C# 2078, JS 544)
+- [[Fixes/Fix - Menu B1 apagable]] — #158 interruptor para apagar el menu libre B1 desde la configuracion del bot, apagado por defecto (v2.15.3, migracion 036, sin commit)
