@@ -16,6 +16,11 @@ Cambio rapido aprobado por el dueño sin spec ni ADR; este documento es el dise�
 4. La recepcion de dinero de mensajeros ("Recibir todas", modo M) tambien es ciega: no recibe ni muestra el pendiente en dinero ni "Efectivo que debe entregar"; "Efectivo entregado" no se prellena. El servidor calcula al registrar: sin diferencia registra como hoy; con diferencia responde la diferencia y exige observacion y autorizacion (flujo existente). El primer intento con diferencia queda registrado aunque despues se cambien los montos.
 5. Con el cierre guardado (o la recepcion registrada) el recibo, Historial, Conciliacion, consultas de administracion y ticket muestran todo como hoy.
 
+## 1b. Ajustes posteriores del dueño (v2)
+
+1. **Un primer conteo con diferencia siempre pasa por supervisor.** Si el PRIMER conteo confirmado de la fecha tuvo diferencia (faltante o sobrante), guardar el cierre exige observación (10 a 500 caracteres) y autorización de supervisor aunque el conteo final cuadre. Así no se puede ajustar hasta cuadrar sin un supervisor (caso del sobrante oculto del #136). La diferencia se calcula al confirmar (primer conteo contra lo que el servidor calcula en ese momento) y se guarda en `CIERRE_CAJA_CONTEO.DIFERENCIA_INICIAL` (inmutable). El ticket y la impresión la muestran junto con el primer conteo y las correcciones (`conteo.primero.diferencia`). La auditoría de creación del cierre agrega "primer conteo con diferencia RD$ x". Orden de validación de Guardar: sin observación válida, 51138; sin autorización, 51141. Rehacer no cambia (ya exige autorización siempre).
+2. **Recepciones de una fecha sin revelar** (sin conteo confirmado ni cierre válido): `Caja_Recepcion_Listar` no devuelve totales agregados (efectivo, transferencia, esperado, diferencia) ni esperado/diferencia por recepción; sí número, hora, mensajero, número de órdenes, entregado (lo que contó la caja), quién recibió, quién autorizó, estado. `Caja_Recepcion_Detalle` igual: sin esperado ni diferencia (el cobrado por orden y los movimientos se mantienen porque hacen falta para anular un cobro). Aplica a todos, también administradores. Siguen completas y solo de administrador: `Caja_Recepcion_Intentos`, `Caja_Trazabilidad_Orden`, `Caja_Diferencias_Mensajero`. Con la fecha revelada, todo como hoy. La regla se evalúa en el servidor, por recepción (fecha de la recepción).
+
 ## 2. Diseño
 
 ### 2.1 Cuando una fecha esta "revelada"
@@ -38,7 +43,7 @@ Cambio rapido aprobado por el dueño sin spec ni ADR; este documento es el dise�
 
 | Objeto | Detalle |
 |---|---|
-| `CIERRE_CAJA_CONTEO` | CONTEO_ID, FECHA_DIA (UNIQUE), EFECTIVO, TRANSFERENCIA, ORIGEN (C confirmado, L legado), USUARIO_ID, USUARIO_REAL_ID, FECHA_HORA. Trigger INSTEAD OF UPDATE/DELETE con THROW 51188. |
+| `CIERRE_CAJA_CONTEO` | CONTEO_ID, FECHA_DIA (UNIQUE), EFECTIVO, TRANSFERENCIA, DIFERENCIA_INICIAL (diferencia del primer conteo, no cambia con las correcciones; en un conteo de origen L es la diferencia del cierre legado), ORIGEN (C confirmado, L legado), USUARIO_ID, USUARIO_REAL_ID, FECHA_HORA. Trigger INSTEAD OF UPDATE/DELETE con THROW 51188. |
 | `CIERRE_CAJA_CONTEO_CAMBIO` | CAMBIO_ID, CONTEO_ID (FK), antes y nuevo (efectivo y transferencia), ORIGEN (CORREGIR, GUARDAR, REHACER), usuario, hora. CHECK: los valores deben diferir. Inmutable (51188). |
 | `CAJA_RECEPCION_INTENTO` | TIPO (D o M), DELIVERY_ID, MENSAJERO, MODO, RANGO, SELLO_ORDENES, TRANSFERENCIA_INFORMADA, EFECTIVO_ENTREGADO, ESPERADO_TOTAL, DIFERENCIA, usuario, hora, RECEPCION_ID (NULL hasta que se registra). No se borra; solo se puede vincular una vez (RECEPCION_ID de NULL a un valor). |
 | `CIERRE_CAJA` | Columnas nuevas `CONTEO_ID` (FK) y `CONTEO_CAMBIO_HASTA`. |
@@ -57,6 +62,7 @@ El sello de totales (`selloTotales`) no cambia: sigue calculandose igual y viaja
 
 | Numero | Codigo | Cuando |
 |---|---|---|
+| 51138 / 51141 | (existentes) | Guardar con primer conteo con diferencia: sin observación válida / sin autorización |
 | 51190 | `CONTEO_REQUERIDO` | Guardar sin conteo confirmado de la fecha (si hay un cierre valido de esa fecha gana 51127, como antes) |
 | 51191 | `CONTEO_YA_CONFIRMADO` | Confirmar con montos distintos a los del conteo existente (mismos montos: idempotente) |
 | 51192 | `CONTEO_NO_CONFIRMADO` | Corregir sin conteo |
@@ -75,7 +81,7 @@ Todos POST, sesion del servidor como ejecutor, JSON camelCase, fechas `dd/mm/yyy
 
 Siempre trae `ciego` (bool). **Con `ciego: true`** solo estas claves: `ciego, fecha, hoy, dias, dentroPlazo, cantidades{facturas, delDia, anteriores, ordenesPagadas, recepciones, cobros, retiros, asignacionFechaInvalida}, anterioresFechaDesde, anterioresFechaHasta, anterioresPorFecha[{fechaAsignacion, cantidad}], porMensajero[{deliveryId, mensajero, ordenes, recepciones}], retiros[...] (retiros validos, los escribio una persona), anuladoSinReemplazoId, conteo (siempre null), capacidades`. No hay `totales`, `esperado`, `diferencia`, lectura teorica ni dinero de mensajeros: el frontend debe mostrar el formulario de conteo (efectivo y transferencias contados) y llamar a Confirmar. **Con `ciego: false`** la generacion es la de siempre mas `conteo` (puede ser null en un cierre anterior a la 035).
 
-`conteo` = `{ conteoId, fecha, primero{efectivo, transferencia, total, usuarioId, usuario, fechaHora, origen}, actual{efectivo, transferencia, total}, correcciones[{cambioId, antes{efectivo, transferencia}, nuevo{efectivo, transferencia}, origen, usuarioId, usuario, fechaHora}] }`.
+`conteo` = `{ conteoId, fecha, primero{efectivo, transferencia, total, diferencia (diferencia original del primer conteo: negativa faltante, positiva sobrante), usuarioId, usuario, fechaHora, origen}, actual{efectivo, transferencia, total}, correcciones[{cambioId, antes{efectivo, transferencia}, nuevo{efectivo, transferencia}, origen, usuarioId, usuario, fechaHora}] }`.
 
 ### 3.2 `Cierre_Caja_Conteo_Confirmar` (`{ fecha, efectivo, transferencia }`)
 
@@ -87,7 +93,7 @@ OK: `{ success:true, data:{ cambioId, generacion } }` (`cambioId` null si los mo
 
 ### 3.4 `Cierre_Caja_Guardar` / `Rehacer`
 
-Mismo contrato. Guardar devuelve `CONTEO_REQUERIDO` si la fecha no tiene conteo. Los `fisico*` enviados son el conteo final: si difieren del ultimo conteo se registra una correccion automaticamente (origen `GUARDAR` o `REHACER`), sin cambios en la UI. Nota para frontend: pre-llenar fisico con `conteo.actual`.
+Mismo contrato. Guardar devuelve `CONTEO_REQUERIDO` si la fecha no tiene conteo. Si `conteo.primero.diferencia` es distinta de 0, la pantalla debe pedir observación (10 o más caracteres) y autorización de supervisor aunque el conteo vigente cuadre; sin ellas, `OBSERVACION_FALTANTE` (51138, el mensaje habla de la diferencia del primer conteo) o `REQUIERE_AUTORIZACION` (51141). Los `fisico*` enviados son el conteo final: si difieren del ultimo conteo se registra una correccion automaticamente (origen `GUARDAR` o `REHACER`), sin cambios en la UI. Nota para frontend: pre-llenar fisico con `conteo.actual`.
 
 ### 3.5 `Cierre_Caja_Detalle` / impresion (ticket)
 
@@ -103,7 +109,8 @@ El objeto de impresion trae `conteo` (misma forma que 3.1; null si el cierre es 
 
 - `Caja_Recepcion_Consultar` por mensajero y rango (sin nFactura): `ciego:true`, sin `pendienteTotal` (null) y sin `total`, `pago` ni `pendiente` en cada orden; conserva `cantidadOrdenes`, `cantidadPagadas`, `cantidadPorCobrar`, `selloOrdenes`, `pagada`, fechas. Por factura (una orden): igual que hoy, con el monto de esa orden (decision documentada: la recepcion individual no tiene diferencia por D-T4).
 - `Caja_Recepcion_Registrar` modo M: `efectivoEntregado` obligatorio (`RECEPCION_EFECTIVO_REQUERIDO`, sin montos en el mensaje). Sin diferencia: igual que hoy. Con diferencia sin observacion/autorizacion: `RECEPCION_DIFERENCIA_REQUIERE` con `datos.diferencia`. `RECEPCION_MONTO_INVALIDO` en M ya no dice el pendiente ni trae `datos.pendiente`.
-- `Caja_Recepcion_Detalle`: trae `intentos[{intentoId, fechaHora, tipo, deliveryId, mensajero, modo, rango, transferenciaInformada, efectivoEntregado, esperado, diferencia, usuarioId, usuario, recepcionId}]`.
+- `Caja_Recepcion_Listar` (fecha o mensajero y rango): ahora trae `totalesOculto` (bool) y cada recepción trae `oculto` (bool). Con `oculto:true` la recepción NO lleva `esperado`, `diferencia`, `esperadoVigente` ni `diferenciaVigente` (sí `recepcionId, fechaHora, deliveryId, mensajero, modo, ordenes, pagadas, entregadoEfectivo, entregadoTransferencia, repartoAutomatico, receptor, autorizo, observacion, cierreId, puedeAnular`). Con `totalesOculto:true`, `totales` es null (hay al menos una recepción de fecha sin revelar). Revelada: todo como antes.
+- `Caja_Recepcion_Detalle`: `recepcion.oculto` igual que arriba; sin esperado ni diferencia mientras la fecha no esté revelada; `ordenes` (con `cobrado`) y `movimientos` no cambian. Además trae `intentos[{intentoId, fechaHora, tipo, deliveryId, mensajero, modo, rango, transferenciaInformada, efectivoEntregado, esperado, diferencia, usuarioId, usuario, recepcionId}]`.
 - Nuevo `Caja_Recepcion_Intentos` (`desde`, `hasta`, `deliveryId` opcional): solo administradores (403 si no); `{ success:true, data:{ intentos:[...] } }` con la misma forma.
 
 ## 4. Decisiones que el dueño debe conocer
@@ -114,26 +121,28 @@ El objeto de impresion trae `conteo` (misma forma que 3.1; null si el cierre es 
 4. Recepcion individual (una orden, sin diferencia D-T4): conserva el monto de esa orden.
 5. El dueño del dinero puede sondear la diferencia intentando montos: cada intento queda registrado (revision por administradores con `Caja_Recepcion_Intentos`). El `datos.diferencia` del 51175 se mantiene por diseño.
 
-## 5. Riesgos residuales (fuera del alcance acordado)
+## 5. Riesgos residuales
 
-- `Caja_Recepcion_Listar` y el detalle de recepciones ya registradas muestran esperado y diferencia por recepcion (regla 5: como hoy); sumandolas se podria deducir el total del dia antes de confirmar el conteo.
+- Aunque el listado y el detalle ya no traen esperado ni diferencia mientras no hay conteo, quien sume lo entregado por las recepciones (efectivo y transferencia entregados) y el cobrado por orden del detalle puede estimar lo que el sistema espera de ese día: el entregado es lo que la caja contó (se debe mostrar) y el cobrado por orden hace falta para anular cobros. El sondeo de montos en Recibir todas queda registrado como intento.
+- La diferencia del primer conteo se calcula contra lo esperado en el momento de confirmar; si después entran más recepciones, el esperado cambia, pero la regla del supervisor sigue basándose en la diferencia del primer conteo.
 - El Dashboard administrativo y la Conciliacion no se tocaron.
 - Un cajero con acceso a los intentos de otro dia no se limita: es solo administrador.
 
 ## 6. Pruebas y resultados
 
-- Archivos nuevos: `Tests/CierreCaja/ConteoCiegoTests.cs` (11 pruebas, en el CI), `mssql_database/tests/035_conteo_ciego_casos.sql` (56 casos).
-- Ajustados: casos SQL 031, 033 y 034 (envoltorio temporal `#guardar` que confirma el conteo antes de `sp_Cierre_Caja_Guardar`; 031 C30c4 espera la auditoria extra del conteo creado al rehacer un legado), scripts de integracion 031, 033 y 034 (confirman el conteo antes de guardar), y pruebas C# de volcados 031/033/034 y TU7/TU10 de la 034 (8 acciones; la consulta ciega).
+- Archivos nuevos: `Tests/CierreCaja/ConteoCiegoTests.cs` (13 pruebas, en el CI), `mssql_database/tests/035_conteo_ciego_casos.sql` (62 casos; CB4f, CB4g y CB10a-d cubren el primer conteo con sobrante, la corrección a cero y el guardado con autorización).
+- Ajustados: casos SQL 031, 033 y 034 (envoltorio temporal `#guardar` que confirma el conteo antes de `sp_Cierre_Caja_Guardar`; en los scripts de integración el conteo se confirma con lo esperado para no cambiar su semántica; 031 C30c4 espera la auditoria extra del conteo creado al rehacer un legado), scripts de integracion 031, 033 y 034 (confirman el conteo antes de guardar), y pruebas C# de volcados 031/033/034 y TU7/TU10 de la 034 (8 acciones; la consulta ciega).
 - Migracion 031 a 035 en LocalDB: up, up repetido (0 aplicadas, 35 omitidas, esquema identico), down (restaura el esquema de la 034; solo difiere el nombre autogenerado de una PK del tipo de tabla) y up (identico al primer up).
 
-Resultados literales:
+Resultados literales (v2):
 
-- MSBuild Debug `SLS_MVC.sln`: sin errores (exit 0).
-- Suite C# (`RESULTADOS QA`): 2125 APROBADOS, 0 FALLIDOS (antes de la 035: 2114).
-- `node --test` de Etiquetas, Notas, Liquidacion, WhatsAppBot, Mensajero, Recogida, Recepcion y CierreCaja: tests 590, pass 590, fail 0.
-- Casos SQL: 031 "OK: casos 031 (107 comprobaciones)", 033 "OK: casos 033 (67 comprobaciones)", 034 "Casos: 84; fallidos: 0", 035 "Casos 035: 56 en verde".
-- Integracion: 031 "QA 031: 106 comprobaciones, 0 fallidas", 033 "QA 033: 61 comprobaciones, 0 fallidas", 034 "QA 034: 103 comprobaciones, 0 fallidas".
-- Bases temporales de LocalDB eliminadas (las de integracion llevan el prefijo que exige cada script: qa122_, qa130_, qa124_; las demas, qa136_).
+- MSBuild Debug `SLS_MVC.sln`: exit 0, 0 errores.
+- Suite C# (`RESULTADOS QA`): 2127 APROBADOS, 0 FALLIDOS.
+- `node --test` (Etiquetas, Notas, Liquidacion, WhatsAppBot, Mensajero, Recogida, Recepcion, CierreCaja): tests 590, pass 590, fail 0.
+- Casos SQL: 031 "OK: casos 031 (107 comprobaciones)", 033 "OK: casos 033 (67 comprobaciones)", 034 "Casos: 84; fallidos: 0", 035 "Casos 035: 62 en verde".
+- Integración: 031 "QA 031: 106 comprobaciones, 0 fallidas", 033 "QA 033: 61 comprobaciones, 0 fallidas", 034 "QA 034: 103 comprobaciones, 0 fallidas".
+- Migración 031 a 035 en LocalDB: up, up repetido (Aplicadas 0, Omitidas 35, esquema idéntico), down (restaura la 034; solo difiere el nombre autogenerado de una PK del tipo de tabla) y up (idéntico al primero).
+- Bases temporales eliminadas.
 
 ## 7. Archivos tocados
 
