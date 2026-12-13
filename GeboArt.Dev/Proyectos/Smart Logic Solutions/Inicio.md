@@ -133,3 +133,9 @@ Repo: `D:\GeboArt.Dev\Smart Logic Soluctions (SLS)`.
 - [[QA/Review - Trazabilidad del dinero]] - issue #124: APROBADO (3 Importantes y 7 menores corregidos; código muerto de la recepción antigua a issue aparte)
 - [[Fixes/Fix - Eventos de la ventana de recepcion]] - issue #124 (2.14.1): en recarga completa la ventana «Recibir dinero» no enlazaba eventos (script antes que jQuery); ahora los enlaza al abrir. Probado en navegador en development (12-13/12/2026)
 - [[QA/QA - Eventos de la ventana de recepcion]] - issue #124: APROBADO (C# 2114, node 590, TJ-REG1 a TJ-REG4); revisión APROBADO; hallazgo aparte: Delivery.js usa $ antes de jQuery en recarga completa
+- [[Fixes/Dev - Conteo ciego backend]] — #136 conteo ciego: backend (migración 035)
+- [[Fixes/Dev - Conteo ciego frontend]] — #136 conteo ciego: interfaz
+- [[QA/QA - Conteo ciego]] — QA del conteo ciego
+- [[QA/Review - Conteo ciego]] — revisión del conteo ciego (APROBADO, v2.15.0)
+- [[Fixes/Fix - Textos del conteo ciego]] — #136 textos y botones del conteo ciego (v2.15.1)
+- [[Fixes/Fix - Sticker reabre menu B1]] — #154 un sticker o reacción con la orden ya ubicada no reabre el menú B1 (v2.15.2, pendiente de commit)

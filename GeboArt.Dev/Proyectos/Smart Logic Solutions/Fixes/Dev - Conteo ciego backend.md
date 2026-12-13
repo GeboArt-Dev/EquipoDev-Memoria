@@ -183,3 +183,23 @@ Riesgo residual (sin cambio de decisión): con credenciales reales de un supervi
 - Recorridos por capas: `ejecutar_035.ps1` «RESULTADO INTEGRACION CAPAS 035: 43 OK, 0 FALLAS»; `ejecutar.ps1` (#130) «RESULTADO INTEGRACION CAPAS: 27 OK, 0 FALLAS».
 - Migración 031 a 035: up, up repetido (Aplicadas 0, Omitidas 35, esquema idéntico), down (restaura el esquema de la 034; solo cambia el nombre autogenerado de una PK) y up (idéntico al primero).
 - Bases temporales eliminadas.
+
+## 10. Correcciones de la segunda revisión
+
+1. **`RECIBIDO_AYER` (bloqueante).** `sp_Dashboard_Administrativo` devuelve `RECIBIDO_AYER` en NULL si `fn_Cierre_Caja_Conteo_Revelado(@AYER) = 0` (si no, ayer menos retiros revelaría su esperado). `Dashboard_Hoy.RECIBIDO_AYER` pasa a `decimal?`. `Dashboard.js`: con `RECIBIDO_AYER` nulo no se llama a `TC_Delta` y se muestra «Ayer: se verá al confirmar su conteo». Volcado y down actualizados; caso SQL CB11e; CAP35-23b (hoy y ayer nulos a ciegas) y CAP35-25b (hoy confirmado con valor y ayer, sin conteo, sigue nulo). Novedad 2.15.0: «La Torre de control no muestra lo cobrado de hoy ni de ayer hasta confirmar su conteo. Dónde: Torre de control.»; `validar-nota.mjs`: válida.
+2. **`Caja_Cobro_Anular`.** `diferenciaRecepcion` va en null si la fecha de la recepción no está revelada (el controlador toma la fecha de `FECHA_HORA_RECEPCION` de los cobros anulados, o hoy si no hay, y consulta `Reveladas`; `Cierre_CajaVista.CobroAnulado(c, revelado)`). El JS no usa ese campo, por lo que lo tolera. Prueba CU10.
+3. Comentario de `sp_Cierre_Caja_Retiro_Registrar` corregido: con la fecha revelada el tope se comprueba sin candado antes de la autorización; a ciegas solo después, bajo el candado. Volcado actualizado.
+4. **Accesibilidad de intentos a ciegas.** `textoIntento` devuelve `oculto` (esperado y diferencia nulos); `Caja_Recepcion.js` y `Cierre_Caja_Trazabilidad.js` pintan `<span aria-hidden="true">—</span><span class="visually-hidden">` + `RR.MSG.SE_VERA`. Prueba JS `Tests/CierreCaja/cierre-caja-conteo-ciego-revision.test.js`.
+
+**Riesgos residuales documentados (el dueño debe aceptarlos o decidir):** `POR_LIQUIDAR_EMPRESAS` (acumulado de facturas recibidas sin liquidar, incluye lo de hoy; no se tocó) y la suma de lo recibido por mensajero/orden (entregado y cobrado por orden) permiten estimar el esperado.
+
+**Resultados literales**
+- MSBuild Debug: exit 0, 0 errores. Suite C#: `RESULTADOS QA: 2128 APROBADOS, 0 FALLIDOS`. `node --test` (8 suites): tests 618, pass 618, fail 0.
+- SQL: 031 «OK: casos 031 (107 comprobaciones)», 033 «OK: casos 033 (68 comprobaciones)», 034 «Casos: 84; fallidos: 0», 035 «Casos 035: 71 en verde».
+- Integración: «QA 031: 106 comprobaciones, 0 fallidas», «QA 033: 62 comprobaciones, 0 fallidas», «QA 034: 103 comprobaciones, 0 fallidas», «QA 035: 16 comprobaciones, 0 fallidas»; `ejecutar_035.ps1` «43 OK, 0 FALLAS»; `ejecutar.ps1` «27 OK, 0 FALLAS».
+- Migración: up (5 aplicadas), up repetido (Aplicadas 0, Omitidas 35, esquema idéntico), down (esquema de la 034; solo cambia el nombre autogenerado de una PK) y up (idéntico).
+
+**Ajuste final (tercera revisión, APROBADO):** `Caja_Cobro_Anular` ahora entrega siempre `diferenciaRecepcion = null` (el SP no devuelve la fecha de la recepción y el JS no usa el campo); se quitó del controlador el cálculo de fechas y `CobroAnulado` tiene una sola firma (CU10 lo cubre). El comentario de `sp_Cierre_Caja_Retiro_Registrar` (up y volcado) dice «Con la fecha revelada, el tope se comprueba sin candado antes de la autorización y otra vez bajo el candado.» Verificado: MSBuild exit 0; `RESULTADOS QA: 2128 APROBADOS, 0 FALLIDOS`; node tests 618 pass 0 fail; `Casos 035: 71 en verde.`; CS3 (volcados) PASS.
+
+## Decisión del dueño (13/12/2026)
+Aceptados como riesgo conocido, sin ocultarlos: «Por liquidar a empresas» en la Torre de control (acumulado que permite deducir lo cobrado del día por diferencia) y la suma de lo entregado en las recepciones del día y del cobrado por orden. Motivo: requieren anotar y restar cifras a propósito, y recepciones e intentos quedan registrados.
