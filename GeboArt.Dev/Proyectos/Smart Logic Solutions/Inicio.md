@@ -131,3 +131,5 @@ Repo: `D:\GeboArt.Dev\Smart Logic Soluctions (SLS)`.
 - [[Fixes/Dev - Trazabilidad del dinero frontend]] - issue #124: recepción en Asignación con endpoints nuevos, Recepciones de hoy y anulación de cobro, dinero de los mensajeros en el cierre, impresión con detalle completo, consultas de administrador, novedades 2.14.0 (12/12/2026)
 - [[QA/QA - Trazabilidad del dinero]] - issue #124: APROBADO (C# 2112→2114, node 586, casos 034 72→84, integración 034 103/0, concurrencia con 2 conexiones); pendiente pasada en navegador e impresión
 - [[QA/Review - Trazabilidad del dinero]] - issue #124: APROBADO (3 Importantes y 7 menores corregidos; código muerto de la recepción antigua a issue aparte)
+- [[Fixes/Fix - Eventos de la ventana de recepcion]] - issue #124 (2.14.1): en recarga completa la ventana «Recibir dinero» no enlazaba eventos (script antes que jQuery); ahora los enlaza al abrir. Probado en navegador en development (12-13/12/2026)
+- [[QA/QA - Eventos de la ventana de recepcion]] - issue #124: APROBADO (C# 2114, node 590, TJ-REG1 a TJ-REG4); revisión APROBADO; hallazgo aparte: Delivery.js usa $ antes de jQuery en recarga completa

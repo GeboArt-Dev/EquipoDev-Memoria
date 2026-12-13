@@ -131,6 +131,8 @@ Sistema web especializado en el registro de entradas y salidas, cálculo de hora
 - [[GeboArt.Dev/Proyectos/CheckIn/QA/QA - modo-quiosco-dispositivo-empresa|QA - Modo Quiosco Físico y Terminal de Sucursal]]
 - [[GeboArt.Dev/Proyectos/CheckIn/QA/QA - gestion-dispositivos-y-onboarding-qr|QA - Gestión de Dispositivos y Onboarding QR de Fricción Cero]]
 - [[GeboArt.Dev/Proyectos/CheckIn/QA/QA - devfix-emparejar-dispositivo|QA - Validación No-Regresión /devfix (/pair)]]
+- [[GeboArt.Dev/Proyectos/CheckIn/QA/QA - almacenamiento-pdf-y-documentos-en-supabase|QA - Almacenamiento de PDF y documentos en Supabase (0.6.2, APROBADO tras reverificación 2026-12-13)]]
+- [[GeboArt.Dev/Proyectos/CheckIn/QA/Review - almacenamiento-pdf-y-documentos-en-supabase|Review - Almacenamiento de PDF y documentos en Supabase (0.6.2, APROBADO 2026-12-13; 1 Importante y 4 Menores)]]
 
 ## Correcciones y Revisiones de Código (Fixes)
 
@@ -152,6 +154,7 @@ Sistema web especializado en el registro de entradas y salidas, cálculo de hora
 - [[GeboArt.Dev/Proyectos/CheckIn/Code-Review/CR - auth-split-screen-payoneer|Code Review - Autenticación Split-Screen Estilo Payoneer y Registro Autónomo (ADR 017)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Code-Review/CR - rediseno-visual-flyonui|Code Review - Rediseño Integral de UI y Dashboard Estilo FlyonUI (ADR 016)]]
 
+- [[GeboArt.Dev/Proyectos/CheckIn/Fixes/Fix - almacenamiento-pdf-y-documentos-en-supabase|Fix 0.6.2 - PDF del corte y documentos de Puestos en Supabase Storage (2026-12-12, pendiente de QA y CR)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Fixes/Fix - devfix-guided-tour-interactividad-turnos|Fix 0.3.1 - Interactividad del Tour Guiado, filas clicables en /admin/turnos y seed demo mínimo]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Fixes/Fix - regresion-cta-vinculacion-qr|Fix - Remediación y Auditoría: Regresión de Botones CTA en Vinculación QR (/pair)]]
 - [[GeboArt.Dev/Proyectos/CheckIn/Fixes/Fix - tema-oscuro-dashboard|Fix - Remediación y Auditoría: Tema Oscuro en App Shell y Dashboard (/admin)]]

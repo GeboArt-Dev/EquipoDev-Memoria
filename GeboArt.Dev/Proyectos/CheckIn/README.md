@@ -19,6 +19,9 @@ El marcaje con selfie implementa captura frontal comprimida a WebP en cliente co
 La terminal de quiosco físico en `/kiosk` habilita marcaje compartido por código y PIN con visor de cámara continuo y temporizador determinista de 3,000 ms para purga automática de memoria. La estación se ancla a la sucursal mediante sesión criptográfica HttpOnly de 90 días con desvinculación protegida.
 La gestión de dispositivos y onboarding (ADR 013) implementa emparejamiento por QR con cuenta regresiva circular visible de 120 segundos y enrolamiento BYOD mobile-first con consentimiento Ley 172-13. El inventario en `/admin/dispositivos` permite supervisar y revocar quioscos o smartphones en tiempo real, mientras `/admin/empleados` facilita emitir invitaciones mágicas de enrolamiento.
 
+### 📦 Nuevas Capacidades y Cambios (Almacenamiento de PDF y documentos en Supabase Storage, v0.6.2)
+El PDF del corte diario y los documentos de Puestos se guardan en buckets privados de Supabase Storage (`daily-cuts`, `company-documents`) en lugar del disco efímero de Netlify, con driver local para desarrollo. Los cortes antiguos con ruta de disco regeneran su PDF al descargarlo.
+
 ### 📦 Nuevas Capacidades y Cambios (Equipo mínimo y lector QR del quiosco - ADR 040 Adenda 2, v0.6.1)
 El quiosco comprueba por capacidades si el equipo puede marcar sin conexión (sin generar clave si no puede), lo informa en el latido para que el administrador lo vea en Dispositivos y exige 512 MiB libres. El borrado por QR funciona en iPad y Windows con un lector de respaldo (`jsqr`) precargado en el shell sin conexión.
 
@@ -27,6 +30,14 @@ Los avisos de equipo usan los textos finales de la UX (solo P-UX-18 y P-UX-19 so
 ### 🔧 Referencia Técnica de Funciones y Hooks
 | Identificador | Ubicación | Descripción |
 |---|---|---|
+| `getObjectStore` | `src/lib/domain/storage/object-store.ts` | Devuelve el almacén del driver activo (supabase o local). |
+| `resolveStorageDriver` | `src/lib/domain/storage/object-store.ts` | Elige el driver según `CHECKIN_STORAGE_DRIVER` y `NODE_ENV`. |
+| `assertSafeObjectPath` | `src/lib/domain/storage/object-store.ts` | Rechaza buckets y claves con traversal o caracteres inseguros. |
+| `saveDailyCutPdf` | `src/lib/domain/daily-cut/daily-cut-storage.ts` | Guarda o sobrescribe el PDF del corte en `daily-cuts`. |
+| `readDailyCutPdf` | `src/lib/domain/daily-cut/daily-cut-storage.ts` | Lee el PDF del corte o devuelve null si la clave es heredada o ajena. |
+| `dailyCutPdfKey` | `src/lib/domain/daily-cut/daily-cut-storage.ts` | Construye la clave `{companyId}/cortes/{branchId}/{fecha}.pdf`. |
+| `resolveDocumentStorageKey` | `src/lib/domain/storage/documents-storage.ts` | Construye la clave del documento de un puesto con la empresa incluida. |
+| `deletePositionDocumentFiles` | `src/lib/domain/storage/documents-storage.ts` | Borra del almacén los archivos de varios documentos y cuenta los fallos. |
 | `assessKioskDevice` | `src/lib/kiosk-offline/device-check.ts` | Decide OK, WARN o UNSUPPORTED a partir de las capacidades del equipo. |
 | `toCapabilityReport` | `src/lib/kiosk-offline/device-check.ts` | Convierte el resultado en el informe `capability` que viaja en el latido. |
 | `probeKioskDevice` | `src/lib/kiosk-offline/device-probe.ts` | Sondea WebCrypto, IndexedDB, SIMD, cámara, instalación y cuota del equipo real. |
