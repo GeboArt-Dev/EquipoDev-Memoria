@@ -698,3 +698,11 @@ Ejemplos: `MANDADOS SLS`, `mañana domingo 13/12 entre las 11:30 AM y las 2:30 P
 | — | P-05, P-06, P-11, P-12, P-15, P-16, P-18, P-20, P-22 | **Aprobados:** P-05 primer nombre / "con nuestro mensajero"; P-06 sin objeto (D-03); P-11 solo con pin y C con el interruptor apagado; P-12 5 min; P-15 aviso C con el nuevo nombre, 1 por asignación; P-16 formato de 3.7.1 y ruta recalculada; P-18 según §2.9.3; P-20 10 s; P-22 = D-08 |
 
 ADR aceptado: listo para `backend-dev` y `frontend-dev`.
+
+## Ajustes de implementación (13/12/2026)
+Nombres reales de los contratos tal como quedaron en el código; prevalecen sobre los nombres provisionales del ADR.
+- `GET WhatsAppBot/Pagos_Por_Confirmar` devuelve la cola con los comprobantes ya interpretados (`Comprobantes:[{ComprobanteId, GuardadoUtc, Mime}]`).
+- `POST WhatsAppBot/Pago_Confirmar(codigoId, nota)` responde `{success, codigoId, nFactura, estado:"CONFIRMADO"}` y no devuelve `confirmadoUtc`. Sin `codigoId` responde `{success:false, codigo:"VALIDACION"}`.
+- `GET Mensajero/Tiempo_Real_Token` responde `{resultado, token, expiraEl}` (o `SIN_TIEMPO_REAL`).
+- `AvisoPago.secuencia` viaja como texto (ticks UTC); el cliente compara por longitud y luego por texto.
+- En `SLS_WA_PAGO_CONFIRMACION` las columnas CONFIRMADO_POR_ID, CONFIRMADO_POR_NOMBRE y ULTIMO_COMPROBANTE_ID admiten NULL; el procedimiento `sp_SLS_WA_Pago_Confirmar` garantiza que siempre se escriban con valor. La migración 037 no se modifica (ya aplicada en una base local de prueba).
