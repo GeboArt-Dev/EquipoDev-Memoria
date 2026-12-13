@@ -142,3 +142,5 @@ Repo: `D:\GeboArt.Dev\Smart Logic Soluctions (SLS)`.
 - [[Fixes/Fix - Textos del conteo ciego]] — #136 textos y botones del conteo ciego (v2.15.1)
 - [[Fixes/Fix - Sticker reabre menu B1]] — #154 un sticker o reacción con la orden ya ubicada no reabre el menú B1 (v2.15.2, pendiente de commit)
 - [[Fixes/Review - Sticker reabre menu B1]] — #154 revisión: LISTO PARA MERGE, 0 bloqueantes; ADR 005 y trazas corregidos
+- [[Fixes/Fix - Pausa bot motivo bloqueado]] — hotfix production (2.12.3): el motivo de "Pausar el bot" no se podía escribir por el focus trap del modal Listas por ruta; APROBADO, sin commit
+- [[QA/QA - Hotfix pausa bot motivo]] — QA del hotfix de pausa del bot: APROBADO (C# 2078, JS 544)
