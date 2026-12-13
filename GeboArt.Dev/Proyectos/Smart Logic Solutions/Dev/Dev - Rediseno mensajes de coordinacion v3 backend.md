@@ -39,3 +39,9 @@ Proyecto: [[Proyectos/Smart Logic Solutions/Inicio]] | ADR: [[GeboArt.Dev/Proyec
 - QA-01 (Alto): en `MaquinaBot.DecidirGrupo` la fila 5b/6b (todo en PAUSA_AYUDA) llamaba a `EstadoV3` sin pasar por la compuerta de `MenuONada`. Ahora exige `MenuActivo` y que ninguna orden en pausa tenga `UltimoMenu` dentro de `MenuIntervaloMin`. El otro camino a B23 (`MenuONada`) ya respetaba ambas reglas; no hay mas llamadas a `EstadoV3`.
 - QA-03: README con 2338 pruebas C# y la entrada 2.16.0 con la parte del bot y el servidor; volcado UTF-16 de `sp_Mensajero_Facturas` regenerado desde la 037; la prueba `Viaje 003` compara el volcado con la definicion vigente (037) en lugar de la 026.
 - Resultado: MSBuild 0 errores; C# 2338 aprobadas, 0 fallidas (incluye las 2 de BotQaV3Tests sin tocar); node 688 aprobadas.
+
+## Integración con development (v2.15.5) y renumeración a 038
+- Se integró origin/development (fixes #163 y #169) en feat-162; conflictos resueltos en WhatsAppBot.css (se conservan ambos bloques), Notas_Version.js (2.16.0 por encima de 2.15.5 y 2.15.4), Tutor.js (NOVEDADES Interno y Delivery `2026-12-v2160`) y README.md.
+- Migración renumerada a `038_mensajes_coordinacion_v3` (up, down y casos) con todas las referencias (CapaDatos, DTOs, TextosBotV3, pruebas y README). La `037_atencion_nota_opcional` de development redefine solo `sp_SLS_WA_Atencion_Resolver`, que la 038 no toca: no hubo definiciones que reconciliar.
+- Verificación: LocalDB nueva `sls038_qa` (restaurada de la copia de la 022, migraciones 023 a 038 en orden): up repetible, down y up de nuevo, casos 038 y casos 037_atencion OK; `DbMigrator validate`: 38 migraciones válidas. MSBuild 0 errores; C# 2356 aprobadas; node 697 aprobadas.
+- Ajustes por el merge en pruebas JS: `wa-pagos.test.js` busca el orden de los scripts por etiqueta `<script ...?v=` (un comentario de development nombra WA_Panel.js antes) y un comentario de `WA_Traza.js` ya no dice «traza» (`wa-sin-traza`).

@@ -706,3 +706,5 @@ Nombres reales de los contratos tal como quedaron en el código; prevalecen sobr
 - `GET Mensajero/Tiempo_Real_Token` responde `{resultado, token, expiraEl}` (o `SIN_TIEMPO_REAL`).
 - `AvisoPago.secuencia` viaja como texto (ticks UTC); el cliente compara por longitud y luego por texto.
 - En `SLS_WA_PAGO_CONFIRMACION` las columnas CONFIRMADO_POR_ID, CONFIRMADO_POR_NOMBRE y ULTIMO_COMPROBANTE_ID admiten NULL; el procedimiento `sp_SLS_WA_Pago_Confirmar` garantiza que siempre se escriban con valor. La migración 037 no se modifica (ya aplicada en una base local de prueba).
+
+- **Migración renumerada a 038** (13/12/2026): development incorporó `037_atencion_nota_opcional` (#169), así que la migración de este ADR es `038_mensajes_coordinacion_v3` (up, down y `mssql_database/tests/038_mensajes_coordinacion_v3_casos.sql`). Donde este ADR dice «037» léase 038. La 038 no redefine `sp_SLS_WA_Atencion_Resolver` (lo único que toca la 037 de development), de modo que su down no restaura nada de la 037. Compuertas: 51200 (up) y 51291 (down). La 037 v3 solo se aplicó en bases LocalDB desechables.

@@ -6,17 +6,17 @@ feature: rediseno-mensajes-de-coordinacion-v3
 estado: aprobada
 aprobada_por: dueño
 fecha_aprobacion: 2026-12-13
-revision: 3.3
+revision: 3.4
 fecha: 2026-12-13
 ---
 
 # Spec - Rediseño de los mensajes de coordinación (v3)
 
-**Estado: APROBADA POR EL DUEÑO (13/12/2026), rev. 3.3.** Lista para el architect. Las preguntas que siguen abiertas (§9) no bloquean el diseño: el architect propone valores por defecto en el ADR y el dueño los confirma al aprobarlo. Cambios de cada revisión en §10.
+**Estado: APROBADA POR EL DUEÑO (13/12/2026), rev. 3.4.** Lista para el architect. Las preguntas que siguen abiertas (§9) no bloquean el diseño: el architect propone valores por defecto en el ADR y el dueño los confirma al aprobarlo. Cambios de cada revisión en §10.
 
 Proyecto: [[Proyectos/Smart Logic Solutions/Inicio]] · Base: [[GeboArt.Dev/Proyectos/Smart Logic Solutions/Specs/Spec - T1 con Si o No y pregunta de forma de pago|Spec - T1 con Si o No y pregunta de forma de pago]] · [[GeboArt.Dev/Proyectos/Smart Logic Solutions/ADR/ADR 009 - T1 con Si o No y pregunta de forma de pago|ADR 009]] · [[GeboArt.Dev/Proyectos/Smart Logic Solutions/ADR/ADR 007 - Formas de pago y comprobantes|ADR 007]] · [[GeboArt.Dev/Proyectos/Smart Logic Solutions/Specs/Spec - Formas de pago tras la ubicacion|Spec - Formas de pago tras la ubicacion]] · [[GeboArt.Dev/Proyectos/Smart Logic Solutions/ADR/ADR 008 - Ventana de pruebas e Historial en todas las consultas|ADR 008]] · [[GeboArt.Dev/Proyectos/Smart Logic Solutions/ADR/ADR 010 - Delivery Iniciar viaje y WhatsApp|ADR 010]]
 
-Origen: prueba en vivo del 12/12/2026 (7:42 a 7:45 PM) y decisiones del dueño del 13/12/2026 (rev. 2 a rev. 3.3).
+Origen: prueba en vivo del 12/12/2026 (7:42 a 7:45 PM) y decisiones del dueño del 13/12/2026 (rev. 2 a rev. 3.4).
 
 ## 1. Objetivo
 En la prueba en vivo, el cliente recibió 7 mensajes con problemas:
@@ -149,12 +149,10 @@ El día de la semana va en minúscula y la fecha con el formato vigente (`FechaC
 - El texto del mensaje ("Entendido. Estas son las próximas rutas disponibles:"), el botón "Ver horarios" y la opción "Otro día" no cambian. La nueva versión va sin línea de baja (3.0).
 - La misma lista (con el día) se usa desde el botón "No estaré disponible" de 3.7 y en el reinicio de coordinación tras una devolución (3.10).
 
-### 3.3 Agradecimiento tras recibir la ubicación (nueva versión de B16)
-Nueva versión del texto; el `CONFIRMACION_TEXTO` actual queda intacto (§3.0). Se quitan los 2 párrafos que hablan del mensajero y se conservan las frases del dueño (ya en usted):
+### 3.3 Agradecimiento tras recibir la ubicación (nueva versión de B16) — corregida en rev. 3.4
+Nueva versión del texto; el `CONFIRMACION_TEXTO` actual queda intacto (§3.0). Texto **aprobado por el dueño (confirmado el 13/12/2026)**: solo la primera frase, sin los párrafos del mensajero ni la frase de agradecimiento por la confianza:
 ```text
 📦✅ ¡Gracias por la información!
-
-🙏 ¡Gracias por su confianza y preferencia!✨
 ```
 - Si la ruta se reasignó, el aviso B16R ("La ruta de las {hora} ya salió. Su entrega queda en la ruta de {inicio} a {fin}{día}.") se mantiene delante del agradecimiento, como hoy.
 
@@ -413,7 +411,7 @@ Escenario: Sin cambio de reglas
   Entonces las rutas que se ofrecen, el orden, "Otro día" y lo que pasa al elegir siguen las reglas vigentes (HU-03 de la spec T1 Sí/No)
 ```
 
-### HU-04 Línea de baja solo en el pie de la T1 v3 (Must) — modificada en rev. 3.3
+### HU-04 Línea de baja solo en el pie de la T1 v3 (Must)
 Como cliente, quiero ver la opción de darme de baja una vez y no en cada mensaje, para que la conversación no parezca repetitiva.
 
 ```gherkin
@@ -421,13 +419,13 @@ Escenario: Pie de la T1 v3
   Dado la T1 v3 enviada
   Entonces su pie es "Responda BAJA si no desea recibir más mensajes"
 
-Escenario: Antes de la aprobación de la T1 v3 (DECIDIDO, rev. 3.3)
+Escenario: Antes de la aprobación de la T1 v3
   Dado la T1 v3 aún no aprobada por Meta
   Cuando el bot envía cualquier mensaje libre
   Entonces usa los textos actuales, con su línea de baja como hoy
   Y 0 textos nuevos de esta spec se envían
 
-Escenario: Después de la aprobación de la T1 v3 (DECIDIDO, rev. 3.3)
+Escenario: Después de la aprobación de la T1 v3
   Dado la T1 v3 aprobada por Meta
   Cuando el bot envía B2, B8, B13, B17, el aviso en ruta, la pregunta de pago, B6, B6U, B7, B11, la respuesta a texto libre o un mensaje del reinicio de coordinación
   Entonces ningún mensaje contiene "BAJA"
@@ -446,18 +444,18 @@ Escenario: BAJA sigue funcionando
 ```
 Las plantillas T2 y T3 v2 conservan su texto aprobado en Meta (sin cambios en esta iteración).
 
-### HU-05 Agradecimiento al recibir la ubicación, sin hablar del mensajero (Must)
+### HU-05 Agradecimiento al recibir la ubicación, sin hablar del mensajero (Must) — corregida en rev. 3.4
 Como cliente, quiero un agradecimiento corto al enviar mi ubicación, para no esperar una llamada del mensajero antes de tiempo.
 
 ```gherkin
 Escenario: Pin válido
   Dado la nueva versión del agradecimiento activa
   Cuando el cliente envía un pin válido y la orden queda lista para ruta o con el paquete aún sin llegar al almacén
-  Entonces en 1 minuto o menos el bot envía el texto 3.3
-  Y el texto no contiene las palabras "mensajero" ni "comunicando"
+  Entonces en 1 minuto o menos el bot envía exactamente "📦✅ ¡Gracias por la información!"
+  Y el texto no contiene las palabras "mensajero", "comunicando" ni "confianza"
 
 Escenario: Pin tras el corte de la ruta elegida
-  Entonces el mensaje es B16R seguido del texto 3.3, en un solo mensaje, como hoy
+  Entonces el mensaje es B16R seguido de "📦✅ ¡Gracias por la información!", en un solo mensaje, como hoy
 
 Escenario: Confirmación por "Sí, misma ubicación" (B13)
   Entonces se confirma con el mismo texto 3.3
@@ -679,7 +677,7 @@ Escenario: El mensajero espera la confirmación
 ```
 El pago rechazado queda fuera de alcance (§6). Quién puede confirmar, la comparación del monto y los comprobantes múltiples los define el ADR como valores por defecto razonables. El texto exacto que ve el mensajero lo define UX.
 
-### HU-15 Nuevas versiones sin modificar plantillas ni textos actuales (Must) — modificada en rev. 3.3
+### HU-15 Nuevas versiones sin modificar plantillas ni textos actuales (Must)
 Como dueño, quiero que cada cambio de texto sea una versión nueva que conviva con la actual y entre en uso junto con la T1 v3, para no perder lo que funciona ni mezclar versiones.
 
 ```gherkin
@@ -695,12 +693,12 @@ Escenario: Textos guardados en la base de datos
   Y cada texto nuevo queda como nueva versión o nueva clave
   Y 0 migraciones ya aplicadas se editan
 
-Escenario: Antes de la aprobación de la T1 v3 (DECIDIDO, rev. 3.3)
+Escenario: Antes de la aprobación de la T1 v3
   Dado la versión del sistema publicada y la T1 v3 aún no aprobada por Meta
   Entonces el cliente recibe los textos y el comportamiento actuales en el 100 % de los casos
   Y 0 textos nuevos de esta spec se envían
 
-Escenario: Activación conjunta al aprobarse la T1 v3 (DECIDIDO, rev. 3.3)
+Escenario: Activación conjunta al aprobarse la T1 v3
   Cuando Meta aprueba la T1 v3
   Entonces, en ese mismo momento y sin acción de un administrador, se activan la T1 v3 y todos los textos nuevos del bot de esta spec
   Y la T1 v2 y los textos anteriores dejan de usarse para nuevos envíos, sin borrarse
@@ -736,7 +734,7 @@ Escenario: Texto libre con la orden asignada a un mensajero
   Y el único botón es "Pedir ayuda"
   Y 0 botones "Cambiar ubicación" o "No estaré disponible"
 
-Escenario: Orden devuelta con la coordinación reiniciada (DECIDIDO, rev. 3.3)
+Escenario: Orden devuelta con la coordinación reiniciada
   Dado una orden en DEVUELTA_A_SLS cuya coordinación se reinició y que está sin ubicación confirmada
   Cuando el cliente escribe un texto libre
   Entonces recibe la etiqueta del punto de coordinación en que está ("Pendiente de su ubicación")
@@ -838,11 +836,11 @@ Escenario: Texto actual intacto (regla §3.0)
   Y el cliente recibe el texto actual, con la pregunta
 ```
 
-### HU-19 Reinicio de la coordinación tras una entrega no completada (Must) — nueva en rev. 3.3
+### HU-19 Reinicio de la coordinación tras una entrega no completada (Must)
 Como cliente cuya entrega no se pudo completar, quiero que el bot vuelva a coordinarla conmigo, para recibir mi paquete sin tener que llamar.
 
 ```gherkin
-Escenario: Devolución con la ventana de 24 h abierta (DECIDIDO, rev. 3.3)
+Escenario: Devolución con la ventana de 24 h abierta
   Dado una orden ya coordinada con el cliente (con pin) que no se pudo entregar
   Y la ventana de 24 h abierta
   Cuando la orden se registra como DEVUELTA_A_SLS
@@ -903,7 +901,7 @@ Revisión del Historial durante 2 semanas desde la aprobación de la T1 v3 por M
 - El 100 % de las filas de horario de B17 muestran el día y la fecha; 0 filas de más de 24 caracteres.
 - 0 mensajes libres con "BAJA" tras la aprobación de la T1 v3.
 - 0 B18 en respuesta a un pin; 0 B4b enviados.
-- El 100 % de los agradecimientos tras el pin sin la palabra "mensajero".
+- El 100 % de los agradecimientos tras el pin iguales a "📦✅ ¡Gracias por la información!" (con B16R delante solo si hubo reasignación).
 - El 100 % de las solicitudes de ubicación con el texto de 3.8.
 - 0 mensajes de cuentas con "¿Pagaste por transferencia?" o "Así validamos" y el 100 % con la línea "📸 Envíenos el comprobante por este chat.".
 - El 100 % de las respuestas a "Efectivo" iguales a "💵 ¡Perfecto! Tenga el efectivo listo al recibir su pedido.".
@@ -950,7 +948,7 @@ Ninguna bloquea el diseño; el architect propone el valor por defecto indicado y
 | P-06 | Si el aviso en ruta usa una plantilla fuera de la ventana, ¿lleva pie de baja y cuenta para el máximo de 3 plantillas por orden y 1 por celular al día? | Abierta. |
 | P-07 | Mensajes al cliente al llegar el paquete al almacén. | **CERRADA (rev. 3):** 0 mensajes. |
 | P-08 | ¿Se reemplaza el texto de confirmación guardado? | **CERRADA (rev. 3):** no; nueva versión. |
-| P-09 | Aprobación de los textos. | **CERRADA (rev. 3.3):** el dueño aprobó la spec con todos sus textos. |
+| P-09 | Aprobación de los textos. | **CERRADA (rev. 3.3):** el dueño aprobó la spec con todos sus textos; el texto 3.3 aprobado es solo "📦✅ ¡Gracias por la información!" (rev. 3.4). |
 | P-10 | B19. | **CERRADA (rev. 3.2):** nueva versión corta aprobada. |
 | P-11 | ¿Se envía el aviso en ruta a órdenes sin pin o cuando el interruptor de pago está apagado? | Abierta. Solo a órdenes con pin; con el interruptor apagado, variante C. |
 | P-12 | ¿Tiempo máximo entre la asignación y el aviso en ruta? | Abierta. 5 minutos. |
@@ -987,6 +985,7 @@ Ninguna bloquea el diseño; el architect propone el valor por defecto indicado y
 | DEVUELTA_A_SLS | La orden vuelve al almacén, se registra como pendiente y el bot reinicia la coordinación dentro de la ventana de 24 h, sin plantilla; la etiqueta es la del punto de coordinación. Ventana cerrada: lo define el architect. | rev. 3.3 |
 | P-17 | Todos los textos nuevos del bot se activan junto con la T1 v3, cuando Meta la aprueba; nunca antes. | rev. 3.3 |
 | Aprobación | Spec aprobada por el dueño. | rev. 3.3 |
+| Texto 3.3 | El agradecimiento tras la ubicación es solo "📦✅ ¡Gracias por la información!" (confirmado de nuevo el 13/12/2026). | rev. 3.4 |
 
 ## 10. Historial de revisiones
 | Rev. | Fecha | Cambios |
@@ -996,7 +995,8 @@ Ninguna bloquea el diseño; el architect propone el valor por defecto indicado y
 | 3 | 13/12/2026 | Regla general de versionado (§3.0, HU-15). Acuse corto y sin mensajes de pago confirmado o rechazado (3.6, HU-14). Eliminada la variante B "orden ya pagada". Eliminado el aviso por paquete tarde. Nueva respuesta a texto libre con estado amigable (3.7, HU-16). Cerradas P-07 y P-08; nuevas P-16 a P-20. |
 | 3.1 | 13/12/2026 | T1 v3 con el encabezado de la v2 y cuerpo con día y en usted. Activación automática al aprobarla Meta. Usted en todos los textos nuevos. Nuevas versiones de B2 (HU-17) y B14 (HU-18). Etiquetas base aprobadas. Solo "Pedir ayuda" con la orden asignada. Pago rechazado fuera de alcance. Nuevas P-21 y P-22. |
 | 3.2 | 13/12/2026 | T1 v3 completa con el literal de Meta y pie BAJA (P-03 y P-21 cerradas); la v2 no tiene pie. El bot no añade la línea de baja en otros mensajes. Textos finales del aviso en ruta, B14, texto libre y B19. Clientes sin órdenes activas: el bot no responde y pasa al personal. Etiquetas: solo valores de `{{ESTADO_CLIENTE}}`, sin "Entregada" ni "Cancelada". |
-| 3.3 | 13/12/2026 | **APROBADA POR EL DUEÑO.** DEVUELTA_A_SLS: la orden queda pendiente y el bot reinicia la coordinación dentro de la ventana de 24 h, sin plantilla, con la etiqueta del punto de coordinación (3.10, HU-19, 3.7.1; reemplaza la propuesta de etiqueta "Pendiente de una nueva entrega…"; ventana cerrada para el architect). Todos los textos nuevos del bot se activan junto con la T1 v3, cuando Meta la aprueba, nunca antes (3.0, HU-04, HU-15; P-17 cerrada; riesgo de la línea de baja en la transición cerrado). P-09 cerrada. |
+| 3.3 | 13/12/2026 | **APROBADA POR EL DUEÑO.** DEVUELTA_A_SLS: la orden queda pendiente y el bot reinicia la coordinación dentro de la ventana de 24 h, sin plantilla, con la etiqueta del punto de coordinación (3.10, HU-19, 3.7.1; ventana cerrada para el architect). Todos los textos nuevos del bot se activan junto con la T1 v3, cuando Meta la aprueba, nunca antes (3.0, HU-04, HU-15; P-17 cerrada; riesgo de la línea de baja en la transición cerrado). P-09 cerrada. |
+| 3.4 | 13/12/2026 | Texto 3.3 alineado con lo aprobado: solo "📦✅ ¡Gracias por la información!" (se quita "🙏 ¡Gracias por su confianza y preferencia!✨"); ajustados HU-05 y las métricas. Corregido en el código con la migración 039. |
 
 ---
 Spec aprobada por el dueño el 13/12/2026; lista para el architect.

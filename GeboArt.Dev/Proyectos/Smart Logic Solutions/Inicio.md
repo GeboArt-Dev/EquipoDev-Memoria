@@ -31,6 +31,7 @@ Repo: `D:\GeboArt.Dev\Smart Logic Soluctions (SLS)`.
 - [[GeboArt.Dev/Proyectos/Smart Logic Solutions/UX/UX - Delivery-Iniciar-Viaje-y-WhatsApp|UX - Delivery-Iniciar-Viaje-y-WhatsApp]] — issue #89: "Iniciar viaje" en fila propia de ancho completo (outline-primary, 48 px) de un solo toque a la app de mapas predeterminada (rev. 2 del dueño 10/12/2026: sin hoja ni elección Google Maps / Waze); "Sin ubicación" deshabilitado con borde discontinuo; WhatsApp con icono de marca, oculto con < 10 dígitos; checklist WCAG AA y preguntas no bloqueantes Q4-Q5 (10/12/2026)
 - [[GeboArt.Dev/Proyectos/Smart Logic Solutions/UX/UX - Modificar cierre de caja con autorizacion|UX - Modificar cierre de caja con autorizacion]] — issue #122: aviso de cierre existente con Ver/Rehacer/Anular/Reimprimir, modal único de autorización (Autorizo yo / otra persona), estados en el Historial, auditoría antes/después, ticket ANULADO/MODIFICADO, aviso en la Torre y permisos (12/12/2026)
 - [[GeboArt.Dev/Proyectos/Smart Logic Solutions/UX/UX - Retiro parcial de efectivo|UX - Retiro parcial de efectivo]] — issue #130: formulario con disponible y bloqueo en vivo, variante del modal de autorización sin motivo, registrar/anular retiro rehaciendo el cierre, lista de retiros del día, bloque «Retiros del día» común, comprobante 80 mm ENTREGA/RECIBE con COPIA/ANULADO, columna en Historial y Conciliación, aviso de anulados en la Torre (12/12/2026)
+- [[GeboArt.Dev/Proyectos/Smart Logic Solutions/UX/UX - Rediseño Cierre de caja|UX - Rediseño Cierre de caja]] — issue #136: 3 alternativas (asistente, secciones numeradas con resumen fijo, comparativo), contador de denominaciones, transferencias precargadas al generar (decisión del dueño) (13/12/2026)
 
 ## ADR
 - [[GeboArt.Dev/Proyectos/Smart Logic Solutions/ADR/ADR 004 - Anticipo en liquidacion|ADR 004 - Anticipo en liquidacion]] — libro de movimientos + saldo materializado con bloqueo por empresa, aplicaciones de deuda que se pueden revertir, migración 011, fórmula única C#/T-SQL con verificación cruzada, render compartido pantalla/PDF y ajuste de la factura SLS de la liquidación (ITBIS 0 en cargos de envío; pagos automáticos por anticipo, compensación y transferencia de deuda) (APROBADO 05/12/2026)
@@ -78,6 +79,8 @@ Repo: `D:\GeboArt.Dev\Smart Logic Soluctions (SLS)`.
 - Seguridad (pedido del dueño 12/12/2026, hallazgo del ADR 011): las contraseñas se guardan con SHA-256 sin sal (`CN_Recursos.ConvertirSha256`) y el inicio de sesión no tiene bloqueo por intentos. Reforzar con un hash con sal y coste (PBKDF2) y migración progresiva al iniciar sesión, en un trabajo aparte del #122.
 - Verificación del dueño (13/12/2026, ADR 014): confirmar si el número de WhatsApp tiene coexistencia con la app WhatsApp Business; de eso depende ver los mensajes de clientes sin órdenes (el bot no responde ni los registra).
 
+- [[Fixes/Fix - Texto confirmacion v3]] - la confirmacion tras la ubicacion (gen 3) queda solo con la primera linea aprobada; migracion 039 (v2.16.1, issue #162)
+- [[Fixes/Review - Texto confirmacion v3]] - LISTO PARA MERGE (0 bloqueantes, 0 mayores, 2 menores resueltas)
 - [[Fixes/Fix - Invitaciones empresa y mensajero]] - diagnostico: SMTP lee SLS_SMTP_* pero secretos definen Correo/Clave
 - [[QA/QA - Invitaciones empresa y mensajero]] - APROBADO (95 C# y 106 node en verde)
 - [[Fixes/Fix - Ocultar errores de base de datos en login]] - el login ya no muestra el texto de la excepción SQL (v2.11.3, issue #95)
@@ -156,3 +159,4 @@ Repo: `D:\GeboArt.Dev\Smart Logic Soluctions (SLS)`.
 - [[QA/QA - Token antiforgery en Consulta y aviso de atencion]] — QA #163 (v2.15.4): APROBADO (C# 2153, JS 629)
 - [[Fixes/Review - Rediseno mensajes de coordinacion v3]] - issue #162: LISTO PARA MERGE (0 bloqueantes, 0 mayores, 5 menores resueltas); 2339 C# y 688 node verdes (13/12/2026)
 - [[QA/QA - Nota opcional en atencion resuelta]] — QA #169 (v2.15.5): APROBADO (C# 2167, JS 637; aviso de colision de numero 037 con #162)
+- [[QA/QA - Texto confirmacion v3]] — QA #162 (v2.16.1): APROBADO (C# 2364, JS 697)
