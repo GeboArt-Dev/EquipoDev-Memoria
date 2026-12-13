@@ -75,7 +75,7 @@ Validaciones heredadas de Confirmar: 51110 fecha, 51136 permiso, 51139 fecha fut
 
 ## 3. Contratos de los endpoints (para frontend-dev)
 
-Todos POST, sesion del servidor como ejecutor, JSON camelCase, fechas `dd/mm/yyyy`, fecha-hora `dd/mm/yyyy HH:mm`. Errores de negocio: HTTP 200 `{ success:false, codigo, mensaje, datos? }`; sin permiso: 403.
+Todos POST, sesion del servidor como ejecutor, JSON camelCase, fechas `dd/mm/yyyy`, fecha-hora `dd/mm/yyyy HH:mm`. Errores de negocio: HTTP 200 `{ success:false, codigo, message, ...datos }` (así lo devuelve `BaseController.ErrorJson`: el texto va en `message` y los datos del error, como `diferencia`, van aplanados en el nivel superior, no dentro de `datos`); sin permiso: 403.
 
 ### 3.1 `Cierre_Caja_Generar` (fecha)
 
@@ -110,8 +110,8 @@ El objeto de impresion trae `conteo` (misma forma que 3.1; null si el cierre es 
 - `Caja_Recepcion_Consultar` por mensajero y rango (sin nFactura): `ciego:true`, sin `pendienteTotal` (null) y sin `total`, `pago` ni `pendiente` en cada orden; conserva `cantidadOrdenes`, `cantidadPagadas`, `cantidadPorCobrar`, `selloOrdenes`, `pagada`, fechas. Por factura (una orden): igual que hoy, con el monto de esa orden (decision documentada: la recepcion individual no tiene diferencia por D-T4).
 - `Caja_Recepcion_Registrar` modo M: `efectivoEntregado` obligatorio (`RECEPCION_EFECTIVO_REQUERIDO`, sin montos en el mensaje). Sin diferencia: igual que hoy. Con diferencia sin observacion/autorizacion: `RECEPCION_DIFERENCIA_REQUIERE` con `datos.diferencia`. `RECEPCION_MONTO_INVALIDO` en M ya no dice el pendiente ni trae `datos.pendiente`.
 - `Caja_Recepcion_Listar` (fecha o mensajero y rango): ahora trae `totalesOculto` (bool) y cada recepción trae `oculto` (bool). Con `oculto:true` la recepción NO lleva `esperado`, `diferencia`, `esperadoVigente` ni `diferenciaVigente` (sí `recepcionId, fechaHora, deliveryId, mensajero, modo, ordenes, pagadas, entregadoEfectivo, entregadoTransferencia, repartoAutomatico, receptor, autorizo, observacion, cierreId, puedeAnular`). Con `totalesOculto:true`, `totales` es null (hay al menos una recepción de fecha sin revelar). Revelada: todo como antes.
-- `Caja_Recepcion_Detalle`: `recepcion.oculto` igual que arriba; sin esperado ni diferencia mientras la fecha no esté revelada; `ordenes` (con `cobrado`) y `movimientos` no cambian. Además trae `intentos[{intentoId, fechaHora, tipo, deliveryId, mensajero, modo, rango, transferenciaInformada, efectivoEntregado, esperado, diferencia, usuarioId, usuario, recepcionId}]`.
-- Nuevo `Caja_Recepcion_Intentos` (`desde`, `hasta`, `deliveryId` opcional): solo administradores (403 si no); `{ success:true, data:{ intentos:[...] } }` con la misma forma.
+- `Caja_Recepcion_Detalle`: `recepcion.oculto` igual que arriba; sin esperado ni diferencia mientras la fecha no esté revelada; `ordenes` (con `cobrado`) y `movimientos` no cambian. Además trae `intentos[{intentoId, fechaHora, tipo, deliveryId, mensajero, modo, rango, transferenciaInformada, efectivoEntregado, esperado, diferencia, usuarioId, usuario, recepcionId}]` (solo administradores; mientras la fecha no esté revelada `esperado` y `diferencia` van en `null`).
+- Nuevo `Caja_Recepcion_Intentos` (`desde`, `hasta`, `deliveryId` opcional): solo administradores (403 si no); `{ success:true, data:{ intentos:[...] } }` con la misma forma; `esperado` y `diferencia` de cada intento van en `null` mientras la fecha de ese intento no esté revelada (conteo confirmado o cierre válido) y completos cuando lo está.
 
 ## 4. Decisiones que el dueño debe conocer
 
@@ -125,7 +125,7 @@ El objeto de impresion trae `conteo` (misma forma que 3.1; null si el cierre es 
 
 - Aunque el listado y el detalle ya no traen esperado ni diferencia mientras no hay conteo, quien sume lo entregado por las recepciones (efectivo y transferencia entregados) y el cobrado por orden del detalle puede estimar lo que el sistema espera de ese día: el entregado es lo que la caja contó (se debe mostrar) y el cobrado por orden hace falta para anular cobros. El sondeo de montos en Recibir todas queda registrado como intento.
 - La diferencia del primer conteo se calcula contra lo esperado en el momento de confirmar; si después entran más recepciones, el esperado cambia, pero la regla del supervisor sigue basándose en la diferencia del primer conteo.
-- El Dashboard administrativo y la Conciliacion no se tocaron.
+- El Dashboard administrativo ya no entrega lo cobrado de hoy a ciegas (ver sección 9); POR_LIQUIDAR_EMPRESAS y POR_PAGAR_MENSAJEROS son saldos acumulados de varios días y siguen visibles. La Conciliación solo lista cierres ya guardados y no calcula nada de hoy.
 - Un cajero con acceso a los intentos de otro dia no se limita: es solo administrador.
 
 ## 6. Pruebas y resultados
@@ -149,8 +149,37 @@ Resultados literales (v2):
 - SQL: `mssql_database/Migrations/035_conteo_ciego.up.sql` y `.down.sql`; `Tests/Referencias/sp_Cierre_Caja_Guardar.pre035.sql`, `sp_Cierre_Caja_Rehacer.pre035.sql`, `sp_Caja_Recepcion_Registrar.pre035.sql`; volcados UTF-16 en `Store Procedure` (11) y `Tables` (3 tablas nuevas, la funcion, y `CIERRE_CAJA` y `CIERRE_CAJA_AUDITORIA` actualizadas).
 - C#: `CapaEntidad` (`Cierre_Caja_Conteo.cs`, `Cierre_Caja.cs`, `Caja_Recepcion.cs`, `ReglaNegocioException.cs`, `CapaEntidad.csproj`), `CapaDatos` (`CD_Cierre_Caja.cs`, `CD_Caja_Recepcion.cs`), `CapaNegocio` (`CN_Cierre_Caja.cs`, `CN_Caja_Recepcion.cs`, `CN_Cierre_Caja_Retiro.cs`, `ReglasCierre.cs`, `ReglasRecepcion.cs`), `CapaPresentacionAdmin/Controllers` (`Cierre_CajaController.cs`, `Cierre_CajaVista.cs`).
 - Pruebas y CI: `Tests/CierreCaja/ConteoCiegoTests.cs`, `Tests/WhatsAppUnitTests.cs`, `Tests/CierreCaja/{CierreCajaAutorizacion,RetiroEfectivo,TrazabilidadDinero}Tests.cs`, `.github/workflows/backend-iis-deploy.yml`, casos e integracion SQL 031/033/034/035.
-- No se tocaron: `Notas_Version.js`, `Tutor.js`, `README.md`, `VERSION`, `Web.config`, migraciones 001-034, ningun `.cshtml` ni JS de interfaz.
+- Sin cambios mios al inicio (v1): `Notas_Version.js`, `Tutor.js`, `README.md` (en la v3 se ajustaron por pedido de QA, ver sección 9), `VERSION`, `Web.config`, migraciones 001-034, ningun `.cshtml` ni JS de interfaz.
 
 ## 8. Pendiente para frontend-dev
 
 Formulario de conteo (efectivo y transferencias contados) antes de mostrar lo calculado; manejo de `ciego` en Generar, Retiros (`oculto`/`disponibleOculto`) y "Recibir todas" (sin pendiente, efectivo obligatorio y sin prellenar); mostrar `conteo` y correcciones en el recibo y el ticket; vista de intentos para administradores; notas de version y aviso (`Notas_Version.js`, `Tutor.js`), README y version.
+
+## 9. Correcciones de QA y revisión (v3)
+
+QA RECHAZADO (H-1, H-2) y revisión CAMBIOS REQUERIDOS. La 035 no está aplicada en ningún entorno, así que todo se corrigió dentro de la 035 (up, down, referencias, volcados).
+
+**Bloqueantes**
+1. Oráculo del tope del retiro (H-2 / bloqueante 1). `sp_Cierre_Caja_Retiro_Registrar` se redefine en la 035: con la fecha a ciegas (`fn_Cierre_Caja_Conteo_Revelado(@HOY) = 0`) ya no hay prechequeo del tope; primero se valida la autorización real (51141 sin credenciales, 51131 bloqueo, 51130 inválida) y solo después el tope, que aplica `Retiro_Insertar_Interno` dentro de la transacción (51151). Todo rechazo por tope tras una autorización válida queda en la auditoría (`RETIRO_RECHAZO`, detalle `TOPE`, ya lo hace el CATCH). Con la fecha revelada se conserva el comportamiento anterior. Referencia: `Tests/Referencias/sp_Cierre_Caja_Retiro_Registrar.pre035.sql` (texto de la 033); el down la restaura; volcado actualizado. Casos SQL CB11a-c y 033 RC2z; C# CU10 y CAP-4a (clave inventada y monto sobre el tope: AUTORIZACION_NO_VALIDA, no el tope).
+2. Torre de control. `sp_Dashboard_Administrativo` (texto de la 033 como base): `EFECTIVO_HOY` y `TRANSFERENCIA_HOY` van en NULL mientras la fecha no esté revelada. `Dashboard_Hoy` pasa a `decimal?`; `Js/Dashboard/Dashboard.js` muestra «Se verá al confirmar el conteo» en «Recibido hoy» y en los anillos del dinero. Referencia `sp_Dashboard_Administrativo.pre035.sql`, down y volcado. Prueba real CAP35-23b/25b. Conciliación (`sp_Factura_Reporte_Conciliacion_Pagos`): revisada, solo lista cierres VALIDOS guardados y filas «SIN CIERRE» sin importes; no calcula el esperado de hoy y no cambia (prueba CU10).
+3. H-1. `Cierre_CajaVista.Intentos` recibe el conjunto de fechas reveladas: sin revelar, `esperado` y `diferencia` van en null en `Caja_Recepcion_Detalle` (para todos) y en `Caja_Recepcion_Intentos` (el controlador consulta `Reveladas`); revelada, completo. CAP35-22 en verde, CAP35-23c nueva.
+
+**Menores**
+4. `Guardar` relee `DIFERENCIA_INICIAL` con el candado (después de `Aplicar_Interno`) y lanza 51133 si ahora exige autorización y quien guarda no la había dado.
+5. El enlace de intentos con la recepción filtra `MODO = @MODO` y solo en modo M.
+6. `fn_Cierre_Caja_Conteo_Revelado` considera revelada la fecha con cualquier cierre anterior a la 035 (`CONTEO_ID IS NULL`), vigente o anulado. Consecuencia atendida: sin conteo y con un cierre anterior anulado la fecha queda revelada y el conteo no se podría confirmar a ciegas; `Guardar` ya solo exige el conteo si la fecha no está revelada y `Aplicar_Interno` crea el conteo (origen L, sin diferencia inicial, auditado) con lo que se guarda. Casos CB13a-c.
+7. `Confirmar` con un conteo ya existente: si los montos difieren o ya hubo correcciones responde 51191 «El conteo de esta fecha ya está confirmado. Para cambiar los montos use «Corregir conteo»: el cambio queda registrado.»; con los mismos montos y sin correcciones sigue siendo idempotente. Caso CB12a.
+8. Contrato de errores alineado (sección 3): `message` y datos aplanados.
+9. Novedad 2.15.0: se quitó «Corregir el conteo hasta cuadrar requiere la autorización de un supervisor» (imprecisa) y la ya existente «Si el primer conteo tuvo diferencia, guardar pide supervisor aunque lo corrijas hasta cuadrar» cubre la regla; se añadió «La Torre de control no muestra lo cobrado de hoy hasta confirmar el conteo». Validada con `validar-nota.mjs`: válida. README y número de pruebas actualizados (2128).
+
+Riesgo residual (sin cambio de decisión): con credenciales reales de un supervisor aún se puede sondear el tope, pero cada rechazo queda auditado.
+
+**Resultados literales (v3)**
+- MSBuild Debug: exit 0, 0 errores.
+- Suite C#: `RESULTADOS QA: 2128 APROBADOS, 0 FALLIDOS`.
+- `node --test` (8 suites): tests 614, pass 614, fail 0.
+- Casos SQL: 031 «OK: casos 031 (107 comprobaciones)», 033 «OK: casos 033 (68 comprobaciones)», 034 «Casos: 84; fallidos: 0», 035 «Casos 035: 70 en verde».
+- Integración: 031 «QA 031: 106 comprobaciones, 0 fallidas», 033 «QA 033: 62 comprobaciones, 0 fallidas», 034 «QA 034: 103 comprobaciones, 0 fallidas», 035 «QA 035: 16 comprobaciones, 0 fallidas», `031_cierre_caja_qa_migracion.ps1` «QA migracion 031: 26 comprobaciones, 0 fallidas».
+- Recorridos por capas: `ejecutar_035.ps1` «RESULTADO INTEGRACION CAPAS 035: 43 OK, 0 FALLAS»; `ejecutar.ps1` (#130) «RESULTADO INTEGRACION CAPAS: 27 OK, 0 FALLAS».
+- Migración 031 a 035: up, up repetido (Aplicadas 0, Omitidas 35, esquema idéntico), down (restaura el esquema de la 034; solo cambia el nombre autogenerado de una PK) y up (idéntico al primero).
+- Bases temporales eliminadas.
