@@ -53,3 +53,27 @@ Tests que anadi: `Test_E2_QA_Estaticas` (5 aserciones: orden de jQuery, boton, c
 
 ## Veredicto: **APROBADO**
 Condicionado solo a la prueba E2E listada tras desplegar a development. Sin hallazgos bloqueantes en codigo de produccion.
+
+## E2E en development (2.18.0, 13/12/2026)
+Probado en development.slsrd.com con el navegador interno tras fusionar el PR #186:
+- Botón «Abrir en ventana aparte» visible en la vista principal; con ventanas emergentes bloqueadas muestra el aviso «Su navegador bloqueó la ventana aparte…». OK.
+- `/WhatsAppBot/Sin_Coordinar_Ventana`: sin menú ni botón; título con contadores «(2 · 1 vencida) Sin coordinar · SLS»; filtro guardado en `sls_wa_sc_v1_{uid}_filtros_ventana` y restaurado al recargar. OK.
+- `Sin_Coordinar_Sesion`: 200 con sesión; 401 JSON `sesionExpirada` sin cookie y con `X-SLS-Sesion`; sin la cabecera → redirección al login (comportamiento global intacto). OK.
+- `ReturnUrl=//evil.com` → campo vacío; ruta canónica → se conserva. OK.
+- 401 simulado: aviso fijo con texto de la spec, estado «Sin actualizar · sesión expirada», «Actualizar» y acciones deshabilitadas, borde rojo, título «Sesión expirada…». Al volver la sesión, la vista se recarga sola con su ruta y filtros. OK.
+- Hallazgo menor: la línea «Muestra los datos de las 10:14 p. m..» lleva doble punto cuando la hora termina en «p. m.».
+- No probado: foco de una ventana ya abierta y tamaño/posición recordados (el navegador interno no abre ventanas emergentes desde clics automáticos).
+
+## Fix doble punto en la hora (2.18.1)
+
+Worktree `SLS-wt-165-fix`, rama `fix/165-hora-aviso-sesion`. Proyecto: [[Smart Logic Solutions]].
+
+| Verificación | Resultado |
+|---|---|
+| MSBuild Debug (tras restore de paquetes) | OK, 0 errores |
+| Exe de tests (csc como CI, 48 fuentes) | OK, 2547 aprobados, 0 fallidos (sin ajustar tests C#) |
+| `node --test Tests/` | OK, 819 pass, 0 fail |
+| `cerrarFrase`: "p. m." y "a. m." sin duplicar, "22:14" recibe punto, "" y null devuelven "" | OK (test nuevo en wa-sin-coordinar.test.js) |
+| Otros textos con la hora | Único consumo: WA_Sin_Coordinar_Vista.js:789 (corregido). Línea 771 ("a las <hora>") no añade punto tras la hora: sin duplicado |
+
+Bugs: ninguno. Veredicto: **APROBADO**

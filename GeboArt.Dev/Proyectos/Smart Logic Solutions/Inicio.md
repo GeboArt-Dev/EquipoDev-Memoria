@@ -174,3 +174,5 @@ Repo: `D:\GeboArt.Dev\Smart Logic Soluctions (SLS)`.
 - [[QA/QA - Vista seguimiento ordenes sin coordinar entrega 2]] — QA #165 entrega 2 (v2.18.0, HU-20/HU-21): APROBADO (C# 2545, JS 803; E2E pendiente en development)
 
 - [[Fixes/Fix - Resumen y aviso de novedades del cierre]] - v2.17.2: resumen del cierre en anchos medios y aviso con notas pendientes
+
+- [[Fixes/Dev - Entrega 2 Cierre frontend]] - frontend de la entrega 2 (#136, v2.19.0): transferencia en la entrega, confirmación en cola y recepción, Verificar con el banco con acciones
