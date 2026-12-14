@@ -54,7 +54,7 @@ Repo: `D:\GeboArt.Dev\Smart Logic Soluctions (SLS)`.
 - [[GeboArt.Dev/Proyectos/Smart Logic Solutions/ADR/ADR 013 - Trazabilidad del dinero|ADR 013 - Trazabilidad del dinero]] — issue #124: tabla Ya existe/Parcial/Nuevo verificada en v2.13.0 (P4 «las recibidas tras el cierre pasan al siguiente» NO estaba programado: lo implementa este ADR); recepción por mensajero, órdenes recibidas y movimientos inmutables en una sola operación del servidor (fecha y hora RD, permiso «Cierre de caja», diferencia con observación y autorización de supervisor); «Recibir todas» en un paso con transferencia informada, efectivo = resto y «Efectivo entregado»; cierre construido con las órdenes pendientes de cerrar (puntero único por orden, candado `CIERRE_CAJA|PENDIENTES`), detalle completo de solo inserción y modo de impresión DETALLE_COMPLETO; disponible de retiros ajustado; migración 034; preguntas D-T1 a D-T6 (APROBADO 12/12/2026; D-T1 a D-T6 con la recomendación)
 - [[GeboArt.Dev/Proyectos/Smart Logic Solutions/ADR/ADR 014 - Rediseno mensajes de coordinacion v3|ADR 014 - Rediseno mensajes de coordinacion v3]] — issue #162: "generación de textos" derivada de la T1 en uso (la v3 aprobada en Meta activa todo a la vez; pausada o rechazada, todo vuelve a la versión actual); textos v3 en `TextosBotV3` y tabla `SLS_WA_TEXTO` sin tocar los actuales; T1 v3 con `dia_entrega` y v3b de plan B; filas de la lista `Dom 13/12 3:30-6:30 PM`; aviso "en ruta" B20 por asignación (A/C) solo con la ventana abierta, sin plantillas; estado de pago derivado, cola "Pagos por confirmar" y `mensajeroHub` SignalR; B23 de estado solo con el menú automático encendido; sin respuesta ni registro para clientes sin órdenes; la devolución reinicia la coordinación como orden nueva; migración 037 (ACEPTADO 13/12/2026 con cambios del dueño en D-02, D-03, D-04, D-06 y bandeja descartada)
 - [[GeboArt.Dev/Proyectos/Smart Logic Solutions/ADR/ADR 015 - Rediseño Cierre de caja|ADR 015 - Rediseño Cierre de caja]] — issue #136: migraciones 040 (contador y desglose, transferencias en ③, Verificar con el banco, Torre) y 041 (transferencia informada en la entrega, confirmación y recepción por orden); dos entregas (PROPUESTO 13/12/2026)
-- [[GeboArt.Dev/Proyectos/Smart Logic Solutions/ADR/ADR 016 - Vista seguimiento ordenes sin coordinar|ADR 016 - Vista seguimiento ordenes sin coordinar]] — issue #165 entrega 1 (hotfix 2.12.6 sobre production): SP de lista con ruta de referencia asignada>elegida>ofrecida, umbral POR_VENCER_H (1–12, defecto 2) auditado, hub sinCoordinarHub con token derivado, 3 avisos nuevos, celular editable en SIN_COORDINACION/SIN_WHATSAPP; migración 040 (el ADR 015 pasa a 041/042) (ACEPTADO en modo continuo 13/12/2026)
+- [[GeboArt.Dev/Proyectos/Smart Logic Solutions/ADR/ADR 016 - Vista seguimiento ordenes sin coordinar|ADR 016 - Vista seguimiento ordenes sin coordinar]] — issue #165 entrega 1 (hotfix 2.12.6 sobre production): SP de lista con ruta de referencia asignada>elegida>ofrecida, umbral POR_VENCER_H (1–12, defecto 2) auditado, hub sinCoordinarHub con token derivado, 3 avisos nuevos, celular editable en SIN_COORDINACION/SIN_WHATSAPP; migración 040 (el ADR 015 pasa a 041/042) (ACEPTADO en modo continuo 13/12/2026); entrega 2 (HU-20 ventana aparte, HU-21 aviso de sesión expirada) ACEPTADA 13/12/2026, sobre development
 
 ## QA
 - [[GeboArt.Dev/Proyectos/Smart Logic Solutions/QA/QA - Rediseno mensajes de coordinacion v3|QA - Rediseno mensajes de coordinacion v3]] - issue #162: APROBADO tras re-QA (1.ª pasada RECHAZADO por QA-01, corregido; 2338 C# y 688 node en verde, casos SQL 037 OK; Q5 manual pendiente) (13/12/2026)
@@ -150,9 +150,11 @@ Repo: `D:\GeboArt.Dev\Smart Logic Soluctions (SLS)`.
 - [[QA/QA - Conteo ciego]] — QA del conteo ciego
 - [[QA/Review - Conteo ciego]] — revisión del conteo ciego (APROBADO, v2.15.0)
 - [[QA/QA - Rediseño Cierre de caja entrega 1]] — QA de la entrega 1 del rediseño de Cierre de caja (APROBADO tras revalidación)
-- [[QA/Review - Rediseño Cierre de caja entrega 1]] — revisión de código de la entrega 1 (en curso)
+- [[QA/Review - Rediseño Cierre de caja entrega 1]] — revisión de código de la entrega 1 (APROBADO tras revalidación)
 - [[Fixes/Dev - Rediseño Cierre de caja backend]] — backend de la entrega 1 (migración, contratos, desviaciones)
 - [[Fixes/Dev - Rediseño Cierre de caja frontend]] — frontend de la entrega 1 (pantalla por secciones, contador, transferencias)
+- [[Fixes/Fix - Publicar JS de Cierre de caja]] — v2.17.1: los dos JS nuevos no estaban en el .csproj (404); prueba de publicación añadida
+- [[QA/QA - Publicar JS de Cierre de caja]] — QA del fix de publicación (APROBADO)
 - [[QA/QA - Sticker reabre menu B1]] — issue #154: APROBADO (C# 2151, node 620)
 - [[QA/QA - Menu B1 apagable]] — issue #158: APROBADO (C# 2149, node 628)
 - [[Fixes/Fix - Textos del conteo ciego]] — #136 textos y botones del conteo ciego (v2.15.1)
@@ -169,3 +171,6 @@ Repo: `D:\GeboArt.Dev\Smart Logic Soluctions (SLS)`.
 - [[Fixes/Review - Rediseno mensajes de coordinacion v3]] - issue #162: LISTO PARA MERGE (0 bloqueantes, 0 mayores, 5 menores resueltas); 2339 C# y 688 node verdes (13/12/2026)
 - [[QA/QA - Nota opcional en atencion resuelta]] — QA #169 (v2.15.5): APROBADO (C# 2167, JS 637; aviso de colision de numero 037 con #162)
 - [[QA/QA - Texto confirmacion v3]] — QA #162 (v2.16.1): APROBADO (C# 2364, JS 697)
+- [[QA/QA - Vista seguimiento ordenes sin coordinar entrega 2]] — QA #165 entrega 2 (v2.18.0, HU-20/HU-21): APROBADO (C# 2545, JS 803; E2E pendiente en development)
+
+- [[Fixes/Fix - Resumen y aviso de novedades del cierre]] - v2.17.2: resumen del cierre en anchos medios y aviso con notas pendientes

@@ -1,6 +1,6 @@
 ---
 tags: [Smart Logic Solutions, review]
-veredicto: CAMBIOS REQUERIDOS
+veredicto: APROBADO
 ---
 # Review - Rediseño Cierre de caja entrega 1 (issue #136, ADR 015, migración 040)
 
@@ -23,3 +23,6 @@ Worktree SLS-wt-136b, rama feat/136-rediseno-cierre frente a origin/development 
 Conteo ciego, autorización de Verificar, validación del desglose en C# y SQL, escape en el JS nuevo, candados y relectura de ΔT en Rehacer, compatibilidad con cierres anteriores, #122 y #130, notas 2.17.0 y Tutor; los tests no fijan la versión.
 
 ## Veredicto: CAMBIOS REQUERIDOS
+
+## Revalidación (13/12/2026): APROBADO
+Los 6 hallazgos resueltos: migración renumerada a 041 (el migrador aplica por VersionId y admite la 040 del hotfix #165 ya en production), poscondición repetible, 51347 en la misma transacción que el DROP, README v2.17.0 completo, desviación 7 documentada. JS 752/752, C# 2373/0. Riesgo menor aceptado: en el down, DROP TYPE va antes de la transacción. Los nombres «040» en CT5 y el fixture `detalle-anterior-040` son solo nombres de prueba.

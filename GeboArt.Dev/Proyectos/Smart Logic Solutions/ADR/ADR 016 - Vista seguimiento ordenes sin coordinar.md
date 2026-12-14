@@ -232,6 +232,8 @@ No depende de la hora, así que el recálculo cada 60 s no reordena y los filtro
 
 ### 5.2 Procedimientos
 
+> Nota 13/12/2026 (#183): `SIN_WHATSAPP` = `O.SUBMOTIVO = 'SIN_WHATSAPP'`; coincide con la regla del celular editable en `Factura_Completar_Datos`.
+
 **`dbo.sp_SLS_WA_Sin_Coordinar_Listar`** (nuevo, lectura, `READ UNCOMMITTED` como el resto de lecturas del panel)
 
 ```sql
@@ -516,3 +518,384 @@ Resuelta en §2.2: prioridad asignada > elegida > ofrecida > sin ruta, con la ta
 ## 10. Línea para `Inicio.md` (sección `## ADR`, después de la línea del ADR 015)
 
 `- [[GeboArt.Dev/Proyectos/Smart Logic Solutions/ADR/ADR 016 - Vista seguimiento ordenes sin coordinar|ADR 016 - Vista seguimiento ordenes sin coordinar]] — issue #165 entrega 1 (hotfix 2.12.6 sobre production): SP de lista con ruta de referencia asignada>elegida>ofrecida, umbral POR_VENCER_H (1–12, defecto 2) auditado, hub sinCoordinarHub con token derivado, 3 avisos nuevos, celular editable en SIN_COORDINACION/SIN_WHATSAPP; migración 040 (el ADR 015 pasa a 041/042) (ACEPTADO en modo continuo 13/12/2026)`
+
+---
+
+## Entrega 2 (HU-20, HU-21)
+
+Fecha: 2026-12-13 · Estado: **ACEPTADO por el dueño 13/12/2026** · Base: `development` (2.16.x), tras fusionar el PR #180 (entrega 1) · Spec §5 (HU-20, HU-21) · UX "Entrega 2" (E2.1–E2.13).
+
+**Diagnóstico:** [Seguro] HU-20 y HU-21 se resuelven sin migración SQL, sin claves nuevas y sin tocar `Layout.js` ni el `main-bundle`. Hace falta:
+- 2 acciones nuevas en `WhatsAppBotController` y 1 layout mínimo;
+- 1 `OnAuthorization` propio del controlador, que solo cambia la respuesta cuando la petición lo pide de forma explícita;
+- `ReturnUrl` con lista blanca en `AccesoController`;
+- 1 gancho opcional en `Global.manejarError403`.
+
+Fuera de esta vista, el comportamiento del sistema no cambia.
+
+### E2.0 Paso 0 y hallazgos de código
+
+- **Memoria:** en `Aprendizajes/` no hay patrones invalidados sobre sesión, ventanas emergentes ni redirecciones. No se descarta ninguna alternativa por memoria.
+- **Código leído en `SLS-wt-165`:**
+  - Vistas: `Sin_Coordinar.cshtml`, `_Layout.cshtml`, `_ConfiguracionRutas.cshtml`, `Acceso/Index.cshtml`.
+  - JS: `WA_Sin_Coordinar_Vista.js`, `WA_Listas.js`, `Layout.js`, `Global.js`, `Actualizar.js`.
+  - Controladores: `AccesoController.cs`, `BaseController.cs`, `WhatsAppBotController.cs`.
+  - Filtros: `Filters/Seguridad.cs`, `ValidarAntiForgeryAjaxAttribute.cs`, `SessionHelper.cs`, `PracticaFilter.cs`.
+  - Configuración y arranque: `bundleconfig.json`, `Startup.cs`, `Global.asax.cs`, `Web.config`.
+  - Pruebas: `Tests/WhatsAppUnitTests.cs`, `Tests/WhatsAppBot/BotSinCoordinarTests.cs`, `Tests/WhatsAppBot/layout-403.test.js`.
+
+| # | Hallazgo | Certeza | Consecuencia |
+|---|---|---|---|
+| H1 | El 401 de `[ValidarSesion]` y de `[ValidarAntiForgeryAjax]` **no llega al navegador como 401**: `FormsAuthenticationModule` convierte todo 401 en un 302 a `loginUrl`, salvo con `Response.SuppressFormsAuthenticationRedirect = true`. El propio repositorio lo asume (webhook y su regresión "401 sin 302", `Tests/WhatsAppUnitTests.cs` ~1382–1403) | [Seguro] | Esta vista tiene que suprimir la redirección en sus respuestas |
+| H2 | Sin cookie, `BaseController.OnActionExecuting` responde con un 302 a `~/Acceso/Index` **antes** que `[ValidarSesion]`, porque el controlador es el primer filtro | [Seguro] | La petición no llega al JSON `sesionExpirada` |
+| H3 | Por H1 y H2, hoy una petición AJAX con la sesión vencida sigue el 302 y recibe el HTML del login con un 200. jQuery da `parsererror`, y ni `$.ajaxSetup` ni `Global.manejarError403` ven el 401. La frase de la UX "hoy salta al login" no se cumple en la práctica | [Probable] | No cambia el diseño, porque esta vista recibirá un 401 real. El arreglo para todo el sistema es la decisión D-E2-A |
+| H4 | `Layout.js` va concatenado en `Scripts/bundles/main-bundle.min.js` (`bundleconfig.json`). Ese bundle se regenera a mano con la extensión de VS y se versiona | [Seguro] | No se edita `Layout.js`: cambiarlo obliga a regenerar el bundle de todo el sistema |
+| H5 | Los permisos **ya no** viven en la sesión: `BaseController` los guarda 2 min en `MemoryCache` por `id\|tipo`, y nadie lee el `Session["PermisosUsuario"]` del login. La sesión ASP.NET (InProc; sin `<sessionState>`, dura 20 min) solo guarda "Actuar como" | [Seguro] | Base de la respuesta a P-E2-6 (E2.3) |
+| H6 | El ticket de Forms dura 24 h (`timeout="1440"` y `AddDays(1)`). `slidingExpiration` tiene su valor por defecto (true): una petición hecha cuando ya pasó más de la mitad del plazo renueva el ticket | [Probable] | La comprobación periódica mantiene viva la sesión mientras la vista está abierta (R2) |
+| H7 | El hub `sinCoordinarHub` no usa la cookie: autoriza con el token HMAC de 15 min. Nunca rechaza "por sesión". En cambio, al renovar el token, `Sin_Coordinar_Token` sí responde 401 | [Seguro] | El caso 3 de UX E2.4 se cubre con la renovación del token |
+| H8 | `Web.config` no tiene `<machineKey>`, así que la clave es autogenerada | [Especulando] Si el grupo de aplicaciones no la conserva, cada reciclaje o despliegue invalida todos los tickets | Sería la causa más frecuente de "Sesión expirada" en producción (R3) |
+
+Comparación con development (VERSION 2.16.0): Layout.js, Global.js (manejarError403), AccesoController, Acceso/Index.cshtml, Startup.cs, BaseController, Filters/Seguridad.cs, ValidarAntiForgeryAjaxAttribute.cs, Web.config (forms), bundleconfig.json y WA_Listas.js (CONEXION) son iguales en lo que usa este diseño. Development aún no contiene la entrega 1 (llega con el PR #180). Sin migración SQL (si hiciera falta, sería la 043).
+
+### E2.1 Contexto: criterios cubiertos
+
+| Criterio (Spec §5) | Cobertura |
+|---|---|
+| HU-20 Desacoplar | Acción `Sin_Coordinar_Ventana` + `_LayoutVentana.cshtml` (E2.4.1, E2.4.2). Misma vista y mismo JS, así que conserva las funciones de la entrega 1 |
+| HU-20 Recordar tamaño y filtros | `localStorage` por usuario (E2.6) |
+| HU-20 Una sola ventana | Nombre fijo `slsSinCoordinar` + `window.open("", nombre)`, que no recarga (D7) |
+| HU-20 Permisos | Mismo `AccionPanelBot.SinCoordinar`; `PuedeModificar` y `PuedeHistorial` se calculan en el servidor |
+| HU-21 Aviso en ≤ 1 min | Comprobación cada 50 s + cualquier petición de la vista + renovación del token (D5) |
+| HU-21 Lista no actualizada; ninguna acción sin sesión | Estado `sesionExpirada` en el cliente y `ajaxPost` bloqueado. El servidor rechaza igualmente con 401 |
+| HU-21 Volver a entrar con los filtros | `ReturnUrl` con lista blanca + filtros guardados antes de salir (E2.4.4, E2.6) |
+
+### E2.2 Decisiones
+
+| # | Decisión |
+|---|---|
+| D1 | **Acción nueva** `GET WhatsAppBot/Sin_Coordinar_Ventana`. Comparte con `Sin_Coordinar` el método privado `PaginaSinCoordinar(bool ventana)`. Usa la misma vista `Sin_Coordinar.cshtml`, que elige `_LayoutVentana` cuando `ViewBag.Ventana == true` y la carga no es AJAX |
+| D2 | **Layout mínimo** `Views/Shared/_LayoutVentana.cshtml`. Carga los mismos estilos, el `main-bundle`, `_ConfiguracionRutas`, `Global.js` y `Actualizar.js`. No incluye menú, barra superior, pie, `Tutor.js`, `Notas_Version.js`, `Entrenamiento.js`, `_ActuarComo` ni "Cómo usarme" (E2.4.2) |
+| D3 | **La dirección de la ventana se conserva sin tocar `Layout.js`** (H4). `_LayoutVentana` registra, después del bundle, un `$(fn)` que restaura `location.pathname` con `history.replaceState` si `Layout.js` la cambió. jQuery ejecuta los `ready` en orden de registro, así que este corre después [Seguro] |
+| D4 | **401 real solo cuando la petición lo pide.** `WhatsAppBotController` sobrescribe `OnAuthorization`; como el controlador es el primer filtro de autorización, corre antes que `[ValidarAntiForgeryAjax]` y que `BaseController.OnActionExecuting`. Si la petición no está autenticada (`User.Identity.IsAuthenticated == false`), aplica la función pura `SesionSinCoordinar.Decidir` (E2.4.5): <br>• AJAX con la cabecera `X-SLS-Sesion: aviso` → **401 JSON con `SuppressFormsAuthenticationRedirect = true`**; <br>• GET normal de las dos páginas → redirección al login con `ReturnUrl`; <br>• cualquier otro caso → `base`, sin cambios |
+| D5 | **Comprobación de sesión** con `GET WhatsAppBot/Sin_Coordinar_Sesion` cada **50 s**, con temporizador propio y `timeout` de 8 s. 50 + 8 < 60, así que cumple "1 minuto o menos" con margen. También se comprueba con `visibilitychange` (al volver a estar visible), `online` y `focus`, con un anti-rebote de 5 s. No toca la base de datos, salvo la caché de permisos de `BaseController` |
+| D6 | **Cabecera y 401 sin redirección mediante un `$.ajaxPrefilter`.** La vista lo registra una sola vez (`w.__waScPrefiltro`). Solo actúa si `#waScPagina` está en el DOM y la URL es del mismo origen y empieza por `SLS_BASE + "WhatsAppBot/"`. Así cubre también las peticiones de `WA_Panel.js` y `WA_Traza.js` (Historial) sin tocar esos archivos. `/signalr` queda fuera. <br>En esas peticiones, si `s.error` es el heredado de `$.ajaxSetup` (`Layout.js`), lo envuelve: <br>• ante un 401, llama a `SLS_Al401` y no redirige; <br>• con cualquier otro estado, llama al original |
+| D7 | **Una sola ventana:** `var v = window.open("", "slsSinCoordinar", features)`. <br>• `v === null` → el navegador la bloqueó (aviso de UX E2.2.3). <br>• `v.location.href === "about:blank"` → ventana nueva: `v.location.replace(urlVentana)`. <br>• En otro caso, ya existía: no se navega (conserva filtros y modales) y se llama a `v.focus()`. Si a los 300 ms `document.hasFocus()` sigue en true, no se pudo traer al frente: aviso informativo de 6 s. <br>**Sin `noopener`**: anularía la referencia necesaria para detectar el bloqueo y dar el foco. Es el mismo origen, así que no hay riesgo de tabnabbing |
+| D8 | **Gancho 401 opcional** en `Global.manejarError403`. Si `xhr.status === 401` y `window.SLS_Al401` es una función que devuelve `true`, no redirige y devuelve `true`. Sin gancho, el comportamiento es idéntico al actual. <br>La vista registra `SLS_Al401`, y el gancho se protege solo: si `#waScPagina` ya no está en el DOM, devuelve `false`. Así otro módulo cargado por `ajax-link` conserva la redirección |
+| D9 | **`ReturnUrl` con lista blanca exacta.** Solo se aceptan las rutas canónicas `Url.Action("Sin_Coordinar","WhatsAppBot")` y `Url.Action("Sin_Coordinar_Ventana","WhatsAppBot")`, sin consulta ni fragmento, y solo con `TipoUsuario == "Interno"`. Se devuelve **la cadena canónica del servidor**, nunca la del usuario. Cualquier otro valor lleva al inicio de siempre (E2.4.4) |
+| D10 | **Estado nuevo del chip** `sesionExpirada` en `WA_Listas.CONEXION` (añadido; no cambia los existentes): `{ texto:"Sin actualizar · sesión expirada", icono:"fa-user-lock", familia:"rojo" }`. "Listas por ruta" no lo usa |
+| D11 | **Al expirar:** `est.rt.detener()` (sin reintentos) y `clearInterval(est.tick)`. La comprobación sigue cada 50 s para detectar la recuperación. <br>**Al recuperar** (200 después de expirar, o un `usuarioId` distinto del de la página), primero se guardan los filtros (E2.6) y luego: <br>• en la ventana aparte, `location.reload()`; <br>• en la principal, `location.assign(API_URLS.whatsapp_bot.sinCoordinarPagina)`: carga completa con menú, porque `Layout.js` dejó la barra de direcciones en la raíz |
+| D12 | **Ninguna acción sin sesión.** Si `est.sesion === "expirada"`, el `ajaxPost` de la vista rechaza sin enviar (`$.Deferred().reject({ status: 401, sinEnviar: true })`). La UI deshabilita lo indicado en UX E2.5. El servidor responde 401 igualmente (defensa en profundidad) |
+
+### E2.3 Respuesta técnica a P-E2-6: qué cuenta como "sesión expirada"
+
+[Seguro] Cuenta como expirada la **falta de un ticket de Forms válido** (`User.Identity.IsAuthenticated == false`). Ocurre cuando la cookie `.SMARTLOGISTICSOLUTIONS` no está, caducó (24 h), no se puede descifrar o se borró con "Cerrar sesión". Es exactamente lo que, con la cabecera de D6, produce el **401**, y coincide con la decisión UX ("la que haga que las peticiones respondan 401").
+
+No cuentan como expirada:
+- **Caducidad de la sesión ASP.NET** (InProc, 20 min). [Seguro] Desde que `BaseController` usa `MemoryCache` (H5), solo guarda "Actuar como". Si caduca, el usuario efectivo vuelve a ser el real. En esta vista no cambia nada: "Actuar como" solo admite Cliente o Delivery, que nunca son internos, así que la vista ya respondía 403.
+- **Cambio de usuario en el mismo navegador** (otro inicio de sesión sobrescribe la cookie). La comprobación devuelve 200 con otro `usuarioId` y la vista se recarga (UX E2.5, "otro usuario").
+- **Permiso retirado.** Da 403 y pasa al estado "sin permiso" (UX E2.6). Por la caché de permisos (2 min por servidor), se nota en ≤ 2 min + 50 s. HU-21 no fija un tiempo para este caso.
+- **Error de red, 5xx o tiempo agotado.** No cambia el estado de la sesión. El chip de tiempo real ya muestra "Sin conexión en vivo".
+- **Token antiforgery inválido** (403 con JSON `message`, solo en POST). Se mantiene el mensaje actual "Recargue la página".
+
+### E2.4 Contratos
+
+#### E2.4.1 Página de la ventana aparte
+
+| Método | Ruta | Permiso | Respuesta |
+|---|---|---|---|
+| GET | `/WhatsAppBot/Sin_Coordinar_Ventana` | `AccionPanelBot.SinCoordinar` (interno + `FACTURA_DELIVERY_ASIGNAR`) | 200 `View("Sin_Coordinar")` con `_LayoutVentana`. Sin permiso: `VistaSinPermisoResult` (403). Sin sesión (GET no AJAX): 302 a `/Acceso/Index?ReturnUrl=%2FWhatsAppBot%2FSin_Coordinar_Ventana` |
+| GET | `/WhatsAppBot/Sin_Coordinar` (existente) | Igual | Sin cambios, salvo `ViewBag.Ventana = false` y `ViewBag.UsuarioId`. Sin sesión (GET no AJAX): 302 al login con `ReturnUrl=%2FWhatsAppBot%2FSin_Coordinar` |
+
+`ViewBag` de las dos acciones:
+- sin cambios: `PuedeModificar`, `PuedeHistorial` y `EsAdministrador`;
+- nuevos: `Ventana` (bool) y `UsuarioId` (`u.Id`, entero > 0, el mismo que usa el token del hub). Ni nombre ni correo.
+
+Cambios en `Sin_Coordinar.cshtml`:
+- `Layout = esAjax ? null : (ventana ? "~/Views/Shared/_LayoutVentana.cshtml" : "~/Views/Shared/_Layout.cshtml")`.
+- `#waScPagina` añade `data-ventana="1|0"` y `data-usuario="@UsuarioId"`. En la ventana aparte, el margen pasa de `py-3` a `py-2`.
+- El botón "Abrir en ventana aparte" (UX E2.1) solo se dibuja con `ventana == false`.
+- `<div id="waScSesion"></div>` va antes de `#waScContadores`, con `position: sticky; top: 0` (UX E2.5).
+
+#### E2.4.2 Layout mínimo `_LayoutVentana.cshtml` (contrato de contenido)
+
+| Incluye | No incluye |
+|---|---|
+| `<!DOCTYPE html>`, `<html lang="es-DO">`, `<title>Sin coordinar · SLS</title>`, `viewport` e icono | `_Menu`, `sb-topnav`, pie, botón "Cómo usarme", `#MD_Procesando` |
+| `site-styles.min.css`, `sweet-alert.css` y `SLS_Modulos_Comunes.css`, con los mismos `?v=` | `Entrenamiento.css`/`.js`, `Tutor.js`, `Notas_Version.js`, `_ActuarComo`, `Ruta_Mensajeros.js`, `manifest` |
+| Script en línea: `window.SLS_VENTANA_APARTE = true; window.SLS_BASE; window.SLS_RAIZ; window.SLS_VERSION; const LOGIN_URL`. `Global.manejarError403` usa `LOGIN_URL`; `Actualizar.js` usa `SLS_VERSION` y `SLS_RAIZ` | `SLS_ICO_MAP`, `SLS_Ico` y `SLS_Estado`: los JS de la vista no los usan (verificado con grep) |
+| `main-bundle.min.js`, `_ConfiguracionRutas`, `Global.js` y `Actualizar.js` (recarga tras publicar; útil en una ventana siempre abierta) | `dataTables.buttons` y `buttons.bootstrap4` (la vista no exporta) |
+| `<body class="wa-sc-ventana">`, `<main id="main-content">@RenderBody()</main>`, `@RenderSection("scripts", required: false)` y el `$(fn)` de D3 | — |
+
+#### E2.4.3 Comprobación de sesión
+
+`GET /WhatsAppBot/Sin_Coordinar_Sesion`
+- **Cabeceras:** `X-Requested-With: XMLHttpRequest` (jQuery) y `X-SLS-Sesion: aviso` (prefiltro D6).
+- **Respuesta:** con `SinCache()`. Sin antiforgery, porque es un GET sin efectos, y sin leer datos de órdenes. `PracticaFilter` deja pasar los GET.
+
+```json
+{ "oneOf": [
+  { "description": "200 sesión válida y con permiso", "type": "object", "required": ["success", "usuarioId", "ahoraUtc"],
+    "properties": { "success": { "const": true }, "usuarioId": { "type": "integer", "minimum": 1 }, "ahoraUtc": { "type": "string", "format": "date-time" } },
+    "additionalProperties": false },
+  { "description": "401 sesión expirada (solo con X-SLS-Sesion: aviso)", "type": "object", "required": ["sesionExpirada", "mensaje"],
+    "properties": { "sesionExpirada": { "const": true }, "mensaje": { "const": "Sesión expirada" } } },
+  { "description": "403 sin permiso SinCoordinar: AccesoDenegado(), cuerpo vacío (no JSON)" }
+] }
+```
+
+**Cómo distingue el cliente cada respuesta.** La función pura `WASinCoordinar.clasificarRespuesta(xhr)` se aplica a **todas** las peticiones de la vista:
+
+| Respuesta | Clasificación | Efecto |
+|---|---|---|
+| 2xx con JSON | `ok` | Si estaba expirada → recuperar (D11). Si `usuarioId` ≠ `data-usuario` → recargar |
+| 401 | `expirada` | Estado de UX E2.5 |
+| 200 + `parsererror`, con `data-sls-login="1"` en `responseText` | `expirada` | Defensa por si se cuela algún 302 (H1/H2). Requiere la marca en `Acceso/Index.cshtml` |
+| 403 con `responseJSON.message` | `tokenPagina` | Mensaje actual de `Global.manejarError403` ("Recargue la página") |
+| 403 sin JSON | `sinPermiso` | UX E2.6: lista vacía y tiempo real detenido. En `Factura_Completar_Datos`: "Ya no tiene permiso para completar datos." |
+| 0, 5xx o `timeout` | `red` | El estado de la sesión no cambia |
+
+#### E2.4.4 `ReturnUrl` (anti open-redirect)
+
+- **`GET /Acceso/Index?ReturnUrl=<ruta>`:**
+  - Si el usuario ya está autenticado como interno y `RetornoLogin.Resolver` devuelve una ruta → `Redirect(ruta)`.
+  - En otro caso se mantiene el `switch` actual. Sin sesión, `ViewBag.ReturnUrl` = la ruta resuelta o `null`.
+- **`Acceso/Index.cshtml`:**
+  - `<input type="hidden" id="txtReturnUrl" value="@ViewBag.ReturnUrl" />` (Razor lo codifica);
+  - el POST añade `ReturnUrl: $("#txtReturnUrl").val()`;
+  - `<body data-sls-login="1">` (marca de E2.4.3).
+- **`POST /Acceso/Index (Usuario, Clave, ReturnUrl)`:** si el login es válido y `RetornoLogin.Resolver(ReturnUrl, TipoUsuario, permitidas)` devuelve una ruta, `redirectUrl` = esa ruta. Si no, se usa el destino actual por tipo de usuario. La forma `{ success, redirectUrl }` no cambia.
+- **`RetornoLogin.Resolver(string returnUrl, string tipoUsuario, IList<string> permitidas)`** → `string` o `null`. Es pura y va en `CapaPresentacionAdmin/Infraestructura/RetornoLogin.cs`. Devuelve `null` si:
+  - el valor está vacío o en blanco, o supera 200 caracteres;
+  - `tipoUsuario != "Interno"`;
+  - contiene `\`, caracteres de control (`\r`, `\n`, `\t`) o `%` (no se decodifica: la comparación es literal);
+  - no empieza por `/`, o empieza por `//`;
+  - contiene `?` o `#`;
+  - no coincide **exactamente** (`OrdinalIgnoreCase`) con ningún elemento de `permitidas`.
+- Si coincide, devuelve **el elemento de `permitidas`** (la cadena canónica del servidor).
+- El controlador calcula `permitidas` con `Url.Action`, así que respeta un posible directorio virtual.
+- La redirección de D4 construye `ReturnUrl` con esa misma cadena canónica (`Url.Action`), nunca con `Request.RawUrl`.
+
+#### E2.4.5 `SesionSinCoordinar.Decidir` (pura, `CapaPresentacionAdmin/Infraestructura/SesionSinCoordinar.cs`)
+
+```
+enum DecisionSesion { Seguir, Expirada401, RedirigirLogin }
+Decidir(bool autenticado, bool esAjax, string cabeceraSesion, string metodo, string accion):
+  autenticado                                         -> Seguir
+  esAjax && cabeceraSesion == "aviso" (Ordinal)       -> Expirada401
+  !esAjax && metodo == "GET" && accion in {Sin_Coordinar, Sin_Coordinar_Ventana} (OrdinalIgnoreCase) -> RedirigirLogin
+  en otro caso                                        -> Seguir   (comportamiento actual intacto)
+```
+
+Con `Expirada401`, `OnAuthorization` hace lo siguiente:
+- `Response.StatusCode = 401`;
+- `Response.SuppressFormsAuthenticationRedirect = true`;
+- `Response.TrySkipIisCustomErrors = true`;
+- `filterContext.Result = new JsonResult { Data = new { sesionExpirada = true, mensaje = "Sesión expirada" }, JsonRequestBehavior = AllowGet }`.
+
+Con `RedirigirLogin`: `Redirect(UrlAcceso() + "?ReturnUrl=" + Uri.EscapeDataString(canónica))`. Para las pruebas, `UrlAcceso()` y `RutasRetorno()` son `protected virtual` (por defecto, `Url.Action`).
+
+#### E2.4.6 URLs del cliente
+
+`_ConfiguracionRutas.cshtml` añade a `API_URLS.whatsapp_bot`:
+- `sinCoordinarVentana: '@Url.Action("Sin_Coordinar_Ventana", "WhatsAppBot")'`
+- `sinCoordinarSesion: '@Url.Action("Sin_Coordinar_Sesion", "WhatsAppBot")'`
+
+#### E2.4.7 Base de datos
+
+Sin migraciones ni SP nuevos. Sin claves nuevas en `Web.config` ni en `_secrets`.
+
+### E2.5 Seguridad
+
+- **Autenticación y autorización:** las dos acciones nuevas aplican `Autorizado(AccionPanelBot.SinCoordinar)`, igual que `Sin_Coordinar`. "Completar datos" e "Historial" conservan sus permisos (HU-09). La ventana aparte no amplía ningún permiso: es la misma vista.
+- **Open redirect:** lista blanca exacta y cadena canónica del servidor (E2.4.4). No se usa `Request.RawUrl` ni se refleja la entrada.
+- **CSRF:** la ventana emite `@Html.AntiForgeryToken()`, porque está en la vista. Los POST siguen con `[ValidarAntiForgeryAjax]`. `Sin_Coordinar_Sesion` es un GET sin efectos.
+- **401 sin redirección:** solo con la cabecera de la vista. El cuerpo es fijo y no expone nada.
+- **Datos personales:** la comprobación no devuelve datos de órdenes, nombres ni correos. `localStorage` guarda solo:
+  - el identificador numérico del usuario (en la clave);
+  - los filtros: ids de ruta y empresa, nombre de empresa, motivo y fechas;
+  - el tamaño de la ventana.
+  Nada de clientes ni celulares.
+- **Ventana:** mismo origen y sin `noopener` (D7). No se pasan datos por `window.opener`.
+- **Secretos:** ninguno nuevo.
+- **Gobernanza Nivel 3:** no hay mutaciones de esquema ni coste. Fusionar en `production` sigue necesitando la autorización del dueño.
+
+### E2.6 Claves de `localStorage`
+
+`{uid}` = `data-usuario` (entero > 0). Si falta o no es válido, **no se guarda ni se lee nada**. Todo acceso va en `try/catch`: en modo privado o con la cuota llena, la vista funciona sin recordar nada.
+
+| Clave | Forma (JSON) | Cuándo se escribe | Cuándo se lee o se borra |
+|---|---|---|---|
+| `sls_wa_sc_v1_{uid}_ventana_tam` | `{ "w": int, "h": int, "x": int\|null, "y": int\|null }` (`innerWidth`/`innerHeight`, `screenX`/`screenY`) | En la ventana aparte: en `resize` (anti-rebote de 500 ms) y en `pagehide` | La lee la principal al abrir la ventana. `tamanoVentana(guardado, screen)` recorta a `availWidth`/`availHeight` (mínimo 320 × 320; por defecto 1100 × 800). `x` e `y` solo se usan si caen dentro de la pantalla disponible (P-E2-1) |
+| `sls_wa_sc_v1_{uid}_filtros_ventana` | `{ "v":1, "ruta":"", "empresa":"", "empresaNombre":null, "motivo":"", "desde":"", "hasta":"", "tab":"pendientes" }` | En la ventana aparte: en cada cambio de filtro o de pestaña, y antes de "Iniciar sesión de nuevo" | Se lee al iniciar la ventana, antes de dibujar. "Limpiar filtros" la borra. Si la forma no es válida, se borra y se ignora |
+| `sls_wa_sc_v1_{uid}_filtros_principal` | La misma forma + `"expiraMs": epoch` (ahora + 12 h) | Solo en la principal, justo antes de salir al login o de recargar por recuperación (D11) | Al iniciar la principal se aplica **una vez** y se borra. Si caducó, se borra sin aplicarla |
+
+Validación al leer (pura, `WASinCoordinar.leerFiltrosGuardados`):
+- `ruta` ∈ {"", "1", "2", "3", "4", "SIN_RUTA"};
+- `empresa` = "" o solo dígitos;
+- `motivo`: como máximo 60 caracteres de `[A-Z_/]`;
+- `desde`/`hasta` = "" o una fecha `dd/mm/aaaa` válida;
+- `tab` ∈ {"pendientes", "gestionadas"}.
+
+Un campo inválido se deja vacío.
+
+El nombre de la ventana (no es una clave de `localStorage`) es `slsSinCoordinar`.
+
+### E2.7 Alternativas descartadas
+
+| Alternativa | Motivo del descarte |
+|---|---|
+| Arreglo **para todo el sistema**: `SuppressFormsAuthenticationRedirect` en `[ValidarSesion]`/`[ValidarAntiForgeryAjax]` y 401 en `BaseController` para AJAX | Cambia el comportamiento de todos los módulos: empezarían a saltar al login, cuando hoy reciben HTML. La restricción es no romper el resto. Queda como decisión del dueño (D-E2-A) |
+| Editar `Layout.js` (que no borre la dirección en la ventana y respete el gancho 401) | Obliga a regenerar a mano `main-bundle.min.js` (H4), que usan todas las pantallas. D3 y D6 logran lo mismo sin tocarlo |
+| Un bundle aparte, sin `Layout.js`, para la ventana | Duplica 12 librerías y añade un segundo artefacto que se regenera a mano. Riesgo de versiones distintas entre bundles |
+| `?ventana=1` en `Sin_Coordinar` en lugar de una acción nueva | Complica la lista blanca exacta de `ReturnUrl` (habría que analizar la consulta) y mezcla dos modos en la misma dirección |
+| `window.open(url, nombre)` directo | Si la ventana existe, la **navega** (la recarga) y pierde filtros, página y la nota de un modal. Incumple UX E2.2.2 |
+| Comprobar la sesión desde el hub (latido SignalR) | El hub no usa la cookie (H7) y no admite métodos invocables (`AuthorizeHubMethodInvocation` = false, ADR 016 §5.6) |
+| Pedir `Sin_Coordinar_Listar` cada 60 s | Mueve datos personales sin necesidad. El dueño rechazó el refresco periódico (ADR 005 §13.4) |
+| Leer la caducidad de la cookie en el cliente | La cookie es `HttpOnly`, y además no detectaría el cierre de sesión en otra pestaña |
+| `Url.IsLocalUrl` como única validación de `ReturnUrl` | Acepta cualquier ruta local, lo que amplía la superficie (por ejemplo, `Cerrar_Sesion` u otras acciones GET con efectos). La lista blanca exacta es lo mínimo necesario |
+| Guardar tamaño y filtros en el servidor | La spec pide "en el mismo navegador". Añadiría tabla, SP y migración |
+| Sustituir `Global.manejarError403` desde la vista (monkey-patch) | Frágil cuando la vista se recarga. El gancho explícito de D8 ocupa una línea, se puede probar y sin gancho no cambia nada |
+
+### E2.8 Plan de implementación
+
+**Contrato fijado (no se negocia durante la implementación):**
+- nombres de las acciones: `Sin_Coordinar_Ventana` y `Sin_Coordinar_Sesion`;
+- cabecera `X-SLS-Sesion: aviso` y forma JSON de E2.4.3;
+- `ViewBag.Ventana` / `ViewBag.UsuarioId` y `data-ventana` / `data-usuario`;
+- gancho `window.SLS_Al401(xhr) → bool`;
+- claves de `localStorage` de E2.6;
+- `ReturnUrl` (mismo nombre de parámetro que usa Forms) y la marca `data-sls-login="1"`.
+
+#### E2.8.1 BACKEND (`backend-dev`)
+
+| # | Tarea | Archivos |
+|---|---|---|
+| B2-1 | `RetornoLogin.Resolver` (pura, E2.4.4) | `CapaPresentacionAdmin/Infraestructura/RetornoLogin.cs` (nuevo) |
+| B2-2 | `SesionSinCoordinar.Decidir` + `DecisionSesion` (pura, E2.4.5) | `CapaPresentacionAdmin/Infraestructura/SesionSinCoordinar.cs` (nuevo) |
+| B2-3 | En el controlador: <br>• `override OnAuthorization` (D4) con `Decidir`; <br>• método privado `PaginaSinCoordinar(bool ventana)`, al que llama `Sin_Coordinar` con `false`; <br>• acción `Sin_Coordinar_Ventana` → `PaginaSinCoordinar(true)`; <br>• acción `Sin_Coordinar_Sesion` (E2.4.3, `SinCache()`, `ahoraUtc = DateTime.UtcNow`). <br>Para las pruebas, `protected virtual bool Autenticado()` (por defecto, `User?.Identity?.IsAuthenticated == true`), `UrlAcceso()` y `RutasRetorno()` | `CapaPresentacionAdmin/Controllers/WhatsAppBotController.cs` |
+| B2-4 | `Index()` → `Index(string ReturnUrl)` y `Index(string Usuario, string Clave, string ReturnUrl)`. Además, `internal static string DestinoTrasLogin(string tipo, string returnUrl, IList<string> permitidas, string porDefecto)`, pura, para probar las dos ramas | `CapaPresentacionAdmin/Controllers/AccesoController.cs` |
+| B2-5 | `Compile` de los 2 `.cs` nuevos y `Content` de `Views\Shared\_LayoutVentana.cshtml` | `CapaPresentacionAdmin/CapaPresentacionAdmin.csproj` |
+| B2-6 | Pruebas C# SC17–SC22 (E2.9) | `Tests/WhatsAppBot/BotSinCoordinarTests.cs` (sin archivos nuevos, así que el workflow no cambia) |
+
+Orden: B2-1 → B2-2 → B2-3 → B2-4 → B2-5 → B2-6.
+
+#### E2.8.2 FRONTEND (`frontend-dev`)
+
+| # | Tarea | Archivos |
+|---|---|---|
+| F2-1 | Layout mínimo (E2.4.2), el `$(fn)` de D3 y el estilo `wa-sc-ventana` | `Views/Shared/_LayoutVentana.cshtml` (nuevo) |
+| F2-2 | <br>• elección del layout; <br>• `data-ventana` y `data-usuario`; <br>• `#waScSesion` antes de los contadores; <br>• botón "Abrir en ventana aparte" (UX E2.1): solo fuera de la ventana aparte, con `d-none d-md-inline-flex` y solo el icono de 768 a 991 px | `Views/WhatsAppBot/Sin_Coordinar.cshtml` |
+| F2-3 | Funciones puras nuevas en `WASinCoordinar`: <br>• `clasificarRespuesta(xhr)`; <br>• `claveAlmacen(uid, tipo)`; <br>• `serializarFiltros` / `leerFiltrosGuardados(json, ahoraMs)`; <br>• `tamanoVentana(guardado, pantalla)`; <br>• `featuresVentana(t)`; <br>• `tituloVentana(contadores, estado)` (tabla de UX E2.2); <br>• `textoHoraDatos(ms)` ("…Muestra los datos de las 10:42 a. m."); <br>• `decidirComprobacion(estadoSesion, usuarioPagina, clasificacion, usuarioRespuesta)` → `sigue \| expirar \| sinPermiso \| recuperar \| recargar \| ignorar`; <br>• `esUrlDeLaVista(url, base, origen)` | `Js/WhatsAppBot/WA_Sin_Coordinar.js` |
+| F2-4 | En la vista: <br>• prefiltro de D6 y gancho `SLS_Al401`, que se protege solo (D8); <br>• comprobación de D5 (cada 50 s y con `visibilitychange`, `online` y `focus`); <br>• estados `expirada`, `sinPermiso` y `recuperando` según UX E2.5/E2.6: aviso fijo arriba, chip, "a las …" en los contadores, `wa-sc-desactualizada`, controles deshabilitados, modales con alerta y "Iniciar sesión de nuevo", foco según UX E2.7; <br>• bloqueo de `ajaxPost` (D12); <br>• guardar y restaurar filtros, pestaña y tamaño (E2.6); <br>• `abrirVentana()` (D7) con los avisos de bloqueo y de "ya abierta"; <br>• título de la ventana; <br>• "Iniciar sesión de nuevo" → `LOGIN_URL + "?ReturnUrl=" + encodeURIComponent(urlPropia)`; <br>• `detener()` borra el temporizador de sesión y deja `SLS_Al401` sin efecto | `Js/WhatsAppBot/WA_Sin_Coordinar_Vista.js` |
+| F2-5 | Estado `sesionExpirada` en `CONEXION` (D10) | `Js/WhatsAppBot/WA_Listas.js` |
+| F2-6 | Gancho `SLS_Al401` en `manejarError403` (D8), solo para el 401 | `Js/Global.js` |
+| F2-7 | `sinCoordinarVentana` y `sinCoordinarSesion` | `Views/Shared/_ConfiguracionRutas.cshtml` |
+| F2-8 | Campo oculto `txtReturnUrl`, `ReturnUrl` en el POST y `data-sls-login="1"` en `<body>` | `Views/Acceso/Index.cshtml` |
+| F2-9 | Estilos: `.wa-sc-sesion` fijo arriba (sticky), `.wa-sc-desactualizada` (borde izquierdo rojo de 4 px, sin bajar la opacidad) y `.wa-sc-ventana` | `CSS/WhatsAppBot/WhatsAppBot.css` |
+| F2-10 | Novedades: un punto "Nuevo" (ventana aparte) y uno "Mejorado" (aviso de sesión), con `para: ["Interno"]` y "Dónde: Menú › Sin coordinar"; nueva clave `NOVEDADES.Interno`. Aplicar el skill `release-notes` y `validar-nota.mjs --proyecto` hasta 0 infracciones | `Js/Notas_Version.js`, `Js/Tutor.js` |
+| F2-11 | Pruebas node (E2.9) | `Tests/WhatsAppBot/wa-sin-coordinar.test.js`, `Tests/WhatsAppBot/wa-listas.test.js`, `Tests/WhatsAppBot/global-al401.test.js` (nuevo), `Tests/Notas/notas-version.test.js` |
+
+Ningún archivo aparece en las dos tablas. `README.md` es de `qa-engineer`. El `.csproj` solo lo toca `backend-dev`, que también añade `_LayoutVentana.cshtml`.
+
+#### E2.8.3 QA (`qa-engineer`)
+
+Prueba E2E en development (navegador interno):
+1. Abrir la ventana aparte, filtrar, redimensionar, cerrarla y volver a abrirla → mismo tamaño y mismos filtros.
+2. Volver a pulsar "Abrir en ventana aparte" con la ventana abierta → no se abre otra y la nota escrita en un modal sigue ahí.
+3. Bloqueador de ventanas emergentes activo → se muestra el aviso.
+4. "Cerrar sesión" en otra pestaña:
+   - el aviso aparece en ≤ 60 s en la ventana principal y en la aparte;
+   - "Acciones" queda deshabilitado;
+   - "Iniciar sesión de nuevo" vuelve a la misma ventana con los filtros.
+5. Iniciar sesión en otra pestaña → la vista se recupera sola en ≤ 60 s.
+6. Entrar con otro usuario sin `ASIGNAR` → 403 "Sin acceso".
+7. `ReturnUrl=//evil.com`, `ReturnUrl=https://evil.com` y `ReturnUrl=/Acceso/Cerrar_Sesion` → llevan al inicio de siempre.
+8. Regresión: otra pantalla (por ejemplo, "Listas por ruta") con la sesión cerrada se comporta igual que antes.
+
+Además, actualizar `README.md` (versión, registro de cambios y número de pruebas).
+
+### E2.9 Plan de pruebas (lo que se puede probar en `Tests/` con el estilo actual)
+
+**C# (`Tests/WhatsAppBot/BotSinCoordinarTests.cs`, con `static void Test_...` + `Assert`, `ControladorSCPrueba` y los `FakeCtx` de `WhatsAppUnitTests.cs`):**
+
+| ID | Caso |
+|---|---|
+| SC17 | `RetornoLogin.Resolver`: <br>• rutas permitidas exactas, también con otra capitalización → cadena canónica; <br>• `null`, `""`, `"  "` → `null`; <br>• `"//evil.com"`, `"/\\evil.com"`, `"https://evil.com/WhatsAppBot/Sin_Coordinar"`, `"/WhatsAppBot/Sin_Coordinar?x=1"`, `"/WhatsAppBot/Sin_Coordinar#a"`, `"/WhatsAppBot/Sin_Coordinar/../Home"`, `"%2F%2Fevil.com"`, `"/WhatsAppBot/Sin_Coordinar\r\nSet-Cookie:x"`, `"javascript:alert(1)"` y una cadena de 201 caracteres → `null`; <br>• tipo `Cliente` o `Delivery` → `null`; <br>• con `permitidas` en un directorio virtual (`/sls/WhatsAppBot/Sin_Coordinar`) → acepta solo esa ruta |
+| SC18 | `SesionSinCoordinar.Decidir`, tabla completa: <br>• autenticado → `Seguir`; <br>• AJAX + `aviso` → `Expirada401`; <br>• AJAX sin cabecera o con otro valor → `Seguir`; <br>• GET no AJAX de `Sin_Coordinar`/`Sin_Coordinar_Ventana` → `RedirigirLogin`; <br>• GET no AJAX de otra acción → `Seguir`; <br>• POST no AJAX → `Seguir` |
+| SC19 | `OnAuthorization`, con una subclase de prueba que lo expone, `Autenticado()` = false y `FakeCtx` con cabeceras: <br>• con la cabecera → 401, `SuppressFormsAuthenticationRedirect == true`, `TrySkipIisCustomErrors == true` y JSON con `"sesionExpirada":true`; <br>• sin la cabecera → `Result == null` (sigue el flujo actual); <br>• GET no AJAX de `Sin_Coordinar_Ventana` → `RedirectResult` cuyo `Url` termina en `?ReturnUrl=%2FWhatsAppBot%2FSin_Coordinar_Ventana`; <br>• autenticado → `Result == null` |
+| SC20 | `Sin_Coordinar_Ventana`: <br>• sin `ASIGNAR` → `VistaSinPermisoResult` (403); <br>• con permiso → `ViewResult` "Sin_Coordinar", `ViewBag.Ventana == true` y `ViewBag.UsuarioId == Quien.Id`. <br>`Sin_Coordinar` → `ViewBag.Ventana == false` |
+| SC21 | `Sin_Coordinar_Sesion`: <br>• sin permiso → `HttpStatusCodeResult` 403; <br>• con permiso → JSON con `success:true`, `usuarioId == Quien.Id` y `ahoraUtc` en ISO con `Z`; <br>• el repositorio falso registra **0** llamadas (no lee la base) |
+| SC22 | `AccesoController.DestinoTrasLogin`: <br>• interno + `ReturnUrl` válido → ruta canónica; <br>• interno + `ReturnUrl` inválido → `Home_Administrador`; <br>• Cliente + `ReturnUrl` válido → su inicio. <br>Comprobaciones estáticas de vistas: <br>• `Acceso/Index.cshtml` contiene `txtReturnUrl`, `ReturnUrl:` y `data-sls-login="1"`; <br>• `_LayoutVentana.cshtml` contiene `_ConfiguracionRutas`, `Global.js`, `RenderSection("scripts"` y `SLS_VENTANA_APARTE`, y no contiene `_Menu`, `Tutor.js` ni `Notas_Version.js`; <br>• `Sin_Coordinar.cshtml` contiene `_LayoutVentana`, `data-ventana` y `data-usuario`; <br>• `_ConfiguracionRutas.cshtml` contiene `sinCoordinarVentana` y `sinCoordinarSesion` |
+
+`Test_Razor132_TodasLasVistas_SinErroresDeParseo` (`Tests/Vistas/VistasRazorTests.cs`) ya comprueba que el layout nuevo se puede parsear, sin cambios en la prueba.
+
+**Node:**
+
+- **`wa-sin-coordinar.test.js`:**
+  - `clasificarRespuesta`: los 6 casos de E2.4.3.
+  - `claveAlmacen`: `(7, "filtros_ventana")` → `"sls_wa_sc_v1_7_filtros_ventana"`; uid `0`, `-1`, `"abc"` o `null` → `null`.
+  - `serializarFiltros` / `leerFiltrosGuardados`:
+    - ida y vuelta sin pérdidas;
+    - JSON roto → `null`;
+    - ruta `"9"` → vacía;
+    - fecha `"31/02/2026"` → vacía;
+    - `expiraMs` vencido → `null`.
+  - `tamanoVentana`:
+    - sin valor guardado → 1100 × 800, recortado a la pantalla;
+    - guardado mayor que la pantalla → recortado;
+    - `NaN` o negativo → valor por defecto;
+    - `x`/`y` fuera de la pantalla → `null`.
+  - `featuresVentana`: contiene `width=` y `height=`, y no contiene `noopener`.
+  - `tituloVentana`: las 6 filas de UX E2.2.
+  - `textoHoraDatos`: 14:42Z → "10:42 a. m."; 18:05Z → "2:05 p. m."
+  - `decidirComprobacion`:
+    - sesión válida → `sigue`;
+    - 401 → `expirar`;
+    - 200 después de expirar → `recuperar`;
+    - otro `usuarioId` → `recargar`;
+    - 403 → `sinPermiso`;
+    - error de red → `ignorar`;
+    - 401 con la sesión ya expirada → `ignorar` (el aviso no se repite, UX E2.7).
+  - `esUrlDeLaVista`:
+    - `"/WhatsAppBot/Traza?codigoId=1"` → true;
+    - `"/signalr/negotiate"` → false;
+    - `"https://otro.com/WhatsAppBot/x"` → false;
+    - `"//otro.com/WhatsAppBot/x"` → false;
+    - con `base = "/sls/"` → solo `"/sls/WhatsAppBot/..."`.
+- **`wa-listas.test.js`:** `htmlConexion("sesionExpirada")` devuelve el texto "Sin actualizar · sesión expirada", `wa-chip--rojo` y `fa-user-lock`. Los estados anteriores no cambian.
+- **`global-al401.test.js`** (nuevo; carga `Global.js` con `vm`, como `layout-403.test.js`):
+  - sin gancho, un 401 → `location.href = LOGIN_URL` y devuelve `true` (igual que hoy);
+  - gancho que devuelve `true` → `location` no cambia y devuelve `true`;
+  - gancho que devuelve `false` o lanza una excepción → redirige;
+  - el 403 sigue igual que hoy.
+- **`notas-version.test.js`:** la nota vigente cumple el formato (sin fijar el número de versión).
+
+**No se puede probar en `Tests/`** (va a la E2E de QA, E2.8.3):
+- `window.open` real y el foco;
+- el `localStorage` del navegador (solo se prueban las funciones puras);
+- la conversión 401→302 de `FormsAuthenticationModule` (H1).
+
+### E2.10 Riesgos y consecuencias
+
+| Tipo | Detalle |
+|---|---|
+| + | La vista deja de mostrar datos viejos como si estuvieran "en vivo". El resto del sistema no cambia: el 401 real solo existe con la cabecera de esta vista |
+| + | Sin migración, sin claves nuevas y sin tocar el bundle global |
+| − R1 [Probable] | H3: en el resto del sistema, con la sesión vencida, las peticiones siguen dando un error genérico en lugar de llevar al login. Ya pasaba antes; se documenta para D-E2-A |
+| − R2 [Probable] | Con la renovación deslizante (H6), la comprobación cada 50 s mantiene la sesión abierta mientras la vista esté abierta, así que un puesto desatendido sigue con la sesión iniciada. Hoy ya ocurre con el token del hub, que se pide cada menos de 15 min. Decisión D-E2-B |
+| − R3 [Especulando] | H8: si la clave de máquina no se conserva, cada despliegue invalida las sesiones y todas las ventanas mostrarán "Sesión expirada" tras publicar. `Actualizar.js` recargará la ventana, que irá al login con `ReturnUrl` y luego volverá a la ventana. Hay que comprobarlo en development tras un despliegue |
+| − R4 [Probable] | Con la ventana minimizada, el navegador limita los temporizadores (hasta uno por minuto), así que el aviso puede tardar algo más de 60 s. Aparece en cuanto se restaura la ventana (`visibilitychange`). Con la ventana visible, se cumple el minuto |
+| − R5 [Probable] | Con varios monitores, algunos navegadores ignoran `left`/`top` o no traen la ventana al frente. Se cubre con el aviso de UX E2.2 y con la respuesta a P-E2-1 |
+| − R6 [Seguro] | `Actualizar.js` y `Global.CargarConfiguracionEmpresa` también corren en la ventana aparte, con peticiones sin la cabecera. Con la sesión vencida no muestran nada nuevo; el aviso lo da la comprobación de la vista |
+| − R7 [Probable] | El modo práctica (cookie) también se aplica en la ventana aparte, aunque ahí no se ve el interruptor. Las acciones responden "MODO PRÁCTICA: no se guardó nada", así que nunca falla en silencio |
+| − R8 [Probable] | Conflictos al llevar el cambio a development en `WhatsAppBotController.cs`, `AccesoController.cs`, `Global.js`, `Notas_Version.js` y `Tutor.js`. Son bloques añadidos y localizados |
+
+### E2.11 Decisiones que necesita el dueño (ninguna bloquea; se adopta la opción indicada)
+
+| # | Pregunta | Opción adoptada |
+|---|---|---|
+| D-E2-A | ¿Arreglamos ya, en **todo el sistema**, que una sesión vencida lleve al login (H1–H3)? Sería `SuppressFormsAuthenticationRedirect` en los dos filtros y un 401 en `BaseController` para AJAX | **No en esta entrega**, por la restricción de cambio mínimo. Se propone como un `/fix` aparte |
+| D-E2-B | ¿Se acepta que, mientras la vista esté abierta, la sesión siga iniciada (R2)? | **Sí**: es un monitor de despacho, y hoy ya ocurre con el token del hub. La alternativa (una duración máxima absoluta de la sesión) exige cambiar el ticket de todo el sistema |
+| D-E2-C | Versión y tipo de commit de la entrega 2. Es una funcionalidad (`feat` → versión menor). Va por development (indicación del orquestador). | `feat(...)` → menor (2.17.0 si no se publica otra antes); el ADR no fija el número |
+| P-E2-1, P-E2-2, P-E2-4, P-E2-5, P-E2-7 (UX) | — | Se respetan las decisiones UX: <br>• posición de la ventana si el navegador lo permite; <br>• fechas recordadas tal cual; <br>• recarga sola en ≤ 60 s; <br>• botón oculto por debajo de 768 px; <br>• sin borrador de la nota |
+| P-E2-3 (UX) | — | Aviso sin salto automático al login, solo en esta vista (D4, D6, D8). Es compatible con H1–H3: hoy el salto automático no funciona de forma fiable |

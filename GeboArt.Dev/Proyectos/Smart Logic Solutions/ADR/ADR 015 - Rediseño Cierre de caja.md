@@ -16,7 +16,7 @@ Proyecto: [[Proyectos/Smart Logic Solutions/Inicio]] · Spec: [[Spec - Rediseño
 
 > **Estado: APROBADO 13/12/2026** por el dueño, con las recomendaciones P1, P3 y P5 y tres precisiones (§12): (1) una transferencia confirmada en «Pagos por confirmar» antes de que el mensajero llegue a SLS llega confirmada a la recepción y no se vuelve a confirmar; (2) leyenda de ③ aprobada e indicador por fila con texto e icono; (3) sin centavos en el efectivo.
 >
-> **En una línea.** Página única de seis secciones con resumen fijo; el efectivo se cuenta solo por denominación y el desglose se guarda inmutable con cada versión del conteo; las transferencias salen del servidor (nunca del navegador) antes de confirmar, con una lista «Verificar con el banco» que solo trae transferencias. En una segunda entrega, la transferencia nace en la entrega (mensajero o bot), se confirma en «Pagos por confirmar» o en la recepción, y la recepción exige en efectivo solo el resto. Migraciones **040** (entrega 1) y **041** (entrega 2).
+> **En una línea.** Página única de seis secciones con resumen fijo; el efectivo se cuenta solo por denominación y el desglose se guarda inmutable con cada versión del conteo; las transferencias salen del servidor (nunca del navegador) antes de confirmar, con una lista «Verificar con el banco» que solo trae transferencias. En una segunda entrega, la transferencia nace en la entrega (mensajero o bot), se confirma en «Pagos por confirmar» o en la recepción, y la recepción exige en efectivo solo el resto. Migraciones **041** (entrega 1) y **042** (entrega 2).
 
 ## Registro
 - 13/12/2026 rev. 1: PROPUESTO.
@@ -28,8 +28,8 @@ Proyecto: [[Proyectos/Smart Logic Solutions/Inicio]] · Spec: [[Spec - Rediseño
 
 ### 0.1 Memoria
 - [Seguro] `Aprendizajes/Hipotesis-Validadas.md` solo contiene **HV-FE-001** (primitivas nativas antes que JS de terceros). Se aplica en §2.9: Bootstrap 5 + jQuery ya cargados, sin dependencias nuevas. Ningún patrón invalidado coincide.
-- [Seguro] Regla del proyecto: no se editan migraciones aplicadas. 031-038 se redefinen solo con `CREATE OR ALTER` en migraciones nuevas, con referencia `Tests/Referencias/<objeto>.pre040.sql` / `.pre041.sql` para el `down`.
-- [Seguro] La **039** ya está tomada (`039_texto_confirmacion_v3`, v2.16.1, rama de #162); en el árbol local de `development` solo llegan hasta la 038 porque no se ha hecho `git pull`. **Siguiente libre: 040** (entrega 1) y **041** (entrega 2). Tarea **B0**: `git pull --tags` y comprobar en `mssql_database/migrations` de `development` y de las ramas remotas abiertas antes de crear cada archivo.
+- [Seguro] Regla del proyecto: no se editan migraciones aplicadas. 031-038 se redefinen solo con `CREATE OR ALTER` en migraciones nuevas, con referencia `Tests/Referencias/<objeto>.pre041.sql` / `.pre042.sql` para el `down`.
+- [Seguro] La **039** ya está tomada (`039_texto_confirmacion_v3`, v2.16.1, rama de #162); en el árbol local de `development` solo llegan hasta la 038 porque no se ha hecho `git pull`. **Siguiente libre: 041** (entrega 1) y **042** (entrega 2). Renumeración (13/12/2026): la 040 ya está en producción (`040_sin_coordinar_vista`, #165, PR #179), por eso la entrega 1 es la 041 y la entrega 2 la 042. Tarea **B0**: `git pull --tags` y comprobar en `mssql_database/migrations` de `development` y de las ramas remotas abiertas antes de crear cada archivo.
 
 ### 0.2 Hechos verificados (rutas relativas al repositorio)
 
@@ -104,11 +104,11 @@ El cierre muestra ceros de marcador, no ordena los pasos y obliga a escribir a m
 
 - Denominaciones válidas: billetes 2000, 1000, 500, 200, 100, 50; monedas 25, 10, 5, 1. **Sin fila de centavos** (decisión del dueño; HU-3 sin cambios). Cantidad entera 0-99,999 (valor por defecto de la spec; el límite vive en una constante C# y en el CHECK, cambiable con una migración).
 - **Supuesto** (no es un caso esperado): el efectivo se maneja en pesos enteros. Si algún pendiente tuviera centavos, la diferencia saldría en el conteo como cualquier otra y seguiría la regla vigente del primer conteo con diferencia; no se diseña nada específico.
-- **Versión**: 0 = primer conteo; `n` = `CAMBIO_ID` de la corrección. Cada versión creada desde la 040 guarda **las 10 filas** (también las de cantidad 0): así «tiene desglose» = existen filas, y el efectivo 0 queda distinguido de «sin desglose».
+- **Versión**: 0 = primer conteo; `n` = `CAMBIO_ID` de la corrección. Cada versión creada desde la 041 guarda **las 10 filas** (también las de cantidad 0): así «tiene desglose» = existen filas, y el efectivo 0 queda distinguido de «sin desglose».
 - Una corrección solo de transferencia (el servidor recalculó T al guardar) copia el desglose de la versión anterior.
 - **Mismo total con otras denominaciones no crea corrección** (P3 aprobada por el dueño; el CHECK de la 035 exige montos distintos). El desglose vigente sigue siendo el anterior.
 - Cierre: su desglose es el de la versión `CONTEO_CAMBIO_HASTA` (o 0). No se añade columna a `CIERRE_CAJA`. El cierre anulado conserva el suyo por construcción (HU-4 «Rehacer»).
-- Conteos y cierres anteriores a la 040: sin filas → «Desglose no disponible: cierre anterior al conteo por denominación».
+- Conteos y cierres anteriores a la 041: sin filas → «Desglose no disponible: cierre anterior al conteo por denominación».
 
 ### 2.3 Transferencias en ③ (D3, D12)
 
@@ -125,7 +125,7 @@ El cierre muestra ceros de marcador, no ordena los pasos y obliga a escribir a m
 
   El chip lleva siempre texto visible; el icono va con `aria-hidden="true"`. Encima de la lista, un resumen «7 confirmadas · 2 registradas antes del cambio» para que se vea de un vistazo si hay algo sin confirmar.
 - **Entrega 1**: los movimientos T son los que registró la recepción (dato del mensajero). Es `CONFIRMADA` si la factura tiene `SLS_WA_PAGO_CONFIRMACION`; si no, `ANTERIOR_AL_CAMBIO`.
-- **Entrega 2**: todo movimiento T nuevo nace de una `CAJA_TRANSFERENCIA` confirmada (RN-8 por construcción). Los movimientos T anteriores a la 041 sin confirmación siguen como `ANTERIOR_AL_CAMBIO` y **suman** (P1 aprobada por el dueño; se recomienda desplegar la entrega 2 tras guardar el cierre del día).
+- **Entrega 2**: todo movimiento T nuevo nace de una `CAJA_TRANSFERENCIA` confirmada (RN-8 por construcción). Los movimientos T anteriores a la 042 sin confirmación siguen como `ANTERIOR_AL_CAMBIO` y **suman** (P1 aprobada por el dueño; se recomienda desplegar la entrega 2 tras guardar el cierre del día).
 - Pagos mixtos (RN-9): con la recepción por orden (D6) el movimiento T de una orden es exactamente su parte confirmada; el resto es E y queda oculto hasta confirmar.
 
 ### 2.4 Qué nunca viaja antes de confirmar el conteo
@@ -190,7 +190,7 @@ Botón en ③ que abre la lista de lo que hay que cotejar con el estado de cuent
 
 Ambas en batches con `GO`, encabezado `SET` de la 035, repetibles (`IF OBJECT_ID … IS NULL`, `IF COL_LENGTH …`, `CREATE OR ALTER`), **sin modificar datos existentes**, con casos `mssql_database/tests/04N_…_casos.sql`, volcados en `Store Procedure/` y `Tables/` y referencias `.pre04N.sql` para el `down`.
 
-### 4.1 Migración 040 `040_cierre_caja_rediseno` (entrega 1)
+### 4.1 Migración 041 `041_cierre_caja_rediseno` (entrega 1)
 
 **Compuertas.** Up **51345**: faltan objetos de la 035 (`CIERRE_CAJA_CONTEO`, `fn_Cierre_Caja_Conteo_Revelado`, `sp_Cierre_Caja_Conteo_Aplicar_Interno`) o de la 038 (`SLS_WA_PAGO_CONFIRMACION`). Down **51347**: ya hay filas en `CIERRE_CAJA_CONTEO_DESGLOSE` (el down no destruye datos).
 
@@ -221,13 +221,13 @@ PK `(CONTEO_ID, VERSION, DENOMINACION)`. Trigger `INSTEAD OF UPDATE, DELETE` →
 | `sp_Cierre_Caja_Generar_Ciego` | ALTER: RS nuevo «transferencias» (total y cantidad) — mismo cálculo que `fn_Cierre_Caja_Totales.TRANSFERENCIA` |
 | `sp_Cierre_Caja_Transferencias_Verificar` | **Nuevo**, solo lectura (§5.3) |
 | `sp_Dashboard_Administrativo` | ALTER (texto base 035): `ENVIOS_HOY` y `MENSAJEROS_HOY` en NULL si `fn_Cierre_Caja_Conteo_Revelado(@HOY) = 0` |
-| `CK_CIERRE_CAJA_AUDITORIA_ACCION` | Sin cambios en la 040 (el desglose va en el `DETALLE` de `CONTEO_CONFIRMADO`/`CONTEO_CORRECCION`, resumido a 200 caracteres) |
+| `CK_CIERRE_CAJA_AUDITORIA_ACCION` | Sin cambios en la 041 (el desglose va en el `DETALLE` de `CONTEO_CONFIRMADO`/`CONTEO_CORRECCION`, resumido a 200 caracteres) |
 
-**Down 040**: restaura los textos `.pre040.sql` (de la 035), borra los SP nuevos, el tipo y la tabla (solo vacía).
+**Down 041**: restaura los textos `.pre041.sql` (de la 035), borra los SP nuevos, el tipo y la tabla (solo vacía).
 
-### 4.2 Migración 041 `041_transferencia_en_entrega` (entrega 2)
+### 4.2 Migración 042 `042_transferencia_en_entrega` (entrega 2)
 
-**Compuertas.** Up **51346**: falta la 040 o `CK_CIERRE_CAJA_AUDITORIA_ACCION` no está como la dejó la 035. Down **51348**: ya hay filas en `CAJA_TRANSFERENCIA` o auditoría con las acciones nuevas.
+**Compuertas.** Up **51346**: falta la 041 o `CK_CIERRE_CAJA_AUDITORIA_ACCION` no está como la dejó la 035. Down **51348**: ya hay filas en `CAJA_TRANSFERENCIA` o auditoría con las acciones nuevas.
 
 **Tabla nueva `CAJA_TRANSFERENCIA`**
 
@@ -277,7 +277,7 @@ PK `(CONTEO_ID, VERSION, DENOMINACION)`. Trigger `INSTEAD OF UPDATE, DELETE` →
 | `sp_Mensajero_Facturas` | ALTER (texto base 038): `TRANSFERENCIA_ID`, `TRANSFERENCIA_MONTO`, `TRANSFERENCIA_ESTADO` de la asignación |
 | `sp_Caja_Trazabilidad_Orden` | ALTER: añade las filas de `CAJA_TRANSFERENCIA` de la orden |
 
-**Down 041**: restaura `.pre041.sql` (de la 040, 038, 035 o 034 según el objeto), quita las acciones nuevas del CHECK, la columna y la tabla (solo vacía).
+**Down 042**: restaura `.pre042.sql` (de la 041, 038, 035 o 034 según el objeto), quita las acciones nuevas del CHECK, la columna y la tabla (solo vacía).
 
 ### 4.3 Errores nuevos (51400-51449)
 
@@ -336,7 +336,7 @@ Bloque común nuevo, presente en los tres estados:
   "correcciones": [ { "cambioId": 7, "antes": { "efectivo": 21623.00, "transferencia": 8450.00, "desglose": [ "…" ] },
                       "nuevo": { "efectivo": 22123.00, "transferencia": 8450.00, "desglose": [ "…" ] }, "origen": "CORREGIR", "usuario": "…", "fechaHora": "…" } ] }
 ```
-`desglose` es `null` en versiones anteriores a la 040.
+`desglose` es `null` en versiones anteriores a la 041.
 
 ### 5.2 Conteo
 
@@ -495,7 +495,7 @@ Orden de tabulación ① a ⑥; secciones bloqueadas con `aria-disabled` y texto
 | Pruebas de novedades (`Tests/Notas`, `Test_Notas*`) | Nueva entrada vigente sin fijar número | 1 y 2 |
 | Volcados (CS3) | Volcados UTF-16 de cada objeto nuevo o redefinido | 1 y 2 |
 
-Pruebas nuevas obligatorias: (a) recorrido automático de **todas** las llamadas de carga a ciegas (Generar, Verificar, Consultar recepción, Dashboard) comprobando que no aparece ningún monto de efectivo esperado ni las claves prohibidas (métrica de la spec); (b) Σ desglose = efectivo en todo conteo, corrección y cierre; (c) Σ lista ③ = total = Σ transferencias confirmadas de sus órdenes; (d) **confirmada en la cola antes de la recepción**: llega en `confirmadas`, no en `porConfirmar`, el efectivo exigido ya la descuenta y registrar no pide ninguna acción (HU-12 «Recepción con transferencia confirmada»); (e) migración 031→041 up, up repetido, down 041, down 040, up (esquema idéntico).
+Pruebas nuevas obligatorias: (a) recorrido automático de **todas** las llamadas de carga a ciegas (Generar, Verificar, Consultar recepción, Dashboard) comprobando que no aparece ningún monto de efectivo esperado ni las claves prohibidas (métrica de la spec); (b) Σ desglose = efectivo en todo conteo, corrección y cierre; (c) Σ lista ③ = total = Σ transferencias confirmadas de sus órdenes; (d) **confirmada en la cola antes de la recepción**: llega en `confirmadas`, no en `porConfirmar`, el efectivo exigido ya la descuenta y registrar no pide ninguna acción (HU-12 «Recepción con transferencia confirmada»); (e) migración 031→042 up, up repetido, down 042, down 041, up (esquema idéntico).
 
 ---
 
@@ -505,21 +505,21 @@ Pruebas nuevas obligatorias: (a) recorrido automático de **todas** las llamadas
 
 | Entrega | Alcance | Migración | Versión |
 |---|---|---|---|
-| **PR 1** | Pantalla ①-⑥ + resumen, carga automática, «—», contador y desglose guardado (conteo, correcciones, cierre, ticket), transferencias del servidor en ③ con lista, chip por fila y **«Verificar con el banco»** (estados de la entrega 1), Torre a ciegas ampliada | 040 | `feat:` → menor |
-| **PR 2** | Transferencia informada en la entrega, `CAJA_TRANSFERENCIA`, confirmación en cola y recepción (lo confirmado en la cola llega confirmado), No recibida, anulación (suelta y en Rehacer), recepción por orden sin cascada, comprobante para cualquier interno, ① con el contador de por confirmar, acciones y cinco estados en «Verificar con el banco» | 041 | `feat:` → menor |
+| **PR 1** | Pantalla ①-⑥ + resumen, carga automática, «—», contador y desglose guardado (conteo, correcciones, cierre, ticket), transferencias del servidor en ③ con lista, chip por fila y **«Verificar con el banco»** (estados de la entrega 1), Torre a ciegas ampliada | 041 | `feat:` → menor |
+| **PR 2** | Transferencia informada en la entrega, `CAJA_TRANSFERENCIA`, confirmación en cola y recepción (lo confirmado en la cola llega confirmado), No recibida, anulación (suelta y en Rehacer), recepción por orden sin cascada, comprobante para cualquier interno, ① con el contador de por confirmar, acciones y cinco estados en «Verificar con el banco» | 042 | `feat:` → menor |
 
-PR 1 se puede desplegar solo: no cambia la recepción. PR 2 depende de PR 1 (040). Recomendación (P1): desplegar PR 2 después de guardar el cierre del día.
+PR 1 se puede desplegar solo: no cambia la recepción. PR 2 depende de PR 1 (041). Recomendación (P1): desplegar PR 2 después de guardar el cierre del día.
 
 ### 9.2 Tareas — PR 1
 
 | # | Tarea | Responsable | Depende de |
 |---|---|---|---|
-| B0 | `git pull --tags`; confirmar 040 libre en `development` y ramas remotas | backend-dev | — |
-| B1 | 040 up/down: tabla de desglose, tipo, triggers, compuertas 51345/51347 | backend-dev | B0 |
-| B2 | 040: `_Desglose_Guardar_Interno`, ALTER de `Aplicar_Interno`, Confirmar, Corregir, Guardar, Rehacer, Estado, Detalle (transferencia del servidor) + referencias `.pre040.sql` | backend-dev | B1 |
-| B3 | 040: `sp_Cierre_Caja_Transferencias` (con `ESTADO_CONFIRMACION`), `_Transferencias_Verificar`, ALTER `Generar_Ciego`, `sp_Dashboard_Administrativo` | backend-dev | B1 |
+| B0 | `git pull --tags`; confirmar 041 libre en `development` y ramas remotas | backend-dev | — |
+| B1 | 041 up/down: tabla de desglose, tipo, triggers, compuertas 51345/51347 | backend-dev | B0 |
+| B2 | 041: `_Desglose_Guardar_Interno`, ALTER de `Aplicar_Interno`, Confirmar, Corregir, Guardar, Rehacer, Estado, Detalle (transferencia del servidor) + referencias `.pre041.sql` | backend-dev | B1 |
+| B3 | 041: `sp_Cierre_Caja_Transferencias` (con `ESTADO_CONFIRMACION`), `_Transferencias_Verificar`, ALTER `Generar_Ciego`, `sp_Dashboard_Administrativo` | backend-dev | B1 |
 | B4 | C#: `CapaEntidad` (DTO de desglose, transferencias, verificar; `Dashboard_Hoy` nullables), `ReglaNegocioException` (51400-51449), `CapaDatos` (TVP `TT_CAJA_DENOMINACION`), `ReglasCierre` (lista blanca y suma), `CN_Cierre_Caja`, `Cierre_CajaVista`, `Cierre_CajaController` (endpoint Verificar) | backend-dev | B2, B3 |
-| B5 | Casos SQL 040, ajustes de casos/integraciones 031-035, CAP35, `ConteoCiegoTests`, volcados; MSBuild y suites en verde | backend-dev | B4 |
+| B5 | Casos SQL 041, ajustes de casos/integraciones 031-035, CAP35, `ConteoCiegoTests`, volcados; MSBuild y suites en verde | backend-dev | B4 |
 | F1 | Vista y CSS de la página ①-⑥ + resumen + barra móvil (contrato §5.1) | frontend-dev | B4 (contrato; puede empezar con dobles) |
 | F2 | `Cierre_Caja_Contador.js` (puro + DOM) y su suite node | frontend-dev | F1 |
 | F3 | `Cierre_Caja_Transferencias.js`: ③ con leyenda aprobada, chip por fila y resumen por estado, lista, modal «Verificar con el banco» e impresión | frontend-dev | F1 |
@@ -533,11 +533,11 @@ PR 1 se puede desplegar solo: no cambia la recepción. PR 2 depende de PR 1 (040
 
 | # | Tarea | Responsable | Depende de |
 |---|---|---|---|
-| B6 | 041 up/down: `CAJA_TRANSFERENCIA`, triggers, CHECK de auditoría (24 acciones), columna `TRANSFERENCIA_ID`, compuertas 51346/51348 | backend-dev | PR 1 en `development` |
-| B7 | 041: funciones de pendiente/confirmada; Informar, Confirmar (51417 idempotente), No_Recibida, Anular(_Interno); ALTER de `Pagos_Por_Confirmar`, `Pago_Confirmar`, `fn_SLS_WA_PagoEstado`, `sp_Mensajero_Facturas`, `sp_Caja_Trazabilidad_Orden`; eventos E57-E59 | backend-dev | B6 |
-| B8 | 041: recepción por orden (`fn_Caja_Recepcion_Ordenes`, Consultar, Validar_Interno, Registrar) con R-REC-1..4, `fn_Cierre_Caja_Recepciones` (vigente con anuladas), Rehacer con `transferencia.ANULAR`, Verificar/Transferencias con cinco estados, Generar_Ciego con contador | backend-dev | B7 |
+| B6 | 042 up/down: `CAJA_TRANSFERENCIA`, triggers, CHECK de auditoría (24 acciones), columna `TRANSFERENCIA_ID`, compuertas 51346/51348 | backend-dev | PR 1 en `development` |
+| B7 | 042: funciones de pendiente/confirmada; Informar, Confirmar (51417 idempotente), No_Recibida, Anular(_Interno); ALTER de `Pagos_Por_Confirmar`, `Pago_Confirmar`, `fn_SLS_WA_PagoEstado`, `sp_Mensajero_Facturas`, `sp_Caja_Trazabilidad_Orden`; eventos E57-E59 | backend-dev | B6 |
+| B8 | 042: recepción por orden (`fn_Caja_Recepcion_Ordenes`, Consultar, Validar_Interno, Registrar) con R-REC-1..4, `fn_Cierre_Caja_Recepciones` (vigente con anuladas), Rehacer con `transferencia.ANULAR`, Verificar/Transferencias con cinco estados, Generar_Ciego con contador | backend-dev | B7 |
 | B9 | C#: `ReglasTransferencia` (permiso y validación), `CN_Caja_Transferencia`, `ReglasRecepcion` (sin cascada; quitar `Repartir` del camino vivo), controladores Mensajero / Cierre_Caja / WhatsAppBot (`Pago_No_Recibida`, `ComprobanteVer`), aviso por hub | backend-dev | B8 |
-| B10 | Casos SQL 041 (incluida la confirmación previa en la cola), CAP35-10..17, pruebas del bot (QAC-2 a 13 POST), volcados, migración 031→041 | backend-dev | B9 |
+| B10 | Casos SQL 042 (incluida la confirmación previa en la cola), CAP35-10..17, pruebas del bot (QAC-2 a 13 POST), volcados, migración 031→042 | backend-dev | B9 |
 | F7 | «Mis entregas»: informar transferencia (todo / parte) y chip `NO_RECIBIDA` con el texto aprobado | frontend-dev | B9 |
 | F8 | «Pagos por confirmar»: monto, origen, comprobante, No recibida | frontend-dev | B9 |
 | F9 | Recepción («Recibir todas» e individual): precargada con chip «Confirmada», por confirmar con acciones (solo si hay), reconsulta | frontend-dev | B9 |
@@ -559,7 +559,7 @@ Orden: B0→B1→(B2‖B3)→B4→B5 ‖ F1→(F2‖F3)→F4→F5→F6 → Q1→
 | R4 | [Probable] Cambiar la cascada por reparto por orden altera reportes que leen `FACTURA_DELIVERY.EFECTIVO/TRANSFERENCIA` (ahora por orden real, más exactos) | Las recepciones anteriores no se recalculan; casos SQL de la 034 reescritos |
 | R5 | [Probable] Filas `P` huérfanas tras devolución o «Quitar» | Se excluyen de todas las listas (cruce con la asignación viva); aparecen en la trazabilidad |
 | R6 | [Seguro] La anulación de una confirmación ya cerrada obliga a rehacer con nivel administrador | Es lo que pide la spec (RN-17); diferencia a nombre del mensajero, la caja cuadra |
-| R7 | [Seguro] Muchos objetos redefinidos en la 040-041 y pruebas de 031-035 tocadas | Referencias `.pre04N.sql`, down probado, dos PR pequeños en vez de uno |
+| R7 | [Seguro] Muchos objetos redefinidos en la 041-042 y pruebas de 031-035 tocadas | Referencias `.pre04N.sql`, down probado, dos PR pequeños en vez de uno |
 | S1 | **Supuesto**: el efectivo se maneja en pesos enteros (decisión del dueño, sin fila de centavos). Un pendiente con centavos no es caso esperado; si ocurriera, sale como diferencia normal del conteo | Sin diseño específico |
 | + | Positivo: el efectivo deja de escribirse a mano; las transferencias dejan de depender del receptor; auditoría completa por denominación y por transferencia; el estado de cada transferencia se ve por fila | — |
 
@@ -575,3 +575,6 @@ Aprobada: **«Solo suman transferencias confirmadas. Verifíquelas con el banco.
 - **P4** Cerrada: no se usan centavos en el efectivo; el contador queda sin fila de centavos (HU-3 sin cambios). Solo queda el supuesto S1.
 - **P5** Aprobada: chip del mensajero «Transferencia no recibida: se cobra en efectivo».
 - **Precisión 1**: una transferencia confirmada en «Pagos por confirmar» antes de que el mensajero llegue a SLS no se vuelve a confirmar; llega confirmada y se descuenta del efectivo exigido (R-REC-1, §2.5, §5.6, prueba §8 d).
+
+## 13. Desviaciones de implementación (entrega 1, backend)
+- **7. `desgloseDisponible` en la raíz de la respuesta de Generar**: además de `desglose` por versión, `Cierre_Caja_Generar` devuelve en la raíz `desgloseDisponible` (booleano: la última versión visible del conteo tiene filas de desglose). Lo usa la pantalla para decidir entre el contador y el aviso «Desglose no disponible: cierre anterior al conteo por denominación». Detalle de las desviaciones 1 a 6 en la nota de implementación del backend.
