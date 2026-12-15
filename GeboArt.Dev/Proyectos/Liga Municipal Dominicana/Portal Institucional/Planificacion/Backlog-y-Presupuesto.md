@@ -54,7 +54,7 @@ El detalle de cada historia, criterios de aceptación y dependencias está en [[
 
 **QA (qa-engineer, code-reviewer)**
 - HU-18.1 entorno aislado y PHPUnit (S3, **depende de Q5**) · HU-18.2 tests node en `tests/js/` · HU-18.3 accesibilidad AA y E2E (axe, validador, NVDA, zoom 200 %, reflujo 320 px) · HU-18.4 Lighthouse CI con presupuestos · HU-18.5 README y hooks · QA y revisión de cada historia de código.
-- Sin entorno aislado: validación limitada a `php -l` y tests de node; no se afirma comportamiento en runtime `[Seguro]` (CLAUDE.md del proyecto).
+- Sin entorno aislado: validación limitada a `php -l` y tests de node; no se afirma comportamiento en runtime `[Seguro]` (instrucciones del proyecto).
 
 ### 1.3 Marketing
 

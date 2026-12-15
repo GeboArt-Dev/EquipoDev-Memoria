@@ -80,7 +80,7 @@ Pre-flight de memoria: se consultó `Aprendizajes/Hipotesis-Validadas.md`. Aplic
 6. A4 y E1 no son obligatorias: solo se aplica lo que aporte.
 7. No hay acceso a OGTIC ni al backoffice de datos.gob.do.
 8. **Sin datos mock ni cifras sin fuente.** Si falta un dato, se declara su ausencia o el bloque no se renderiza (A2 4.01.h).
-9. Stack del proyecto: PHP ≥ 8.2, WordPress ≥ 6.4, MySQL 8.0 o MariaDB 10.6, WordPress Coding Standards, prefijo `lmd_` en funciones y `lmd-` en clases CSS; se conservan las clases SDD/OGTIC `[Seguro]` (CLAUDE.md del proyecto).
+9. Stack del proyecto: PHP ≥ 8.2, WordPress ≥ 6.4, MySQL 8.0 o MariaDB 10.6, WordPress Coding Standards, prefijo `lmd_` en funciones y `lmd-` en clases CSS; se conservan las clases SDD/OGTIC `[Seguro]` (instrucciones del proyecto).
 10. Hoy no se instalan dependencias ni se ejecuta código fuera de un entorno aislado autorizado. Commit, deploy, release y rotación de credenciales son **Nivel 3** (los aprueba el dueño).
 
 ### 1.4 Decisiones previas que este ADR hereda
@@ -603,7 +603,7 @@ Medición: Lighthouse CI en entorno aislado (EP-18) y analítica de campo con We
 
 | Capa | Herramienta | Alcance | Estado |
 |---|---|---|---|
-| Sintaxis | `php -l` en cada archivo PHP modificado | Obligatorio (CLAUDE.md del proyecto) | Disponible si hay PHP |
+| Sintaxis | `php -l` en cada archivo PHP modificado | Obligatorio (instrucciones del proyecto) | Disponible si hay PHP |
 | Estándar | PHPCS con WordPress-Coding-Standards | Todo `inc/` y las plantillas | Requiere autorización para Composer de desarrollo |
 | Unidad e integración PHP | PHPUnit con la librería de pruebas de WordPress (`wp-env` en Docker o WordPress local aislado con base de datos de pruebas) y Yoast PHPUnit Polyfills `[Probable]` | Ver casos abajo | Requiere autorización (entorno aislado) |
 | JS estático (existente) | `node tests/js/test-qa-directory-reactive.js`, `test-qa-directory-cache.js`, `test-directory-province-reset.js` (aserciones con `fs`) `[Seguro]` | Combobox, LRU, reinicio de provincia | Disponible; se mueven a `tests/js/` |

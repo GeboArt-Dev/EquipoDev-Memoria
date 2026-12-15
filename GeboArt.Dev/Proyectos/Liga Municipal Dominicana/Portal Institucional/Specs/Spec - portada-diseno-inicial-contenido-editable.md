@@ -267,7 +267,7 @@ Ninguna de estas historias cambia el aspecto visible: la condición común es cu
 ## 9. Interfaz
 **Sí, requiere UX**, pero solo para las **pantallas de edición**: cómo se presenta cada sección en el modo elegido, los avisos de campo vacío y la vista previa. La portada pública no se rediseña: su referencia es la línea base de HU-40.1.
 
-## 10. Definition of Done (según el CLAUDE.md del proyecto)
+## 10. Definition of Done (según las instrucciones del proyecto)
 - Los criterios de aceptación tienen pruebas y todas están en verde. Lo que no se pueda probar en runtime en lmd.local se declara como no verificado.
 - `php -l` sin errores en cada PHP modificado.
 - QA APROBADO, con nota `QA/QA - portada-diseno-inicial-contenido-editable.md` que incluye la comparación con la línea base.

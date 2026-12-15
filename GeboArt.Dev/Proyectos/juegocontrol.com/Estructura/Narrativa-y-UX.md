@@ -731,3 +731,41 @@ Con la arquitectura de flujos UX mobile-first, wireframes de pantallas críticas
 ---
 
 [[GeboArt.Dev/Proyectos/Liga Municipal Dominicana/Municipalidad En Tus Manos/Perfil-Cliente|Volver al Perfil de Cliente]] · [[Auditoria-Tecnica|Auditoría Técnica]] · [[juegocontrol.com|MOC del Proyecto]]
+
+
+---
+
+## 7. Actualización del Trinomio Estratégico y Contrato de Etapa E (2026-12-14)
+
+> **Actualización vinculante:** Incorpora la especificación completa de [[UX/UX - Plataforma Integral Admin Seguridad Cliente]] derivada de [[Specs/Spec - Plataforma Integral Admin Seguridad Cliente]].
+
+### 7.1 Los 3 Pilares del Trinomio `JuegoControl` (`juegocontrol.com`)
+
+1. **Pilar 1 — Sitio Web Seguro y de Confianza (*Trust Center*):**
+   - **Identidad Canónica (`DEC-20261104-01`):** Erradicación total de `Lotto Analyzer` / `LOTTOANALYZER PRO` en portal, header, footer, modales legales y metadatos; uso exclusivo de `JuegoControl` (`juegocontrol.com`).
+   - **Trust Center Verificable (`#seguridad`):** Barra de estado operativo en vivo (Operativo / En mantenimiento / Degradado + última actualización de sorteos), 4 sellos *Quiet Luxury Fintech* (`DEC-20261104-05`: Cifrado de Grado Bancario, Privacidad y Bóveda Personal, Confidencialidad Absoluta Ley No. 172-13, Plataforma Analítica Independiente exenta ante Hacienda) y aviso de ausencia de promesas mágicas (`DEC-20261104-03`).
+   - **Auth Gate Endurecido (`AuthModalDrawer`):** Eliminación total de acceso demo simulado (`fallbackDemoUser`), manejo de bloqueo temporal (5 intentos / 15 min) sin revelar existencia de cuentas y cuenta regresiva `Retry-After` ante HTTP `429`.
+
+2. **Pilar 2 — Interfaz del Usuario Cliente:**
+   - **App Shell Limpio y Rutas URL:** Ocultamiento absoluto de `SettingsDrawer` (nonce técnico/scraper) y sync manual para `role !== 'admin'`. Rutas sincronizadas (`/dashboard`, `/historial`, `/analitica`, `/generador`, `/mis-jugadas`, `/backtesting`, `/mi-cuenta`).
+   - **Contexto Multi-Juego (`DEC-20261104-04`):** Indicador permanente de **Power Lotto (Loteka 6+2)** como `Activo` y catálogo consultivo de 15+ loterías (Fase 2 RD y Fase 3 EE.UU.) con etiqueta `Próximamente` y estados informativos no destructivos.
+   - **Centro de Cuenta (`ClientAccountView` en `/mi-cuenta`):** Edición de perfil y moneda (`DOP`/`USD`/`EUR`), cambio seguro de contraseña con indicador humano de fortaleza e invalidación de otras sesiones, resumen de protección/actividad reciente, visibilidad real del plan (`$0/mes` vs `$3.99 USD/mes` e historial de pagos sin simulación en `localStorage`), cierre global de otras sesiones, derechos ARCO Ley No. 172-13 (exportación JSON `< 5s` y eliminación definitiva vía `<dialog>`) y acceso directo a **Pausa Consciente de 7 días**.
+
+3. **Pilar 3 — Panel Administrativo (`role === 'admin'`):**
+   - **Segregación RBAC y Conmutador:** Acceso invisible para `role !== 'admin'`; conmutador `Vista Cliente` ↔ `Panel Admin` en `Header` solo para administradores; vista `AccessRestrictedView` en `/admin*` para no administradores sin fetch privilegiado.
+   - **App Shell Administrativo (`/admin/*`):** Sidebar fija en desktop (`256px`) + barra horizontal adaptativa en móvil/tablet con 5 módulos: `Resumen` (`/admin`), `Usuarios` (`/admin/usuarios`), `Sorteos & Juegos` (`/admin/sorteos`), `Suscripciones` (`/admin/suscripciones`) y `Auditoría de Seguridad` (`/admin/auditoria`).
+   - **Observabilidad con Apache ECharts (`HU-ADM-06`):** Bento Grid de 4 KPI Cards (Usuarios, Suscriptores Pro/MRR, Sorteos/Sync, Alertas de Seguridad) + 3 gráficos reales en Apache ECharts (Tendencia de usuarios/registros 30d, Donut de planes `$0` vs `$3.99`, Barras apiladas de salud de sincronización).
+   - **Gobernanza Operativa y Auditoría:** Gestión paginada de usuarios con `<dialog>` de confirmación y protección anti auto-degradación/último `admin`, monitor `SyncLog` + catálogo `LotteryMatrixConfig`, verificación de catálogo `$3.99 USD/mes` y bitácora inmutable de solo lectura `AdminAuditLog`.
+
+### 7.2 Contrato Actualizado de Etapa E ➔ Etapa S (Handoff Técnico)
+
+- **Artefactos Consolidados de Etapa E:**
+  - `Estructura/Narrativa-y-UX.md` (Narrativa, UVP, Big Idea, Microcopy y Contrato del Trinomio)
+  - `UX/UX - Plataforma Integral Admin Seguridad Cliente.md` (Wireframes, 5 Estados de UI por componente, WCAG 2.1 AA, Tema Dual Claro/Oscuro, ECharts y Necesidades de Datos)
+- **Requisitos Verificables para Etapa S (`Sistema/ADR-Hibrido.md` y `architect`):**
+  1. Contratos REST con segregación RBAC estricta (`role === 'admin'`), cierre de rutas sensibles y eliminación de endpoints/fallbacks demo.
+  2. Persistencia real de suscripciones (`$0.00` vs `$3.99 USD/mes`), cuotas en servidor, bloqueo por fuerza bruta, rate limiting `429` y migraciones no destructivas.
+  3. Endpoints para `ClientAccountView` (perfil, contraseña, revocación de sesiones, exportación ARCO JSON, eliminación de cuenta) y módulos `/admin/*` (`Resumen` + series ECharts, `Usuarios`, `SyncLog`, `LotteryMatrixConfig`, `Suscripciones`, `AdminAuditLog`).
+  4. Cero exposición de jerga criptográfica (`DEC-20261104-05`) o marca heredada (`DEC-20261104-01`) tanto en respuestas públicas JSON como en interfaz.
+
+**Diseño UX de Etapa E listo para Etapa S (Sistema / Arquitecto)** · [[UX/UX - Plataforma Integral Admin Seguridad Cliente|Ver Especificación UX Completa]] · [[juegocontrol.com|MOC del Proyecto]]

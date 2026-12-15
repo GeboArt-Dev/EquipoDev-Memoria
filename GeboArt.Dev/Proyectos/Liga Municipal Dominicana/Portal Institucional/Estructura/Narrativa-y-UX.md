@@ -674,7 +674,7 @@ Para cerrar el diseño de UX hacen falta respuestas a preguntas abiertas (5.13).
 
 ### 5.15 Trazabilidad de herramientas (ui-ux-pro-max)
 
-Script: `C:/Users/geboa/.claude/plugins/synced/…/ui-ux-pro-max~g3/src/ui-ux-pro-max/scripts/search.py` (intérprete `python`).
+Script: `search.py` del skill ui-ux-pro-max (intérprete `python`).
 
 | Comando | Resultado | Uso |
 |---|---|---|

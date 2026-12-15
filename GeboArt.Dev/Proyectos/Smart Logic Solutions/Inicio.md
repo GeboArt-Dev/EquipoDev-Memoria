@@ -26,6 +26,10 @@ Repo: `D:\GeboArt.Dev\Smart Logic Soluctions (SLS)`.
 - [[GeboArt.Dev/Proyectos/Smart Logic Solutions/Specs/Spec - Trazabilidad del dinero|Spec - Trazabilidad del dinero]] — issue #124: cada cobro es un movimiento propio (quién cobró, fecha de cobro del celular o de la caja, fecha y hora de recepción del servidor, quién recibió); recepción de dinero por mensajero con efectivo, transferencia y hora («Recibir todas»: se escribe la transferencia informada y el resto es efectivo; totales reales por medio y reparto marcado automático), toda diferencia con observación y autorización (tolerancia RD$ 0.00); el cierre se construye con los movimientos y guarda su detalle completo; un rehecho no toma ni suelta órdenes de cierres posteriores; casos A/B del negocio y liquidación; cierres anteriores sin cambios (lo nuevo desde la puesta en marcha); fuera de alcance el cobro sobre orden ya pagada (no ocurre en la práctica, sin devoluciones), el dinero de envíos nacionales (el cliente paga al comercio; la liquidación solo descuenta el envío nacional con su parámetro) y la puesta en cero al reasignar; Quitar/devolución/reasignación y el paso de las recibidas tras el cierre al día siguiente se mantienen como están; base del #136; decisiones P1-P15 incorporadas (APROBADA 12/12/2026)
 - [[GeboArt.Dev/Proyectos/Smart Logic Solutions/Specs/Spec - Rediseño Cierre de caja|Spec - Rediseño Cierre de caja]] — issue #136: página única con secciones ①–⑥ y resumen fijo (Alt. B), desglose por denominación obligatorio y guardado, transferencias precargadas, efectivo a ciegas; HU-12 cambio de efectivo a transferencia en la entrega pendiente del dueño (PROPUESTA 13/12/2026)
 - [[GeboArt.Dev/Proyectos/Smart Logic Solutions/Specs/Spec - Vista seguimiento ordenes sin coordinar|Spec - Vista seguimiento ordenes sin coordinar]] — issue #165, hotfix v2.12.5 (sin v3): vista solo para internos con FACTURA_DELIVERY_ASIGNAR con las órdenes SIN_COORDINACION no gestionadas, semáforo por salida de la ruta (por vencer < 2 h por defecto, configurable 1-12 h), orden por salida y espera, filtros, contadores, Historial, contactar, completar datos (solo con MODIFICAR), marcar gestionada con nota, pestaña "Gestionadas hoy" de solo lectura y tiempo real ≤ 10 s; ventana aparte y sesión expirada en la entrega 2; aviso sonoro después (MODO CONTINUO 13/12/2026; preguntas no bloqueantes)
+- [[GeboArt.Dev/Proyectos/Smart Logic Solutions/Specs/Spec - Cierre de caja diseño Stitch|Spec - Cierre de caja diseño Stitch]] — continúa el #136: solo adapta la estructura de la pantalla actual al diseño de Stitch (tres pasos, tarjetas de conteo, resumen con notas y botón final, ventana de validación, desglose de operaciones con datos existentes), sin reglas, datos ni funciones nuevas (APROBADA 13/12/2026)
+- [[GeboArt.Dev/Proyectos/Smart Logic Solutions/Specs/Spec - Devolucion reasignacion almacen|Spec - Devolucion reasignacion almacen]] — issue #202: la devolución sigue al paquete (Por revisar → Pendiente de almacén → En almacén / Traspaso / Devuelta al comercio); Quitar, Asignar y la asignación masiva se bloquean con devolución abierta; recepción en almacén; contadores que cuadran; corrección de datos en una migración nueva; preguntas resueltas (APROBADA 14/12/2026)
+- [[GeboArt.Dev/Proyectos/Smart Logic Solutions/Specs/Spec - Forma de pago real al entregar|Spec - Forma de pago real al entregar]] — v2: pregunta obligatoria al entregar; solo añade método de pago al entregar y confirmación de la transferencia como auditoría; estados sin cambios; sin botón opcional; corrección interna (APROBADA 15/12/2026)
+- [[GeboArt.Dev/Proyectos/Smart Logic Solutions/Specs/Spec - Pago aplicado en devolucion y reasignacion|Spec - Pago aplicado en devolucion y reasignacion]] — issue #287: la orden devuelta con transferencia confirmada se recibe en almacén conservando el pago, que sigue a la orden y suma al mensajero que la entrega (Mi dinero, Recibir dinero, cierre); el de la devolución no debe nada; pago parcial = cobrar solo la diferencia; reembolso a feature posterior; 8 preguntas abiertas (PROPUESTA 15/12/2026)
 
 ## UX
 - [[GeboArt.Dev/Proyectos/Smart Logic Solutions/UX/UX - Anticipo en liquidacion|UX - Anticipo en liquidacion]] — PDF (filas de anticipo y deuda, cuadro verde/rojo/gris, nota lila), pantalla de liquidación, modal de anticipo de la empresa y marcar roja como pagada (05/12/2026)
@@ -35,6 +39,9 @@ Repo: `D:\GeboArt.Dev\Smart Logic Soluctions (SLS)`.
 - [[GeboArt.Dev/Proyectos/Smart Logic Solutions/UX/UX - Retiro parcial de efectivo|UX - Retiro parcial de efectivo]] — issue #130: formulario con disponible y bloqueo en vivo, variante del modal de autorización sin motivo, registrar/anular retiro rehaciendo el cierre, lista de retiros del día, bloque «Retiros del día» común, comprobante 80 mm ENTREGA/RECIBE con COPIA/ANULADO, columna en Historial y Conciliación, aviso de anulados en la Torre (12/12/2026)
 - [[GeboArt.Dev/Proyectos/Smart Logic Solutions/UX/UX - Rediseño Cierre de caja|UX - Rediseño Cierre de caja]] — issue #136: 3 alternativas (asistente, secciones numeradas con resumen fijo, comparativo), contador de denominaciones, transferencias precargadas al generar (decisión del dueño) (13/12/2026)
 - [[GeboArt.Dev/Proyectos/Smart Logic Solutions/UX/UX - Vista seguimiento ordenes sin coordinar|UX - Vista seguimiento ordenes sin coordinar]] — issue #165 entrega 1: contadores, pestañas, filtros, tabla con semáforo con texto, menú de acciones con 3 modales, estados y móvil con wa-tabla-mov (13/12/2026)
+- [[GeboArt.Dev/Proyectos/Smart Logic Solutions/UX/UX - Cierre de caja diseño Stitch|UX - Cierre de caja diseño Stitch]] — continúa el #136: tres pasos en pestañas, contador en tarjetas, desglose de operaciones con la 4.ª tarjeta opcional, resumen con notas y botón «Confirmar y guardar cierre» que encadena confirmar y la ventana de validación con la autorización actual; colores y tipografía del sistema actual (PROPUESTA 13/12/2026)
+- [[GeboArt.Dev/Proyectos/Smart Logic Solutions/UX/UX - Devolucion reasignacion almacen|UX - Devolucion reasignacion almacen]] — #202: bloqueos en Quitar/Asignar/masiva, pantalla Almacén de devoluciones, sin traspasos (todo vuelve a almacén), vencidas a 72 h (APROBADO 14/12/2026)
+- [[GeboArt.Dev/Proyectos/Smart Logic Solutions/UX/UX - Forma de pago real al entregar|UX - Forma de pago real al entregar]] — hoja obligatoria al entregar (Efectivo gris / Transferencia azul / una parte de cada uno), sin botón opcional, chips de método y confirmación sin rojo ni verde, incidencia ámbar «Posible conflicto de pago» con Caso A/B en Pagos por confirmar, corrección interna con motivo (15/12/2026)
 
 ## ADR
 - [[GeboArt.Dev/Proyectos/Smart Logic Solutions/ADR/ADR 004 - Anticipo en liquidacion|ADR 004 - Anticipo en liquidacion]] — libro de movimientos + saldo materializado con bloqueo por empresa, aplicaciones de deuda que se pueden revertir, migración 011, fórmula única C#/T-SQL con verificación cruzada, render compartido pantalla/PDF y ajuste de la factura SLS de la liquidación (ITBIS 0 en cargos de envío; pagos automáticos por anticipo, compensación y transferencia de deuda) (APROBADO 05/12/2026)
@@ -55,6 +62,10 @@ Repo: `D:\GeboArt.Dev\Smart Logic Soluctions (SLS)`.
 - [[GeboArt.Dev/Proyectos/Smart Logic Solutions/ADR/ADR 014 - Rediseno mensajes de coordinacion v3|ADR 014 - Rediseno mensajes de coordinacion v3]] — issue #162: "generación de textos" derivada de la T1 en uso (la v3 aprobada en Meta activa todo a la vez; pausada o rechazada, todo vuelve a la versión actual); textos v3 en `TextosBotV3` y tabla `SLS_WA_TEXTO` sin tocar los actuales; T1 v3 con `dia_entrega` y v3b de plan B; filas de la lista `Dom 13/12 3:30-6:30 PM`; aviso "en ruta" B20 por asignación (A/C) solo con la ventana abierta, sin plantillas; estado de pago derivado, cola "Pagos por confirmar" y `mensajeroHub` SignalR; B23 de estado solo con el menú automático encendido; sin respuesta ni registro para clientes sin órdenes; la devolución reinicia la coordinación como orden nueva; migración 037 (ACEPTADO 13/12/2026 con cambios del dueño en D-02, D-03, D-04, D-06 y bandeja descartada)
 - [[GeboArt.Dev/Proyectos/Smart Logic Solutions/ADR/ADR 015 - Rediseño Cierre de caja|ADR 015 - Rediseño Cierre de caja]] — issue #136: migraciones 040 (contador y desglose, transferencias en ③, Verificar con el banco, Torre) y 041 (transferencia informada en la entrega, confirmación y recepción por orden); dos entregas (PROPUESTO 13/12/2026)
 - [[GeboArt.Dev/Proyectos/Smart Logic Solutions/ADR/ADR 016 - Vista seguimiento ordenes sin coordinar|ADR 016 - Vista seguimiento ordenes sin coordinar]] — issue #165 entrega 1 (hotfix 2.12.6 sobre production): SP de lista con ruta de referencia asignada>elegida>ofrecida, umbral POR_VENCER_H (1–12, defecto 2) auditado, hub sinCoordinarHub con token derivado, 3 avisos nuevos, celular editable en SIN_COORDINACION/SIN_WHATSAPP; migración 040 (el ADR 015 pasa a 041/042) (ACEPTADO en modo continuo 13/12/2026); entrega 2 (HU-20 ventana aparte, HU-21 aviso de sesión expirada) ACEPTADA 13/12/2026, sobre development
+- [[GeboArt.Dev/Proyectos/Smart Logic Solutions/ADR/ADR 017 - Cierre de caja diseño Stitch|ADR 017 - Cierre de caja diseño Stitch]] — continúa el #136: solo vista, JS, CSS de la vista y pruebas (sin backend ni migración); tres pasos en pestañas de Bootstrap con los ids ccSecN conservados, botón del resumen que encadena el Confirmar actual con la ventana «Validación del cierre» (se cierra antes de la autorización, sin modales apilados), notas espejo con contador n / 500 por la misma medida de la regla y 3 tarjetas de operaciones; «Conteo pendiente» por confirmar con el dueño (PROPUESTO 13/12/2026)
+- [[GeboArt.Dev/Proyectos/Smart Logic Solutions/ADR/ADR 018 - Devolucion reasignacion almacen|ADR 018 - Devolucion reasignacion almacen]] — issue #202: invariante "devolución abierta = orden ASIGNADA a quien la pidió"; estados EN ALMACEN / DEVUELTA AL COMERCIO; función de bloqueos ampliable por #145 (rama 50 reservada); candado por orden; sin traspasos (todo vuelve a almacén); caja excluye en fn_Caja_Recepcion_Ordenes; corrección REASIGNADA; migración 046 provisional (APROBADO 14/12/2026)
+- [[GeboArt.Dev/Proyectos/Smart Logic Solutions/ADR/ADR 019 - Forma de pago real al entregar|ADR 019 - Forma de pago real al entregar]] — método de pago obligatorio al entregar en tabla inmutable CAJA_PAGO_METODO, incidencia CAJA_PAGO_INCIDENCIA con bloqueo por trigger, transferencia reutilizando CAJA_TRANSFERENCIA (origen I), recepción/cierre/liquidación sin cambios, corrección interna como No recibida (Enmienda 1 ADR 015); migración 058 (APROBADO 15/12/2026)
+- [[GeboArt.Dev/Proyectos/Smart Logic Solutions/ADR/ADR 019 - Notas de implementacion backend|ADR 019 - Notas de implementacion backend]] — migración 058, errores 51420–51429, contrato para frontend y desviaciones aprobadas (15/12/2026)
 
 ## QA
 - [[GeboArt.Dev/Proyectos/Smart Logic Solutions/QA/QA - Rediseno mensajes de coordinacion v3|QA - Rediseno mensajes de coordinacion v3]] - issue #162: APROBADO tras re-QA (1.ª pasada RECHAZADO por QA-01, corregido; 2338 C# y 688 node en verde, casos SQL 037 OK; Q5 manual pendiente) (13/12/2026)
@@ -84,6 +95,7 @@ Repo: `D:\GeboArt.Dev\Smart Logic Soluctions (SLS)`.
 - Seguridad (pedido del dueño 12/12/2026, hallazgo del ADR 011): las contraseñas se guardan con SHA-256 sin sal (`CN_Recursos.ConvertirSha256`) y el inicio de sesión no tiene bloqueo por intentos. Reforzar con un hash con sal y coste (PBKDF2) y migración progresiva al iniciar sesión, en un trabajo aparte del #122.
 - Verificación del dueño (13/12/2026, ADR 014): confirmar si el número de WhatsApp tiene coexistencia con la app WhatsApp Business; de eso depende ver los mensajes de clientes sin órdenes (el bot no responde ni los registra).
 
+- [[Fixes/Fix - Pago parcial mensajero 139]] - Por entregar muestra total, pagado antes y pendiente; el pago parcial admite centavos; sin migración (v2.20.3, issue #139)
 - [[Fixes/Fix - Texto confirmacion v3]] - la confirmacion tras la ubicacion (gen 3) queda solo con la primera linea aprobada; migracion 039 (v2.16.1, issue #162)
 - [[Fixes/Review - Texto confirmacion v3]] - LISTO PARA MERGE (0 bloqueantes, 0 mayores, 2 menores resueltas)
 - [[Fixes/Fix - Invitaciones empresa y mensajero]] - diagnostico: SMTP lee SLS_SMTP_* pero secretos definen Correo/Clave
@@ -150,6 +162,16 @@ Repo: `D:\GeboArt.Dev\Smart Logic Soluctions (SLS)`.
 - [[QA/QA - Conteo ciego]] — QA del conteo ciego
 - [[QA/Review - Conteo ciego]] — revisión del conteo ciego (APROBADO, v2.15.0)
 - [[QA/QA - Rediseño Cierre de caja entrega 1]] — QA de la entrega 1 del rediseño de Cierre de caja (APROBADO tras revalidación)
+- [[QA/QA - Cierre de caja diseño Stitch]] — QA del #192 (ADR 017): APROBADO, 871 JS y 2547 C# en verde; falta la prueba manual en development (Q4)
+- [[QA/QA - Cierre de caja ajustes visuales Stitch]] — QA del fix #197 (v2.19.1): RECHAZADO en la primera pasada; APROBADO tras revalidar el 14/12/2026 (sale como v2.20.1)
+- [[QA/QA - Sticker no reabre menu del bot]] — QA del fix #154 (sticker o reacción no reabre B1 con orden ubicada): APROBADO
+- [[QA/Review - Sticker no reabre menu del bot]] — revisión del fix #154: LISTO PARA MERGE, 0 bloqueantes
+- [[QA/Review - Cierre de caja ajustes visuales Stitch]] — revisión del fix #197: APROBADO en la revisión final del 14/12/2026 tras dos pasadas con cambios; commit local b183802, v2.20.1
+- [[QA/Review - Cierre de caja diseño Stitch]] — revisión de código del #192 (ADR 017): APROBADO, 0 bloqueantes, 3 menores (hide en transición, aria-describedby duplicado, README)
+- [[QA/QA - Devolucion reasignacion almacen]] — QA del #202 (ADR 018): APROBADO; concurrencia probada; falta prueba en development
+- [[QA/Review - Devolucion reasignacion almacen]] — revisión del #202: ronda 1 CAMBIOS REQUERIDOS (1 bloqueante), ronda 2 APROBADO
+- [[QA/QA - Quitar recibidas caja]] — QA del #145: APROBADO en base limpia (casos 048 60/60, 049 15/15)
+- [[QA/Review - Quitar recibidas caja]] — revisión del #145: APROBADO (versión 2.21.3 tras #222)
 - [[QA/Review - Rediseño Cierre de caja entrega 1]] — revisión de código de la entrega 1 (APROBADO tras revalidación)
 - [[Fixes/Dev - Rediseño Cierre de caja backend]] — backend de la entrega 1 (migración, contratos, desviaciones)
 - [[Fixes/Dev - Rediseño Cierre de caja frontend]] — frontend de la entrega 1 (pantalla por secciones, contador, transferencias)
@@ -176,3 +198,54 @@ Repo: `D:\GeboArt.Dev\Smart Logic Soluctions (SLS)`.
 - [[Fixes/Fix - Resumen y aviso de novedades del cierre]] - v2.17.2: resumen del cierre en anchos medios y aviso con notas pendientes
 
 - [[Fixes/Dev - Entrega 2 Cierre frontend]] - frontend de la entrega 2 (#136, v2.19.0): transferencia en la entrega, confirmación en cola y recepción, Verificar con el banco con acciones
+- [[Fixes/Dev - Cierre de caja diseño Stitch]] - Dev, issue #192 / ADR 017: cierre de caja en 3 pasos con resumen fijo y validación encadenada; JS 871 y C# 2547 en verde
+- [[Fixes/Dev - Devolucion reasignacion almacen backend]] - Dev backend #202 / ADR 018: migración 048, almacén de devoluciones; C# 2693, JS 1030, 60 casos SQL
+- [[Fixes/Dev - Devolucion reasignacion almacen frontend]] - Dev frontend #202 / ADR 018: pantalla Almacén de devoluciones, portal, novedades 2.21.0
+- [[Fixes/Fix - Quitar recibidas caja]] - Fix #145: regla 50 en fn_Factura_Bloqueos_Asignacion (migración 049), Quitar rechaza órdenes recibidas en caja; 2.21.3
+- [[Fixes/Fix - Cierre de caja ajustes visuales Stitch]] - v2.20.1, #197: resumen sin montos partidos a 1280 px, encabezado en una fila, pasos y barra inferior legibles a 360 px
+- [[Fixes/Fix - Impresion 80mm pixelada]] — comprobantes de 80 mm diseñados a 72 mm, negro puro, 12 px mínimo y sin grises (#149, v2.20.3)
+- [[Fixes/Fix - Sticker no reabre menu del bot]] — un sticker o reacción no reabre el menú B1 si la orden ya tiene ubicación (#154, v2.20.2)
+- [[Fixes/Dev - Entrega 2 Cierre backend]] - backend de la entrega 2 (#136): migración 043 (antes 042; renumerada por colisión con development), transferencia informada y confirmada, errores 51410-51419, 2553 pruebas C#
+- [[Fixes/Dev - Entrega 2 Cierre contratos]] - contratos backend y frontend de la entrega 2
+- [[Fixes/Fix - Iniciar viaje iOS]] - v2.18.2 (#191): «Iniciar viaje» en iOS deja elegir Google Maps, Waze o Apple Maps
+- [[QA/QA - Rediseño Cierre de caja entrega 2]] — QA #136 entrega 2 (v2.19.0, HU-12): RECHAZADO (regresión SQL 034/035/041 y scripts sin adaptar; sin prueba de contrato real; C# 2553, JS 849, SQL 042 79 casos)
+- [[QA/QA - Iniciar viaje iOS]] - QA #191 (v2.18.2): APROBADO; JS 829/829, build OK
+- [[Review - Rediseño Cierre de caja entrega 2]] — APROBADO, sincronizar con development v2.18.2 antes del PR
+- [[Fixes/Fix - Validar registro de ordenes y completar datos]] - #177: el servidor valida celular (RD 10 dígitos), cliente y dirección en delivery y envíos (sin commit)
+- [[QA/QA - Validar registro de ordenes y completar datos]] - QA #177 y #176 (v2.18.3): APROBADO tras correcciones (042 datos faltantes; choca de numero con 042 de #136); JS 846, C# 2595
+- [[Review final - Rediseño Cierre de caja entrega 2]] — hallazgos corregidos; desplegado v2.20.0 (PR #198)
+- [[Proyectos/Smart Logic Solutions/Fixes/Fix - Historico estado empresas]] - #146 nombre único de estado en Histórico y Dashboard
+- [[QA/QA - Historico estado empresas]] - QA #146: APROBADO tras correcciones (B1-B3); JS 952/952
+- [[QA/Review - Historico estado empresas]] - revisión #146: APROBADO (LISTO PARA MERGE), 0 bloqueantes, 0 mayores, 3 menores; JS 952/952
+- [[QA - Impresion 80mm pixelada]] - QA fix #149 (APROBADO, pendiente prueba fisica)
+- [[QA/QA - Pago parcial mensajero 139]] - QA fix #139: APROBADO; JS 950, C# 2631
+- [[QA/QA - Sin coordinar cliente sin responder]] - QA hotfix #212 (2.12.7): APROBADO; JS 602, C# 2279
+- [[Proyectos/Smart Logic Solutions/Fixes/Fix - Reporte estado envios fechas]] - #213 recarga del reporte de estado de envios sin parametros duplicados (v2.20.7)
+- [[Proyectos/Smart Logic Solutions/Fixes/Fix - 214 celulares internacionales]] - #214 celulares internacionales (+/00, tabla propia de paises, migracion 047), backend sin commit
+- [[QA - 214 celulares internacionales]]
+- [[QA/QA - Recarga de tablas y reportes]] - QA #213 (v2.20.7): APROBADO; JS 985
+- [[QA/QA - 211 registro orden consola]] - QA #211 (v2.20.10): APROBADO; JS 1035, C# 2761
+- [[QA/Review - Recarga de tablas y reportes]] - Review #213 (v2.20.7): APROBADO; fusionar después del #212
+- [[Proyectos/Smart Logic Solutions/QA/Review - 214 celulares internacionales]] - review #214: 1 bloqueante, 2 mayores, 3 menores, todos corregidos (sin commit)
+- [[Proyectos/Smart Logic Solutions/Fixes/Fix - 211 registro orden consola]] - #211 error en consola al guardar orden (cierre del modal antes de abrir la etiqueta), sin commit
+- [[Proyectos/Smart Logic Solutions/QA/Review - 211 registro orden consola]] - review #211: APROBADO, hallazgos menores resueltos o derivados
+- [[Proyectos/Smart Logic Solutions/Fixes/Fix - Limite JSON rango amplio]] - #222 limite JSON 2 MB en reportes con rango amplio (v2.21.2), sin commit
+
+- [[QA - Limite JSON rango amplio]] - QA #222 límite JSON (APROBADO)
+- [[QA/Review - Limite JSON rango amplio]] - Review #222 (v2.21.2): APROBADO tras integrar development
+- [[Proyectos/Smart Logic Solutions/Fixes/Fix - 231 recepcion almacen en orden]] - #231 la recepción en almacén se hace desde la orden (se quita /Almacen_Devoluciones), sin migración, sin commit
+- [[Proyectos/Smart Logic Solutions/QA/QA - 231 recepcion almacen en orden]] - QA #231 (APROBADO; C# 2827/0, JS 1104/0)
+- [[Proyectos/Smart Logic Solutions/Fixes/Fix - XSS consulta de entregas 234]] - #234 XSS almacenado en las tablas del Inicio (v2.22.3, categoría Seguridad en novedades), sin commit
+- [[Proyectos/Smart Logic Solutions/Fixes/Fix - regresion 120 jquery]] - regresion del #120 (v2.23.1): jQuery se carga al final y 3 JS usaban $ al evaluarse (Devolver de la fila y Mensajeros), sin commit
+- [[Proyectos/Smart Logic Solutions/Fixes/Fix - Traza E37 ruta desconocida]] - traza del bot mostraba R? en E37 (payload sin ruta/siguiente; v2.23.3), sin commit
+- [[Proyectos/Smart Logic Solutions/Fixes/Fix - Traza E31 E34 sin datos]] - traza del bot sin rutas en E31 ni motivo en E34 del planificador (v2.23.4, fusionar tras E37), sin commit
+- [[Proyectos/Smart Logic Solutions/QA/QA - XSS consulta de entregas 234]] - QA #234 (APROBADO; C# 2829/0, JS 1121/0; observación H1 FECHA sin escapar)
+- [[Proyectos/Smart Logic Solutions/Fixes/Review - XSS consulta de entregas 234]] - Review #234 (APROBADO; menores resueltos)
+- [[Proyectos/Smart Logic Solutions/QA/QA - regresion 120 jquery]] - QA 2.23.1 (APROBADO; C# 2852/0, JS 1149/0)
+- [[Proyectos/Smart Logic Solutions/QA/QA - Traza E37 ruta desconocida]] - QA 2.23.3 (APROBADO; C# 2853/0, JS 1157/0)
+- [[Proyectos/Smart Logic Solutions/Fixes/Fix - Eliminar factura admin seguridad]] - eliminar factura API exige personal interno, permiso FACTURA_API_ELIMINAR y antiforgery (issue #249), sin commit
+- [[Proyectos/Smart Logic Solutions/Fixes/Fix - Bloqueo edicion ordenes liquidadas]] - una orden liquidada o facturada no se edita (SP migracion 055 + lapiz deshabilitado), issue #258, sin commit
+- [[Proyectos/Smart Logic Solutions/Fixes/Fix - 280 filtros de pago compactos]] - filtros Método/Transferencia/incidencia en un solo control «Filtros de pago» (issue #280, v2.31.3), sin commit
+- [[Proyectos/Smart Logic Solutions/QA/QA - Bloqueo edicion ordenes liquidadas]] - QA 2.25.2 issue #258 (APROBADO con observacion H1; C# 2983/0, JS 1171/0)
+- [[Proyectos/Smart Logic Solutions/QA/QA - Forma de pago real al entregar]] - QA 2.29.0 feature forma de pago real al entregar (RECHAZADO en la 1a ronda; APROBADO tras correcciones: C# 3159/0, JS 1251/0, integracion 76/0, migracion 13/0 con 059 antes que 058)
+- [[GeboArt.Dev/Proyectos/Smart Logic Solutions/QA/Revision - Forma de pago real al entregar|Revision - Forma de pago real al entregar]] — revisión de código del ADR 019: pasada 1 con cambios requeridos y pasada 2 APROBADO (15/12/2026)

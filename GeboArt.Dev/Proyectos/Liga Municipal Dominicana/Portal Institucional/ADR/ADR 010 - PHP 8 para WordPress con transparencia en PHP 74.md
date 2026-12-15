@@ -95,6 +95,7 @@ flowchart LR
 Versión final validada en la ronda 2 de la PoC, con el socket del subdominio auxiliar y la línea `access_log` en la `location` `.php` anidada. `[Seguro]` Plesk incluye este archivo al final de los `server` 443. Los prefijos `^~` ganan a las `location` regex de Plesk: **precisamente por eso las regex de seguridad de WP Toolkit del `nginx.conf` de producción (líneas ~111-115 y ~158-187) dejarían de aplicarse a `/transparencia/` y se replican dentro del bloque**, antes de la `location` `.php` (las regex anidadas se evalúan en orden y gana la primera que coincide). Se omiten las reglas de author-scan y bot protection, que no afectan al PHP de transparencia.
 
 ```nginx
+location ^~ /wp-settings.php { deny all; }
 location = /transparencia { return 301 /transparencia/$is_args$args; }
 location ^~ /transparencia/ {
 	# WP Toolkit security rules copied from production nginx.conf (nested so they apply before the PHP location)
@@ -114,6 +115,7 @@ location ^~ /transparencia/ {
 	location ~* /\.ht {
 		deny all;
 	}
+	location ~* ^/transparencia/configuration\.php$ { deny all; }
 	location ~ \.php(/.*)?$ {
 		fastcgi_split_path_info ^(.+?\.php)(/.*)?$;
 		fastcgi_param PATH_INFO $fastcgi_path_info;
@@ -136,6 +138,7 @@ location ^~ /transparencia/ {
 ```
 
 Notas de diseño:
+- **Bloqueo de `/wp-settings.php` (2026-12-15).** `[Seguro]` Línea añadida a la cabecera del archivo: un prefijo `^~` prevalece sobre la regex `\.php(/.*)?$` de Plesk y devuelve 403 en lugar de ejecutar el archivo del núcleo (antes 500). Cubre también PATH_INFO (`/wp-settings.php/x`) y query string, que la forma inicial `location =` dejaba pasar (hallazgo de la revisión, corregido el 2026-12-15 16:07 AST). md5 del archivo: `2ca503243896a3f18277df522a93ed7f`. Detalle y pruebas en [[Ejecucion - ADR 010 Pendientes post Fase 3]]. La regla `^/transparencia/configuration\.php$` (403) ya estaba en producción desde una fase anterior y se refleja ahora en el bloque.
 - **Reglas de WP Toolkit replicadas (B-1).** `[Seguro]` Sin ellas quedarían ejecutables bajo `/transparencia/` 30 `.php` en rutas `*/cache/*` y 5 archivos `CHANGELOG`/`license` `.php` del Joomla. Validado en la ronda 2: `Cache.php` bajo `/cache/`, `CHANGELOG.php` de `com_akeeba` y `README.php` dan 403 sin ejecutarse. **Efecto lateral aceptado:** un `readme.php`, `changelog.php` o `*-sample.php` legítimo de una extensión daría 403, exactamente igual que ocurre hoy en producción. La regla `-config` no afecta a Joomla (`configuration.php` no lleva guion). **Mantenimiento:** la copia no se actualiza sola; si WP Toolkit cambia sus reglas, revisar este bloque (riesgo R12).
 - **`access_log` en la `location` `.php` anidada.** `[Seguro]` (confirmado en revisión) La `location` anidada hereda `access_log off` de la exterior: sin esta línea, las peticiones PHP del Joomla (las sirve nginx, nunca llegan a Apache) dejarían de registrarse. Hoy se registran en `proxy_access_ssl_log` porque la `location ~ \.php` de Plesk hereda el `access_log` del `server`. Lo no-PHP sigue registrándose en Apache (`access_ssl_log`), igual que hoy.
 - **Redirección `/transparencia` con query string.** `[Seguro]` `$is_args$args` conserva la consulta (`/transparencia?a=1` → `/transparencia/?a=1`, verificado en la ronda 2).
@@ -248,7 +251,7 @@ U=lmd.gob.do_nuw51poyb7p
 VH=/var/www/vhosts/lmd.gob.do
 SYS=/var/www/vhosts/system/lmd.gob.do
 SYSAUX=/var/www/vhosts/system/$AUX
-STG=$VH/phpstg.lmd.gob.do
+STG=$VH/phpstg.lmd.gob.do      # retirada el 2026-12-15 (§7 ejecutada); solo para la Fase 0 histórica
 BK=/root/backups-adr010-php84
 WP74="sudo -u $U /opt/plesk/php/7.4/bin/php /usr/local/bin/wp --skip-plugins --skip-themes"
 O="--resolve lmd.gob.do:443:62.151.177.101 -H X-Forwarded-Proto:https"
@@ -372,7 +375,7 @@ Cambio inocuo por construcción: ambos pools son PHP 7.4; si algo falla, solo ca
 4. Probar (batería de Fase 4, filas de `/transparencia`, incluidas las de seguridad) y comprobar que atiende el pool auxiliar:
    ```bash
    curl -sk -o /dev/null -w '%{http_code}\n' $O https://lmd.gob.do/transparencia/; pgrep -fa "php-fpm: pool $AUX"
-   curl -sk -o /dev/null -w '%{http_code}\n' -H "Host: $D" -H 'X-Forwarded-Proto: https' https://127.0.0.1:7081/transparencia/algo-sef
+   curl -sk -o /dev/null -w '%{http_code}\n' --resolve $D:7081:127.0.0.1 -H 'X-Forwarded-Proto: https' https://$D:7081/transparencia/index.php/base-legal   # con -H Host sobre 127.0.0.1 da 421 por SNI
    tail -n 30 $SYSAUX/logs/php-fpm_error.log   # deben aparecer aquí los warnings conocidos de portalxtransparencia
    ```
 5. Comparar con `$BK/baseline.txt` y dejar en observación **24 h** antes de Fase 3 (tráfico real del Joomla sobre el pool auxiliar).
@@ -380,7 +383,7 @@ Cambio inocuo por construcción: ambos pools son PHP 7.4; si algo falla, solo ca
 Duración: 15 min + 24 h de observación.
 
 ### Fase 3 — WordPress a PHP 8.4 (ventana de mantenimiento) · Compuerta G3
-1. **Congelar actualizaciones automáticas** de núcleo, plugins y temas hasta cerrar la Fase 4 (así el rollback no mezcla cambio de PHP con cambio de código): en WP Toolkit, desactivar las actualizaciones automáticas de la instancia; en WordPress, registrar el estado (`sudo -u $U /opt/plesk/php/7.4/bin/php /usr/local/bin/wp --path=$VH/httpdocs plugin auto-updates status --all > $BK/autoupdates-plugins.txt`) y desactivarlas (`... plugin auto-updates disable --all`). Reactivarlas al cerrar la Fase 4 según el estado registrado.
+1. **Congelar actualizaciones automáticas** de núcleo, plugins y temas hasta cerrar la Fase 4 (así el rollback no mezcla cambio de PHP con cambio de código): en WP Toolkit, desactivar las actualizaciones automáticas de la instancia (la CLI `plesk ext wp-toolkit` no lo permite: se hace en el panel; guardar antes `--info -instance-id 1 -format json` en `$BK/pre-fase3/wptk-instance1-antes.json`); en WordPress, registrar el estado (`sudo -u $U /opt/plesk/php/7.4/bin/php /usr/local/bin/wp --path=$VH/httpdocs plugin auto-updates status --all > $BK/autoupdates-plugins.txt`) y desactivarlas (`... plugin auto-updates disable --all`). Reactivarlas al cerrar la Fase 4 según el estado registrado.
 2. Aplicar los ajustes del dominio de §3.8 (con el dominio aún en 7.4 son inocuos; el pool 8.4 arranca ya con ellos). Verificar después que el pool auxiliar conserva los de §3.7 (`grep -E 'open_basedir|upload_tmp_dir|memory_limit' $SYSAUX/etc/php.ini`).
 3. Cambiar el handler:
    ```bash
@@ -424,7 +427,7 @@ Origen: `curl -sk -o /dev/null -w '%{http_code} %{size_download} %{redirect_url}
 | `/transparencia/<css real>/x.php` | 403 o 404, nunca contenido ejecutado | pool 7.4 (`security.limit_extensions`) |
 | `/transparencia/noexiste.php` | 404 | pool 7.4 |
 | `/Transparencia/` | 404 de WordPress (igual que hoy) o 301 si se adopta la mejora de §3.9 | pool 8.4 / nginx |
-| Apache directo `-H "Host: lmd.gob.do" https://127.0.0.1:7081/transparencia/algo-sef` | 200 Joomla | pool 7.4 |
+| Apache directo `curl -sk --resolve lmd.gob.do:7081:127.0.0.1 -H 'X-Forwarded-Proto: https' https://lmd.gob.do:7081/transparencia/index.php/base-legal` | 200 Joomla (en producción `/transparencia/algo-sef` responde 302 de Joomla) | pool 7.4 |
 
 Verificación de pool: `pgrep -fa "php-fpm: pool $AUX"` tras pedir `/transparencia/` y `pgrep -fa 'php-fpm: pool lmd.gob.do'` tras pedir `/` (pools `ondemand`: los hijos aparecen durante 10 s).
 
@@ -440,9 +443,9 @@ El orden importa: **nunca deshacer la Fase 2 con el dominio ya en 8.4** (el Joom
 
 | Fase | Comandos | Tiempo |
 |---|---|---|
-| 3 | `plesk bin site --update $D -php_handler_id plesk-php74-fpm-dedicated`; comprobar servicio, socket y ExecStart (`systemctl list-units --all 'plesk-php*-fpm_lmd.gob.do_*'`, `ls -l $SYS/php-fpm.sock`, `systemctl cat 'plesk-php74-fpm_lmd.gob.do_*' \| grep ExecStart` → `/opt/plesk/php/7.4/sbin/php-fpm`); si fallan, ciclar `plesk-php82-fpm-dedicated` → `plesk-php74-fpm-dedicated`. Restaurar los ajustes PHP con los valores de `$BK/php-settings-lmd.txt` (incluido `upload_tmp_dir` hacia `transparencia/tmp`), desde el panel o con `plesk bin site --update-php-settings $D -settings <archivo construido a partir de php-settings-lmd.txt>`, y comprobar con `--show-php-settings`. Si se actualizaron plugins o temas durante la ventana, restaurar `tar xzf $BK/wp-code.tgz -C $VH/httpdocs` y `chown -R $U:psacln` sobre esas carpetas. Cron de nuevo a `/opt/plesk/php/7.4/bin/php`; purgar cachés (paso 5 de Fase 3). Verificar con la batería. | ~10 a 15 min |
+| 3 | `plesk bin site --update $D -php_handler_id plesk-php74-fpm-dedicated`; comprobar servicio, socket y ExecStart (`systemctl list-units --all 'plesk-php*-fpm_lmd.gob.do_*'`, `ls -l $SYS/php-fpm.sock`, `systemctl cat 'plesk-php74-fpm_lmd.gob.do_*' \| grep ExecStart` → `/opt/plesk/php/7.4/sbin/php-fpm`); si fallan, ciclar `plesk-php82-fpm-dedicated` → `plesk-php74-fpm-dedicated`. Restaurar los ajustes PHP previos (memory_limit 128M; opcache.max_accelerated_files 1000, memory_consumption 128, interned_strings_buffer 64, jit 1254, jit_buffer_size 32M, huge_code_pages 1, max_wasted_percentage 15, revalidate_path 0) con los archivos ya preparados, sin aplicar: `plesk bin site --update-php-settings $D -settings $BK/pre-fase3/rollback-settings.ini -additional-settings $BK/pre-fase3/rollback-additional.ini`; `upload_tmp_dir` (hacia `transparencia/tmp`) vuelve solo desde el ini global de 7.4; comprobar con `plesk bin site --show-php-settings $D` contra `$BK/pre-fase3/php-settings-lmd.txt`. Si se actualizaron plugins o temas durante la ventana, restaurar `tar xzf $BK/wp-code.tgz -C $VH/httpdocs` y `chown -R $U:psacln` sobre esas carpetas. Cron de nuevo a `/opt/plesk/php/7.4/bin/php` (lo hace Plesk con el handler; confirmar con `crontab -l -u $U`); purgar cachés (paso 5 de Fase 3). **Tras dos ejecuciones del cron (10 min) comprobar `sudo -u $U /opt/plesk/php/7.4/bin/php /usr/local/bin/wp --path=$VH/httpdocs --skip-plugins --skip-themes cron event list`: no debe quedar ningún evento con fecha anterior a 10 min** (con 7.4 el cron dejó de procesar eventos; ver "Cierre de hallazgos" en [[Ejecucion - ADR 010 Fase 3]]). Verificar con la batería. | ~10 a 15 min |
 | 2 | `cat $BK/conf-lmd/vhost_nginx.conf > $SYS/conf/vhost_nginx.conf; cat $BK/conf-lmd/vhost_ssl.conf > $SYS/conf/vhost_ssl.conf` (vuelven a estar vacíos, conservando propietario y modo); `plesk sbin httpdmng --reconfigure-domain $D; sleep 3; nginx -t; apache2ctl -t`; `curl ... /transparencia/` → 200 servido por el pool del dominio. | ~2 a 3 min |
-| 1 | Solo con la Fase 2 ya deshecha (si no, `/transparencia` da 502): `plesk bin subdomain --remove -subdomains php74-transparencia -domain $D`; comprobar que `$SYSAUX` y el servicio desaparecen. Las copias de `$BK` se conservan 30 días. | ~2 min |
+| 1 | Solo con la Fase 2 ya deshecha (si no, `/transparencia` da 502): `plesk bin subdomain --remove php74-transparencia -domain $D` (sintaxis válida en Plesk 18.0.82; Plesk borra el docroot del subdominio, que por §3.2 está separado del Joomla y no lo toca); comprobar que `$SYSAUX` y el servicio desaparecen. Las copias de `$BK` se conservan 30 días. | ~2 min |
 | 0 | Sin efecto en producción; ver sección 7. | — |
 
 ---
@@ -502,10 +505,12 @@ Persistencia: `[Seguro]` segundo `--reconfigure-domain` con md5 idénticos de `v
 ---
 
 ## 7. Limpieza de los subdominios de prueba (tras cerrar la Fase 0)
+**EJECUTADA el 2026-12-15 (15:37 a 15:39 AST), con aprobación del dueño.** Evidencia, desviaciones y rollback en [[Ejecucion - ADR 010 Pendientes post Fase 3]]. Correcciones al procedimiento: la sintaxis válida en Plesk 18.0.82 es `plesk bin subdomain --remove <nombre> -domain lmd.gob.do` (sin `-subdomains`), y Plesk eliminó por sí mismo los docroots y los `conf` de `phpstg*`, por lo que el bucle `rm -rf` no fue necesario. Texto original conservado abajo como referencia.
+
 Ejecutar cuando la Fase 0 cumpla su criterio de salida (o, si el dueño prefiere conservar un banco de pruebas, tras cerrar la Fase 4). Quitar `phpstg74` primero (su docroot estaba dentro del de `phpstg`).
 ```bash
-plesk bin subdomain --remove -subdomains phpstg74 -domain lmd.gob.do
-plesk bin subdomain --remove -subdomains phpstg   -domain lmd.gob.do
+plesk bin subdomain --remove phpstg74 -domain lmd.gob.do
+plesk bin subdomain --remove phpstg   -domain lmd.gob.do
 plesk bin database --remove lmd_wp_phpstg
 plesk bin database --remove lmd_transp_phpstg          # si se creó el clon de Joomla
 for d in /var/www/vhosts/lmd.gob.do/phpstg.lmd.gob.do /var/www/vhosts/lmd.gob.do/phpstg74-aux.lmd.gob.do; do test -d "$d" && rm -rf --one-file-system -- "$d"; done
@@ -560,7 +565,7 @@ Objetivo: `[Probable]` eliminar el pool 7.4 antes de que Plesk retire el paquete
 | m-2 | Menor | Docroot vacío y herencia de ajustes. | `-empty-document-root true`; verificación de `open_basedir`/`upload_tmp_dir` en Fase 1 (paso 5); nota de herencia en §3.2. |
 | m-3 | Menor | Contraseña visible en `-passwd`. | `PSA_PASSWORD="$PASS" ... -passwd ""`; nota sobre `wp config set` en staging. |
 | m-4 | Menor | `chown`/`chmod` de `vhost*.conf` alteraba sus permisos reales. | Sobrescritura con `cat >` conservando `root:nginx 600` y `root:www-data 600` (también en rollback). |
-| m-5 | Menor | Sintaxis de `subdomain --remove`. | `plesk bin subdomain --remove -subdomains <nombre> -domain lmd.gob.do`. |
+| m-5 | Menor | Sintaxis de `subdomain --remove`. | `plesk bin subdomain --remove <nombre> -domain lmd.gob.do` (corregido el 2026-12-15: `-subdomains` da "Unknown option" en Plesk 18.0.82). |
 | m-6 | Menor | El cambio de handler probado fue el del sitio que enruta. | Redacción corregida en §2, §4 (R6, R11) y §6; independencia del pool hijo marcada como `[Probable]` con evidencia indirecta. |
 | m-7 | Menor | Beneficio de `security.limit_extensions` sobrevalorado. | Redactado como endurecimiento (quita `.phar`); fila de `imagen.jpg/x.php` → 403 añadida en §6.1. |
 | m-8 | Menor | Rollback de Fase 3 sin verificación del pool 7.4. | Comprobación de servicio, socket y ExecStart, con ciclo 82 → 74 si fallan. |
@@ -580,3 +585,5 @@ Objetivo: `[Probable]` eliminar el pool 7.4 antes de que Plesk retire el paquete
 - Fase 0 cerrada (2026-12-11): verificación visual del dueño conforme. Siguiente: compuerta G1 (Fase 1 en producción).
 - Fase 1 completada en producción (2026-12-11), code review APROBADO: [[Ejecucion - ADR 010 Fase 1]]. Siguiente: compuerta G2.
 - Fase 2 aplicada en producción (2026-12-11 09:24 AST), code review APROBADO: [[Ejecucion - ADR 010 Fase 2]]. Observación 24 h; G3 no antes de 2026-12-12 09:24 AST.
+- Fase 3 aplicada (2026-12-15 09:17 AST), code review APROBADO: [[Ejecucion - ADR 010 Fase 3]]. Fase 4 en observación.
+- Pendientes post Fase 3 ejecutados (2026-12-15 15:37 a 15:39 AST): limpieza §7, bloqueo de `/wp-settings.php` en nginx y `htaccess.txt` movido a copias: [[Ejecucion - ADR 010 Pendientes post Fase 3]].

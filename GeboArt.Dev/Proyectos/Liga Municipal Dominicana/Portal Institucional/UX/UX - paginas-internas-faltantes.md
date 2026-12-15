@@ -608,7 +608,7 @@ Cubre `Términos de uso` (`/terminos-de-uso/`), `Política de privacidad` (`/pol
 | Familia 4 (Listado H1 `"Noticias"`, categorías limpias, entrada A2 4.02.d) | HU-PI.10 (CA-35 a CA-38) · A2 4.02.d, 7.01.n |
 | Familia 5 (Legales con versión/vigencia/índice anclado, borrador accesibilidad) | HU-PI.11 (CA-39 a CA-41) · A2 3.02.f, 4.02.g, B2 1.04 |
 
-**Consultas ejecutadas con `search.py`** (`C:/Users/geboa/.claude/plugins/synced/.../ui-ux-pro-max~g3/.claude/skills/ui-ux-pro-max/scripts/search.py`, intérprete `python`):
+**Consultas ejecutadas con `search.py`** (`search.py` del skill ui-ux-pro-max, intérprete `python`):
 - `"accessible data table responsive" --domain ux` → Recomendación de tarjetas apiladas o contenedor sin desborde en móvil y `aria-label` en botones de solo icono; aplicado en Familias 3A, 3B, 5 y controles de 1D.
 - `"print stylesheet accessibility" --domain ux` → Contraste mínimo 4,5:1, mensajes en `role="alert"`, `alt` descriptivo; aplicado en §2.3, §6 y §10.
 - `"high contrast focus visible" --domain ux` → Anillo de foco mínimo 2 CSS px (usamos 3 px `#002d5d` vigente en `main.css`) y no ocultar componente enfocado tras UI fija; aplicado en §10 y anclas de Familia 5 (`scroll-margin-top`).

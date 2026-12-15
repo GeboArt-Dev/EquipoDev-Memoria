@@ -31,7 +31,7 @@ Taxonomía: `[Seguro]` verificado en el vault o el código · `[Probable]` infer
 | S-4 | Hay dos bolsas de capacidad: **A** (agentes: product-owner, ux-designer, architect, backend-dev, frontend-dev, qa-engineer y code-reviewer) y **B** (dueño y externos: Jurídica, TIC, Comunicaciones, METM, Oficial OAI y MAE). En la bolsa B, los puntos miden el esfuerzo de gestión y coordinación, no el tiempo que tardan los terceros en responder | `[Probable]` |
 | S-5 | Todas las historias de código llevan qa-engineer y code-reviewer, aunque la ficha nombre solo el rol principal | `[Seguro]` (flujo obligatorio) |
 | S-6 | Las estimaciones no incluyen las rondas de observaciones de la OGTIC. Para ellas se reserva capacidad en los sprints S9 a S11 | `[Especulando]` (no se conoce el plazo de la OGTIC) |
-| S-7 | Para validar en runtime hace falta el entorno aislado (Q5 del ADR). Sin él, la validación se limita a `php -l` y a los tests de node, y no se afirma ningún comportamiento en runtime | `[Seguro]` (CLAUDE.md del proyecto) |
+| S-7 | Para validar en runtime hace falta el entorno aislado (Q5 del ADR). Sin él, la validación se limita a `php -l` y a los tests de node, y no se afirma ningún comportamiento en runtime | `[Seguro]` (instrucciones del proyecto) |
 | S-8 | No se estiman costos ni horas, solo puntos | `[Seguro]` (encargo) |
 
 ---

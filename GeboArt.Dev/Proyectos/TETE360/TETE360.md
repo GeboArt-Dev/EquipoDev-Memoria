@@ -49,6 +49,7 @@ Agencia boutique integral de **Marketing Estratégico, Branding, Automatización
 - [[Spec - Fabrica Creativa Alto Volumen Fase 1|Spec: Fábrica Creativa de Alto Volumen — Fase 1 (v0.9.0)]]
 - [[Spec - Fabrica Creativa Multimodal y Telemetria Fase 2|Spec: Fábrica Creativa Multimodal de Video y Telemetría Creativa — Fase 2 (v0.10.0)]]
 - [[Spec - Fabrica Produccion Audiovisual Fase 3|Spec: Fábrica de Producción Audiovisual Automatizada — Fase 3 (v0.11.0)]]
+- [[Spec - Ejecucion Total y Stitch|Spec: Ejecución Total (--total) y Bocetos con Google Stitch (v0.13.0)]]
 
 ---
 
@@ -66,6 +67,8 @@ Agencia boutique integral de **Marketing Estratégico, Branding, Automatización
 - [[ADR 011 - Fabrica Creativa Multimodal y Telemetria Fase 2|ADR 011: Fábrica Creativa Multimodal de Video y Telemetría Creativa — Fase 2 (v0.10.0)]]
 - [[ADR 012 - Fabrica Produccion Audiovisual Fase 3|ADR 012: Fábrica de Producción Audiovisual Automatizada — Fase 3 (v0.11.0)]]
 - [[ADR 024 - Soporte Oficial GitHub Copilot|ADR 024: Soporte Oficial e Integración de GitHub Copilot en TÊTE 360]]
+- [[ADR 025 - Parametro Total y Stitch|ADR 025: Parámetro --total con Decisión Consensuada y Google Stitch MCP]]
+- [[ADR 025 - Parametro Total y Stitch|ADR 025: Parámetro --total (Ejecución Total por Consenso) y Bocetos con Google Stitch (v0.13.0)]]
 
 ---
 
@@ -79,9 +82,12 @@ Agencia boutique integral de **Marketing Estratégico, Branding, Automatización
 - [[QA - Version de Estabilizacion y Consistencia Operativa|QA: Versión de Estabilización y Consistencia Operativa (APROBADO)]]
 - [[QA - Independizar Content Creator|QA: Independizar Content Creator v0.8.0 (APROBADO)]]
 - [[QA - Fabrica Creativa Alto Volumen Fase 1|QA: Fábrica Creativa de Alto Volumen Fase 1 v0.9.0 (APROBADO)]]
-- [[QA - Fabrica Creativa Multimodal y Telemetria Fase 2|QA: Fábrica Creativa Multimodal y Telemetría Fase 2 v0.10.0 (APROBADO)]]
+- [[QA - Fabrica Creativa Multimodal y Telemetria Fase 2|QA: Fábrica Creativa Multimodal de Telemetría Fase 2 v0.10.0 (APROBADO)]]
 - [[Review - Fabrica Creativa Multimodal y Telemetria Fase 2|Review: Fábrica Creativa Multimodal y Telemetría Fase 2 v0.10.0 (APROBADO, 5 importantes)]]
 - [[QA - Fabrica Produccion Audiovisual Fase 3|QA: Fábrica de Producción Audiovisual Fase 3 v0.11.0 (APROBADO)]]
+- [[QA - Ejecucion Total y Stitch|QA: Ejecución Total (--total) y Google Stitch MCP v0.13.0 (APROBADO)]]
+- [[Review - Ejecucion Total y Stitch|Review: Ejecución Total (--total) y Google Stitch MCP v0.13.0 (APROBADO)]]
+- [[QA - Ejecucion Total y Stitch|QA: Ejecución Total (--total) y Bocetos con Google Stitch v0.13.0 (APROBADO)]]
 
 ---
 

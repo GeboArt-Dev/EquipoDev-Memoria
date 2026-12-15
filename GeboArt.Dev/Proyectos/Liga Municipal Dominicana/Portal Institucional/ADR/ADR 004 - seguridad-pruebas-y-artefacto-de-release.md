@@ -188,7 +188,6 @@ liga-municipal-dominicana-child/tests/ export-ignore
 .github/ export-ignore
 .vscode/ export-ignore
 tools/ export-ignore
-CLAUDE.md export-ignore
 .gitattributes export-ignore
 .gitignore export-ignore
 ```

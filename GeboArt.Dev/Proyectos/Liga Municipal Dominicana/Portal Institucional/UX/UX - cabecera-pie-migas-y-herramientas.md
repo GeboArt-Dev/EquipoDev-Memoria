@@ -261,7 +261,7 @@ Contrato: [[Direccion de Arte - Big Idea]] §3 (no hay `design-system/<proyecto>
 | Imprimir/PDF/Correo, tamaños 112,5/125 %, contraste persistente sin parpadeo, ubicación, `aria-pressed`, impresión, sin cookies | CA-17 · HU-15.3 · A2 2.01.e, 7.01.v |
 | Vistas a auditar | HU-18.3 (CA-05) |
 
-**Comandos `search.py` de HU-PR2** (script `C:/Users/geboa/.claude/plugins/synced/…/ui-ux-pro-max~g3/src/ui-ux-pro-max/scripts/search.py`, intérprete `python`):
+**Comandos `search.py` de HU-PR2** (script `search.py` del skill ui-ux-pro-max, intérprete `python`):
 | Comando | Resultado | Uso |
 |---|---|---|
 | `"cookie consent banner" --domain ux` | 0 resultados | Reintento |

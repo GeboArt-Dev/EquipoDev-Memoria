@@ -43,7 +43,7 @@ La estructura, el aspecto, la normativa de terceros y el contenido editable est�
 | Parciales muertos retirados no referenciados | OK | `git grep` sin resultados |
 | Versión 2.1.0-dev coherente | OK | `style.css`, `LMD_VERSION` y README = 2.1.0-dev; hijo 2.0.0-alpha.1 documentado |
 | README con guía "dónde cambio qué" | OK | Tabla en la nota del desarrollador; README del tema actualizado |
-| Menciones a Claude/Anthropic | OK en lo validado | 0 en el árbol versionado y 0 en los 6 commits. Existentes, sin modificar: 58b2e4e, 6275be5, 088d106, 5c6b983, 98f463c, 7405ad9, 475d728, 138341b, af9a939 (coincide con el informe del desarrollador) |
+| Menciones a herramientas de asistencia | OK en lo validado | 0 en el árbol versionado y 0 en los 6 commits. Existentes, sin modificar: 58b2e4e, 6275be5, 088d106, 5c6b983, 98f463c, 7405ad9, 475d728, 138341b, af9a939 (coincide con el informe del desarrollador) |
 
 ## Defectos
 ### Alta
@@ -98,7 +98,7 @@ Medido de forma independiente en `http://lmd.local/` con la copia temporal de 58
 | D-7 `'#'` | OK | `shortcodes.php` y navwalker sin `'#'` como valor de enlace (solo comparaciones `'#' !== url`); `href="#"` servidos: 0 en 10 URL (portada, 6 plantillas, 2 búsquedas, 404) |
 | D-12 migas, SECCIONES, jerarquía | OK | Todas las migas `aria-label="Migas de pan"` (incluida Quiénes somos); "SECCIONES" rgb(86,93,100) sobre blanco (~6,5:1); Carta H1, H2, H2, H2 |
 | Regresión | OK | `php -l` 0 errores; runner PHP 51 casos, 1195 aserciones, 0 fallos; node 98/98, 218/218, 27/27, 23/23 y escenarios de provincia OK; red real antes del consentimiento: solo jsDelivr (4) y, al bajar, el iframe del sello; 0 fallidas |
-| Menciones a Claude/Anthropic | OK | 0 en el árbol y 0 en los 8 commits nuevos de la rama (los 9 históricos anteriores siguen sin modificar) |
+| Menciones a herramientas de asistencia | OK | 0 en el árbol y 0 en los 8 commits nuevos de la rama (los 9 históricos anteriores siguen sin modificar) |
 
 ### Defectos nuevos o abiertos
 - **D-14 (Media). Desborde con título largo sin espacios en las migas.** `li.breadcrumb-item.active` no corta la palabra: página de Transparencia con título de 90 caracteres sin espacios desborda a 320, 768 y 1280 px (scrollWidth hasta 1313); Carta y Contacto a 320 y 768. La regla `overflow-wrap:anywhere` de `main.css` cubre `.lmd-page h1..a` pero no las migas. Corrección de una regla CSS en `migas.php`/cabecera.
@@ -136,7 +136,7 @@ Medido de forma independiente en `http://lmd.local/` con copia temporal de d90ec
 | `href="#"` servidos | OK | 0 en 13 URL (portada, 5 plantillas, 4 estados, 404, 2 búsquedas) |
 | Regresión | OK | `php -l` 0 errores; runner PHP 55 casos, 1348 aserciones, 0 fallos; node 98/98, 338/338, 27/27, 23/23 y escenarios de provincia; sin desborde a 320/768/1280 en portada, plantillas y estados |
 | D-14 de la segunda ronda | OK | Página de Transparencia con título de 130 caracteres sin espacios: sin desborde a 320/768/1280 |
-| Menciones a Claude/Anthropic | OK | 0 en el árbol y 0 en los 16 commits de `58b2e4e..HEAD` |
+| Menciones a herramientas de asistencia | OK | 0 en el árbol y 0 en los 16 commits de `58b2e4e..HEAD` |
 
 ### Observaciones (Menores, no bloquean)
 - **O-1.** Las páginas 403, 410 y 503 no llevan `noindex` ni `X-Robots-Tag`; el 410 no envía `Cache-Control: no-cache` (sí lo envían 403, 503 y 404). El código HTTP ya indica a los buscadores el estado, pero para el 403 conviene `noindex`.
@@ -165,7 +165,7 @@ Commits sobre c37cf67: 7a9ca34, 5a0b4b8, bad5b95, 05d2c67. Los hashes de las sec
 | `php -l` en los PHP versionados | OK | 0 errores |
 | Runner PHP | OK | 74 casos, 1587 aserciones, 0 fallos |
 | Suites node | OK | 92/92, 366/366, 27/27, 23/23 y escenarios de provincia |
-| Menciones a Claude/Anthropic | OK | 0 en el árbol y 0 en los 31 commits de `78ab576..HEAD` de Development |
+| Menciones a herramientas de asistencia | OK | 0 en el árbol y 0 en los 31 commits de `78ab576..HEAD` de Development |
 | Directorio sin datos de prueba | OK | Sin red ni caché: `WP_Error lmd_directory_unavailable` con estado 503 (antes, 32 provincias de prueba como `origin`); con el filtro `lmd_directory_use_mock_fallback` activo, la búsqueda de entidades da error; barrido del tema fuera de `tests/`: 0 fixtures y 0 referencias al filtro |
 | Caché antigua | OK | Éxito y luego fallo de transporte o 5xx: `stale-cache` con `notice` y `stale_age`; la caché buena no se pisa |
 | Token solo por constante | OK | Una sola cabecera `Authorization: Bearer` con el token de la constante; sin `X-API-Key`; un token puesto en la base de datos no viaja y genera aviso a administradores sin imprimir el valor; `lmd_get_secret` rechaza nombres inválidos y la opción de BD. Token en logs: 0 (línea de registro genérica); en cuerpos simulados de error: no se refleja |
@@ -215,7 +215,7 @@ Rama Development, HEAD 05d2c67; commits 7a9ca34, 5a0b4b8, bad5b95 y 05d2c67 sobr
 | Red real antes del consentimiento | OK | Solo jsDelivr (4) y el iframe del sello (1) al llegar al pie; 0 fallidas; 0 errores de consola |
 | `href="#"` servidos | OK | 0 en portada, 404 y 2 búsquedas |
 | Aspecto de la portada | OK | Contra c37cf67: cabecera y las 7 secciones 0 % de diferencia en 320/768/1280; el pie cambia (2 a 5 %) solo por las columnas vacías que desaparecen |
-| Menciones a Claude/Anthropic | OK | 0 en el árbol y en los 31 commits de `78ab576..HEAD` |
+| Menciones a herramientas de asistencia | OK | 0 en el árbol y en los 31 commits de `78ab576..HEAD` |
 
 ### Defectos
 - **Alta / Media:** ninguno.
