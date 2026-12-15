@@ -4,7 +4,7 @@ tipo: spec
 proyecto: Smart Logic Solutions
 feature: pago-aplicado-en-devolucion-y-reasignacion
 issue: 287
-estado: PROPUESTA
+estado: APROBADA
 version: 1
 fecha: 2026-12-15
 autor: product-owner
@@ -12,7 +12,7 @@ autor: product-owner
 
 # Spec - Pago aplicado en devolución y reasignación (issue #287)
 
-**Estado: PROPUESTA (15/12/2026), pendiente de aprobación del dueño.**
+**Estado: APROBADA por el dueño (15/12/2026).**
 
 Proyecto: [[Proyectos/Smart Logic Solutions/Inicio]] · Base: [[GeboArt.Dev/Proyectos/Smart Logic Solutions/Specs/Spec - Forma de pago real al entregar|Spec - Forma de pago real al entregar]] (pregunta al entregar, RN-1 a RN-33) · [[GeboArt.Dev/Proyectos/Smart Logic Solutions/ADR/ADR 019 - Forma de pago real al entregar|ADR 019]] · [[GeboArt.Dev/Proyectos/Smart Logic Solutions/Specs/Spec - Devolucion reasignacion almacen|Spec - Devolucion reasignacion almacen]] (Pendiente de almacén → En almacén → Asignar | Devolver al comercio) · [[GeboArt.Dev/Proyectos/Smart Logic Solutions/Specs/Spec - Trazabilidad del dinero|Spec - Trazabilidad del dinero]]
 
@@ -314,16 +314,13 @@ Como personal interno, quiero registrar en Caja la devolución del dinero cuando
 - 0 preguntas de forma de pago del bot a clientes con saldo por cobrar RD$ 0.00 (si HU-9 entra).
 - 0 diferencias en entrega, recepción, cierre y liquidación de órdenes sin pago aplicado respecto al comportamiento actual (pruebas de regresión en verde).
 
-## 8. Preguntas abiertas
+## 8. Preguntas resueltas (dueño, 15/12/2026)
 
-- **P-1 Transferencia por confirmar al devolver.** ¿Se mantiene el bloqueo hasta confirmarla o marcarla «No recibida» (propuesta de HU-6), o se permite recibir en almacén con la transferencia aún por confirmar y que la confirmación ocurra después? [Probable] La propuesta evita trasladar un pago que quizá no existe.
-- **P-2 Diferencia pagada por transferencia.** En un pago parcial, si el cliente paga la diferencia por transferencia, la orden tendría dos transferencias (la aplicada y la nueva). La Spec Forma de pago fija «una sola transferencia por orden» (RN-7). ¿Se permite la segunda transferencia solo en este caso, o la diferencia debe cobrarse en efectivo?
-- **P-3 «No recibida» de un pago aplicado.** Si un administrador marca «No recibida» el pago aplicado: a) con la orden en almacén o asignada sin entregar, ¿el saldo por cobrar vuelve a ser el total? b) después de entregada por el nuevo mensajero, ¿a quién se le exige ese monto en efectivo? Hoy se exige al mensajero de la asignación, que aquí no cobró ese dinero. [Especulando] Exigírselo al nuevo mensajero contradiría la decisión 4 aplicada a él.
-- **P-4 Bot con pago parcial.** ¿Qué dice el bot al recoordinar una orden con pago aplicado parcial: menciona el monto pendiente, pregunta la forma de pago solo por la diferencia o no dice nada del pago?
-- **P-5 Devolver al comercio con pago aplicado.** Mientras no exista el reembolso (HU-12), ¿se bloquea «Devolver al comercio» para órdenes con pago aplicado, o se permite y el dinero queda pendiente de resolver fuera del sistema? Propuesta: bloquear con mensaje claro para que el dinero no se pierda de vista.
-- **P-6 Estado actual de K-FD19101057.** ¿Su transferencia sigue Confirmada o ya se marcó «No recibida» para destrabarla? Si ya está «No recibida» (estado definitivo), esta feature no la recupera y haría falta una corrección aparte.
-- **P-7 Reembolso.** Confirmar que el reembolso registrado en Caja va en una feature posterior (propuesta del product-owner) y no en esta.
-- **P-8 Cierre del día de la confirmación.** ¿Una transferencia confirmada antes de la devolución pudo aparecer ya en «Verificar con el banco» o en algún cierre guardado? Si ocurrió, hay que decidir cómo se evita contarla dos veces (RN-10). [Especulando] Según la Spec Forma de pago 0.2, solo entra en el cierre con la recepción en caja.
-
----
-Spec lista para aprobación del dueño.
+- **P-1 Transferencia por confirmar al devolver:** se mantiene el bloqueo de hoy; primero se confirma o se marca «No recibida» en Caja (propuesta de HU-6, confirmada por el dueño al aprobar).
+- **P-2 Diferencia por transferencia:** «Exacto. Así se queda»: una sola transferencia activa por orden (la base de datos no admite dos); la diferencia de un pago parcial se cobra en efectivo.
+- **P-3 «No recibida» de un pago aplicado:** «Correcto»: como hoy, el monto se le exige al mensajero en cuya recepción de caja entró el pago, que con esta feature es el que entregó (a quien se le sumó).
+- **P-4 Bot con pago parcial:** «Se mantiene así»: el bot no menciona montos ni saldo; solo pide el comprobante. Sin mensaje nuevo.
+- **P-5 Devolver al comercio con pago aplicado:** «NO» se bloquea. SLS devuelve el paquete al comercio y se queda con el pago del cliente; ese dinero entra en la liquidación y SLS le paga al comercio lo que corresponda, «como está hoy». Nota para el arquitecto: hoy una orden devuelta al comercio no entra en la liquidación (solo RECIBIDA o E. TERMINAL), así que hay que diseñar cómo entra el pago aplicado en la liquidación de la empresa.
+- **P-6 K-FD19101057:** en producción está igual que en la base de development: transferencia Confirmada y orden Asignada pendiente de recibir en almacén. HU-1 la resuelve sin corrección aparte.
+- **P-7 Reembolso:** queda fuera; con la respuesta de P-5 el pago se liquida al comercio.
+- **P-8 Doble conteo:** verificado en el código: una transferencia confirmada solo entra en un cierre con la recepción en caja, y una devolución nunca llega a esa recepción; no hay doble conteo.
