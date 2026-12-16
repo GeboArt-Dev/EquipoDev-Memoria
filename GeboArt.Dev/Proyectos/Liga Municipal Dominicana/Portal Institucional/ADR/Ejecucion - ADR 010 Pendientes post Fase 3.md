@@ -194,3 +194,39 @@ En `/root/backups-adr010-php84` (`$BK`, 147 MB en total, la mayor parte copias d
 | sso.php.clon-disabled | 2 259 B | 2025-03-19 15:59 |
 | pre-pendientes/stg-conf/ (conf de Plesk de ambos subdominios) | directorio | 2026-12-15 15:37 |
 Recomendación: el dump `stg-src-transp.sql.gz` es el de mayor sensibilidad; los demás son de bajo valor tras retirar el staging. Decisión de retención: del dueño.
+
+## Retirada de archivos de staging (2026-12-15)
+
+**Autorización del dueño (2026-12-15):** "Si no se necesitan, bórralos". Alcance: lista cerrada de 6 archivos en `/root`, 7 archivos y 1 directorio en `$BK` (`/root/backups-adr010-php84`); nada más.
+
+**Comprobación de necesidad (grep en las notas de la carpeta ADR y en los scripts de `/root` y `$BK/pre-fase3`):**
+- Rollback de Fases 1, 2 y 3 y cierre de Fase 4 (ADR §5 y "Rollback por fase"): ninguno de los archivos aparece como insumo. Solo se citan en la Fase 0 histórica, en §6 (PoC) y en esta nota como inventario.
+- `stg-conf/` figura en esta nota como "solo referencia" del staging ya retirado; no es insumo de ningún procedimiento.
+- `htaccess-clon-wp-original` solo lo usa `/root/fin.sh` (línea 21), script puntual de la Fase 0 (2026-12-10) no citado en el ADR ni en las notas; el `.htaccess` de producción tiene su copia propia (`htaccess-root`, no tocada). Efecto conocido: esa línea de `fin.sh` ya no puede ejecutarse; `fin.sh` no se modificó.
+- Resultado: ninguno se necesita; se borraron todos.
+
+**Registro previo al borrado (md5 de archivo; fecha en AST):**
+| Ruta | Tamaño (B) | Fecha | md5 |
+|---|---|---|---|
+| /root/phpstg-settings.ini | 392 | 2026-12-10 23:25 | e3aa77d52a35145b3c2b32fa232daf70 |
+| /root/phpstg-add.ini | 148 | 2026-12-10 23:25 | 7fabaa6b8c20f4203efbd6b9db539567 |
+| /root/phpstg-add2.ini | 223 | 2026-12-10 23:30 | 15df57a9f148601d5d9e6b1165a5251a |
+| /root/phpstg74-settings.ini | 106 | 2026-12-10 23:28 | 4cd57b2181196d9909bc1827f4779960 |
+| /root/phpstg74-add.ini | 78 | 2026-12-10 23:28 | 75777b17d1de59422a697a641320c93d |
+| /root/vhost_nginx.v1 | 791 | 2026-12-10 18:18 | e7e672ed4fef18a4851a37546c6d630f |
+| $BK/stg-src-transp.sql.gz | 539 137 | 2026-12-10 23:25 | f4dbfdad5bb4537b6985989a9ca3d3a4 |
+| $BK/poc-transparencia-phpstg.tgz | 3 846 | 2026-12-10 23:27 | 355132a34affd39d2efa68c43dbbd62e |
+| $BK/php-settings-phpstg-before.txt | 677 | 2026-12-10 23:25 | 61fdb62c930b29ac4273b0a2434dfdf9 |
+| $BK/php-settings-phpstg74-before.txt | 902 | 2026-12-10 23:28 | 6ddac3b88a18bc7cb6408c0cb118f4f9 |
+| $BK/htaccess-phpstg-poc | 200 | 2026-12-10 18:17 | 6128431f79ce1f8263e3fa1802b17ec9 |
+| $BK/htaccess-clon-wp-original | 7 201 | 2026-11-24 04:38 | 372d7103d8e29725cd5ee5b9693dc8ae |
+| $BK/sso.php.clon-disabled | 2 259 | 2025-03-19 15:59 | b3f6592b8fc38abfc93546921f9ccfa7 |
+| $BK/pre-pendientes/stg-conf/ (directorio) | 58 904 (18 archivos, 4 enlaces relativos internos) | 2026-12-15 15:37 | md5 de md5s ordenados de sus archivos: d1bb5899da119860bd1db4cac197ea92 |
+
+**Ejecución (2026-12-15, ~23:50 AST):** `rm -f --` por ruta exacta para los 13 archivos; para el directorio, comprobado antes que existe, es directorio, no es enlace y su ruta real está dentro de `$BK`, y luego `rm -rf --one-file-system -- $BK/pre-pendientes/stg-conf`.
+
+**Resultado:**
+- Los 6 archivos de `/root` y los 7 de `$BK` ya no existen; `stg-conf/` ya no existe. No quedan archivos `phpstg*` en `/root` ni en `$BK`.
+- Intactos: dumps `lmd_wp-portalinstitucional.sql.gz` y `lmd_portaltransparencia.sql.gz`, `wp-code.tgz`, `plesk-config-lmd.tar`, `conf-lmd/`, `etc-lmd/`, `etc-aux-before-step6/`, `pre-fase2/`, `pre-ajustes-fase2/`, `pre-fase3/`, `post-fase3/`, `htaccess-root`, `htaccess-transparencia` y los demás; en `pre-pendientes/` quedan `vhost_nginx.conf.antes`, `.antes-pathinfo`, `.nuevo`, `.pathinfo`, `vhost_ssl.conf.antes`, `htaccess.txt`, `dns-*`, `md5-*` e `inicio.txt`. Los scripts `.sh` de `/root` no se tocaron.
+- `$BK` pasa a 147 M (los archivos retirados sumaban unos 0,6 MB). Verificación HTTP: `/` 200 y `/transparencia/` 200.
+- Queda cerrado el hallazgo "[Menor] Archivos de staging sin inventariar".

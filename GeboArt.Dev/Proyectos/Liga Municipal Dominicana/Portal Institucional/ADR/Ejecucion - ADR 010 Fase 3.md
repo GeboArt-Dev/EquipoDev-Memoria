@@ -140,7 +140,7 @@ Los 3 Fatal conocidos de bots en `/wp-settings.php` no se repitieron en la venta
 - **O2 [Menor]** `PHP Warning: The magic method Merlin_Logger::__wakeup() must have public visibility` (tema `whitehall`, `demo-import/includes/class-merlin-logger.php` linea 194) se registra en 8.4 una vez por cada compilacion de opcache del archivo (no en cada pagina sin cache; opcache lo conserva compilado) y en cada llamada de WP-CLI (proceso nuevo, sin opcache compartido). Es el aviso unico del lint de la Fase 0 (codigo de importacion de demo). Ruido acotado en `php-fpm_error.log` (rotacion de Plesk 10 MB x 10); vigilar su tamano durante la observacion. Corregido en el cierre de hallazgos (2026-12-15).
 - **O3 [Informativo]** Elementor registra en su log interno avisos de deprecacion de PHP 8.4 (parametro nullable implicito en `elementor/vendor_prefixed/php-di`); no son Fatal ni salen en la pagina.
 - **O4 [Preexistente]** Atraso de eventos de WP-Cron (ver arriba): ya existia con PHP 7.4; con 8.4 se procesa. Revisar durante la observacion que no se disparen correos o tareas masivas no deseadas (wpforo_ai, gosmtp, etc.).
-- **O5 [Pendiente dueno]** Purga "Purge Everything" de Cloudflare (cerrada por el dueno, ver cierre); desactivar las auto-actualizaciones en WP Toolkit desde el panel (sigue pendiente, ver cierre).
+- **O5 [Pendiente dueno]** Purga "Purge Everything" de Cloudflare (cerrada por el dueno, ver cierre); auto-actualizaciones de WP Toolkit desactivadas por el dueno el 2026-12-15 (cerrado, ver cierre).
 - **O6 [Informativo]** La cabecera `/wp-login.php` por Cloudflare responde 302 a Cloudflare Access (preexistente); la verificacion de login desde fuera requiere autenticarse ahi.
 
 ## Rollback disponible (fila 3 del ADR, NO ejecutado)
@@ -162,7 +162,7 @@ NUNCA deshacer la Fase 2 con el dominio en 8.4. Si hubiera plugins actualizados 
 
 ## Proximos pasos
 1. Observacion 24-48 h (hasta 2026-12-16 09:17 / 2026-12-17 09:17 AST): repetir los comandos de monitorizacion de Fase 4 y `bateria.sh`; vigilar tamanos de logs (O2) y 5xx.
-2. Dueno: Purge Everything en Cloudflare; auto-actualizaciones en WP Toolkit (panel).
+2. Dueno: Purge Everything en Cloudflare (hecho) y auto-actualizaciones en WP Toolkit (hecho, 2026-12-15).
 3. Al cerrar la Fase 4: reactivar auto-actualizaciones segun este registro; actualizar SEC-11 en la auditoria (seccion 8 del ADR).
 
 ## Revisión (code-reviewer)
@@ -189,7 +189,7 @@ Autorizacion del dueno: "Si, cierralos". Ejecucion de solo lectura mas archivos 
 
 | Hallazgo | Accion y evidencia | Estado |
 |---|---|---|
-| [Mayor] WP Toolkit sin congelar | Estado previo guardado en `$BK/pre-fase3/wptk-instance1-antes.json` (600 root, 13 562 B). La CLI de WP Toolkit de Plesk 18.0.82.6 no tiene comando para cambiar las actualizaciones automaticas de una instancia (`--help` lista backup, clone, config, install, smart-update, etc.; `--config` es global; `--smart-update` es otra funcion). Sin atajos (no se toco la BD de Plesk). `--info` tras el intento: `forceUpdates: minor`, plugins y temas con `autoUpdates: False` (consecuencia del paso 1), `update_version_minor` vacio (no hay version menor pendiente; solo existe 7.2, mayor, que `minor` no instala). Tarea global `instances-auto-update.php` (04:38 diaria) sin tocar. La suscripcion tiene WP Toolkit habilitado (`urn:ext:wp_toolkit:plan-item-sdk:WP = true`) y el usuario del dueno (cliente id 2) ya abrio WP Toolkit antes. Ruta del panel: ver abajo | Pendiente del dueno (riesgo bajo hasta que salga 7.1.x menor) |
+| [Mayor] WP Toolkit sin congelar | Estado previo guardado en `$BK/pre-fase3/wptk-instance1-antes.json` (600 root, 13 562 B). La CLI de WP Toolkit de Plesk 18.0.82.6 no tiene comando para cambiar las actualizaciones automaticas de una instancia (`--help` lista backup, clone, config, install, smart-update, etc.; `--config` es global; `--smart-update` es otra funcion). Sin atajos (no se toco la BD de Plesk). `--info` tras el intento: `forceUpdates: minor`, plugins y temas con `autoUpdates: False` (consecuencia del paso 1), `update_version_minor` vacio (no hay version menor pendiente; solo existe 7.2, mayor, que `minor` no instala). Tarea global `instances-auto-update.php` (04:38 diaria) sin tocar. La suscripcion tiene WP Toolkit habilitado (`urn:ext:wp_toolkit:plan-item-sdk:WP = true`) y el usuario del dueno (cliente id 2) ya abrio WP Toolkit antes. Ruta del panel: ver abajo | **Cerrado (2026-12-15)**: lo hizo el dueno en el panel; ver verificacion abajo |
 | [Menor] Causa del atraso de wp-cron | Ver "Analisis wp-cron" abajo. Hipotesis principal con evidencia: agotamiento de memoria silencioso del PHP CLI (128M global) | Cerrado (causa probable documentada; confirmacion pendiente de decision del dueno sobre el cron) |
 | [Menor] Archivos de rollback de ajustes | `$BK/pre-fase3/rollback-settings.ini` (`[PHP] memory_limit = 128M`) y `rollback-additional.ini` (8 directivas `opcache.*` previas: huge_code_pages 1, interned_strings_buffer 64, jit 1254, jit_buffer_size 32M, max_accelerated_files 1000, max_wasted_percentage 15, memory_consumption 128, revalidate_path 0), ambos `-rw------- root root`, validados con `parse_ini_file` y mismas claves que `fase3-additional.ini`. NO aplicados. Comando en la fila 3 del rollback del ADR y de esta nota | Cerrado |
 | [Menor] Comando "Apache directo" de Fase 4 | ADR corregido (Fase 2 paso 4 y tabla de Fase 4) a `--resolve lmd.gob.do:7081:127.0.0.1 -H 'X-Forwarded-Proto: https' https://lmd.gob.do:7081/...`. Comprobado: con `-H Host` sobre `127.0.0.1` da 421; con `--resolve` y `/transparencia/index.php/base-legal` da 200. Nota: `/transparencia/algo-sef` (ruta de la PoC) en produccion responde 302 de Joomla, por eso el ejemplo usa `index.php/base-legal` | Cerrado |
@@ -197,12 +197,23 @@ Autorizacion del dueno: "Si, cierralos". Ejecucion de solo lectura mas archivos 
 | [Menor] Fila 3 del rollback | Fila 3 del ADR y bloque de esta nota actualizados: comando de ajustes con los `.ini`, y `wp cron event list` (7.4) tras dos ejecuciones del cron | Cerrado |
 | [Menor] Purge Everything de Cloudflare | Purga realizada por el dueno | Cerrado por el dueno |
 
-### WP Toolkit: ruta del panel (pendiente del dueno)
+### WP Toolkit: ruta del panel (ejecutada por el dueno)
 La CLI no permite el ajuste; hay que hacerlo en el panel de Plesk Obsidian 18.0.82 (la extension WP Toolkit esta habilitada y la suscripcion de lmd.gob.do tiene el permiso de WP Toolkit; los nombres exactos de menus y botones son los habituales de esta version y no se vieron en pantalla, se comprobo solo por CLI y BD):
 1. Entrar al panel de Plesk con el usuario cliente (genesis.bueno@lmd.gob.do). Menu lateral izquierdo: **WordPress**. Si no aparece en el menu: **Sitios web y dominios** > tarjeta de **lmd.gob.do** > pestana/boton **WordPress** (la tarjeta del dominio muestra "Liga Municipal Dominicana" con version 7.1.5).
-2. Abrir la instancia "Liga Municipal Dominicana". En la parte superior de la ficha, abrir **Actualizaciones** (o el enlace "Ajustes de actualizacion"/"Update settings" de la tarjeta). Poner **Actualizaciones automaticas de WordPress (nucleo): No actualizar** (hoy "Solo actualizaciones menores") y dejar plugins y temas desactivados (ya lo estan).
+2. **Ubicacion confirmada por el dueno:** la opcion esta en la pantalla de la instancia "Liga Municipal Dominicana", enlace **"Autoupdate settings"** al pie de la pantalla. Texto previo (no verificado en pantalla): abrir la instancia "Liga Municipal Dominicana". En la parte superior de la ficha, abrir **Actualizaciones** (o el enlace "Ajustes de actualizacion"/"Update settings" de la tarjeta). Poner **Actualizaciones automaticas de WordPress (nucleo): No actualizar** (hoy "Solo actualizaciones menores") y dejar plugins y temas desactivados (ya lo estan).
 3. Verificacion posterior (del equipo): `plesk ext wp-toolkit --info -instance-id 1 -format json` debe mostrar `forceUpdates` distinto de `minor` (`none`/vacio). El estado previo para restaurar al cerrar la Fase 4 esta en `$BK/pre-fase3/wptk-instance1-antes.json` (`forceUpdates: minor`).
 4. Si el menu "WordPress" no aparece ni en la tarjeta del dominio: el usuario no ve WP Toolkit por el plan de servicio de la suscripcion (en este servidor el permiso esta activo, asi que seria un problema de la vista o del usuario). Entrar entonces con el administrador de Plesk (cuenta `admin`), menu **WordPress**, o pedirselo al equipo para revisar permisos. Alternativa sin panel (a decision del dueno): esperar; el riesgo es bajo porque hoy no hay version menor pendiente y la tarea global corre a las 04:38.
+
+### Verificacion WP Toolkit tras el cambio del dueno (2026-12-15, solo lectura)
+Salida guardada en `$BK/post-fase3/wptk-instance1-despues.json` (600 root) con `plesk ext wp-toolkit --info -instance-id 1 -format json`; comparada con `$BK/pre-fase3/wptk-instance1-antes.json`.
+| Elemento | Antes | Despues |
+|---|---|---|
+| `forceUpdates` (nucleo) | `minor` | `false` (desactivado; unica diferencia entre ambos JSON) |
+| Plugins (31) `autoUpdates` | 0 activados | 0 activados |
+| Temas (3) `autoUpdates` | 0 activados | 0 activados |
+| Version del nucleo | 7.1.5 | 7.1.5 (`wp-includes/version.php` = 7.1.5; `update_version` 7.2 mayor, `update_version_minor` vacio) |
+| Versiones de plugins y temas | | identicas; 11 plugins con actualizacion disponible sin aplicar; ningun `.php` de plugins ni temas modificado hoy |
+Resultado: hallazgo [Mayor] **Cerrado el 2026-12-15**. Para restaurar al cerrar la Fase 4: `forceUpdates: minor` (estado previo, JSON "antes").
 
 ### Analisis wp-cron (solo lectura)
 Hechos comprobados:

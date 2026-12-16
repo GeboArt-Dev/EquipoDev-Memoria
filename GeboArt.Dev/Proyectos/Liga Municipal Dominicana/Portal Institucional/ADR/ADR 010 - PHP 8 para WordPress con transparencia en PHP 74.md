@@ -519,6 +519,8 @@ rm -f /var/www/vhosts/system/phpstg*.lmd.gob.do/conf/vhost_*.conf   # solo si Pl
 ```
 Retirar también la entrada `phpstg.lmd.gob.do` del archivo hosts de los equipos de prueba y borrar `$BK/stg-src-wp.sql.gz`.
 
+**Restos de staging borrados el 2026-12-15** (con autorización del dueño): `/root/phpstg*.ini`, `/root/vhost_nginx.v1` y, en `$BK`, `stg-src-transp.sql.gz`, `poc-transparencia-phpstg.tgz`, `php-settings-phpstg*-before.txt`, `htaccess-phpstg-poc`, `htaccess-clon-wp-original`, `sso.php.clon-disabled` y `pre-pendientes/stg-conf/`. Detalle, md5 y verificación en [[Ejecucion - ADR 010 Pendientes post Fase 3]].
+
 ---
 
 ## 8. Actualización posterior de SEC-11

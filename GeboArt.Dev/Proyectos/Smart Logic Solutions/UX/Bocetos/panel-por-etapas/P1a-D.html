@@ -1,0 +1,757 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P1a Hoy - Escritorio — SLS Admin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'shell-dark': '#212529',
+        'shell-surface': '#2c3034',
+        'shell-border': '#343a40',
+        'on-shell': '#ffffff',
+        'on-shell-muted': '#adb5bd',
+        'info': '#0dcaf0',
+        'on-info': '#212529',
+        'info-tint': '#cff4fc',
+        'on-info-tint': '#055160',
+        'warning': '#ffc107',
+        'on-warning': '#212529',
+        'warning-tint': '#fff3cd',
+        'on-warning-tint': '#664d03',
+        'success': '#198754',
+        'on-success': '#ffffff',
+        'success-tint': '#d1e7dd',
+        'on-success-tint': '#0f5132',
+        'danger-tint': '#f8d7da',
+        'on-danger-tint': '#842029',
+        'primary-tint': '#cfe2ff',
+        'on-primary-tint': '#084298',
+        'light-primary': '#0d6efd',
+        'light-on-primary': '#ffffff',
+        'light-secondary': '#6c757d',
+        'light-on-secondary': '#ffffff',
+        'light-error': '#dc3545',
+        'light-on-error': '#ffffff',
+        'light-background': '#f8f9fa',
+        'light-on-background': '#212529',
+        'light-surface': '#f8f9fa',
+        'light-surface-container-lowest': '#ffffff',
+        'light-surface-container-low': '#f8f9fa',
+        'light-surface-container': '#e9ecef',
+        'light-on-surface': '#212529',
+        'light-on-surface-variant': '#495057',
+        'light-outline': '#6c757d',
+        'light-outline-variant': '#dee2e6',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+      },
+      fontFamily: {
+        'headline': ['"Roboto"', 'sans-serif'],
+        'title': ['"Roboto"', 'sans-serif'],
+        'body': ['"Roboto"', 'sans-serif'],
+        'label': ['"Roboto"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <style>
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Dark Top Bar (#212529) -->
+    <header class="sticky top-0 z-30 bg-shell-dark text-on-shell border-b border-shell-border px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-md">
+      <!-- Left: Logo SLS -->
+      <div class="flex items-center gap-gutter-sm w-56 shrink-0">
+        <a href="#hoy" class="inline-flex items-center gap-gutter-sm min-h-[44px] px-gutter-sm rounded-sm hover:bg-shell-surface transition-colors duration-state-change">
+          <span class="w-8 h-8 rounded-sm bg-light-primary text-light-on-primary flex items-center justify-center">
+            <i class="fa-solid fa-truck-fast text-[14px]" aria-hidden="true"></i>
+          </span>
+          <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-shell tracking-tight">SLS</span>
+        </a>
+      </div>
+
+      <!-- Center: Wide Search Field with Open Dropdown -->
+      <div class="relative flex-1 max-w-xl">
+        <div class="flex items-center bg-shell-surface border border-shell-border rounded-sm overflow-visible">
+          <span class="pl-3 pr-2 text-on-shell-muted" aria-hidden="true">
+            <i class="fa-solid fa-magnifying-glass text-[14px]"></i>
+          </span>
+          <input id="order-search-input" type="search" value="F-0012" placeholder="Buscar orden: número, teléfono o QR" aria-label="Buscar orden: número, teléfono o QR" class="w-full min-h-[44px] bg-transparent border-0 text-on-shell placeholder:text-on-shell-muted font-body text-body-md focus:ring-0">
+          <button type="button" aria-label="Escanear código QR" class="min-h-[44px] min-w-[44px] px-gutter-sm text-on-shell-muted hover:text-on-shell hover:bg-shell-border transition-colors duration-state-change cursor-pointer flex items-center justify-center">
+            <i class="fa-solid fa-qrcode text-[16px]" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <!-- Open Search Dropdown (3 Results + Ver todos los resultados) -->
+        <div id="search-dropdown" class="absolute left-0 right-0 top-full mt-1 bg-light-surface-container-lowest rounded shadow-lg z-40 overflow-hidden">
+          <div class="divide-y divide-light-outline-variant">
+            <a href="#orden-F-001234" class="min-h-[44px] px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm hover:bg-light-surface-container-low transition-colors duration-state-change">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary tabular-nums">No. F-001234</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface truncate">Tienda Caribe Express</span>
+              </div>
+              <div class="flex items-center gap-gutter-sm shrink-0">
+                <span data-design-text-token="label-md" class="inline-flex items-center gap-1 px-gutter-sm py-gutter-xs rounded-full bg-warning-tint text-on-warning-tint font-label text-label-md">
+                  <i class="fa-solid fa-clock text-[11px]" aria-hidden="true"></i>
+                  PENDIENTE
+                </span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">15/12/2026</span>
+              </div>
+            </a>
+
+            <a href="#orden-F-001235" class="min-h-[44px] px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm hover:bg-light-surface-container-low transition-colors duration-state-change">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary tabular-nums">No. F-001235</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface truncate">Farmacia Salud Total</span>
+              </div>
+              <div class="flex items-center gap-gutter-sm shrink-0">
+                <span data-design-text-token="label-md" class="inline-flex items-center gap-1 px-gutter-sm py-gutter-xs rounded-full bg-info-tint text-on-info-tint font-label text-label-md">
+                  <i class="fa-solid fa-motorcycle text-[11px]" aria-hidden="true"></i>
+                  ASIGNADA
+                </span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">15/12/2026</span>
+              </div>
+            </a>
+
+            <a href="#orden-F-001239" class="min-h-[44px] px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm hover:bg-light-surface-container-low transition-colors duration-state-change">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary tabular-nums">No. F-001239</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface truncate">Electro Hogar RD</span>
+              </div>
+              <div class="flex items-center gap-gutter-sm shrink-0">
+                <span data-design-text-token="label-md" class="inline-flex items-center gap-1 px-gutter-sm py-gutter-xs rounded-full bg-success-tint text-on-success-tint font-label text-label-md">
+                  <i class="fa-solid fa-circle-check text-[11px]" aria-hidden="true"></i>
+                  E. CLIENTE
+                </span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">14/12/2026</span>
+              </div>
+            </a>
+
+            <a href="#todos-resultados" class="min-h-[44px] px-gutter-md py-gutter-sm flex items-center justify-center gap-gutter-xs bg-light-surface-container-low text-on-primary-tint hover:bg-light-surface-container transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Ver todos los resultados</span>
+              <i class="fa-solid fa-arrow-right text-[12px]" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Modo práctica, Date/Time, User Menu, Cómo usarme -->
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <button id="practice-toggle" type="button" role="switch" aria-checked="false" class="min-h-[44px] inline-flex items-center gap-gutter-sm px-gutter-sm rounded-sm bg-shell-surface border border-shell-border hover:bg-shell-border transition-colors duration-state-change cursor-pointer">
+          <span id="practice-dot" class="w-3 h-3 rounded-full bg-on-shell-muted"></span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-shell">Modo práctica</span>
+        </button>
+
+        <div class="flex items-center gap-gutter-xs px-gutter-sm text-on-shell-muted">
+          <i class="fa-regular fa-clock text-[13px]" aria-hidden="true"></i>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums">15/12/2026 · 08:18 p. m.</span>
+        </div>
+
+        <button type="button" class="min-h-[44px] inline-flex items-center gap-gutter-sm px-gutter-sm rounded-sm hover:bg-shell-surface transition-colors duration-state-change cursor-pointer">
+          <i class="fa-solid fa-circle-user text-[18px] text-on-shell-muted" aria-hidden="true"></i>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-shell">Carlos Méndez</span>
+          <i class="fa-solid fa-chevron-down text-[11px] text-on-shell-muted" aria-hidden="true"></i>
+        </button>
+
+        <button type="button" aria-label="Cómo usarme" class="min-h-[44px] inline-flex items-center gap-gutter-xs px-gutter-sm rounded-sm bg-shell-surface border border-shell-border text-on-shell hover:bg-shell-border transition-colors duration-state-change cursor-pointer">
+          <i class="fa-solid fa-circle-question text-[15px]" aria-hidden="true"></i>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Cómo usarme</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Body Shell: 240px Dark Sidebar + Main Content -->
+    <div class="flex-1 flex min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+      <!-- Left Sidebar (240px, #212529) -->
+      <aside class="w-60 shrink-0 bg-shell-dark text-on-shell min-h-[1024px] flex flex-col justify-between border-r border-shell-border" data-stitch-vh="min-h-[1024px]===min-h-screen">
+        <nav aria-label="Menú lateral" class="p-gutter-sm flex flex-col gap-gutter-sm">
+
+          <!-- Active Item: Hoy -->
+          <a href="#hoy" aria-current="page" class="min-h-[44px] px-gutter-md rounded-sm bg-light-primary text-light-on-primary flex items-center gap-gutter-sm">
+            <i class="fa-solid fa-house text-[14px]" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Hoy</span>
+          </a>
+
+          <!-- Group 1 · ENTRADA -->
+          <div class="flex flex-col gap-gutter-xs">
+            <button type="button" data-group-toggle="g1" class="min-h-[44px] px-gutter-sm flex items-center justify-between text-on-shell-muted hover:text-on-shell cursor-pointer">
+              <span data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wide">1 · ENTRADA</span>
+              <i class="fa-solid fa-chevron-down text-[11px]" aria-hidden="true"></i>
+            </button>
+            <div id="g1" class="flex flex-col gap-gutter-xs">
+              <a href="#recibir" class="min-h-[44px] px-gutter-sm rounded-sm text-on-shell-muted hover:bg-shell-surface hover:text-on-shell flex items-center justify-between">
+                <span data-design-text-token="body-md" class="font-body text-body-md">Recibir paquetes</span>
+              </a>
+              <a href="#por-llegar" class="min-h-[44px] px-gutter-sm rounded-sm text-on-shell-muted hover:bg-shell-surface hover:text-on-shell flex items-center justify-between">
+                <span data-design-text-token="body-md" class="font-body text-body-md">Por llegar</span>
+                <span data-design-text-token="label-md" class="px-gutter-sm py-gutter-xs rounded-full bg-info-tint text-on-info-tint font-label text-label-md tabular-nums">12</span>
+              </a>
+              <a href="#api" class="min-h-[44px] px-gutter-sm rounded-sm text-on-shell-muted hover:bg-shell-surface hover:text-on-shell flex items-center justify-between">
+                <span data-design-text-token="body-md" class="font-body text-body-md">Llegadas por API</span>
+                <span data-design-text-token="label-md" class="px-gutter-sm py-gutter-xs rounded-full bg-info-tint text-on-info-tint font-label text-label-md tabular-nums">3</span>
+              </a>
+              <a href="#sincronizar" class="min-h-[44px] px-gutter-sm rounded-sm text-on-shell-muted hover:bg-shell-surface hover:text-on-shell flex items-center justify-between">
+                <span data-design-text-token="body-md" class="font-body text-body-md">Sincronizar facturas</span>
+              </a>
+              <a href="#ordenes-empresas" class="min-h-[44px] px-gutter-sm rounded-sm text-on-shell-muted hover:bg-shell-surface hover:text-on-shell flex items-center justify-between">
+                <span data-design-text-token="body-md" class="font-body text-body-md">Órdenes de empresas</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Group 2 · COORDINACIÓN -->
+          <div class="flex flex-col gap-gutter-xs">
+            <button type="button" data-group-toggle="g2" class="min-h-[44px] px-gutter-sm flex items-center justify-between text-on-shell-muted hover:text-on-shell cursor-pointer">
+              <span data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wide">2 · COORDINACIÓN</span>
+              <i class="fa-solid fa-chevron-down text-[11px]" aria-hidden="true"></i>
+            </button>
+            <div id="g2" class="flex flex-col gap-gutter-xs">
+              <a href="#sin-coordinar" class="min-h-[44px] px-gutter-sm rounded-sm text-on-shell-muted hover:bg-shell-surface hover:text-on-shell flex items-center justify-between">
+                <span data-design-text-token="body-md" class="font-body text-body-md">Sin coordinar</span>
+                <span data-design-text-token="label-md" class="px-gutter-sm py-gutter-xs rounded-full bg-warning-tint text-on-warning-tint font-label text-label-md tabular-nums">7</span>
+              </a>
+              <a href="#listas-ruta" class="min-h-[44px] px-gutter-sm rounded-sm text-on-shell-muted hover:bg-shell-surface hover:text-on-shell flex items-center justify-between">
+                <span data-design-text-token="body-md" class="font-body text-body-md">Listas por ruta</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Group 3 · RUTA -->
+          <div class="flex flex-col gap-gutter-xs">
+            <button type="button" data-group-toggle="g3" class="min-h-[44px] px-gutter-sm flex items-center justify-between text-on-shell-muted hover:text-on-shell cursor-pointer">
+              <span data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wide">3 · RUTA</span>
+              <i class="fa-solid fa-chevron-down text-[11px]" aria-hidden="true"></i>
+            </button>
+            <div id="g3" class="flex flex-col gap-gutter-xs">
+              <a href="#por-asignar" class="min-h-[44px] px-gutter-sm rounded-sm text-on-shell-muted hover:bg-shell-surface hover:text-on-shell flex items-center justify-between">
+                <span data-design-text-token="body-md" class="font-body text-body-md">Por asignar</span>
+                <span data-design-text-token="label-md" class="px-gutter-sm py-gutter-xs rounded-full bg-primary-tint text-on-primary-tint font-label text-label-md tabular-nums">18</span>
+              </a>
+              <a href="#asignar-escaner" class="min-h-[44px] px-gutter-sm rounded-sm text-on-shell-muted hover:bg-shell-surface hover:text-on-shell flex items-center justify-between">
+                <span data-design-text-token="body-md" class="font-body text-body-md">Asignar con escáner</span>
+              </a>
+              <a href="#en-la-calle" class="min-h-[44px] px-gutter-sm rounded-sm text-on-shell-muted hover:bg-shell-surface hover:text-on-shell flex items-center justify-between">
+                <span data-design-text-token="body-md" class="font-body text-body-md">En la calle</span>
+                <span data-design-text-token="label-md" class="px-gutter-sm py-gutter-xs rounded-full bg-info-tint text-on-info-tint font-label text-label-md tabular-nums">24</span>
+              </a>
+              <a href="#entregar-mensajero" class="min-h-[44px] px-gutter-sm rounded-sm text-on-shell-muted hover:bg-shell-surface hover:text-on-shell flex items-center justify-between">
+                <span data-design-text-token="body-md" class="font-body text-body-md">Entregar por un mensajero</span>
+              </a>
+              <a href="#nacional-terminal" class="min-h-[44px] px-gutter-sm rounded-sm text-on-shell-muted hover:bg-shell-surface hover:text-on-shell flex items-center justify-between">
+                <span data-design-text-token="body-md" class="font-body text-body-md">Nacional en terminal</span>
+                <span data-design-text-token="label-md" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface font-label text-label-md tabular-nums">2</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Group 4 · DEVOLUCIONES -->
+          <div class="flex flex-col gap-gutter-xs">
+            <button type="button" data-group-toggle="g4" class="min-h-[44px] px-gutter-sm flex items-center justify-between text-on-shell-muted hover:text-on-shell cursor-pointer">
+              <span data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wide">4 · DEVOLUCIONES</span>
+              <i class="fa-solid fa-chevron-down text-[11px]" aria-hidden="true"></i>
+            </button>
+            <div id="g4" class="flex flex-col gap-gutter-xs">
+              <a href="#por-revisar" class="min-h-[44px] px-gutter-sm rounded-sm text-on-shell-muted hover:bg-shell-surface hover:text-on-shell flex items-center justify-between">
+                <span data-design-text-token="body-md" class="font-body text-body-md">Por revisar</span>
+                <span data-design-text-token="label-md" class="px-gutter-sm py-gutter-xs rounded-full bg-danger-tint text-on-danger-tint font-label text-label-md tabular-nums">4</span>
+              </a>
+              <a href="#almacen" class="min-h-[44px] px-gutter-sm rounded-sm text-on-shell-muted hover:bg-shell-surface hover:text-on-shell flex items-center justify-between">
+                <span data-design-text-token="body-md" class="font-body text-body-md">Almacén</span>
+                <span data-design-text-token="label-md" class="px-gutter-sm py-gutter-xs rounded-full bg-warning-tint text-on-warning-tint font-label text-label-md tabular-nums">6</span>
+              </a>
+              <a href="#entregadas-comercio" class="min-h-[44px] px-gutter-sm rounded-sm text-on-shell-muted hover:bg-shell-surface hover:text-on-shell flex items-center justify-between">
+                <span data-design-text-token="body-md" class="font-body text-body-md">Entregadas al comercio</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Group 5 · CAJA -->
+          <div class="flex flex-col gap-gutter-xs">
+            <button type="button" data-group-toggle="g5" class="min-h-[44px] px-gutter-sm flex items-center justify-between text-on-shell-muted hover:text-on-shell cursor-pointer">
+              <span data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wide">5 · CAJA</span>
+              <i class="fa-solid fa-chevron-down text-[11px]" aria-hidden="true"></i>
+            </button>
+            <div id="g5" class="flex flex-col gap-gutter-xs">
+              <a href="#pagos-confirmar" class="min-h-[44px] px-gutter-sm rounded-sm text-on-shell-muted hover:bg-shell-surface hover:text-on-shell flex items-center justify-between">
+                <span data-design-text-token="body-md" class="font-body text-body-md">Pagos por confirmar</span>
+                <span data-design-text-token="label-md" class="px-gutter-sm py-gutter-xs rounded-full bg-warning-tint text-on-warning-tint font-label text-label-md tabular-nums">5</span>
+              </a>
+              <a href="#cobrar-mensajeros" class="min-h-[44px] px-gutter-sm rounded-sm text-on-shell-muted hover:bg-shell-surface hover:text-on-shell flex items-center justify-between">
+                <span data-design-text-token="body-md" class="font-body text-body-md">Cobrar a mensajeros</span>
+              </a>
+              <a href="#cobros-registrados" class="min-h-[44px] px-gutter-sm rounded-sm text-on-shell-muted hover:bg-shell-surface hover:text-on-shell flex items-center justify-between">
+                <span data-design-text-token="body-md" class="font-body text-body-md">Cobros registrados</span>
+              </a>
+              <a href="#cierre-dia" class="min-h-[44px] px-gutter-sm rounded-sm text-on-shell-muted hover:bg-shell-surface hover:text-on-shell flex items-center justify-between">
+                <span data-design-text-token="body-md" class="font-body text-body-md">Cierre del día</span>
+              </a>
+              <a href="#historial-cierres" class="min-h-[44px] px-gutter-sm rounded-sm text-on-shell-muted hover:bg-shell-surface hover:text-on-shell flex items-center justify-between">
+                <span data-design-text-token="body-md" class="font-body text-body-md">Historial de cierres</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Collapsed Groups 6-9 -->
+          <button type="button" data-group-toggle="g6" class="min-h-[44px] px-gutter-sm flex items-center justify-between text-on-shell-muted hover:text-on-shell cursor-pointer">
+            <span data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wide">6 · EMPRESAS</span>
+            <i class="fa-solid fa-chevron-right text-[11px]" aria-hidden="true"></i>
+          </button>
+          <button type="button" data-group-toggle="g7" class="min-h-[44px] px-gutter-sm flex items-center justify-between text-on-shell-muted hover:text-on-shell cursor-pointer">
+            <span data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wide">7 · MENSAJEROS</span>
+            <i class="fa-solid fa-chevron-right text-[11px]" aria-hidden="true"></i>
+          </button>
+          <button type="button" data-group-toggle="g8" class="min-h-[44px] px-gutter-sm flex items-center justify-between text-on-shell-muted hover:text-on-shell cursor-pointer">
+            <span data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wide">8 · REPORTES</span>
+            <i class="fa-solid fa-chevron-right text-[11px]" aria-hidden="true"></i>
+          </button>
+          <button type="button" data-group-toggle="g9" class="min-h-[44px] px-gutter-sm flex items-center justify-between text-on-shell-muted hover:text-on-shell cursor-pointer">
+            <span data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wide">9 · CONFIGURACIÓN</span>
+            <i class="fa-solid fa-chevron-right text-[11px]" aria-hidden="true"></i>
+          </button>
+        </nav>
+
+        <div class="p-gutter-md border-t border-shell-border">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-shell-muted">SLS Admin v2.18</span>
+        </div>
+      </aside>
+
+      <!-- Main Workspace -->
+      <main class="flex-1 min-w-0 p-gutter-lg flex flex-col gap-gutter-lg">
+
+        <!-- Title & Subtitle -->
+        <header class="flex flex-col gap-gutter-xs">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Hoy</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Lo que hay que atender ahora</p>
+        </header>
+
+        <!-- Top Grid: 4-col Counter Cards (left 8 cols) + Bot Alerts & Auto-Send (right 4 cols) -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-lg items-start">
+
+          <!-- 4-Column Grid of 8 Counter Cards (Order Counts Only, Never Money) -->
+          <section aria-label="Contadores operativos" class="xl:col-span-8 grid grid-cols-2 md:grid-cols-4 gap-gutter-md">
+            <!-- 1. Para recibir -->
+            <article class="bg-light-surface-container-lowest rounded shadow-sm p-gutter-md flex flex-col justify-between gap-gutter-md">
+              <div class="flex items-start justify-between gap-gutter-sm">
+                <div class="w-10 h-10 rounded bg-info-tint text-on-info-tint flex items-center justify-center shrink-0">
+                  <i class="fa-solid fa-box-open text-[16px]" aria-hidden="true"></i>
+                </div>
+                <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">12</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Para recibir</span>
+                <a href="#recibir" class="min-h-[44px] inline-flex items-center gap-1 text-light-primary hover:underline font-label text-label-md">
+                  <span data-design-text-token="label-md">Abrir</span>
+                  <i class="fa-solid fa-arrow-right text-[11px]" aria-hidden="true"></i>
+                </a>
+              </div>
+            </article>
+
+            <!-- 2. Sin coordinar -->
+            <article class="bg-light-surface-container-lowest rounded shadow-sm p-gutter-md flex flex-col justify-between gap-gutter-md">
+              <div class="flex items-start justify-between gap-gutter-sm">
+                <div class="w-10 h-10 rounded bg-warning-tint text-on-warning-tint flex items-center justify-center shrink-0">
+                  <i class="fa-solid fa-phone-slash text-[16px]" aria-hidden="true"></i>
+                </div>
+                <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">7</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Sin coordinar</span>
+                <a href="#sin-coordinar" class="min-h-[44px] inline-flex items-center gap-1 text-light-primary hover:underline font-label text-label-md">
+                  <span data-design-text-token="label-md">Abrir</span>
+                  <i class="fa-solid fa-arrow-right text-[11px]" aria-hidden="true"></i>
+                </a>
+              </div>
+            </article>
+
+            <!-- 3. Por asignar -->
+            <article class="bg-light-surface-container-lowest rounded shadow-sm p-gutter-md flex flex-col justify-between gap-gutter-md">
+              <div class="flex items-start justify-between gap-gutter-sm">
+                <div class="w-10 h-10 rounded bg-primary-tint text-on-primary-tint flex items-center justify-center shrink-0">
+                  <i class="fa-solid fa-route text-[16px]" aria-hidden="true"></i>
+                </div>
+                <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">18</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Por asignar</span>
+                <a href="#por-asignar" class="min-h-[44px] inline-flex items-center gap-1 text-light-primary hover:underline font-label text-label-md">
+                  <span data-design-text-token="label-md">Abrir</span>
+                  <i class="fa-solid fa-arrow-right text-[11px]" aria-hidden="true"></i>
+                </a>
+              </div>
+            </article>
+
+            <!-- 4. En la calle -->
+            <article class="bg-light-surface-container-lowest rounded shadow-sm p-gutter-md flex flex-col justify-between gap-gutter-md">
+              <div class="flex items-start justify-between gap-gutter-sm">
+                <div class="w-10 h-10 rounded bg-info-tint text-on-info-tint flex items-center justify-center shrink-0">
+                  <i class="fa-solid fa-motorcycle text-[16px]" aria-hidden="true"></i>
+                </div>
+                <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">24</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">En la calle</span>
+                <a href="#en-la-calle" class="min-h-[44px] inline-flex items-center gap-1 text-light-primary hover:underline font-label text-label-md">
+                  <span data-design-text-token="label-md">Abrir</span>
+                  <i class="fa-solid fa-arrow-right text-[11px]" aria-hidden="true"></i>
+                </a>
+              </div>
+            </article>
+
+            <!-- 5. Por revisar -->
+            <article class="bg-light-surface-container-lowest rounded shadow-sm p-gutter-md flex flex-col justify-between gap-gutter-md">
+              <div class="flex items-start justify-between gap-gutter-sm">
+                <div class="w-10 h-10 rounded bg-danger-tint text-on-danger-tint flex items-center justify-center shrink-0">
+                  <i class="fa-solid fa-rotate-left text-[16px]" aria-hidden="true"></i>
+                </div>
+                <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">4</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Por revisar</span>
+                <a href="#por-revisar" class="min-h-[44px] inline-flex items-center gap-1 text-light-primary hover:underline font-label text-label-md">
+                  <span data-design-text-token="label-md">Abrir</span>
+                  <i class="fa-solid fa-arrow-right text-[11px]" aria-hidden="true"></i>
+                </a>
+              </div>
+            </article>
+
+            <!-- 6. Pagos por confirmar -->
+            <article class="bg-light-surface-container-lowest rounded shadow-sm p-gutter-md flex flex-col justify-between gap-gutter-md">
+              <div class="flex items-start justify-between gap-gutter-sm">
+                <div class="w-10 h-10 rounded bg-warning-tint text-on-warning-tint flex items-center justify-center shrink-0">
+                  <i class="fa-solid fa-building-columns text-[16px]" aria-hidden="true"></i>
+                </div>
+                <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">5</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Pagos por confirmar</span>
+                <a href="#pagos-confirmar" class="min-h-[44px] inline-flex items-center gap-1 text-light-primary hover:underline font-label text-label-md">
+                  <span data-design-text-token="label-md">Abrir</span>
+                  <i class="fa-solid fa-arrow-right text-[11px]" aria-hidden="true"></i>
+                </a>
+              </div>
+            </article>
+
+            <!-- 7. Incidencias de pago -->
+            <article class="bg-light-surface-container-lowest rounded shadow-sm p-gutter-md flex flex-col justify-between gap-gutter-md">
+              <div class="flex items-start justify-between gap-gutter-sm">
+                <div class="w-10 h-10 rounded bg-danger-tint text-on-danger-tint flex items-center justify-center shrink-0">
+                  <i class="fa-solid fa-triangle-exclamation text-[16px]" aria-hidden="true"></i>
+                </div>
+                <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">2</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Incidencias de pago</span>
+                <a href="#incidencias" class="min-h-[44px] inline-flex items-center gap-1 text-light-primary hover:underline font-label text-label-md">
+                  <span data-design-text-token="label-md">Abrir</span>
+                  <i class="fa-solid fa-arrow-right text-[11px]" aria-hidden="true"></i>
+                </a>
+              </div>
+            </article>
+
+            <!-- 8. Por liquidar -->
+            <article class="bg-light-surface-container-lowest rounded shadow-sm p-gutter-md flex flex-col justify-between gap-gutter-md">
+              <div class="flex items-start justify-between gap-gutter-sm">
+                <div class="w-10 h-10 rounded bg-success-tint text-on-success-tint flex items-center justify-center shrink-0">
+                  <i class="fa-solid fa-file-invoice text-[16px]" aria-hidden="true"></i>
+                </div>
+                <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">9</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Por liquidar</span>
+                <a href="#por-liquidar" class="min-h-[44px] inline-flex items-center gap-1 text-light-primary hover:underline font-label text-label-md">
+                  <span data-design-text-token="label-md">Abrir</span>
+                  <i class="fa-solid fa-arrow-right text-[11px]" aria-hidden="true"></i>
+                </a>
+              </div>
+            </article>
+          </section>
+
+          <!-- Right Column: Alertas del bot + Envío automático -->
+          <aside class="xl:col-span-4 flex flex-col gap-gutter-md">
+            <!-- Card: Alertas del bot (3 items) -->
+            <article class="bg-light-surface-container-lowest rounded shadow-sm p-gutter-md flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <i class="fa-solid fa-robot text-[16px] text-light-primary" aria-hidden="true"></i>
+                  <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Alertas del bot</h2>
+                </div>
+                <span data-design-text-token="label-md" class="inline-flex items-center gap-1 px-gutter-sm py-gutter-xs rounded-full bg-warning-tint text-on-warning-tint font-label text-label-md">
+                  <i class="fa-solid fa-bell text-[11px]" aria-hidden="true"></i>
+                  3 nuevas
+                </span>
+              </header>
+
+              <ul class="divide-y divide-light-outline-variant">
+                <li class="py-gutter-sm flex items-start gap-gutter-sm">
+                  <i class="fa-brands fa-whatsapp text-[16px] text-success mt-0.5 shrink-0" aria-hidden="true"></i>
+                  <div class="flex flex-col gap-gutter-xs min-w-0">
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Cliente de F-001234 solicitó cambio de horario para la tarde.</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">15/12/2026 · 08:05 p. m.</span>
+                  </div>
+                </li>
+                <li class="py-gutter-sm flex items-start gap-gutter-sm">
+                  <i class="fa-solid fa-location-dot text-[15px] text-light-error mt-0.5 shrink-0" aria-hidden="true"></i>
+                  <div class="flex flex-col gap-gutter-xs min-w-0">
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Dirección incompleta en orden F-001241 (Sector Los Prados).</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">15/12/2026 · 07:42 p. m.</span>
+                  </div>
+                </li>
+                <li class="py-gutter-sm flex items-start gap-gutter-sm">
+                  <i class="fa-solid fa-comment-dots text-[15px] text-light-primary mt-0.5 shrink-0" aria-hidden="true"></i>
+                  <div class="flex flex-col gap-gutter-xs min-w-0">
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">5 clientes confirmaron recepción automática por WhatsApp.</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">15/12/2026 · 07:10 p. m.</span>
+                  </div>
+                </li>
+              </ul>
+            </article>
+
+            <!-- Card: Envío automático -->
+            <article class="bg-light-surface-container-lowest rounded shadow-sm p-gutter-md flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <i class="fa-solid fa-paper-plane text-[15px] text-light-primary" aria-hidden="true"></i>
+                  <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Envío automático</h2>
+                </div>
+                <span data-design-text-token="label-md" class="inline-flex items-center gap-1 px-gutter-sm py-gutter-xs rounded-full bg-success-tint text-on-success-tint font-label text-label-md">
+                  <i class="fa-solid fa-circle-check text-[11px]" aria-hidden="true"></i>
+                  Activo
+                </span>
+              </header>
+
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                Notificaciones automáticas de ruta y confirmación de entrega por WhatsApp.
+              </p>
+
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-md" class="inline-flex items-center gap-1 px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-md">
+                  <i class="fa-solid fa-lock text-[11px]" aria-hidden="true"></i>
+                  Solo administradores
+                </span>
+                <button type="button" disabled class="min-h-[44px] px-gutter-md rounded-sm bg-light-surface-container text-light-on-surface-variant cursor-not-allowed inline-flex items-center gap-gutter-xs">
+                  <i class="fa-solid fa-sliders text-[13px]" aria-hidden="true"></i>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Deshabilitado: solo administradores</span>
+                </button>
+              </div>
+            </article>
+          </aside>
+
+        </div>
+
+        <!-- Full-Width Card: Todas las órdenes -->
+        <section class="bg-light-surface-container-lowest rounded shadow-sm p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Todas las órdenes</h2>
+
+            <!-- Date Range & Dropdown Filters -->
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <div class="min-h-[44px] inline-flex items-center gap-gutter-sm px-gutter-md rounded-sm bg-light-surface-container-low border border-light-outline-variant">
+                <i class="fa-regular fa-calendar text-[14px] text-light-on-surface-variant" aria-hidden="true"></i>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface tabular-nums">01/12/2026 - 15/12/2026</span>
+              </div>
+
+              <select aria-label="Coordinación WhatsApp" class="min-h-[44px] rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                <option>Coordinación WhatsApp: Todas</option>
+                <option>Confirmadas por WhatsApp</option>
+                <option>Pendientes de respuesta</option>
+              </select>
+
+              <select aria-label="Filtros de pago" class="min-h-[44px] rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                <option>Filtros de pago: Todos</option>
+                <option>Efectivo contra entrega</option>
+                <option>Transferencia confirmada</option>
+              </select>
+            </div>
+          </header>
+
+          <!-- Status Filter Chips (Always Icon + Text) -->
+          <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Filtrar por estado">
+            <button type="button" class="min-h-[44px] inline-flex items-center gap-gutter-xs px-gutter-md rounded-full bg-warning-tint text-on-warning-tint font-label text-label-md cursor-pointer">
+              <i class="fa-solid fa-clock text-[12px]" aria-hidden="true"></i>
+              <span data-design-text-token="label-md">PENDIENTE</span>
+            </button>
+            <button type="button" class="min-h-[44px] inline-flex items-center gap-gutter-xs px-gutter-md rounded-full bg-info-tint text-on-info-tint font-label text-label-md cursor-pointer">
+              <i class="fa-solid fa-motorcycle text-[12px]" aria-hidden="true"></i>
+              <span data-design-text-token="label-md">ASIGNADA</span>
+            </button>
+            <button type="button" class="min-h-[44px] inline-flex items-center gap-gutter-xs px-gutter-md rounded-full bg-success-tint text-on-success-tint font-label text-label-md cursor-pointer">
+              <i class="fa-solid fa-circle-check text-[12px]" aria-hidden="true"></i>
+              <span data-design-text-token="label-md">E. CLIENTE</span>
+            </button>
+            <button type="button" class="min-h-[44px] inline-flex items-center gap-gutter-xs px-gutter-md rounded-full bg-primary-tint text-on-primary-tint font-label text-label-md cursor-pointer">
+              <i class="fa-solid fa-box-open text-[12px]" aria-hidden="true"></i>
+              <span data-design-text-token="label-md">RECIBIDA</span>
+            </button>
+            <button type="button" class="min-h-[44px] inline-flex items-center gap-gutter-xs px-gutter-md rounded-full bg-light-surface-container text-light-on-surface font-label text-label-md cursor-pointer">
+              <i class="fa-solid fa-warehouse text-[12px]" aria-hidden="true"></i>
+              <span data-design-text-token="label-md">EN ALMACEN</span>
+            </button>
+            <button type="button" class="min-h-[44px] inline-flex items-center gap-gutter-xs px-gutter-md rounded-full bg-warning-tint text-on-warning-tint font-label text-label-md cursor-pointer">
+              <i class="fa-solid fa-rotate-left text-[12px]" aria-hidden="true"></i>
+              <span data-design-text-token="label-md">DEVUELTA AL COMERCIO</span>
+            </button>
+            <button type="button" class="min-h-[44px] inline-flex items-center gap-gutter-xs px-gutter-md rounded-full bg-danger-tint text-on-danger-tint font-label text-label-md cursor-pointer">
+              <i class="fa-solid fa-ban text-[12px]" aria-hidden="true"></i>
+              <span data-design-text-token="label-md">ANULADA</span>
+            </button>
+          </div>
+
+          <!-- Orders Table (No Action Buttons: Each Row Opens the Order Card) -->
+          <div class="w-full overflow-x-auto rounded border border-light-outline-variant">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                <tr>
+                  <th scope="col" class="px-gutter-md py-gutter-sm"><span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">No.</span></th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm"><span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Empresa</span></th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm"><span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Cliente</span></th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm"><span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Estado</span></th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm"><span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Método</span></th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm"><span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Mensajero</span></th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-outline-variant">
+                <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change cursor-pointer">
+                  <td class="px-gutter-md py-gutter-md"><a href="#orden-F-001234" data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary hover:underline tabular-nums">F-001234</a></td>
+                  <td class="px-gutter-md py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Tienda Caribe Express</span></td>
+                  <td class="px-gutter-md py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Laura Mejía · RD$ 1,250.00</span></td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <span data-design-text-token="label-md" class="inline-flex items-center gap-1 px-gutter-sm py-gutter-xs rounded-full bg-warning-tint text-on-warning-tint font-label text-label-md">
+                      <i class="fa-solid fa-clock text-[11px]" aria-hidden="true"></i>
+                      PENDIENTE
+                    </span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Efectivo</span></td>
+                  <td class="px-gutter-md py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Sin asignar</span></td>
+                </tr>
+                <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change cursor-pointer">
+                  <td class="px-gutter-md py-gutter-md"><a href="#orden-F-001235" data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary hover:underline tabular-nums">F-001235</a></td>
+                  <td class="px-gutter-md py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Farmacia Salud Total</span></td>
+                  <td class="px-gutter-md py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">José Ramírez · RD$ 2,400.00</span></td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <span data-design-text-token="label-md" class="inline-flex items-center gap-1 px-gutter-sm py-gutter-xs rounded-full bg-info-tint text-on-info-tint font-label text-label-md">
+                      <i class="fa-solid fa-motorcycle text-[11px]" aria-hidden="true"></i>
+                      ASIGNADA
+                    </span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Transferencia</span></td>
+                  <td class="px-gutter-md py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Luis Cabrera</span></td>
+                </tr>
+                <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change cursor-pointer">
+                  <td class="px-gutter-md py-gutter-md"><a href="#orden-F-001236" data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary hover:underline tabular-nums">F-001236</a></td>
+                  <td class="px-gutter-md py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Electro Hogar RD</span></td>
+                  <td class="px-gutter-md py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Ana Castillo · RD$ 3,850.00</span></td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <span data-design-text-token="label-md" class="inline-flex items-center gap-1 px-gutter-sm py-gutter-xs rounded-full bg-success-tint text-on-success-tint font-label text-label-md">
+                      <i class="fa-solid fa-circle-check text-[11px]" aria-hidden="true"></i>
+                      E. CLIENTE
+                    </span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Efectivo</span></td>
+                  <td class="px-gutter-md py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Pedro Núñez</span></td>
+                </tr>
+                <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change cursor-pointer">
+                  <td class="px-gutter-md py-gutter-md"><a href="#orden-F-001237" data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary hover:underline tabular-nums">F-001237</a></td>
+                  <td class="px-gutter-md py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Moda Urbana SRL</span></td>
+                  <td class="px-gutter-md py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Miguelina Ortiz · RD$ 980.00</span></td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <span data-design-text-token="label-md" class="inline-flex items-center gap-1 px-gutter-sm py-gutter-xs rounded-full bg-primary-tint text-on-primary-tint font-label text-label-md">
+                      <i class="fa-solid fa-box-open text-[11px]" aria-hidden="true"></i>
+                      RECIBIDA
+                    </span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Efectivo</span></td>
+                  <td class="px-gutter-md py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Sin asignar</span></td>
+                </tr>
+                <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change cursor-pointer">
+                  <td class="px-gutter-md py-gutter-md"><a href="#orden-F-001238" data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary hover:underline tabular-nums">F-001238</a></td>
+                  <td class="px-gutter-md py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Suplidora Central</span></td>
+                  <td class="px-gutter-md py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Roberto Díaz · RD$ 1,750.00</span></td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <span data-design-text-token="label-md" class="inline-flex items-center gap-1 px-gutter-sm py-gutter-xs rounded-full bg-danger-tint text-on-danger-tint font-label text-label-md">
+                      <i class="fa-solid fa-ban text-[11px]" aria-hidden="true"></i>
+                      ANULADA
+                    </span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Transferencia</span></td>
+                  <td class="px-gutter-md py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">N/A</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const toggle = document.getElementById('practice-toggle');
+      const dot = document.getElementById('practice-dot');
+      if (toggle && dot) {
+        toggle.addEventListener('click', () => {
+          const checked = toggle.getAttribute('aria-checked') === 'true';
+          toggle.setAttribute('aria-checked', String(!checked));
+          dot.classList.toggle('bg-warning', !checked);
+          dot.classList.toggle('bg-on-shell-muted', checked);
+        });
+      }
+
+      document.querySelectorAll('[data-group-toggle]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-group-toggle');
+          const panel = document.getElementById(id);
+          if (panel) panel.hidden = !panel.hidden;
+        });
+      });
+    })();
+  </script>
+
+
+
+</body></html>
