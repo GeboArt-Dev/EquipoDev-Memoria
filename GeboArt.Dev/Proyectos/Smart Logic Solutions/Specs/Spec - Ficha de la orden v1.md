@@ -502,6 +502,61 @@ Todos son **propuesta**. «Texto actual» indica lo que hay hoy cuando existe. L
 | T-F62 | No hay conversación del bot con este cliente | Estado vacío de Datos y conversación | — |
 | T-F63 | Esta orden todavía no está en ninguna liquidación | Estado vacío de Liquidación | — |
 | T-F90 | Ficha de la orden · Ficha: ver liquidación | Nombres de las casillas de permiso | — |
+| T-F91 | Cargando la orden… | Estado de carga de la Ficha y de cada pestaña | — |
+| T-F92 | No se pudo cargar la orden. | Error sin mensaje del servidor, ruta faltante o línea de tiempo sin armar | — |
+| T-F93 | No se pudo cargar la orden. Revisa tu conexión e intenta de nuevo. | Fallo de red al abrir la Ficha | — |
+| T-F94 | No se pudo cargar esta sección. | Error en una pestaña | — |
+| T-F95 | Reintentar | Botón en los errores de carga | — |
+| T-F96 | No tienes permiso para ver la Ficha de esta orden. | Sin permiso (403 o número sin permiso) | — |
+| T-F97 | Sin permiso | Título del aviso de falta de permiso | — |
+| T-F98 | No se pudo abrir la Ficha · Esta orden no tiene un identificador válido. Recarga la página e intenta de nuevo. | Fila sin id interno válido | — |
+| T-F99 | No se pudo abrir la Ficha · Falta un componente de la página. Recarga con Ctrl+F5 e intenta de nuevo. | Bootstrap no cargó | — |
+| T-F100 | La orden se actualizó. | Aviso tras una acción que cambió la orden | — |
+| T-F101 | Orden | Título mientras llega el título del servidor (T-F01) | — |
+| T-F102 | Resumen de la orden · Estado de la orden: · Acciones por etapa · Secciones de la orden | Nombres accesibles (solo lector de pantalla) | — |
+| T-F103 | Entrada · Coordinación · Ruta · Pago · Caja · Devolución · Empresa | Títulos de los grupos de acciones | — |
+| T-F104 | Línea de tiempo · Pago y cobros · Entrega y devoluciones · Datos y conversación · Liquidación | Pestañas | — |
+| T-F105 | Método: sin registrar | Chip y detalle de método sin registrar (T-F06) | — |
+| T-F106 | La caja lo trata como efectivo | Ayuda del chip de método sin registrar | — |
+| T-F107 | Método de pago: efectivo · transferencia · efectivo y transferencia | Chip de método | — |
+| T-F108 | Transferencia pendiente de validar · confirmada · no recibida | Chip de transferencia | — |
+| T-F109 | Posible conflicto de pago · Hay una incidencia de pago abierta | Chip ámbar y su ayuda | — |
+| T-F110 | El bot no coordina esta orden | Ayuda del chip «Sin bot» | — |
+| T-F111 | Sin empresa · Domicilio · Nacional | Chips de empresa y tipo cuando el servidor no los manda | — |
+| T-F112 | Efectivo · Transferencia · Efectivo y transferencia · Pendiente de validar · Confirmada · No recibida | Valores de método y de estado de transferencia en Pago y cobros | — |
+| T-F113 | Método de pago · Método · Efectivo · Transferencia · Origen · Quién · Cuándo · Motivo de la corrección | Pago y cobros: historial del método | — |
+| T-F114 | Transferencias · Monto · Estado · Informó · Cuándo informó · Confirmó · Cuándo confirmó · Dónde se confirmó · La marcó como no recibida · Cuándo · Motivo · Anulada | Pago y cobros: transferencias | — |
+| T-F115 | La transferencia sí llegó · Quién · Cuándo · Monto · Dónde · Motivo | Pago y cobros: transferencia que sí llegó | — |
+| T-F116 | Incidencias de pago · Caso · Estado · Motivo · Abierta · Resuelta por · Cuándo se resolvió | Pago y cobros: incidencias | — |
+| T-F117 | Pago aplicado por reasignación · Monto · Evento · Quién · Cuándo | Pago y cobros: pago aplicado | — |
+| T-F118 | Cobros en caja · Cobró · Fecha de cobro · Recepción · Recibió · Monto · Anulación | Pago y cobros: cobros (solo administrador) | — |
+| T-F119 | Comprobantes · Comprobante · Ver comprobante · (pestaña nueva) | Pago y cobros: comprobantes | — |
+| T-F120 | Asignaciones · Mensajero · Fecha · Asignó · Estado · Fecha del estado | Entrega y devoluciones: asignaciones | — |
+| T-F121 | Entrega · Estado · Fecha · La marcó | Entrega y devoluciones: entrega | — |
+| T-F122 | Devoluciones · Mensajero · Motivo · Nota · Estado · Pedida · Recibida en almacén · Entregada al comercio · Recibió en el comercio | Entrega y devoluciones: devoluciones | — |
+| T-F123 | Datos del cliente · Cliente · Teléfono · Dirección · Provincia · Terminal · Ruta · Empresa · Ubicación del pin | Datos y conversación: datos | — |
+| T-F124 | Conversación con el bot | Datos y conversación: eventos del bot | — |
+| T-F125 | Liquidación · Número · Fecha · Generada por · Estado de facturación · Factura SLS · Cobro de la factura SLS · Comprobante fiscal | Pestaña Liquidación | — |
+| T-F126 | Abrir la Ficha de la orden {número} | Ayuda y nombre accesible del número clicable | — |
+| T-F127 | No se pudo abrir la acción | Título del aviso al fallar el lanzamiento de una acción (también cuando la acción no tiene lanzador) | — |
+| T-F128 | Esta pantalla todavía no cargó «{nombre}». Recarga la página e intenta de nuevo. | Acción de Inicio lanzada fuera de Inicio | — |
+| T-F129 | Esta pantalla no está disponible desde aquí. | Pantalla destino inexistente | — |
+| T-F130 | Ocurrió un error inesperado. Recarga la página e intenta de nuevo. | Excepción al lanzar una acción | — |
+| T-F131 | Corregir método de pago · Pausar el bot · Devolver · Pagos por confirmar · Almacén | Nombres que se insertan en «{nombre}» del aviso anterior | — |
+| T-F132 | Busca la orden {número} · No pudimos dejar la pantalla lista. Escribe el número de la orden en esta pantalla. | Pantalla destino sin el campo esperado | — |
+| T-F133 | Orden {número} | Título del aviso al llegar a una pantalla destino | — |
+| T-F134 | Pulsa Enter para recibirla. | Destino Recibir paquete | — |
+| T-F135 | Elige el mensajero y pulsa Enter para asignarla. | Destino Asignar y Asignación nacional | — |
+| T-F136 | Pulsa Enter para quitarla. | Destino Quitar | — |
+| T-F137 | Pulsa Enter para recibir el dinero. | Destino Recibir cobro | — |
+| T-F138 | Abre «Recepciones de hoy» para anular el cobro. | Destino Anular cobro | — |
+| T-F139 | Búscala en Inicio E. para editarla. | Destino Editar | — |
+| T-F140 | Usa «Contactar» en la fila de esta orden. | Destino Contactar sin celular | — |
+| T-F141 | No encontramos la orden {número}. Puede haberse eliminado. | Orden inexistente (servidor) | — |
+| T-F142 | No se pudo cargar la Ficha de la orden. Intenta de nuevo. | Error genérico del servidor | — |
+| T-F143 | Indica el tipo de orden (D o E) y su número interno. | Entrada no válida del servidor; la vista no la muestra y usa «No se pudo cargar la orden.» | — |
+
+Los T-F91 a T-F143 son textos que la implementación ya mostraba y que el dueño aprobó el 16/12/2026 (QA-3), con tuteo y «Ficha» con mayúscula. Quedaron fuera por decisión del dueño: «No se pudo abrir la Ficha: falta la ruta del servidor.», «No se pudo armar la línea de tiempo en esta pantalla.» y «Esta acción todavía no se puede lanzar desde la Ficha.».
 
 Los motivos T-F50 a T-F80 son la versión legible de las reglas actuales del servidor; si el ADR encuentra que una regla dice otra cosa, el texto se ajusta y vuelve a aprobación.
 

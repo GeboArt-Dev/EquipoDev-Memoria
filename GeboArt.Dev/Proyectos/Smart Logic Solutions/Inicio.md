@@ -1,4 +1,4 @@
----
+﻿---
 tipo: indice
 proyecto: Smart Logic Solutions
 tags: [smart-logic-solutions, indice]
@@ -262,6 +262,7 @@ Repo: `D:\GeboArt.Dev\Smart Logic Soluctions (SLS)`.
 - [[Proyectos/Smart Logic Solutions/Fixes/Fix - 290 chips WhatsApp sin cero]] - los chips de Coordinación WhatsApp de la Consulta ocultan los de conteo 0 (issue #290, v2.31.4), sin commit
 - [[Proyectos/Smart Logic Solutions/Fixes/Fix - Facturas ya pagadas con pago parcial]] - la fila «Facturas ya pagadas» cuenta también las órdenes con pago parcial (migración 063, issue #294, v2.32.1), sin commit
 - [[Proyectos/Smart Logic Solutions/Fixes/Fix - Si llego envia Recibir pago]] - «La transferencia sí llegó» y el motivo de «No recibida» ya no son formularios anidados en Recibir dinero: no registran el cobro (issue #295, v2.33.1), sin commit
+- [[Proyectos/Smart Logic Solutions/Fixes/Fix - Confirmar entrega movil]] - #301: botones de Entregar y Devolver justo bajo el contenido en el celular (v2.33.2)
 - [[Proyectos/Smart Logic Solutions/QA/QA - Bloqueo edicion ordenes liquidadas]] - QA 2.25.2 issue #258 (APROBADO con observacion H1; C# 2983/0, JS 1171/0)
 - [[Proyectos/Smart Logic Solutions/QA/QA - Forma de pago real al entregar]] - QA 2.29.0 feature forma de pago real al entregar (RECHAZADO en la 1a ronda; APROBADO tras correcciones: C# 3159/0, JS 1251/0, integracion 76/0, migracion 13/0 con 059 antes que 058)
 - [[GeboArt.Dev/Proyectos/Smart Logic Solutions/QA/Revision - Forma de pago real al entregar|Revision - Forma de pago real al entregar]] — revisión de código del ADR 019: pasada 1 con cambios requeridos y pasada 2 APROBADO (15/12/2026)
@@ -269,4 +270,4 @@ Repo: `D:\GeboArt.Dev\Smart Logic Soluctions (SLS)`.
 - [[Proyectos/Smart Logic Solutions/QA/QA - 290 chips WhatsApp sin cero]] - QA 2.31.4 issue #290 (APROBADO; C# 3277/0, JS 1291/0)
 - [[Proyectos/Smart Logic Solutions/QA/QA - Transferencia si llego y asignacion con recepcion]] - QA 2.33.0 #295 y #297 ronda 2 (APROBADO; ronda 1 RECHAZADO por B1 E69 corregido; C# 3306/0, JS 1349/0, LocalDB 064 18/0 y 065 14/0)
 - [[Proyectos/Smart Logic Solutions/QA/QA - Si llego envia Recibir pago]] - QA 2.33.1 #295 ronda 1 (APROBADO; C# 3306/0, JS 1355/0; FA-1 a FA-5 fallan con el codigo de development; obs. M1-M3)
-- [[Proyectos/Smart Logic Solutions/QA/QA - Ficha de la orden v1]] - QA 2.34.0 #298 F2-1 ronda 1 (RECHAZADO; C# 3321/0, JS 1393/0 con 4 todo, LocalDB 066 9/0; QA-1 tabla de origen no se refresca, QA-2 sin WATraza en Cierre de caja, QA-3 textos sin aprobar)
+- [[Proyectos/Smart Logic Solutions/QA/QA - Ficha de la orden v1]] - QA 2.34.0 #298 F2-1 ronda 2 APROBADO (ronda 1 RECHAZADO; C# 3321/0, JS 1393/0 con 4 todo, LocalDB 066 9/0; QA-1 tabla de origen no se refresca, QA-2 sin WATraza en Cierre de caja, QA-3 textos sin aprobar)

@@ -7,7 +7,7 @@ issue: "#298"
 fase: "F2-1"
 version_objetivo: 2.34.0
 fecha: 2026-12-16
-veredicto: RECHAZADO
+veredicto: APROBADO (ronda 2)
 ---
 
 # QA - Ficha de la orden v1
@@ -117,3 +117,28 @@ Pruebas añadidas (solo tests): `Tests/Ficha/orden-ficha-integracion.test.js` (c
 ## Documentación
 
 README actualizado: sección 23 con `### 📦 Nuevas Capacidades y Cambios (Ficha de la orden v1)` y `### 🔧 Referencia Técnica de Funciones y Hooks` (13 identificadores).
+
+---
+
+## Ronda 2 (16/12/2026): **APROBADO**
+
+| Bug | Resultado | Evidencia |
+|---|---|---|
+| QA-1 refresco de la tabla de origen | CORREGIDO | `Orden_Ficha.js:46-56`: oyente común de `slsOrdenCambiada` (recarga DataTables visibles con origen remoto) y `SLS_Ficha.alCambiar` usado en Recepción, Pagos, Listas por ruta, Sin coordinar y Verificar con el banco; pruebas reales en `orden-ficha-integracion.test.js` |
+| QA-2 módulos fuera de Inicio | CORREGIDO | `SLS_Ficha.asegurar` (`Orden_Ficha.js:29-38`) carga bajo demanda 9 módulos con URL versionada de `_Layout` (`SLS_FICHA.modulos`); prueba real |
+| QA-3 textos | CORREGIDO | T-F91 a T-F143 en Spec §8; textos quitados ausentes del código; prueba real |
+
+Regresiones revisadas: `@Html.AntiForgeryToken()` (`_Layout.cshtml:294-295`) va solo para Interno con Ficha, fuera de formularios; `Global.tokenAntiforgery()` toma el primer input, y todos los de una misma respuesta llevan el mismo valor. La carga bajo demanda evita repetir módulos ya presentes (`!w[n]`); si luego un parcial vuelve a ejecutar el mismo script ya ocurre hoy en cada navegación del panel. Sin hallazgos nuevos.
+
+Suites: MSBuild Debug sin errores; C# **3321/0**; JS **1398 aprobados, 0 fallidos, 1 todo** (solo QA-4). VERSION y Web.config sin tocar.
+
+Seguimiento (no bloquea): M-1 (CONTACTAR/EDITAR), M-2 / QA-4 (4 listas sin enlace), acciones `HA_*` (DEV_ACEPTAR, DEV_RECHAZAR, RECIBIR_ALMACEN, DEVOLVER_COMERCIO) fuera de Inicio. La prueba en navegador de la sección anterior sigue pendiente (añadir: abrir la Ficha con recarga completa en `/Cierre_Caja/...` y comprobar que la Línea de tiempo carga; confirmar que el refresco de la tabla al cerrar funciona y que no hay doble inicialización tras visitar Inicio).
+
+---
+
+## Ronda 3 (commit 7a78906, compuerta de contenido de la 066): **APROBADO**
+
+- `migracion_066.ps1` en LocalDB desechable (`qa066_a`, base limpia): **14 OK, 0 FALLAS**. Casos nuevos M7 (texto de development: `CREATE PROCEDURE`, LF, espacios al final), M8 (CRLF + `CREATE PROCEDURE`), M9 (lógica distinta aborta con 51461 y no sobrescribe), M9b (down con texto ajeno aborta con 51462) y M10 (restaurado el texto, el up pasa). Up repetido (M2, M6) y down (M4, M5) correctos.
+- La normalización (sin CR, desde `[dbo].[sp_...]`, recortado, SHA2_256) es textualmente idéntica en `066…up.sql`, `066…down.sql` y `066_ficha_orden_previa.sql` (misma suma de las líneas de normalización). El hash `D21B0FAE…85BC` coincide con el texto pre-066 normalizado (M7/M8 pasan) y `AFC1F355…9112` con el de la 066 (`_previa.sql` da OK).
+- Observación: `066_ficha_orden_casos.sql` no limpia sus fixtures (`F066-*`); una segunda ejecución sobre la misma base falla por clave duplicada (`UX_DELIVERY_DEVOLUCION_ABIERTA`). Es de uso único por base desechable; no afecta a la migración. Mejora opcional: limpiar `F066%` al inicio.
+- MSBuild Debug sin errores; C# **3321/0**; JS **1402 aprobados, 0 fallidos, 1 todo** (QA-4).

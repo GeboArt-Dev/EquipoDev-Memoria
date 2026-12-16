@@ -373,6 +373,7 @@ Rutas en `_ConfiguracionRutas.cshtml`: `API_URLS.orden_ficha = { ficha, lineaTie
 | N.º | Uso |
 |---|---|
 | 51110 | validación en los SP de lectura (reutilizado) |
+| 51451 | la orden no existe (solo en los SP de pestañas `sp_Orden_Ficha_Pago/Entrega/Liquidacion`; E1 devuelve 0 filas y el servidor responde `NO_EXISTE`) |
 | 51461 | compuertas y poscondición del `up` de la 066 |
 | 51462 | compuerta del `down` |
 
