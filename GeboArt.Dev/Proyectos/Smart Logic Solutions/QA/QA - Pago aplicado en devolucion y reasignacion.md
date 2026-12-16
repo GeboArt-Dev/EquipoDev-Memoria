@@ -153,3 +153,153 @@ Sin archivos de prueba nuevos en esta ronda. Se reutilizaron `Tests/PagoAplicado
 ### Línea para `Inicio.md`
 
 `- [[QA - Pago aplicado en devolucion y reasignacion]] - ronda 2 RECHAZADO: salto del permiso D-5 con tipoFactura terminado en tabulador (#287)`
+
+---
+
+## Ronda 3 (15/12/2026)
+
+**Veredicto: APROBADO.** Los 3 Bloqueantes, los 2 Importantes de código y los 2 Menores de la revisión de la ronda 2 están cerrados y revalidados contra la spec y el ADR 020. Quedan solo pendientes de entorno (S-29, Q-5) y la enmienda del ADR por el architect.
+
+### Ejecución
+
+| Suite | Resultado |
+|---|---|
+| C# (`pruebas.ps1`) | RESULTADOS QA: 3293 APROBADOS, 0 FALLIDOS (EXIT=0) |
+| JS (`node --test Tests/`) | 1319 pass, 0 fail |
+| Migración 062 (`migracion_062.ps1`) sobre `qa062_r3`, restaurada del respaldo limpio 001-061 sin 062 | MIGRACION 062: 16 OK, 0 FALLAS (M0 a M8: up, up repetido, down, 19 objetos restaurados textualmente incluido `sp_Entrega_Domicilio_Liquidacion_Detallada`, up, columnas de los SP, casos SQL, compuertas 51443 y 51442) |
+| Casos SQL `062_pago_aplicado_casos.sql` (dentro de M6) | CASOS 062: 70 OK, 0 FALLAS (S-01 a S-32 con S-20i, S-20j y S-32 a-f) |
+| Concurrencia `concurrencia_062.ps1` sobre `qa062_r3` (6 vueltas por escenario) | CONCURRENCIA 062: 4 OK, 0 FALLAS (A, B, C y D) |
+
+Entorno: `qa062_r3` es una base nueva restaurada de `%TEMP%\qa062_limpia.bak` (no se reutilizó la copia del dev). `git diff --numstat`: ningún archivo con reescritura completa por finales de línea.
+
+### Salto del permiso D-5 (comprobado explícitamente)
+
+Se invocó `ReglasPagoAplicado` compilada con un usuario interno que solo tiene `FACTURA_ENVIOS_ASIGNAR`:
+
+| tipoFactura | TipoAsignacionValido | Permiso |
+|---|---|---|
+| `ENVIOS`, `envios`, `ENVIOS` + espacios finales | válido, normalizado a `ENVIOS` | concedido (Envíos no mueve pago aplicado) |
+| `ENVIOS` + `\t`, `\n`, `\r\n`, NBSP, U+2003 | inválido | `VALIDACION` "Tipo de factura no válido." antes del permiso |
+| espacio inicial + `ENVIOS`, `DELIVERY` + `\t` o NBSP, `null`, `X` | inválido | `VALIDACION` |
+| `funcion`: `1`, `1 `, `1\t` | válidas, el SP recibe `1` | |
+| `funcion`: `1x`, `11`, vacía, nula, `0`, `4` | inválidas | `VALIDACION` "Función no válida." |
+
+El controlador (individual y masiva) pasa al SP el tipo normalizado; C# y SQL toman la misma rama. Test_PA062_01b lo cubre y está en verde.
+
+### Verificación de hallazgos previos
+
+| Hallazgo | Resultado |
+|---|---|
+| R2-1 [Alto] salto D-5 con tabulador, salto de línea, NBSP | Cerrado (tabla anterior). |
+| R2-2 [Bloq. reviewer] D-6: entregar, quitar, asignar a otro, entregar daba `METODO_YA_REGISTRADO` | Cerrado: índice FINAL solo `TIPO='D'`, nuevo índice ENTREGA para `E`; S-32 a-f en verde. |
+| R2-3 [Bloq. reviewer] objeto 26 `sp_Entrega_Domicilio_Liquidacion_Detallada` sin redefinir | Cerrado: redefinido (TOTAL descuenta NO_COBRADO, columnas DEVUELTA_COMERCIO y NO_COBRADO), restaurado textualmente por el down, S-20i y S-20j en verde; la tabla de Registrar liquidación rotula "Devuelta al comercio" y "No cobrado". |
+| F-1 pestaña «En almacén» | Cerrado como modal en Consulta (la pantalla `/Almacen_Devoluciones` ya no existe desde #231): endpoint `Home/Devoluciones_En_Almacen` (POST, antiforgery, permiso de recibir en almacén, 403 sin permiso), modal con `aria-live`, `aria-busy`, carga, vacío, error y sin permiso; 3 tests JS. |
+| Menor: Devolver al comercio exige último evento `C` | Cerrado (casos SQL en verde). |
+| Menor: README 3293 | Cerrado: 3293 en los 3 sitios, 1319 JS y cifras de LocalDB (16, 70, 4) coinciden con esta ronda. No se modificó. |
+
+### Tabla de verificación (cambios respecto a la ronda 2)
+
+Las filas no listadas conservan OK (S-01 a S-26, S-28, S-31, JS y C# repetidos en limpio).
+
+| Criterio Gherkin | Test asociado | Resultado |
+|---|---|---|
+| HU-8 E4 Interno sin permiso no asigna (D-5, sin salto por caracteres) | C# `Test_PA062_01b`; verificación directa de la tabla anterior | OK |
+| HU-3 E1/E2 y D-6 reasignación tras entrega previa | S-05, S-06, S-32 a-f | OK |
+| HU-3 E4 y F-1 Consulta muestra pago aplicado y saldo; paquetes en almacén | JS `F-1` (3 tests), `WA_Pago_Aplicado`; C# `Pagos_Aplicados` | OK |
+| D-2/D-3 Devuelta al comercio en liquidación con envío (pantalla Registrar incluida) | S-17 a S-21, S-20i, S-20j; JS "Detallada" | OK |
+| Concurrencia S-27 A a D | `concurrencia_062.ps1` | OK |
+| HU-9 Bot | Fuera de alcance (D-7) | N/A |
+
+### Bugs encontrados
+
+Ninguno nuevo bloqueante.
+
+1. **[Info] Pendientes de entorno:** S-29 (copia de development con K-FD19101057) y Q-5 (navegador: verificación visual, 5 estados de interfaz y WCAG 2.1 AA, incluido el modal nuevo) tras el despliegue a development. Las pantallas no son analíticas, no requieren gráficas.
+2. **[Info] Orden de la carrera S-27 D:** Devolver ganó siempre; el orden contrario no está probado.
+3. **[Info] ADR 020 por enmendar (architect):** el índice FINAL pasa a solo `D`, existe el índice ENTREGA, F-1 se resolvió como modal de Consulta y el objeto 26 sí aplica.
+4. **[Info] Decisión del dueño por confirmar:** `FACTURA_ENVIOS_ASIGNAR` basta para asignar ENVIOS (heredado de la ronda 2).
+
+### Archivos de prueba
+
+Sin archivos de prueba nuevos en esta ronda; se reutilizaron `migracion_062.ps1` y `concurrencia_062.ps1` (solo LocalDB, bases `qa062_*`, fuera del CI). README sin cambios: las cifras ya coinciden.
+
+### Línea para `Inicio.md`
+
+`- [[QA - Pago aplicado en devolucion y reasignacion]] - ronda 3 APROBADO: 3293 C#, 1319 JS, 062 en limpio 16 OK, casos 70 OK, concurrencia 4 OK (#287)`
+
+---
+
+## Ronda 4 (15/12/2026)
+
+**Veredicto: APROBADO.** Revalidado todo contra la spec y el ADR 020 (sección 0 y Enmienda 1) sobre el código actual sin cambios de producción desde la ronda 3. Sin bugs nuevos. Pendientes solo de entorno (S-29, Q-5) y de ratificación de la Enmienda 1.
+
+### Ejecución
+
+| Suite | Resultado |
+|---|---|
+| C# (`pruebas.ps1`) | RESULTADOS QA: 3293 APROBADOS, 0 FALLIDOS (EXIT=0) |
+| JS (`node --test Tests/`) | 1319 pass, 0 fail |
+| `migracion_062.ps1` sobre `qa062_r4`, restaurada de `%TEMP%\qa062_limpia.bak` (001-061, sin 062; verificado 0 objetos de la 062 antes) | MIGRACION 062: 16 OK, 0 FALLAS (M0 a M8: up, up repetido, down, 19 objetos restaurados textualmente, up, columnas de los SP, casos, compuertas 51442 y 51443) |
+| Casos SQL (dentro de M6) | CASOS 062: 70 OK, 0 FALLAS (S-01 a S-32) |
+| `concurrencia_062.ps1` sobre `qa062_r4` (6 vueltas por escenario) | CONCURRENCIA 062: 4 OK, 0 FALLAS (A, B, C, D) |
+
+`git diff --numstat`: ningún archivo con reescritura completa; `Home_Administrador.cshtml` con 1 línea insertada.
+
+### Salto del permiso D-5 (verificación directa contra `CapaNegocio.dll` compilada)
+
+Usuario interno solo con `FACTURA_ENVIOS_ASIGNAR`:
+
+| tipoFactura | TipoAsignacionValido | Permiso |
+|---|---|---|
+| `ENVIOS`, `envios`, `ENVIOS` + espacios finales | válido, normalizado `ENVIOS` | concedido |
+| `ENVIOS` + TAB, LF, CRLF, NBSP, U+2003 | inválido | no llega al permiso; el controlador responde `VALIDACION` |
+| espacio + `ENVIOS`, `DELIVERY` + TAB o NBSP, `null`, `X` | inválido | `VALIDACION` |
+
+`funcion`: `1`, `1 `, `1<TAB>`, `1<LF>`, `1<NBSP>` se normalizan a `1` (al SP llega `1`); `1x`, `11`, vacía, nula, `0`, `4` son inválidas. El controlador valida `funcion` y `tipoFactura` antes del 403, y pasa los valores normalizados al SP en la acción individual y en la masiva. Test_PA062_01b cubre estos casos y está en verde.
+
+### Verificación de hallazgos previos
+
+| Hallazgo | Resultado |
+|---|---|
+| R2-1 salto D-5 por tabulador, salto de línea, NBSP | Cerrado (tabla anterior). |
+| R2-2 D-6 entregar, quitar, asignar, entregar | Cerrado: índice FINAL solo `D`, índice ENTREGA para `E`; S-32 a-f OK. |
+| R2-3 objeto 26 `sp_Entrega_Domicilio_Liquidacion_Detallada` | Cerrado: redefinido y restaurado textualmente por el down; S-20i y S-20j OK. |
+| F-1 | Cerrado como modal en Consulta, endpoint `HomeController.Devoluciones_En_Almacen` (POST, antiforgery); documentado en la Enmienda 1 del ADR y en las notas de frontend. |
+| Devolver al comercio exige último evento `C` | Cerrado. |
+| README | 3293 C# y 1319 JS coinciden con esta ronda; no se modificó. |
+
+### Tabla de verificación
+
+Todas las filas de las rondas 2 y 3 se repitieron sobre base limpia y conservan OK (S-01 a S-32, concurrencia A-D, C#, JS).
+
+| Criterio Gherkin | Test asociado | Resultado |
+|---|---|---|
+| HU-1 Recibir en almacén conservando el pago; P-6 K-FD19101057 (estructura) | S-01 a S-04 | OK |
+| HU-2 / D-3 El mensajero de la devolución no debe; recibe el pago como transferencia si se devuelve al comercio | S-17 a S-19 | OK |
+| HU-3 Reasignar con el pago aplicado; D-6 | S-05, S-06, S-32 a-f; C# `Pagos_Aplicados` | OK |
+| HU-4 / HU-5 Entregar con pago aplicado, total y parcial (D-1, P-2) | S-09 a S-14 | OK |
+| HU-6 Transferencia por confirmar al devolver | S-07, S-27 A | OK |
+| HU-7 Varias devoluciones, una sola transferencia | S-08, S-27 B | OK |
+| HU-8 Accesos indebidos, D-5 en el servidor | S-15, S-16; C# `Test_PA062_01b`; verificación directa | OK |
+| HU-10 Visibilidad en Caja; F-1 Consulta | S-22 a S-26; JS `F-1`, `WA_Pago_Aplicado` | OK |
+| D-2 Devuelta al comercio en liquidación con envío | S-20, S-20i, S-20j, S-21; JS "Detallada" | OK |
+| D-4 «No recibida» sin cambios (51415 / 51435) | S-28, S-31 | OK |
+| Concurrencia S-27 A a D | `concurrencia_062.ps1` | OK |
+| HU-9 Bot | Fuera de alcance (D-7) | N/A |
+
+### Bugs encontrados
+
+Ninguno nuevo.
+
+1. **[Info] Pendientes de entorno:** S-29 (copia de development con K-FD19101057) y Q-5 (navegador: verificación visual, 5 estados de interfaz, WCAG 2.1 AA, incluido el modal de F-1). Pantallas no analíticas, sin gráficas.
+2. **[Info] S-27 D:** solo se probó el orden en que Devolver gana; el contrario no está probado.
+3. **[Info] Enmienda 1 del ADR 020** pendiente de ratificación del architect y del dueño.
+4. **[Info] Decisión del dueño por confirmar:** `FACTURA_ENVIOS_ASIGNAR` basta para asignar ENVIOS.
+
+### Archivos de prueba
+
+Sin archivos nuevos. README sin cambios: las cifras ya coinciden.
+
+### Línea para `Inicio.md`
+
+`- [[QA - Pago aplicado en devolucion y reasignacion]] - ronda 4 APROBADO: 3293 C#, 1319 JS, 062 en limpio 16 OK, casos 70 OK, concurrencia 4 OK, salto D-5 cerrado (#287)`

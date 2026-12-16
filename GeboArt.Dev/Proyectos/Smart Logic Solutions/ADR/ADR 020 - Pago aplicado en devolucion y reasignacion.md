@@ -757,3 +757,15 @@ Rama sugerida `feat/287-pago-aplicado-devolucion` desde `development` (tras `git
   - **P-C** Al explicarle D-4: confirmar que la devuelta al comercio sigue sin admitir «No recibida» (51435).
 
 ADR listo para aprobación del dueño.
+
+---
+
+## Enmienda 1 (rondas 2 y 3 de QA/revision) - APROBADA por el dueño (15/12/2026)
+
+Esta enmienda recoge lo implementado en la migracion 062 y sustituye lo indicado en §5.1, §5.8, E3, §7.1 (D-5), F-1 y B-10.
+
+1. **Indices unicos de evento (D-6, S-32).** `UX_CAJA_PAGO_APLICADO_EVENTO_FINAL (TRANSFERENCIA_ID) WHERE TIPO='D'` (solo devolucion final). Para la reasignacion (TIPO='E') existe `UX_CAJA_PAGO_APLICADO_EVENTO_ENTREGA (TRANSFERENCIA_ID, ASIGNACION_NUEVA_ID) WHERE TIPO='E'`. El CATCH de duplicado captura el indice ENTREGA para E y FINAL para D. Casos SQL S-32 a-f.
+2. **Permiso de asignar por tipo (D-5).** El servidor normaliza `tipoFactura` a un valor cerrado (`ReglasPagoAplicado.TipoAsignacionValido`: TrimEnd(' ') y lista blanca DELIVERY/ENVIOS, otro valor da VALIDACION antes del permiso) y pasa ese valor normalizado al SP, de modo que C# y SQL toman la misma rama. `funcion` solo admite 1, 2 o 3. DELIVERY exige FACTURA_DELIVERY_ASIGNAR o HOME_ADMINISTRATIVO; ENVIOS acepta ademas FACTURA_ENVIOS_ASIGNAR (**confirmado por el dueño el 15/12/2026**).
+3. **F-1 como modal de Consulta.** No existe `Almacen_DevolucionesController` ni pestaña «En almacén»: se implementa como modal «Paquetes en el almacén» en Consulta, con endpoint POST `HomeController.Devoluciones_En_Almacen` (antiforgery, permiso de recibir en almacén, salida escapada). Muestra Pago aplicado y Saldo por cobrar.
+4. **Objeto 26.** `sp_Entrega_Domicilio_Liquidacion_Detallada` se redefine con `fn_Pago_Aplicado_Servicio`; el down la restaura a su definicion pre062 (casos S-20i y S-20j).
+5. **Devolver al comercio** exige que el ultimo evento de la asignacion sea C.

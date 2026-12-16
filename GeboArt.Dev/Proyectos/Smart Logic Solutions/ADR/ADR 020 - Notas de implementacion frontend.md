@@ -14,7 +14,7 @@ Editados (CapaPresentacionAdmin): `WA_Chips.js`, `WA_Traza.js`, `Home_A/Devoluci
 Pruebas: `Tests/PagoAplicado/pago-aplicado-frontend.test.js` (22) y el fixture `contrato_cliente_servidor.json` (lecturas de `Pagos_Aplicados`).
 
 ## Desviaciones y decisiones
-- El ADR nombra `Almacen_Devoluciones*.js` y un controlador propio; en el codigo real son `Devolucion_Reglas.js`, `Home_A_Almacen_Accion.js` y acciones de HomeController. No hay pestana "En almacen" ni endpoint Listar expuesto a la UI.
+- Enmendado (ADR 020 Enmienda 1): F-1 se implementa como modal «Paquetes en el almacén» en Consulta, con endpoint POST `HomeController.Devoluciones_En_Almacen`; los archivos reales son `Devolucion_Reglas.js` y `Home_A_Almacen_Accion.js`. No hay controlador propio ni pestaña.
 - `data-codigo` se agrega al final de los atributos del boton de almacen porque pruebas existentes fijan el orden de `data-nf` y `title`.
 - `HA_Error_Asignar` distingue 403 `SIN_PERMISO` (aviso de permiso) de 403 de sesion (`Global.manejarError403`).
 - Chips nuevos en cian y gris, sin rojo ni verde (RN-15).
