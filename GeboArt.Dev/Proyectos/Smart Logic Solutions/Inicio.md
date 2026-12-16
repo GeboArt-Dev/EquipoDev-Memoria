@@ -90,6 +90,7 @@ Repo: `D:\GeboArt.Dev\Smart Logic Soluctions (SLS)`.
 - [[GeboArt.Dev/Proyectos/Smart Logic Solutions/Decisiones/Decision - Frontend cierre con autorizacion|Decision - Frontend cierre con autorizacion]] — issue #122: pantallas del ADR 011 (aviso de cierre existente, modal de autorización, historial con estados y auditoría, ticket único con resumen/detalle, conciliación, Torre, novedades 2.12.0); 2058 C# y 512 node en verde; 6 desviaciones del UX/ADR (12/12/2026)
 
 ## Aprendizaje
+- [[Proyectos/Smart Logic Solutions/Aprendizaje/Aprendizaje - Transferencia marcada No recibida por error]]
 
 ## Pendientes
 - [[Seguimiento - Fase 1 issues GitHub]] — Fase 0 con #11, #19 y #23 en curso; Fases 1-6 creadas en GitHub (#35-#45, #49-#74) por milestone, con avance por código (09/12/2026)
@@ -239,6 +240,7 @@ Repo: `D:\GeboArt.Dev\Smart Logic Soluctions (SLS)`.
 - [[QA/Review - Limite JSON rango amplio]] - Review #222 (v2.21.2): APROBADO tras integrar development
 - [[Proyectos/Smart Logic Solutions/Fixes/Fix - 231 recepcion almacen en orden]] - #231 la recepción en almacén se hace desde la orden (se quita /Almacen_Devoluciones), sin migración, sin commit
 - [[Proyectos/Smart Logic Solutions/QA/QA - 231 recepcion almacen en orden]] - QA #231 (APROBADO; C# 2827/0, JS 1104/0)
+- [[Proyectos/Smart Logic Solutions/QA/QA - Facturas ya pagadas con pago parcial]] - QA #294 ronda 1 (APROBADO; JS 1330/0, LocalDB 8/8 y 6/6)
 - [[Proyectos/Smart Logic Solutions/Fixes/Fix - XSS consulta de entregas 234]] - #234 XSS almacenado en las tablas del Inicio (v2.22.3, categoría Seguridad en novedades), sin commit
 - [[Proyectos/Smart Logic Solutions/Fixes/Fix - regresion 120 jquery]] - regresion del #120 (v2.23.1): jQuery se carga al final y 3 JS usaban $ al evaluarse (Devolver de la fila y Mensajeros), sin commit
 - [[Proyectos/Smart Logic Solutions/Fixes/Fix - Traza E37 ruta desconocida]] - traza del bot mostraba R? en E37 (payload sin ruta/siguiente; v2.23.3), sin commit
@@ -251,6 +253,7 @@ Repo: `D:\GeboArt.Dev\Smart Logic Soluctions (SLS)`.
 - [[Proyectos/Smart Logic Solutions/Fixes/Fix - Bloqueo edicion ordenes liquidadas]] - una orden liquidada o facturada no se edita (SP migracion 055 + lapiz deshabilitado), issue #258, sin commit
 - [[Proyectos/Smart Logic Solutions/Fixes/Fix - 280 filtros de pago compactos]] - filtros Método/Transferencia/incidencia en un solo control «Filtros de pago» (issue #280, v2.31.3), sin commit
 - [[Proyectos/Smart Logic Solutions/Fixes/Fix - 290 chips WhatsApp sin cero]] - los chips de Coordinación WhatsApp de la Consulta ocultan los de conteo 0 (issue #290, v2.31.4), sin commit
+- [[Proyectos/Smart Logic Solutions/Fixes/Fix - Facturas ya pagadas con pago parcial]] - la fila «Facturas ya pagadas» cuenta también las órdenes con pago parcial (migración 063, issue #294, v2.32.1), sin commit
 - [[Proyectos/Smart Logic Solutions/QA/QA - Bloqueo edicion ordenes liquidadas]] - QA 2.25.2 issue #258 (APROBADO con observacion H1; C# 2983/0, JS 1171/0)
 - [[Proyectos/Smart Logic Solutions/QA/QA - Forma de pago real al entregar]] - QA 2.29.0 feature forma de pago real al entregar (RECHAZADO en la 1a ronda; APROBADO tras correcciones: C# 3159/0, JS 1251/0, integracion 76/0, migracion 13/0 con 059 antes que 058)
 - [[GeboArt.Dev/Proyectos/Smart Logic Solutions/QA/Revision - Forma de pago real al entregar|Revision - Forma de pago real al entregar]] — revisión de código del ADR 019: pasada 1 con cambios requeridos y pasada 2 APROBADO (15/12/2026)
