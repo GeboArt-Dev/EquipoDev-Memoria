@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+
+<html lang="es-DO"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Inicio A. - Facturación Entrega Domicilio</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "border": "#dee2e6",
+            "surface-tint": "#0057ce",
+            "surface-dim": "#d8d9e5",
+            "surface-bright": "#faf8ff",
+            "surface-container-high": "#e6e7f3",
+            "on-primary": "#ffffff",
+            "on-background": "#191b24",
+            "whatsapp-gray-bg": "#f3f4f6",
+            "background": "#faf8ff",
+            "secondary-container": "#d8e1ea",
+            "error-container": "#ffdad6",
+            "whatsapp-teal-text": "#0f766e",
+            "whatsapp-teal-bg": "#f0fdfa",
+            "on-secondary-fixed": "#141d23",
+            "whatsapp-amber-bg": "#fefce8",
+            "info": "#0dcaf0",
+            "on-surface": "#191b24",
+            "light": "#f8f9fa",
+            "on-tertiary-container": "#ffffff",
+            "whatsapp-cyan-text": "#0e7490",
+            "tertiary": "#a63b00",
+            "tertiary-fixed-dim": "#ffb599",
+            "whatsapp-indigo-text": "#4338ca",
+            "primary": "#0057cd",
+            "warning": "#ffc107",
+            "whatsapp-green-text": "#15803d",
+            "on-secondary-fixed-variant": "#3f484f",
+            "primary-fixed": "#dae2ff",
+            "whatsapp-indigo-bg": "#eef2ff",
+            "whatsapp-red-text": "#b91c1c",
+            "on-tertiary": "#ffffff",
+            "secondary-fixed-dim": "#bfc8d0",
+            "whatsapp-cyan-bg": "#ecfeff",
+            "whatsapp-gray-text": "#4b5563",
+            "inverse-surface": "#2d3039",
+            "surface-container-low": "#f2f3ff",
+            "on-tertiary-fixed-variant": "#7f2b00",
+            "primary-container": "#0d6efd",
+            "on-primary-container": "#ffffff",
+            "outline-variant": "#c2c6d8",
+            "tertiary-container": "#cf4b00",
+            "outline": "#727787",
+            "on-tertiary-fixed": "#370e00",
+            "tertiary-fixed": "#ffdbce",
+            "dark-footer": "#343a40",
+            "on-primary-fixed": "#001946",
+            "whatsapp-amber-text": "#a16207",
+            "danger": "#dc3545",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-highest": "#e1e2ee",
+            "primary-fixed-dim": "#b1c5ff",
+            "whatsapp-blue-bg": "#eff6ff",
+            "whatsapp-green-bg": "#ecfdf3",
+            "surface-container": "#ecedf9",
+            "error": "#ba1a1a",
+            "secondary-fixed": "#dbe4ed",
+            "on-error": "#ffffff",
+            "on-error-container": "#93000a",
+            "dark": "#212529",
+            "inverse-on-surface": "#eff0fc",
+            "surface-variant": "#e1e2ee",
+            "on-primary-fixed-variant": "#00419e",
+            "inverse-primary": "#b1c5ff",
+            "on-secondary": "#ffffff",
+            "secondary": "#575f67",
+            "surface": "#faf8ff",
+            "whatsapp-blue-text": "#1d4ed8",
+            "on-secondary-container": "#5b646b",
+            "success": "#198754",
+            "on-surface-variant": "#424655",
+            "whatsapp-red-bg": "#fef2f2"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-xl": "2rem",
+            "margin": "0.5rem",
+            "space-sm": "0.5rem",
+            "gutter": "0.5rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "space-md": "1rem"
+          },
+          "fontFamily": {
+            "mono-data": [
+              "\"SFMono-Regular, Menlo, Monaco, Consolas, monospace\""
+            ],
+            "body-sm": [
+              "\"system-ui, -apple-system, sans-serif\""
+            ],
+            "table-cell": [
+              "\"system-ui, -apple-system, sans-serif\""
+            ],
+            "menu-group": [
+              "\"system-ui, -apple-system, sans-serif\""
+            ],
+            "table-header": [
+              "\"system-ui, -apple-system, sans-serif\""
+            ],
+            "body-md": [
+              "\"system-ui, -apple-system, sans-serif\""
+            ],
+            "headline-lg": [
+              "\"system-ui, -apple-system, sans-serif\""
+            ]
+          },
+          "fontSize": {
+            "mono-data": [
+              "0.875rem",
+              {
+                "lineHeight": "1.2",
+                "fontWeight": "400"
+              }
+            ],
+            "body-sm": [
+              "0.875rem",
+              {
+                "lineHeight": "1.4",
+                "fontWeight": "400"
+              }
+            ],
+            "table-cell": [
+              "0.82rem",
+              {
+                "lineHeight": "1.2",
+                "fontWeight": "400"
+              }
+            ],
+            "menu-group": [
+              "0.75rem",
+              {
+                "letterSpacing": "0.5px",
+                "fontWeight": "700"
+              }
+            ],
+            "table-header": [
+              "0.75rem",
+              {
+                "letterSpacing": "0.5px",
+                "fontWeight": "700"
+              }
+            ],
+            "body-md": [
+              "1rem",
+              {
+                "lineHeight": "1.5",
+                "fontWeight": "400"
+              }
+            ],
+            "headline-lg": [
+              "1.2rem",
+              {
+                "lineHeight": "1.5",
+                "fontWeight": "700"
+              }
+            ]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface-container-lowest text-on-surface font-body-sm text-body-sm antialiased">
+<!-- TopNavBar -->
+<header class="fixed top-0 left-0 right-0 z-50 flex justify-between items-center px-4 h-16 w-full bg-dark shadow-sm">
+<div class="flex items-center gap-3">
+<div class="w-52 hidden lg:flex flex-col justify-center">
+<span class="font-headline-lg text-headline-lg font-bold text-on-primary tracking-tight leading-none">LOGO</span>
+<span class="text-[10px] text-surface-variant tracking-wider mt-0.5">EMPRESA DE MENSAJERÍA</span>
+</div>
+<div class="flex lg:hidden flex-col justify-center mr-2">
+<span class="font-headline-lg text-headline-lg font-bold text-on-primary tracking-tight leading-none">LOGO</span>
+</div>
+<button aria-label="Alternar menú" class="p-2 rounded-lg text-surface-variant hover:bg-inverse-surface hover:text-on-primary active:scale-95 transition-all duration-150" id="sidebarToggle" type="button">
+<span class="material-symbols-outlined text-[20px]">menu</span>
+</button>
+<label class="hidden sm:inline-flex items-center gap-2 cursor-pointer ml-2 select-none">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-9 h-5 bg-inverse-surface rounded-full peer peer-checked:bg-primary-container relative transition-colors after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-on-primary after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-4"></div>
+<span class="font-body-sm text-body-sm text-surface-variant">Modo práctica</span>
+</label>
+<div class="hidden md:flex items-center gap-1.5 ml-4 px-2.5 py-1 rounded-lg bg-inverse-surface/60 text-surface-variant font-mono-data text-mono-data">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+<span>16/12/2026 | 10:42:15 a. m.</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button aria-label="Usuario administrador" class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-inverse-surface text-on-primary hover:bg-secondary active:scale-95 transition-all duration-150 font-body-sm text-body-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">account_circle</span>
+<span>Usuario Demo</span>
+<span class="material-symbols-outlined text-[16px]">arrow_drop_down</span>
+</button>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-16 bottom-0 z-40 flex flex-col justify-between w-56 bg-dark shadow-sm transition-transform duration-200 -translate-x-full lg:translate-x-0" id="sideNav">
+<nav class="flex-1 overflow-y-auto py-3 px-2 space-y-0.5">
+<a class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-surface-variant hover:bg-inverse-surface hover:text-on-primary active:scale-95 transition-all duration-150 font-body-sm text-body-sm" href="#">
+<span class="material-symbols-outlined text-[18px]">monitoring</span>
+<span>Torre de control</span>
+</a>
+<a class="flex items-center justify-between px-3 py-2 rounded-lg text-surface-variant hover:bg-inverse-surface hover:text-on-primary active:scale-95 transition-all duration-150 font-body-sm text-body-sm" href="#"><span class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px] text-primary">home</span><span>Operaciones</span></span><span class="material-symbols-outlined text-[16px]">expand_more</span></a><div class="ml-4 pl-2 border-l border-secondary space-y-0.5"><a class="flex items-center gap-2.5 px-3 py-1.5 rounded-lg text-surface-variant hover:bg-inverse-surface hover:text-on-primary active:scale-95 transition-all duration-150 font-body-sm text-body-sm" href="#"><span class="material-symbols-outlined text-[16px]">format_list_numbered</span><span>Por pasos</span></a><a class="flex items-center gap-2.5 px-3 py-1.5 rounded-lg text-surface-variant hover:bg-inverse-surface hover:text-on-primary active:scale-95 transition-all duration-150 font-body-sm text-body-sm" href="#"><span class="material-symbols-outlined text-[16px]">qr_code_scanner</span><span>Recibir paquetes</span></a><a class="flex items-center gap-2.5 px-3 py-1.5 rounded-lg bg-inverse-surface/70 text-on-primary font-bold active:scale-95 transition-all duration-150 font-body-sm text-body-sm" href="#"><span class="material-symbols-outlined text-[16px]">two_wheeler</span><span>Asignar mensajeros</span></a><a class="flex items-center justify-between px-3 py-1.5 rounded-lg text-surface-variant hover:bg-inverse-surface hover:text-on-primary active:scale-95 transition-all duration-150 font-body-sm text-body-sm" href="#"><span class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[16px]">payments</span><span>Pagos por confirmar</span></span><span class="px-1.5 py-0.5 text-[11px] font-bold rounded-full bg-danger text-on-primary leading-none">5</span></a></div>
+<a class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-surface-variant hover:bg-inverse-surface hover:text-on-primary active:scale-95 transition-all duration-150 font-body-sm text-body-sm" href="#">
+<span class="material-symbols-outlined text-[18px]">local_shipping</span>
+<span>Inicio E.</span>
+</a>
+<a class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-surface-variant hover:bg-inverse-surface hover:text-on-primary active:scale-95 transition-all duration-150 font-body-sm text-body-sm" href="#">
+<span class="material-symbols-outlined text-[18px] text-danger">pending_actions</span>
+<span>Sin coordinar</span>
+</a>
+<a class="flex items-center justify-between px-3 py-2 rounded-lg text-surface-variant hover:bg-inverse-surface hover:text-on-primary active:scale-95 transition-all duration-150 font-body-sm text-body-sm" href="#">
+<span class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[18px]">assessment</span>
+<span>Reportes</span>
+</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</a>
+<a class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-surface-variant hover:bg-inverse-surface hover:text-on-primary active:scale-95 transition-all duration-150 font-body-sm text-body-sm" href="#">
+<span class="material-symbols-outlined text-[18px]">payments</span>
+<span>Liquidación</span>
+</a>
+<a class="flex items-center justify-between px-3 py-2 rounded-lg text-surface-variant hover:bg-inverse-surface hover:text-on-primary active:scale-95 transition-all duration-150 font-body-sm text-body-sm" href="#">
+<span class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[18px]">receipt_long</span>
+<span>Facturación</span>
+</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</a>
+<a class="flex items-center justify-between px-3 py-2 rounded-lg text-surface-variant hover:bg-inverse-surface hover:text-on-primary active:scale-95 transition-all duration-150 font-body-sm text-body-sm" href="#">
+<span class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[18px]">point_of_sale</span>
+<span>Cierre Caja</span>
+</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</a>
+<a class="flex items-center justify-between px-3 py-2 rounded-lg text-surface-variant hover:bg-inverse-surface hover:text-on-primary active:scale-95 transition-all duration-150 font-body-sm text-body-sm" href="#">
+<span class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[18px]">settings</span>
+<span>Opciones</span>
+</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</a>
+<div class="pt-3 mt-3 border-t border-inverse-surface">
+<a class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-surface-variant hover:bg-inverse-surface hover:text-on-primary active:scale-95 transition-all duration-150 font-body-sm text-body-sm" href="#">
+<span class="material-symbols-outlined text-[18px] text-warning">inventory_2</span>
+<span>Entregas</span>
+</a>
+<a class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-surface-variant hover:bg-inverse-surface hover:text-on-primary active:scale-95 transition-all duration-150 font-body-sm text-body-sm" href="#">
+<span class="material-symbols-outlined text-[18px] text-success">history</span>
+<span>Historial</span>
+</a>
+<a class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-surface-variant hover:bg-inverse-surface hover:text-on-primary active:scale-95 transition-all duration-150 font-body-sm text-body-sm" href="#">
+<span class="material-symbols-outlined text-[18px] text-primary">help</span>
+<span>Cómo usarme</span>
+</a>
+</div>
+</nav>
+<div class="bg-dark-footer px-3 py-2.5 flex items-center gap-2 text-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[16px]">info</span>
+<span>v2.23.4</span>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="pt-16 lg:pl-56 min-h-screen bg-surface-container-lowest">
+<div class="px-3 py-3 max-w-full">
+<div class="bg-surface-container-lowest rounded-lg shadow-sm border border-border">
+<!-- 1. Cabecera de tarjeta con nav-pills -->
+<div class="px-4 py-3 bg-surface-container-lowest border-b border-border flex flex-wrap items-center justify-between gap-2">
+<div class="flex flex-wrap items-center gap-1.5" role="tablist"><button class="px-3 py-1.5 rounded-lg text-secondary hover:bg-light font-body-sm text-body-sm inline-flex items-center gap-1.5 transition-all" type="button"><span class="w-5 h-5 rounded-full border border-secondary inline-flex items-center justify-center text-[11px] leading-none">1</span><span>Entrada</span><span class="px-1.5 py-0.5 text-[11px] font-bold rounded-full bg-secondary text-on-secondary leading-none">9</span></button><span class="material-symbols-outlined text-[16px] text-secondary">chevron_right</span><button class="px-3 py-1.5 rounded-lg text-secondary hover:bg-light font-body-sm text-body-sm inline-flex items-center gap-1.5 transition-all" type="button"><span class="w-5 h-5 rounded-full border border-secondary inline-flex items-center justify-center text-[11px] leading-none">2</span><span>Coordinación</span><span class="px-1.5 py-0.5 text-[11px] font-bold rounded-full bg-secondary text-on-secondary leading-none">7</span></button><span class="material-symbols-outlined text-[16px] text-secondary">chevron_right</span><button class="px-3 py-1.5 rounded-lg bg-primary-container text-on-primary-container font-bold font-body-sm text-body-sm inline-flex items-center gap-1.5 transition-all" type="button"><span class="w-5 h-5 rounded-full border border-on-primary-container inline-flex items-center justify-center text-[11px] leading-none">3</span><span>Ruta</span><span class="px-1.5 py-0.5 text-[11px] font-bold rounded-full bg-light text-dark leading-none">18</span></button><span class="material-symbols-outlined text-[16px] text-secondary">chevron_right</span><button class="px-3 py-1.5 rounded-lg text-secondary hover:bg-light font-body-sm text-body-sm inline-flex items-center gap-1.5 transition-all" type="button"><span class="w-5 h-5 rounded-full border border-secondary inline-flex items-center justify-center text-[11px] leading-none">4</span><span>Devoluciones</span><span class="px-1.5 py-0.5 text-[11px] font-bold rounded-full bg-secondary text-on-secondary leading-none">4</span></button><span class="material-symbols-outlined text-[16px] text-secondary">chevron_right</span><button class="px-3 py-1.5 rounded-lg text-secondary hover:bg-light font-body-sm text-body-sm inline-flex items-center gap-1.5 transition-all" type="button"><span class="w-5 h-5 rounded-full border border-secondary inline-flex items-center justify-center text-[11px] leading-none">5</span><span>Caja</span><span class="px-1.5 py-0.5 text-[11px] font-bold rounded-full bg-secondary text-on-secondary leading-none">5</span></button><span class="material-symbols-outlined text-[16px] text-secondary">chevron_right</span><button class="px-3 py-1.5 rounded-lg text-secondary hover:bg-light font-body-sm text-body-sm inline-flex items-center gap-1.5 transition-all" type="button"><span class="w-5 h-5 rounded-full border border-secondary inline-flex items-center justify-center text-[11px] leading-none">6</span><span>Empresas</span><span class="px-1.5 py-0.5 text-[11px] font-bold rounded-full bg-secondary text-on-secondary leading-none">9</span></button></div>
+<button class="px-3.5 py-1.5 rounded-full border border-primary text-primary hover:bg-primary hover:text-on-primary font-body-sm text-body-sm font-medium inline-flex items-center gap-1.5 transition-all" type="button">
+<span class="material-symbols-outlined text-[16px]">upload_file</span>
+<span>Cargar Facturas</span>
+</button>
+</div>
+<div class="p-4 space-y-3"><div class="flex flex-wrap items-center justify-between gap-3"><div><h1 class="font-headline-lg text-headline-lg font-bold text-on-surface">Ruta</h1><p class="font-body-sm text-body-sm text-on-surface-variant">Asignar y seguir las entregas</p></div><div class="flex flex-wrap items-center gap-2"><div class="bg-light p-1 rounded-full border border-border shadow-sm inline-flex flex-wrap items-center gap-1"><button class="px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-body-sm text-body-sm font-medium transition-all" type="button">Domicilio</button><button class="px-3 py-1 rounded-full text-primary hover:bg-primary/10 font-body-sm text-body-sm font-medium transition-all" type="button">Nacional</button></div><div class="bg-light p-1 rounded-full border border-border shadow-sm inline-flex flex-wrap items-center gap-1"><button class="px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-body-sm text-body-sm font-medium transition-all" type="button">Por asignar 18</button><button class="px-3 py-1 rounded-full text-primary hover:bg-primary/10 font-body-sm text-body-sm font-medium transition-all" type="button">Asignar con escáner</button><button class="px-3 py-1 rounded-full text-primary hover:bg-primary/10 font-body-sm text-body-sm font-medium transition-all" type="button">En la calle 24</button><button class="px-3 py-1 rounded-full text-primary hover:bg-primary/10 font-body-sm text-body-sm font-medium transition-all" type="button">Nacional en terminal 2</button></div></div></div><div class="bg-surface-container-lowest rounded-lg shadow-sm border border-border p-4 space-y-4"><div class="flex flex-wrap items-center justify-between gap-3"><div class="flex flex-wrap items-center gap-3"><div class="flex items-center gap-2"><label class="font-body-sm text-body-sm text-secondary font-medium">Sector</label><select class="border border-border rounded-lg px-2.5 py-1.5 text-on-surface font-body-sm text-body-sm focus:border-primary focus:ring-1 focus:ring-primary"><option selected="">Todos los sectores</option><option>Piantini</option><option>Naco</option><option>Bella Vista</option><option>Gazcue</option></select></div><div class="flex items-center gap-2"><label class="font-body-sm text-body-sm text-secondary font-medium">Ruta</label><select class="border border-border rounded-lg px-2.5 py-1.5 text-on-surface font-body-sm text-body-sm focus:border-primary focus:ring-1 focus:ring-primary"><option selected="">Todas las rutas</option><option>R1</option><option>R2</option><option>R3</option><option>R4</option></select></div></div><div class="flex flex-wrap items-center gap-2"><span class="font-body-sm text-body-sm text-secondary font-medium">Coordinación WhatsApp:</span><div class="inline-flex flex-wrap items-center gap-1"><button class="px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-body-sm text-body-sm font-medium transition-all" type="button">Todas</button><button class="px-3 py-1 rounded-full text-primary hover:bg-primary/10 font-body-sm text-body-sm font-medium transition-all" type="button">Listas 11</button><button class="px-3 py-1 rounded-full text-primary hover:bg-primary/10 font-body-sm text-body-sm font-medium transition-all" type="button">Sin ubicación 5</button></div></div></div><div class="overflow-x-auto border border-border rounded-lg"><table class="w-full text-left border-collapse"><thead class="bg-light border-b border-border font-table-header text-table-header text-secondary uppercase"><tr><th class="p-2.5 w-8"><input checked="" class="rounded border-border text-primary focus:ring-primary" type="checkbox"/></th><th class="p-2.5">NFACTURA</th><th class="p-2.5">FECHA</th><th class="p-2.5">CLIENTE</th><th class="p-2.5">DIRECCIÓN</th><th class="p-2.5">ESTADO</th><th class="p-2.5">WHATSAPP</th><th class="p-2.5">TOTAL</th></tr></thead><tbody class="divide-y divide-border font-table-cell text-table-cell text-on-surface"><tr class="hover:bg-light/70 transition-colors"><td class="p-2.5"><input checked="" class="rounded border-border text-primary focus:ring-primary" type="checkbox"/></td><td class="p-2.5"><a class="text-primary hover:underline font-medium inline-flex items-center gap-1" href="#"><span class="material-symbols-outlined text-[15px]">description</span><span>F-001299</span></a></td><td class="p-2.5 whitespace-nowrap">16/12/2026</td><td class="p-2.5 font-medium">Carlos Mendoza</td><td class="p-2.5">Av. Abraham Lincoln #412, Piantini</td><td class="p-2.5"><span class="w-8 h-8 rounded border border-danger/25 bg-whatsapp-red-bg text-whatsapp-red-text inline-flex items-center justify-center" title="PENDIENTE"><span class="material-symbols-outlined text-[16px]">schedule</span></span></td><td class="p-2.5"><span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold inline-flex items-center" style="background-color: #ecfdf3; color: #15803d; border: 1px solid #bbf7d0;">Lista · R2</span></td><td class="p-2.5 whitespace-nowrap font-mono-data font-medium">RD$ 1,250.00</td></tr><tr class="hover:bg-light/70 transition-colors"><td class="p-2.5"><input checked="" class="rounded border-border text-primary focus:ring-primary" type="checkbox"/></td><td class="p-2.5"><a class="text-primary hover:underline font-medium inline-flex items-center gap-1" href="#"><span class="material-symbols-outlined text-[15px]">description</span><span>F-001298</span></a></td><td class="p-2.5 whitespace-nowrap">16/12/2026</td><td class="p-2.5 font-medium">María Rodríguez</td><td class="p-2.5">C/ Fantino Falco #28, Naco</td><td class="p-2.5"><div class="inline-flex items-center gap-1.5"><span class="w-8 h-8 rounded border border-secondary bg-light text-secondary inline-flex items-center justify-center" title="EN ALMACÉN"><span class="material-symbols-outlined text-[16px]">warehouse</span></span><span class="px-2 py-0.5 rounded bg-light text-dark border border-border text-[11px] font-medium">Reasignación</span></div></td><td class="p-2.5"><span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold inline-flex items-center" style="background-color: #f0fdfa; color: #0f766e; border: 1px solid #99f6e4;">Contactando · T2</span></td><td class="p-2.5 whitespace-nowrap font-mono-data font-medium">RD$ 2,400.00</td></tr><tr class="hover:bg-light/70 transition-colors"><td class="p-2.5"><input checked="" class="rounded border-border text-primary focus:ring-primary" type="checkbox"/></td><td class="p-2.5"><a class="text-primary hover:underline font-medium inline-flex items-center gap-1" href="#"><span class="material-symbols-outlined text-[15px]">description</span><span>F-001297</span></a></td><td class="p-2.5 whitespace-nowrap">16/12/2026</td><td class="p-2.5 font-medium">Juan Pérez</td><td class="p-2.5">Av. Sarasota #85, Bella Vista</td><td class="p-2.5"><span class="w-8 h-8 rounded border border-danger/25 bg-whatsapp-red-bg text-whatsapp-red-text inline-flex items-center justify-center" title="PENDIENTE"><span class="material-symbols-outlined text-[16px]">schedule</span></span></td><td class="p-2.5"><span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold inline-flex items-center" style="background-color: #ecfdf3; color: #15803d; border: 1px solid #bbf7d0;">Lista · R2</span></td><td class="p-2.5 whitespace-nowrap font-mono-data font-medium">RD$ 890.00</td></tr><tr class="hover:bg-light/70 transition-colors"><td class="p-2.5"><input checked="" class="rounded border-border text-primary focus:ring-primary" type="checkbox"/></td><td class="p-2.5"><a class="text-primary hover:underline font-medium inline-flex items-center gap-1" href="#"><span class="material-symbols-outlined text-[15px]">description</span><span>F-001296</span></a></td><td class="p-2.5 whitespace-nowrap">16/12/2026</td><td class="p-2.5 font-medium">Ana Martínez</td><td class="p-2.5">C/ César Nicolás Penson #14, Gazcue</td><td class="p-2.5"><span class="w-8 h-8 rounded border border-danger/25 bg-whatsapp-red-bg text-whatsapp-red-text inline-flex items-center justify-center" title="PENDIENTE"><span class="material-symbols-outlined text-[16px]">schedule</span></span></td><td class="p-2.5"><span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold inline-flex items-center" style="background-color: #f0fdfa; color: #0f766e; border: 1px solid #99f6e4;">Contactando · T2</span></td><td class="p-2.5 whitespace-nowrap font-mono-data font-medium">RD$ 1,750.00</td></tr></tbody></table></div><div class="bg-surface-container-lowest border-t border-border shadow-sm p-3 flex flex-wrap items-center justify-between gap-3"><span class="font-body-sm text-body-sm font-bold text-on-surface">4 seleccionadas</span><div class="flex flex-wrap items-center gap-2"><select class="border border-border rounded-lg px-2.5 py-1.5 text-on-surface font-body-sm text-body-sm focus:border-primary focus:ring-1 focus:ring-primary"><option selected="">Mensajero</option><option>Mensajero 03</option><option>Mensajero 07</option><option>Mensajero 11</option></select><button class="px-4 py-1.5 rounded-lg bg-primary-container text-on-primary-container font-body-sm text-body-sm font-medium inline-flex items-center gap-1.5 hover:brightness-95 transition-all" type="button"><span class="material-symbols-outlined text-[18px]">two_wheeler</span><span>Asignar</span></button></div></div></div></div>
+</div>
+</div>
+</main>
+<!-- 10. Botón flotante azul en pastilla -->
+<button class="fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-full bg-primary-container text-on-primary-container font-body-sm text-body-sm font-bold inline-flex items-center gap-2 hover:brightness-95 active:scale-95 transition-all" style="box-shadow: 0 6px 18px rgba(13,110,253,.32);" type="button">
+<span class="material-symbols-outlined text-[18px]">help</span>
+<span>Cómo usarme</span>
+</button>
+<script>
+    const sidebarToggle = document.getElementById('sidebarToggle');
+    const sideNav = document.getElementById('sideNav');
+    sidebarToggle.addEventListener('click', () => {
+      sideNav.classList.toggle('-translate-x-full');
+    });
+
+    const btnConsulta = document.getElementById('btnConsulta');
+    const btnAsignacion = document.getElementById('btnAsignacion');
+    btnConsulta.addEventListener('click', () => {
+      btnConsulta.classList.add('bg-primary-container', 'text-on-primary-container');
+      btnConsulta.classList.remove('text-secondary');
+      btnAsignacion.classList.remove('bg-primary-container', 'text-on-primary-container');
+      btnAsignacion.classList.add('text-secondary');
+    });
+    btnAsignacion.addEventListener('click', () => {
+      btnAsignacion.classList.add('bg-primary-container', 'text-on-primary-container');
+      btnAsignacion.classList.remove('text-secondary');
+      btnConsulta.classList.remove('bg-primary-container', 'text-on-primary-container');
+      btnConsulta.classList.add('text-secondary');
+    });
+  </script>
+</body></html>

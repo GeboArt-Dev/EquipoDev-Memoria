@@ -26,3 +26,12 @@ Proyecto: [[Proyectos/Smart Logic Solutions/Inicio]]. ADR rector: [[GeboArt.Dev/
 ## Pruebas
 - LocalDB: `migracion_064.ps1` 18 OK; `migracion_065.ps1` 14 OK (casos S-01..S-16, S-20: 25 OK; S-17 y S-18 en el ps1).
 - CI: WhatsAppUnitTests 3305 aprobados, 0 fallidos (12 pruebas nuevas: `Tests/Asignacion/AsignacionRecepcion064Tests.cs`, `Tests/Transferencia/SiLlego065Tests.cs`); `node --test` 826 aprobados.
+
+
+## Ronda 2 (correcciones de QA y revisión)
+
+- E69 en WA_Traza.js (CATALOGO y TIPOS_PAGOS) con prueba node (wa-traza.test.js).
+- CSRF: Caja_Transferencia_Si_Llego lleva [ValidarAntiForgeryAjax]; Recibir dinero (Caja_Recepcion.js) y Verificar (Cierre_Caja_Transferencias.js) envían RequestVerificationToken; prueba estática SL065 09 y ajuste de SL065 07.
+- Menor: CD_Caja_Recepcion.Consultar calcula PUEDE_SI_LLEGO por fila con fn_Caja_Transferencia_Si_Llego (sin tocar SP ni migración); la vista manda puedeSiLlego y el botón de Recibir dinero solo sale con puedeSiLlego===true (prueba SL-3b).
+- README: 3306 de C# y 1349 de JS.
+- Resultados: MSBuild exit 0; WhatsAppUnitTests 3306 OK, 0 fallos; node --test 1349 pass, 0 fail.

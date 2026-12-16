@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="es-DO">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Panel de mensajería - referencia Inicio A. (datos ficticios)</title>
+<!--
+  Pantalla base para Google Stitch. Reproduce la página actual «Inicio A.» (Home/Home_Administrador)
+  dentro del layout real (_Layout.cshtml + _Menu.cshtml, SB Admin 7.0.4 sobre Bootstrap 5.3.8).
+  Datos ficticios. Sin scripts del proyecto. El CSS propio está copiado de:
+  Content/Layout.css, Content/Site.css (bloque SB Admin), CSS/SLS_Modulos_Comunes.css, CSS/Entrenamiento.css,
+  CSS/Datatable_Filtro_Info_length_Paginate.css, CSS/Home_Administrativo/Factura_Delivery_Envios.css, CSS/WhatsAppBot/WhatsAppBot.css
+  y el <style> del _Layout. Referencia visual: no es código de producción.
+-->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+<style>
+/* === Radios de Bootstrap 5.1.3: Site.css trae una copia de 5.1.3 que se carga DESPUÉS de 5.3.8 y la pisa === */
+:root { --bs-border-radius: .25rem; --bs-border-radius-sm: .2rem; --bs-border-radius-lg: .3rem; }
+
+/* === _Layout.cshtml (style en línea) === */
+.table tr { cursor: pointer; }
+.ajax-link.active { background-color: rgba(255, 255, 255, 0.1); color: #fff !important; }
+
+/* === Content/Site.css: bloque SB Admin 7.0.4 === */
+html, body { height: 100%; }
+#layoutSidenav { display: flex; }
+#layoutSidenav #layoutSidenav_nav { flex-basis: 225px; flex-shrink: 0; transition: transform .15s ease-in-out; z-index: 1038; transform: translateX(-225px); }
+#layoutSidenav #layoutSidenav_content { position: relative; display: flex; flex-direction: column; justify-content: space-between; min-width: 0; flex-grow: 1; min-height: calc(100vh - 56px); margin-left: -225px; }
+.sb-sidenav-toggled #layoutSidenav #layoutSidenav_nav { transform: translateX(0); }
+.sb-sidenav-toggled #layoutSidenav #layoutSidenav_content:before { content: ""; display: block; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: #000; z-index: 1037; opacity: .5; }
+@media (min-width: 992px) {
+  #layoutSidenav #layoutSidenav_nav { transform: translateX(0); }
+  #layoutSidenav #layoutSidenav_content { margin-left: 0; transition: margin .15s ease-in-out; }
+  .sb-sidenav-toggled #layoutSidenav #layoutSidenav_nav { transform: translateX(-225px); }
+  .sb-sidenav-toggled #layoutSidenav #layoutSidenav_content { margin-left: -225px; }
+  .sb-sidenav-toggled #layoutSidenav #layoutSidenav_content:before { display: none; }
+}
+.sb-nav-fixed .sb-topnav { position: fixed; top: 0; right: 0; left: 0; z-index: 1039; }
+.sb-nav-fixed #layoutSidenav #layoutSidenav_nav { position: fixed; top: 0; left: 0; width: 225px; height: 100vh; z-index: 1038; }
+.sb-nav-fixed #layoutSidenav #layoutSidenav_nav .sb-sidenav { padding-top: 56px; }
+.sb-nav-fixed #layoutSidenav #layoutSidenav_nav .sb-sidenav .sb-sidenav-menu { overflow-y: auto; }
+.sb-nav-fixed #layoutSidenav #layoutSidenav_content { padding-left: 225px; top: 56px; }
+@media (max-width: 991.98px) { .sb-nav-fixed #layoutSidenav #layoutSidenav_content { padding-left: 0; } }
+.nav .nav-link .sb-nav-link-icon, .sb-sidenav-menu .nav-link .sb-nav-link-icon { margin-right: .5rem; }
+.sb-topnav { padding-left: 0; height: 56px; z-index: 1039; }
+.sb-topnav .navbar-brand { width: 225px; margin: 0; }
+.sb-topnav.navbar-dark #sidebarToggle { color: rgba(255, 255, 255, .5); }
+.sb-sidenav { display: flex; flex-direction: column; height: 100%; flex-wrap: nowrap; }
+.sb-sidenav .sb-sidenav-menu { flex-grow: 1; }
+.sb-sidenav .sb-sidenav-menu .nav { flex-direction: column; flex-wrap: nowrap; }
+.sb-sidenav .sb-sidenav-menu .nav .sb-sidenav-menu-heading { padding: 1.75rem 1rem .75rem; font-size: .75rem; font-weight: bold; text-transform: uppercase; }
+.sb-sidenav .sb-sidenav-menu .nav .nav-link { display: flex; align-items: center; padding-top: .75rem; padding-bottom: .75rem; position: relative; }
+.sb-sidenav .sb-sidenav-menu .nav .nav-link .sb-nav-link-icon { font-size: .9rem; }
+.sb-sidenav .sb-sidenav-menu .nav .nav-link .sb-sidenav-collapse-arrow { display: inline-block; margin-left: auto; transition: transform .15s ease; }
+.sb-sidenav .sb-sidenav-menu .nav .nav-link.collapsed .sb-sidenav-collapse-arrow { transform: rotate(-90deg); }
+.sb-sidenav .sb-sidenav-menu .nav .sb-sidenav-menu-nested { margin-left: 1.5rem; flex-direction: column; }
+.sb-sidenav .sb-sidenav-footer { padding: .75rem; flex-shrink: 0; }
+.sb-sidenav-dark { background-color: #212529; color: rgba(255, 255, 255, .5); }
+.sb-sidenav-dark .sb-sidenav-menu .sb-sidenav-menu-heading { color: rgba(255, 255, 255, .25); }
+.sb-sidenav-dark .sb-sidenav-menu .nav-link { color: rgba(255, 255, 255, .5); }
+.sb-sidenav-dark .sb-sidenav-menu .nav-link .sb-nav-link-icon { color: rgba(255, 255, 255, .25); }
+.sb-sidenav-dark .sb-sidenav-menu .nav-link .sb-sidenav-collapse-arrow { color: rgba(255, 255, 255, .25); }
+.sb-sidenav-dark .sb-sidenav-menu .nav-link:hover { color: #fff; }
+.sb-sidenav-dark .sb-sidenav-menu .nav-link.active { color: #fff; }
+.sb-sidenav-dark .sb-sidenav-footer { background-color: #343a40; }
+
+/* === Content/Layout.css (se carga al final del bundle: la barra mide 65 px) === */
+.sb-topnav { height: 65px; border-bottom: 1px solid rgba(255,255,255,.1); display: flex; align-items: center; }
+.user-pill { background: rgba(255,255,255,.1); border-radius: 50px; padding: 5px 15px !important; transition: all .3s; }
+.user-pill:hover { background: rgba(255,255,255,.2); }
+.dropdown-menu { border-radius: 12px; font-size: .9rem; }
+.dropdown-item { border-radius: 6px; margin: 0 5px; width: calc(100% - 10px); }
+.sb-topnav .navbar-brand { width: 260px; padding-left: 10px; display: flex; align-items: center; justify-content: flex-start; height: 65px; }
+/* El logo real es una imagen (Imagenes/Logo.webp, 58 px de alto); aquí va un sustituto de texto */
+.logo-custom { height: 58px; display: flex; flex-direction: column; justify-content: center; color: #fff; line-height: 1; padding: 2px 0; }
+.logo-custom b { font-size: 1.6rem; letter-spacing: .06em; }
+.logo-custom small { font-size: .58rem; color: rgba(255,255,255,.65); letter-spacing: .04em; margin-top: 3px; }
+
+/* === CSS/Entrenamiento.css: interruptor «Modo práctica» y pie del menú === */
+.mn-practica { display: inline-flex; align-items: center; gap: 8px; margin: 0; cursor: pointer; color: #e9ecef; font-size: 11px; font-weight: 700; line-height: 1.05; user-select: none; min-height: 44px; }
+.mn-practica input { position: absolute; opacity: 0; pointer-events: none; }
+.mn-practica-sw { position: relative; width: 40px; height: 22px; border-radius: 999px; background: rgba(255,255,255,.2); border: 1px solid rgba(255,255,255,.35); flex: 0 0 auto; }
+.mn-practica-sw::after { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 2px 4px rgba(0,0,0,.3); }
+.sls-notas-pie { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 1rem; }
+.sls-notas-ver { color: #ced4da; font-size: .875rem; }
+.sls-notas-nuevo-btn { display: inline-flex; align-items: center; justify-content: center; background: #343a40; color: #ced4da; border: 2px solid #6c757d; border-radius: 50%; font-size: .7rem; font-weight: 900; width: 24px; height: 24px; padding: 0; }
+
+/* === CSS/SLS_Modulos_Comunes.css (extracto) === */
+.sls-ayuda-boton { position: fixed; right: 18px; bottom: 18px; z-index: 1040; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 16px; border-radius: 999px; color: #fff; font-weight: 700; font-size: 14px; background: #0d6efd; border: 1px solid #0a58ca; box-shadow: 0 6px 18px rgba(13,110,253,.32); }
+@media (max-width: 575.98px) { .sls-ayuda-boton span { display: none; } .sls-ayuda-boton { min-width: 44px; justify-content: center; padding: 10px; right: 12px; bottom: 12px; } }
+.sls-ico { display: inline-flex; align-items: center; justify-content: center; flex: none; }
+.ha-estado-ind { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0; margin: 8px 12px 6px; border-radius: .5rem; font-size: 14px; }
+.ha-estado-ind:focus-visible { outline: 3px solid #0d6efd; outline-offset: 2px; }
+.ha-ind { position: absolute; display: inline-flex; align-items: center; justify-content: center; gap: 2px; min-width: 22px; height: 18px; padding: 0 4px; border: 2px solid #fff; border-radius: 9px; font-size: .7rem; font-weight: 800; line-height: 1; }
+.ha-ind i { font-size: .6rem; }
+.ha-ind-dev { top: -8px; right: -12px; background: #ffc107; color: #000; }
+.ha-ind-rev { bottom: -8px; right: -12px; background: #dc3545; color: #fff; }
+.ha-ind-alm { bottom: -8px; left: -10px; background: #fff3cd; color: #000; border-color: #ffc107; }
+
+/* === CSS/Datatable_Filtro_Info_length_Paginate.css === */
+.dataTables_filter { margin-bottom: 10px !important; font-size: .7rem; font-weight: bold; }
+.dataTables_filter input { margin-left: 10px; height: 35px; border: 1px solid #ddd; border-radius: 10px; padding: 0 15px; }
+.dataTables_info { font-size: .6rem; }
+.dataTables_length { font-size: .7rem; margin-top: 10px !important; }
+.dataTables_paginate { font-size: .7rem; }
+/* jquery.dataTables.css (estilo por defecto de DataTables 1.x, extracto) */
+.dataTables_wrapper::after { content: ""; display: block; clear: both; }
+.dataTables_length { float: left; }
+.dataTables_length select { border: 1px solid #aaa; border-radius: 3px; padding: 4px; background: #fff; margin: 0 4px; }
+.dataTables_filter { float: right; text-align: right; }
+.dataTables_info { clear: both; float: left; padding-top: .755em; }
+.dataTables_paginate { float: right; text-align: right; padding-top: .25em; }
+.dataTables_paginate .paginate_button { display: inline-block; min-width: 1.5em; padding: .5em 1em; margin-left: 2px; text-align: center; text-decoration: none; color: #333; border: 1px solid transparent; border-radius: 2px; }
+.dataTables_paginate .paginate_button.current { border: 1px solid rgba(0,0,0,.3); background: linear-gradient(to bottom, rgba(230,230,230,.1) 0%, rgba(0,0,0,.1) 100%); }
+.dataTables_paginate .paginate_button.disabled { color: #666; cursor: default; }
+
+/* === CSS/Home_Administrativo/Factura_Delivery_Envios.css (extracto: tabla de la Consulta) === */
+@media (max-width: 767.98px) {
+  .card-header { display: flex !important; flex-direction: column !important; padding: 10px !important; }
+  .dataTables_filter { width: 90% !important; margin: 4px auto !important; float: none; }
+  .dataTables_filter label { display: flex !important; align-items: center !important; width: 100% !important; font-weight: bold; font-size: .85rem; }
+  .dataTables_filter input { flex: 1 !important; margin-left: 10px !important; height: 35px !important; border-radius: 5px; border: 1px solid #ddd; }
+  #tabla_Facturas_Delivery_Consultar thead { display: none !important; }
+  #tabla_Facturas_Delivery_Consultar tbody tr { display: flex !important; flex-wrap: wrap !important; margin-bottom: 12px !important; padding: 12px !important; background: #fff; border-radius: 10px; border: 1px solid #eee !important; box-shadow: 0 2px 4px rgba(0,0,0,.02); }
+  #tabla_Facturas_Delivery_Consultar tbody td { display: flex !important; align-items: center; padding: 3px 0 !important; border: none !important; font-size: .75rem; }
+  #tabla_Facturas_Delivery_Consultar tbody td::before { content: attr(data-label); font-weight: 700; color: #adb5bd; font-size: .6rem; margin-right: 8px; text-transform: uppercase; flex-shrink: 0; }
+  #tabla_Facturas_Delivery_Consultar tbody td:nth-child(1) { display: none !important; }
+  #tabla_Facturas_Delivery_Consultar tbody td:nth-child(2) { order: 1; width: 60% !important; font-weight: bold; }
+  #tabla_Facturas_Delivery_Consultar tbody td:nth-child(3) { order: 2; width: 40% !important; justify-content: flex-start; font-weight: bold; }
+  #tabla_Facturas_Delivery_Consultar tbody td:nth-child(4), #tabla_Facturas_Delivery_Consultar tbody td:nth-child(5) { order: 3; width: 100% !important; flex-wrap: wrap !important; align-items: baseline !important; white-space: normal !important; padding: 6px 0 !important; font-weight: bold; }
+  #tabla_Facturas_Delivery_Consultar tbody td:nth-child(6) { order: 5; width: 50% !important; font-weight: bold; }
+  #tabla_Facturas_Delivery_Consultar tbody td:nth-child(7) { order: 6; width: 50% !important; font-weight: bold; }
+  #tabla_Facturas_Delivery_Consultar tbody td:nth-child(8), #tabla_Facturas_Delivery_Consultar tbody td:nth-child(9), #tabla_Facturas_Delivery_Consultar tbody td:nth-child(10) { order: 7; width: 33.3% !important; justify-content: center !important; border-top: 1px solid #f8f9fa !important; margin-top: 10px; padding-top: 12px !important; }
+  #tabla_Facturas_Delivery_Consultar tbody td:nth-child(8)::before, #tabla_Facturas_Delivery_Consultar tbody td:nth-child(9)::before, #tabla_Facturas_Delivery_Consultar tbody td:nth-child(10)::before { display: none !important; }
+  #tabla_Facturas_Delivery_Consultar tbody td:nth-child(9) { order: 8 !important; width: 100% !important; }
+}
+@media (min-width: 768px) and (max-width: 1439.98px) {
+  #tabla_Facturas_Delivery_Consultar thead th { padding: 8px !important; font-size: .55rem; background-color: #f8f9fa; color: #6c757d; text-transform: uppercase; letter-spacing: .5px; }
+}
+@media (min-width: 1440px) {
+  #tabla_Facturas_Delivery_Consultar tbody td { padding: 4px 8px !important; vertical-align: middle !important; border-bottom: 1px solid #f1f1f1 !important; font-size: .65rem; }
+  #tabla_Facturas_Delivery_Consultar thead th { padding: 8px !important; font-size: .65rem; background-color: #f8f9fa; color: #6c757d; text-transform: uppercase; letter-spacing: .5px; }
+}
+@media (max-width: 576px) { #tabla_Facturas_Delivery_Consultar tbody .ha-estado-ind { width: 44px; height: 44px; font-size: 18px; } }
+
+/* === CSS/WhatsAppBot/WhatsAppBot.css (extracto: chips, filtros, indicador) === */
+.wa-col { display: flex; flex-direction: column; align-items: flex-start; gap: .35rem; }
+.wa-chip { display: inline-flex; align-items: center; gap: .3rem; border: 1px solid transparent; border-radius: 999px; padding: 4px 8px; font-size: 11px; font-weight: 600; line-height: 1.25; text-align: left; white-space: normal; }
+.wa-chip--azul { color: #1d4ed8; background: #eff6ff; border-color: #bfdbfe; }
+.wa-chip--teal { color: #0f766e; background: #f0fdfa; border-color: #99f6e4; }
+.wa-chip--gris { color: #4b5563; background: #f3f4f6; border-color: #e5e7eb; }
+.wa-chip--verde { color: #15803d; background: #ecfdf3; border-color: #bbf7d0; }
+.wa-chip--cian { color: #0e7490; background: #ecfeff; border-color: #a5f3fc; }
+.wa-chip--ambar { color: #a16207; background: #fefce8; border-color: #fde68a; }
+.wa-chip--rojo { color: #b91c1c; background: #fef2f2; border-color: #fecaca; }
+.wa-chip-btn { position: relative; display: inline-flex; align-items: stretch; gap: 0; padding: 0; margin: 0; max-width: 100%; font-family: inherit; cursor: pointer; }
+.wa-chip-btn__estado { display: inline-flex; align-items: center; gap: .3rem; padding: 4px 8px; }
+.wa-chip-btn__info { display: inline-flex; align-items: center; padding: 4px 8px; border-left: 1px solid rgba(0,0,0,.25); }
+.wa-btn-44, .wa-filtro, .wa-nfactura, .wa-btn-atencion { min-height: 44px; }
+.wa-nfactura { min-width: 44px; text-align: left; }
+.wa-filtros { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.wa-filtros-titulo { font-size: .75rem; font-weight: 700; color: #4b5563; }
+.wa-filtros-fila { display: flex; flex-wrap: nowrap; gap: .4rem; overflow-x: auto; padding-bottom: 2px; max-width: 100%; }
+.wa-filtro { white-space: nowrap; }
+.wa-filtro--cero { border-style: dashed; font-weight: 400; }
+@media (min-width: 992px) { .wa-filtros-fila { flex-wrap: wrap; overflow-x: visible; } }
+.wa-alerta { font-size: .875rem; }
+.wa-accesos .btn { min-height: 44px; min-width: 44px; }
+a.wa-ind { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+.wa-ind { font-size: .8rem; font-weight: 700; padding-left: .25rem; }
+.wa-ind-on { color: #15803d; }
+</style>
+</head>
+<body class="sb-nav-fixed">
+
+<nav class="sb-topnav navbar navbar-expand navbar-dark bg-dark d-print-none shadow-sm">
+  <a class="navbar-brand ps-3 d-flex align-items-center justify-content-center" href="#">
+    <span class="logo-custom" aria-label="Logo"><b>LOGO</b><small>EMPRESA DE MENSAJERÍA</small></span>
+  </a>
+  <button class="btn btn-link btn-sm order-1 order-lg-0 me-4 me-lg-0" id="sidebarToggle" aria-label="Mostrar u ocultar el menú" onclick="document.body.classList.toggle('sb-sidenav-toggled')">
+    <i class="fas fa-bars fa-lg text-white-50"></i>
+  </button>
+  <label class="mn-practica ms-2 ms-md-3" title="Practicar sin guardar nada">
+    <input type="checkbox" id="chkModoPractica" />
+    <span class="mn-practica-sw"></span>
+    <span class="mn-practica-txt">Modo<br />pr&aacute;ctica</span>
+  </label>
+  <div class="d-none d-md-flex align-items-center ms-3 text-white-50 small font-monospace">
+    <i class="far fa-calendar-alt me-2"></i><span>16/12/2026</span>
+    <span class="mx-2">|</span>
+    <i class="far fa-clock me-2"></i><span>10:42:15 a. m.</span>
+  </div>
+  <ul class="navbar-nav ms-auto me-3">
+    <li class="nav-item dropdown">
+      <a class="nav-link dropdown-toggle user-pill" href="#" role="button">
+        <i class="fas fa-user-circle fa-lg me-1"></i>
+        <span class="d-none d-lg-inline small">Usuario Demo</span>
+      </a>
+    </li>
+  </ul>
+</nav>
+
+<div id="layoutSidenav">
+
+  <!-- _Menu.cshtml: usuario Interno con todos los permisos -->
+  <div id="layoutSidenav_nav" class="d-print-none">
+    <nav class="sb-sidenav accordion sb-sidenav-dark shadow-right" id="sidenavAccordion">
+      <div class="sb-sidenav-menu">
+        <div class="nav mt-3">
+          <div class="sb-sidenav-menu-heading text-uppercase small fw-bold text-muted px-4">Panel Principal</div>
+
+          <a class="nav-link nav-link-custom ajax-link" href="#">
+            <div class="sb-nav-link-icon"><i class="fas fa-chart-line text-info"></i></div>
+            <span>Torre de control</span>
+          </a>
+          <a class="nav-link nav-link-custom ajax-link active" href="#" aria-current="page">
+            <div class="sb-nav-link-icon"><i class="fas fa-house-user text-primary"></i></div>
+            <span>Inicio A.</span>
+          </a>
+          <a class="nav-link nav-link-custom ajax-link" href="#">
+            <div class="sb-nav-link-icon"><i class="fas fa-house-user text-primary"></i></div>
+            <span>Inicio E.</span>
+          </a>
+          <a class="nav-link nav-link-custom ajax-link" href="#">
+            <div class="sb-nav-link-icon"><i class="fas fa-circle-pause text-danger"></i></div>
+            <span>Sin coordinar</span>
+          </a>
+
+          <a class="nav-link collapsed nav-link-custom" href="#" data-bs-toggle="collapse" data-bs-target="#collapseFinanzas">
+            <div class="sb-nav-link-icon"><i class="fas fa-file-invoice-dollar text-success"></i></div>Reportes
+            <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
+          </a>
+          <div class="collapse" id="collapseFinanzas" data-bs-parent="#sidenavAccordion">
+            <nav class="sb-sidenav-menu-nested nav ms-2 border-start border-secondary">
+              <a class="nav-link sub-link ajax-link" href="#"><i class="fas fa-hand-holding-usd me-2"></i> Pago Mensajeros</a>
+              <a class="nav-link sub-link ajax-link" href="#"><i class="fas fa-paste me-2"></i> Pago M. Reporte</a>
+              <a class="nav-link nav-link-custom ajax-link" href="#"><div class="sb-nav-link-icon"><i class="fas fa-file-lines text-primary"></i></div><span>Reportes Empresas</span></a>
+            </nav>
+          </div>
+
+          <a class="nav-link nav-link-custom ajax-link" href="#">
+            <div class="sb-nav-link-icon"><i class="fas fa-file-signature text-primary"></i></div>
+            <span>Liquidaci&oacute;n</span>
+          </a>
+
+          <a class="nav-link collapsed nav-link-custom" href="#" data-bs-toggle="collapse" data-bs-target="#collapseFacturacion">
+            <div class="sb-nav-link-icon"><i class="fas fa-file-invoice text-info"></i></div>Facturaci&oacute;n
+            <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
+          </a>
+          <div class="collapse" id="collapseFacturacion" data-bs-parent="#sidenavAccordion">
+            <nav class="sb-sidenav-menu-nested nav ms-2 border-start border-secondary">
+              <a class="nav-link sub-link ajax-link" href="#"><i class="fas fa-search-dollar me-2"></i> Consultar Facturas</a>
+              <a class="nav-link nav-link-custom ajax-link" href="#"><div class="sb-nav-link-icon"><i class="fas fa-chart-line text-warning"></i></div><span>Reporte de Ventas</span></a>
+            </nav>
+          </div>
+
+          <a class="nav-link collapsed nav-link-custom" href="#" data-bs-toggle="collapse" data-bs-target="#collapseCierreCaja">
+            <div class="sb-nav-link-icon"><i class="fas fa-cash-register text-info"></i></div>Cierre Caja
+            <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
+          </a>
+          <div class="collapse" id="collapseCierreCaja" data-bs-parent="#sidenavAccordion">
+            <nav class="sb-sidenav-menu-nested nav ms-2 border-start border-secondary">
+              <a class="nav-link sub-link ajax-link" href="#"><i class="fas fa-check-to-slot me-2"></i> Cierre Caja</a>
+              <a class="nav-link sub-link ajax-link" href="#"><i class="fas fa-table-list me-2"></i> Historial</a>
+            </nav>
+          </div>
+
+          <a class="nav-link collapsed nav-link-custom" href="#" data-bs-toggle="collapse" data-bs-target="#collapsePages">
+            <div class="sb-nav-link-icon"><i class="fas fa-layer-group text-info"></i></div>Opciones
+            <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
+          </a>
+          <div class="collapse" id="collapsePages" data-bs-parent="#sidenavAccordion">
+            <nav class="sb-sidenav-menu-nested nav ms-2 border-start border-secondary">
+              <a class="nav-link sub-link ajax-link" href="#"><i class="fa-solid fa-gears me-2"></i> Configuraci&oacute;n</a>
+              <a class="nav-link sub-link ajax-link" href="#"><i class="fa-brands fa-whatsapp me-2"></i> Bot WhatsApp</a>
+              <a class="nav-link sub-link ajax-link" href="#"><i class="fa-solid fa-truck-fast me-2"></i> Delivery</a>
+              <a class="nav-link sub-link ajax-link" href="#"><i class="fa-solid fa-shop me-2"></i> Empresas</a>
+              <a class="nav-link sub-link ajax-link" href="#"><i class="fa-solid fa-list me-2"></i> Comprobante</a>
+              <a class="nav-link sub-link ajax-link" href="#"><i class="fa-solid fa-user me-2"></i> Usuario</a>
+            </nav>
+          </div>
+
+          <div class="sb-sidenav-menu-heading text-uppercase small fw-bold text-muted px-4 mt-2">App de mensajeros</div>
+          <a class="nav-link nav-link-custom ajax-link" href="#">
+            <div class="sb-nav-link-icon"><i class="fas fa-motorcycle text-warning"></i></div>
+            <span>Entregas</span>
+          </a>
+          <a class="nav-link nav-link-custom ajax-link" href="#">
+            <div class="sb-nav-link-icon"><i class="fas fa-history text-success"></i></div>
+            <span>Historial</span>
+          </a>
+
+          <a class="nav-link nav-link-custom ajax-link" href="#">
+            <div class="sb-nav-link-icon"><i class="fas fa-circle-question text-info"></i></div>
+            <span>C&oacute;mo usarme</span>
+          </a>
+        </div>
+      </div>
+      <div class="sb-sidenav-footer border-top border-secondary py-2">
+        <div class="sls-notas-pie">
+          <span class="sls-notas-ver">v2.23.4</span>
+          <button type="button" class="sls-notas-nuevo-btn" aria-label="Novedades de la versión"><i class="fas fa-info" aria-hidden="true"></i></button>
+        </div>
+      </div>
+    </nav>
+  </div>
+
+  <div id="layoutSidenav_content">
+    <main>
+      <div id="main-content" class="container-fluid p-0 p-md-0">
+
+        <!-- Views/Home/Home_Administrador.cshtml -->
+        <div id="LISTA" class="container-fluid px-2 py-3 d-print-none">
+          <div class="card shadow-sm border-0 w-100">
+            <div class="card-header bg-white pt-3">
+              <ul class="nav nav-pills card-header-pills align-items-center flex-wrap" id="pills-tab" role="tablist">
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link active" type="button" role="tab" aria-selected="true"><i class="fas fa-motorcycle me-2"></i>Entrega Domicilio</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link" type="button" role="tab" aria-selected="false"><i class="fas fa-shipping-fast me-2"></i>Envi&oacute; Nacional</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link position-relative" type="button" role="tab" aria-selected="false"><i class="fas fa-network-wired me-2"></i>Facturas API
+                    <span class="badge rounded-pill bg-secondary text-white ms-2 px-2 py-1 shadow-sm" style="font-size:.75rem;">3</span>
+                  </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link" type="button" role="tab" aria-selected="false"><i class="fas fa-barcode me-2"></i>Recepci&oacute;n</button>
+                </li>
+                <li class="nav-item mt-2 mt-md-0 ms-md-auto" role="presentation">
+                  <button type="button" class="btn btn-sm btn-outline-primary rounded-pill fw-bold shadow-sm"><i class="fas fa-cloud-download-alt me-1"></i> Cargar Facturas</button>
+                </li>
+              </ul>
+            </div>
+
+            <div class="card-body p-0 p-md-2">
+              <div class="tab-content px-0" style="font-size:medium">
+                <div class="tab-pane fade show active" id="FACTURA_DELIVERY" role="tabpanel">
+
+                  <div class="d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between mb-3 px-3 px-md-0 pt-2">
+                    <div class="mb-2 mb-md-0">
+                      <h4 class="mb-0 text-dark fw-bold" style="font-size:1.2rem;">Facturaci&oacute;n Entrega Domicilio</h4>
+                      <p class="text-muted x-small mb-0 d-none d-md-block">Control de Log&iacute;stica, Asignaciones de Paquetes.</p>
+                    </div>
+                    <div class="bg-light p-1 rounded-pill shadow-sm border">
+                      <button class="btn btn-primary btn-sm rounded-pill px-3"><i class="fas fa-file-invoice-dollar me-1"></i> Consulta</button>
+                      <button class="btn btn-outline-primary btn-sm rounded-pill px-3 border-0"><i class="fas fa-motorcycle me-1"></i> Asignaci&oacute;n</button>
+                    </div>
+                  </div>
+
+                  <div class="card border-0 shadow-sm">
+                    <div class="card-body p-1">
+                      <!-- Views/Home/_Home_A_Delivery_Consulta.cshtml -->
+                      <div id="CONSULTA_FACTURA_DELIVERY">
+
+                        <div id="waAlertas">
+                          <div class="alert alert-warning wa-alerta d-flex align-items-start gap-2 mb-2" role="status">
+                            <i class="fa-solid fa-triangle-exclamation mt-1" aria-hidden="true"></i>
+                            <div class="flex-grow-1"><strong>Plantilla rechazada por Meta.</strong> El primer mensaje del bot no se pudo enviar hoy a 2 clientes.</div>
+                            <button type="button" class="btn btn-sm btn-outline-dark rounded-pill fw-bold wa-btn-44">Revisar plantillas</button>
+                          </div>
+                        </div>
+
+                        <div class="row g-2 align-items-end mb-2">
+                          <div class="col-12 col-md-3 col-lg-2">
+                            <label class="form-label x-small fw-bold text-muted mb-1">Fecha Inicial</label>
+                            <div class="input-group input-group-sm">
+                              <span class="input-group-text bg-white text-primary"><i class="fas fa-calendar-alt"></i></span>
+                              <input type="text" class="form-control" value="01/12/2026">
+                            </div>
+                          </div>
+                          <div class="col-12 col-md-3 col-lg-2">
+                            <label class="form-label x-small fw-bold text-muted mb-1">Fecha Final</label>
+                            <div class="input-group input-group-sm">
+                              <span class="input-group-text bg-white text-primary"><i class="fas fa-calendar-check"></i></span>
+                              <input type="text" class="form-control" value="16/12/2026">
+                            </div>
+                          </div>
+                          <div class="col-12 col-md-3 col-lg-2">
+                            <button class="btn btn-outline-primary btn-sm rounded-pill shadow-sm w-100 fw-bold"><i class="fas fa-search"></i> Consultar</button>
+                          </div>
+                        </div>
+
+                        <div class="row g-2 mb-3">
+                          <div class="col-6 col-md">
+                            <div class="card bg-danger bg-opacity-10 border-danger border-opacity-25 shadow-sm h-100" style="cursor:pointer">
+                              <div class="card-body p-1 d-flex align-items-center justify-content-center"><i class="fas fa-clock text-danger me-1 small"></i><span style="font-size:11px;" class="fw-bold text-danger">SIN ASIGNAR</span></div>
+                            </div>
+                          </div>
+                          <div class="col-6 col-md">
+                            <div class="card bg-warning bg-opacity-10 border-warning border-opacity-25 shadow-sm h-100" style="cursor:pointer">
+                              <div class="card-body p-1 d-flex align-items-center justify-content-center"><i class="fas fa-clipboard-check text-dark me-1 small"></i><span style="font-size:11px;" class="fw-bold text-dark">ASIGNADA</span></div>
+                            </div>
+                          </div>
+                          <div class="col-6 col-md">
+                            <div class="card bg-success bg-opacity-10 border-success border-opacity-25 shadow-sm h-100" style="cursor:pointer">
+                              <div class="card-body p-1 d-flex align-items-center justify-content-center"><i class="fas fa-people-carry text-success me-1 small"></i><span style="font-size:11px;" class="fw-bold text-success">E. CLIENTE</span></div>
+                            </div>
+                          </div>
+                          <div class="col-6 col-md">
+                            <div class="card bg-primary bg-opacity-10 border-primary border-opacity-25 shadow-sm h-100" style="cursor:pointer">
+                              <div class="card-body p-1 d-flex align-items-center justify-content-center"><i class="fas fa-file-circle-check text-primary me-1 small"></i><span style="font-size:11px;" class="fw-bold text-primary">RECIBIDA</span></div>
+                            </div>
+                          </div>
+                          <div class="col-6 col-md">
+                            <div class="card bg-secondary bg-opacity-10 border-secondary border-opacity-25 shadow-sm h-100" style="cursor:pointer">
+                              <div class="card-body p-1 d-flex align-items-center justify-content-center"><i class="fas fa-warehouse text-secondary me-1 small" aria-hidden="true"></i><span style="font-size:11px;" class="fw-bold text-dark">EN ALMAC&Eacute;N</span></div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div class="d-flex flex-wrap gap-2 mb-2">
+                          <button type="button" class="btn btn-warning btn-sm fw-bold shadow-sm w-100" style="min-height:44px">
+                            <i class="fas fa-rotate-left me-1" aria-hidden="true"></i><span>4 devoluci&oacute;n(es) por revisar</span>
+                          </button>
+                        </div>
+
+                        <div class="d-flex flex-wrap align-items-center gap-2 mb-2 wa-accesos">
+                          <button type="button" class="btn btn-sm btn-outline-success rounded-pill fw-bold wa-btn-44"><i class="fa-solid fa-route me-1" aria-hidden="true"></i>Listas por ruta</button>
+                          <button type="button" class="btn btn-sm btn-outline-warning text-dark rounded-pill fw-bold wa-btn-44"><i class="fa-solid fa-money-check-dollar me-1" aria-hidden="true"></i>Pagos por confirmar <span class="badge bg-danger wa-pagos-n">5</span></button>
+                          <a class="ajax-link wa-ind wa-ind-on" href="#"><i class="fa-solid fa-circle-check me-1" aria-hidden="true"></i>Env&iacute;o autom&aacute;tico: activo</a>
+                        </div>
+
+                        <div class="row g-2 align-items-center mb-2">
+                          <div class="col-12 col-lg-9">
+                            <div class="wa-filtros">
+                              <span class="wa-filtros-titulo">Coordinaci&oacute;n WhatsApp:</span>
+                              <div class="wa-filtros-fila" role="group">
+                                <button type="button" class="btn btn-sm rounded-pill wa-filtro btn-secondary" aria-pressed="true">Todas</button>
+                                <button type="button" class="btn btn-sm rounded-pill wa-filtro btn-outline-secondary">Pide atenci&oacute;n <span class="badge bg-secondary">2</span></button>
+                                <button type="button" class="btn btn-sm rounded-pill wa-filtro btn-outline-secondary">Datos incompletos <span class="badge bg-secondary">3</span></button>
+                                <button type="button" class="btn btn-sm rounded-pill wa-filtro btn-outline-secondary wa-filtro--cero">Sin WhatsApp <span class="badge bg-secondary">0</span></button>
+                                <button type="button" class="btn btn-sm rounded-pill wa-filtro btn-outline-secondary">Sin coordinaci&oacute;n <span class="badge bg-secondary">7</span></button>
+                                <button type="button" class="btn btn-sm rounded-pill wa-filtro btn-outline-secondary">Promesa incumplida <span class="badge bg-secondary">1</span></button>
+                                <button type="button" class="btn btn-sm rounded-pill wa-filtro btn-outline-secondary">No disponible hoy <span class="badge bg-secondary">2</span></button>
+                                <button type="button" class="btn btn-sm rounded-pill wa-filtro btn-outline-secondary">Sin ubicaci&oacute;n <span class="badge bg-secondary">5</span></button>
+                                <button type="button" class="btn btn-sm rounded-pill wa-filtro btn-outline-secondary">Listas <span class="badge bg-secondary">11</span></button>
+                                <button type="button" class="btn btn-sm rounded-pill wa-filtro btn-outline-secondary">En ruta <span class="badge bg-secondary">24</span></button>
+                                <button type="button" class="btn btn-sm rounded-pill wa-filtro btn-outline-secondary wa-filtro--cero">Bajas <span class="badge bg-secondary">0</span></button>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="col-12 col-md-6 col-lg-3">
+                            <button type="button" class="btn btn-danger btn-sm w-100 fw-bold shadow-sm wa-btn-atencion"><i class="fa-solid fa-headset me-1" aria-hidden="true"></i><span><strong>2</strong> cliente(s) piden atenci&oacute;n</span></button>
+                          </div>
+                        </div>
+
+                        <div class="dataTables_wrapper">
+                          <div class="dataTables_length"><label>Mostrar <select><option>25</option></select> registros</label></div>
+                          <div class="dataTables_filter"><label>Buscar:<input type="search" placeholder=""></label></div>
+                          <div class="table-responsive">
+                            <table id="tabla_Facturas_Delivery_Consultar" class="table table-hover align-middle w-100" style="font-size:.82rem;">
+                              <thead class="table-light">
+                                <tr class="text-muted x-small text-uppercase">
+                                  <th class="text-center"><input type="checkbox" class="form-check-input" aria-label="Seleccionar todas" /></th>
+                                  <th>NFactura</th><th>Fecha</th><th>Cliente</th><th>Direccion</th><th>Total</th><th>Pago</th><th>Delivery</th><th>Estado</th><th>WhatsApp</th><th class="text-center">Devolver</th>
+                                </tr>
+                              </thead>
+                              <tbody>
+                                <tr>
+                                  <td data-label="SEL"><div class="text-center"><input type="checkbox" class="form-check-input" aria-label="Seleccionar F-001234"></div></td>
+                                  <td data-label="FACTURA"><button type="button" class="btn btn-link p-0 fw-bold text-primary wa-nfactura"><i class="fas fa-file-invoice me-1" aria-hidden="true"></i>F-001234</button></td>
+                                  <td data-label="FECHA">16/12/2026</td>
+                                  <td data-label="CLIENTE">Cliente Demo 01</td>
+                                  <td data-label="DIRECCION">Calle Ficticia 12, Sector Demo Norte</td>
+                                  <td data-label="TOTAL" class="text-end fw-bold">1,250.00</td>
+                                  <td data-label="PAGO" class="text-end fw-bold">0.00</td>
+                                  <td data-label="DELIVERY"></td>
+                                  <td data-label="ESTADO" class="text-center"><div class="d-flex flex-column align-items-center"><span class="badge bg-danger-subtle text-danger border-danger border ha-estado-ind" role="img" aria-label="Pendiente"><i class="fas fa-clock" aria-hidden="true"></i></span></div></td>
+                                  <td data-label="WHATSAPP"><div class="wa-col"><button type="button" class="wa-chip wa-chip--verde wa-chip-btn"><span class="wa-chip-btn__estado"><i class="fa-solid fa-route" aria-hidden="true"></i><span>Lista &middot; R2</span></span><span class="wa-chip-btn__info"><i class="fa-solid fa-circle-info" aria-hidden="true"></i></span></button></div></td>
+                                  <td data-label="DEVOLVER" class="text-center"><button type="button" class="btn btn-sm btn-outline-danger" style="width:32px;height:32px;padding:0;" aria-label="Devolver a la empresa"><span class="d-inline-flex align-items-center justify-content-center" style="gap:1px;font-size:11px;"><i class="fa-solid fa-file-lines"></i><i class="fa-solid fa-reply"></i></span></button></td>
+                                </tr>
+                                <tr>
+                                  <td data-label="SEL"><div class="text-center"><input type="checkbox" class="form-check-input" aria-label="Seleccionar F-001235"></div></td>
+                                  <td data-label="FACTURA"><button type="button" class="btn btn-link p-0 fw-bold text-primary wa-nfactura"><i class="fas fa-file-invoice me-1" aria-hidden="true"></i>F-001235</button></td>
+                                  <td data-label="FECHA">16/12/2026</td>
+                                  <td data-label="CLIENTE">Cliente Demo 02</td>
+                                  <td data-label="DIRECCION">Av. Ejemplo 45, Ensanche Demo</td>
+                                  <td data-label="TOTAL" class="text-end fw-bold">2,480.00</td>
+                                  <td data-label="PAGO" class="text-end fw-bold">0.00</td>
+                                  <td data-label="DELIVERY"></td>
+                                  <td data-label="ESTADO" class="text-center"><div class="d-flex flex-column align-items-center"><span class="badge bg-danger-subtle text-danger border-danger border ha-estado-ind" role="img" aria-label="Pendiente"><i class="fas fa-clock" aria-hidden="true"></i></span></div></td>
+                                  <td data-label="WHATSAPP"><div class="wa-col"><button type="button" class="wa-chip wa-chip--rojo wa-chip-btn"><span class="wa-chip-btn__estado"><i class="fa-solid fa-circle-pause" aria-hidden="true"></i><span>Sin coordinaci&oacute;n</span></span><span class="wa-chip-btn__info"><i class="fa-solid fa-circle-info" aria-hidden="true"></i></span></button></div></td>
+                                  <td data-label="DEVOLVER" class="text-center"><button type="button" class="btn btn-sm btn-outline-danger" style="width:32px;height:32px;padding:0;" aria-label="Devolver a la empresa"><span class="d-inline-flex align-items-center justify-content-center" style="gap:1px;font-size:11px;"><i class="fa-solid fa-file-lines"></i><i class="fa-solid fa-reply"></i></span></button></td>
+                                </tr>
+                                <tr>
+                                  <td data-label="SEL"><div class="text-center"><input type="checkbox" class="form-check-input" disabled style="opacity:.3;" aria-label="No seleccionable"></div></td>
+                                  <td data-label="FACTURA"><button type="button" class="btn btn-link p-0 fw-bold text-primary wa-nfactura"><i class="fas fa-file-invoice me-1" aria-hidden="true"></i>F-001198</button></td>
+                                  <td data-label="FECHA">15/12/2026</td>
+                                  <td data-label="CLIENTE">Cliente Demo 03</td>
+                                  <td data-label="DIRECCION">Calle Modelo 8, Villa Demo</td>
+                                  <td data-label="TOTAL" class="text-end fw-bold">980.00</td>
+                                  <td data-label="PAGO" class="text-end fw-bold">0.00</td>
+                                  <td data-label="DELIVERY">Mensajero 07</td>
+                                  <td data-label="ESTADO" class="text-center"><div class="d-flex flex-column align-items-center"><span class="badge bg-warning-subtle text-dark border-warning border ha-estado-ind" role="img" aria-label="Asignada"><i class="fas fa-clipboard-check" aria-hidden="true"></i></span></div></td>
+                                  <td data-label="WHATSAPP"><div class="wa-col"><button type="button" class="wa-chip wa-chip--azul wa-chip-btn"><span class="wa-chip-btn__estado"><i class="fa-solid fa-motorcycle" aria-hidden="true"></i><span>En ruta &middot; R1</span></span><span class="wa-chip-btn__info"><i class="fa-solid fa-circle-info" aria-hidden="true"></i></span></button></div></td>
+                                  <td data-label="DEVOLVER" class="text-center"></td>
+                                </tr>
+                                <tr>
+                                  <td data-label="SEL"><div class="text-center"><input type="checkbox" class="form-check-input" disabled style="opacity:.3;" aria-label="No seleccionable"></div></td>
+                                  <td data-label="FACTURA"><button type="button" class="btn btn-link p-0 fw-bold text-primary wa-nfactura"><i class="fas fa-file-invoice me-1" aria-hidden="true"></i>F-001177</button></td>
+                                  <td data-label="FECHA">15/12/2026</td>
+                                  <td data-label="CLIENTE">Cliente Demo 04</td>
+                                  <td data-label="DIRECCION">Residencial Demo, Torre B, apto 3</td>
+                                  <td data-label="TOTAL" class="text-end fw-bold">1,640.00</td>
+                                  <td data-label="PAGO" class="text-end fw-bold">0.00</td>
+                                  <td data-label="DELIVERY">Mensajero 03</td>
+                                  <td data-label="ESTADO" class="text-center"><div class="d-flex flex-column align-items-center"><button type="button" class="badge bg-warning-subtle text-dark border-warning border ha-estado-ind" aria-label="Asignada · El mensajero no la entregó 1 vez · Devolución por revisar"><i class="fas fa-clipboard-check" aria-hidden="true"></i><span class="ha-ind ha-ind-dev" aria-hidden="true"><i class="fas fa-rotate-left"></i>1</span><span class="ha-ind ha-ind-rev" aria-hidden="true">!</span></button></div></td>
+                                  <td data-label="WHATSAPP"><div class="wa-col"><button type="button" class="wa-chip wa-chip--ambar wa-chip-btn"><span class="wa-chip-btn__estado"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i><span>Devuelta &middot; recoordinando</span></span><span class="wa-chip-btn__info"><i class="fa-solid fa-circle-info" aria-hidden="true"></i></span></button></div></td>
+                                  <td data-label="DEVOLVER" class="text-center"></td>
+                                </tr>
+                                <tr>
+                                  <td data-label="SEL"><div class="text-center"><input type="checkbox" class="form-check-input" disabled style="opacity:.3;" aria-label="No seleccionable"></div></td>
+                                  <td data-label="FACTURA"><button type="button" class="btn btn-link p-0 fw-bold text-primary wa-nfactura"><i class="fas fa-file-invoice me-1" aria-hidden="true"></i>F-001160</button></td>
+                                  <td data-label="FECHA">14/12/2026</td>
+                                  <td data-label="CLIENTE">Cliente Demo 05</td>
+                                  <td data-label="DIRECCION">Calle Prueba 101, Los Demos</td>
+                                  <td data-label="TOTAL" class="text-end fw-bold">3,150.00</td>
+                                  <td data-label="PAGO" class="text-end fw-bold">3,150.00</td>
+                                  <td data-label="DELIVERY">Mensajero 07</td>
+                                  <td data-label="ESTADO" class="text-center"><div class="d-flex flex-column align-items-center"><span class="badge bg-success-subtle text-success border-success border ha-estado-ind" role="img" aria-label="E. cliente"><i class="fas fa-people-carry" aria-hidden="true"></i></span></div></td>
+                                  <td data-label="WHATSAPP"><div class="wa-col"><span class="wa-chip wa-chip--ambar"><i class="fa-solid fa-money-check-dollar" aria-hidden="true"></i><span>Pago por confirmar</span></span><button type="button" class="wa-chip wa-chip--gris wa-chip-btn"><span class="wa-chip-btn__estado"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i><span>Historial</span></span></button></div></td>
+                                  <td data-label="DEVOLVER" class="text-center"></td>
+                                </tr>
+                                <tr>
+                                  <td data-label="SEL"><div class="text-center"><input type="checkbox" class="form-check-input" disabled style="opacity:.3;" aria-label="No seleccionable"></div></td>
+                                  <td data-label="FACTURA"><button type="button" class="btn btn-link p-0 fw-bold text-primary wa-nfactura"><i class="fas fa-file-invoice me-1" aria-hidden="true"></i>F-001152</button></td>
+                                  <td data-label="FECHA">14/12/2026</td>
+                                  <td data-label="CLIENTE">Cliente Demo 06</td>
+                                  <td data-label="DIRECCION">Av. Central 300, Zona Demo</td>
+                                  <td data-label="TOTAL" class="text-end fw-bold">760.00</td>
+                                  <td data-label="PAGO" class="text-end fw-bold">760.00</td>
+                                  <td data-label="DELIVERY">Mensajero 11</td>
+                                  <td data-label="ESTADO" class="text-center"><div class="d-flex flex-column align-items-center"><span class="badge bg-primary-subtle text-primary border-primary border ha-estado-ind" role="img" aria-label="Recibida"><i class="fas fa-file-circle-check" aria-hidden="true"></i></span></div></td>
+                                  <td data-label="WHATSAPP"><div class="wa-col"><span class="wa-chip wa-chip--verde"><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>Pago confirmado</span></span><button type="button" class="wa-chip wa-chip--gris wa-chip-btn"><span class="wa-chip-btn__estado"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i><span>Historial</span></span></button></div></td>
+                                  <td data-label="DEVOLVER" class="text-center"></td>
+                                </tr>
+                                <tr>
+                                  <td data-label="SEL"><div class="text-center"><input type="checkbox" class="form-check-input" aria-label="Seleccionar F-001131"></div></td>
+                                  <td data-label="FACTURA"><button type="button" class="btn btn-link p-0 fw-bold text-primary wa-nfactura"><i class="fas fa-file-invoice me-1" aria-hidden="true"></i>F-001131</button></td>
+                                  <td data-label="FECHA">13/12/2026</td>
+                                  <td data-label="CLIENTE">Cliente Demo 07</td>
+                                  <td data-label="DIRECCION">Calle Ficticia 77, Sector Demo Sur</td>
+                                  <td data-label="TOTAL" class="text-end fw-bold">1,100.00</td>
+                                  <td data-label="PAGO" class="text-end fw-bold">0.00</td>
+                                  <td data-label="DELIVERY"></td>
+                                  <td data-label="ESTADO" class="text-center"><div class="d-flex flex-column align-items-center"><span class="badge bg-secondary-subtle text-secondary-emphasis border-secondary border ha-estado-ind" role="img" aria-label="En almacén"><i class="fas fa-warehouse" aria-hidden="true"></i></span></div></td>
+                                  <td data-label="WHATSAPP"><div class="wa-col"><button type="button" class="wa-chip wa-chip--teal wa-chip-btn"><span class="wa-chip-btn__estado"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i><span>Contactando &middot; T2</span></span><span class="wa-chip-btn__info"><i class="fa-solid fa-circle-info" aria-hidden="true"></i></span></button></div></td>
+                                  <td data-label="DEVOLVER" class="text-center"><button type="button" class="btn btn-sm btn-outline-danger" style="width:32px;height:32px;padding:0;" aria-label="Devolver a la empresa"><span class="d-inline-flex align-items-center justify-content-center" style="gap:1px;font-size:11px;"><i class="fa-solid fa-file-lines"></i><i class="fa-solid fa-reply"></i></span></button></td>
+                                </tr>
+                                <tr>
+                                  <td data-label="SEL"><div class="text-center"><input type="checkbox" class="form-check-input" disabled style="opacity:.3;" aria-label="No seleccionable"></div></td>
+                                  <td data-label="FACTURA"><button type="button" class="btn btn-link p-0 fw-bold text-primary wa-nfactura"><i class="fas fa-file-invoice me-1" aria-hidden="true"></i>F-001120</button></td>
+                                  <td data-label="FECHA">12/12/2026</td>
+                                  <td data-label="CLIENTE">Cliente Demo 08</td>
+                                  <td data-label="DIRECCION">Calle Muestra 5, Barrio Demo</td>
+                                  <td data-label="TOTAL" class="text-end fw-bold">540.00</td>
+                                  <td data-label="PAGO" class="text-end fw-bold">0.00</td>
+                                  <td data-label="DELIVERY">Mensajero 03</td>
+                                  <td data-label="ESTADO" class="text-center"><div class="d-flex flex-column align-items-center"><span class="badge bg-dark-subtle text-dark border-dark border ha-estado-ind" role="img" aria-label="Devuelta al comercio"><i class="fas fa-store" aria-hidden="true"></i></span></div></td>
+                                  <td data-label="WHATSAPP"><div class="wa-col"><button type="button" class="wa-chip wa-chip--gris wa-chip-btn"><span class="wa-chip-btn__estado"><i class="fa-solid fa-ban" aria-hidden="true"></i><span>Cancelada</span></span><span class="wa-chip-btn__info"><i class="fa-solid fa-circle-info" aria-hidden="true"></i></span></button></div></td>
+                                  <td data-label="DEVOLVER" class="text-center"></td>
+                                </tr>
+                              </tbody>
+                            </table>
+                          </div>
+                          <div class="dataTables_info" role="status">Mostrando registros del 1 al 8 de un total de 86 registros</div>
+                          <div class="dataTables_paginate paging_simple_numbers">
+                            <a class="paginate_button previous disabled">Anterior</a>
+                            <span><a class="paginate_button current">1</a><a class="paginate_button">2</a><a class="paginate_button">3</a><a class="paginate_button">4</a></span>
+                            <a class="paginate_button next">Siguiente</a>
+                          </div>
+                        </div>
+
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+    <button type="button" class="sls-ayuda-boton d-print-none" aria-label="Cómo usarme">
+      <i class="fas fa-circle-question fa-lg"></i><span>C&oacute;mo usarme</span>
+    </button>
+
+    <footer class="py-4 bg-light mt-auto d-print-none">
+      <div class="container-fluid px-4">
+        <div class="d-flex align-items-center justify-content-between small text-muted">
+          <div><span>Autor del sistema &copy; 2026</span><span class="mx-1">&middot;</span><span class="font-monospace opacity-75">v2.23.4</span></div>
+          <div><span>Santo Domingo, R.D.</span></div>
+        </div>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
