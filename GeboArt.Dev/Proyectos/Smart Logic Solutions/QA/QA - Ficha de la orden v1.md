@@ -142,3 +142,12 @@ Seguimiento (no bloquea): M-1 (CONTACTAR/EDITAR), M-2 / QA-4 (4 listas sin enlac
 - La normalización (sin CR, desde `[dbo].[sp_...]`, recortado, SHA2_256) es textualmente idéntica en `066…up.sql`, `066…down.sql` y `066_ficha_orden_previa.sql` (misma suma de las líneas de normalización). El hash `D21B0FAE…85BC` coincide con el texto pre-066 normalizado (M7/M8 pasan) y `AFC1F355…9112` con el de la 066 (`_previa.sql` da OK).
 - Observación: `066_ficha_orden_casos.sql` no limpia sus fixtures (`F066-*`); una segunda ejecución sobre la misma base falla por clave duplicada (`UX_DELIVERY_DEVOLUCION_ABIERTA`). Es de uso único por base desechable; no afecta a la migración. Mejora opcional: limpiar `F066%` al inicio.
 - MSBuild Debug sin errores; C# **3321/0**; JS **1402 aprobados, 0 fallidos, 1 todo** (QA-4).
+
+---
+
+## Ronda 4 (fix 2.34.1, rama `fix/298-ficha-datos-cobros`, sin commitear): **APROBADO**
+
+- Lector `g` (`Orden_Ficha_Vista.js:58-63`): añade la variante Pascal entre camel y MAYÚSCULAS_CON_GUION sin quitar las anteriores; prueba nueva «camel, Pascal y MAYÚSCULAS en cualquier pestaña» (Entrega y Liquidación) y la de Datos en PascalCase («Datos del cliente», cliente, dirección, teléfono, empresa, ruta).
+- Cobros en caja: lee `{nFactura, eventos[]}` (también acepta lista), una tarjeta por evento, solo con rótulos T-F118 (Cobró, Fecha de cobro, Recepción, Recibió, Monto, Anulación); `ACTIVO` no se muestra y nulo/vacío/sin eventos no pinta la sección. Observaciones menores: «Recepción» muestra el id de la recepción y «Recibió» el usuario del evento (en una anulación es quien anuló).
+- Novedades: `Notas_Version.js` 2.34.1 en `corregido`, solo Interno, con «Dónde:» y ≤120; `Tutor.js` clave `2026-12-v2341`; test sin fijar VERSION; README 2.34.1. VERSION (2.34.0) y Web.config sin tocar. Observación: el «Dónde» dice «pestañas Datos y Pago», que se llaman «Datos y conversación» y «Pago y cobros». Archivo suelto `ci-salida.txt` sin versionar: no debe entrar al commit.
+- MSBuild Debug sin errores; C# **3321/0**; JS **1406 aprobados, 0 fallidos, 1 todo** (QA-4).
