@@ -119,7 +119,7 @@ flowchart TB
 | :---: | :--- | :--- | :--- |
 | **1** | **Multimoneda en Dashboard (`RA-01`)** | **Subtotales nativos separados por `DOP` y `USD` (`ISO 4217`) por defecto** + conversión consolidada **opcional** únicamente con tasa explícita **`DOP <-> USD`** registrada en `fx_rates` por el usuario (con fecha y aviso *"referencial"*). *(Decisión `D-01`, 2026-12-19: `DOP`/`RD$` base escala 2; `USD`/`US$` secundaria escala 2).* | `[Seguro]` Evita inventar tasas FX silenciosas, mantiene `$0.00 USD` (sin APIs FX de pago) y cumple `RA-01` al impedir mezclar `DOP` + `USD` (u otras monedas) en una sola suma matemática. |
 | **2** | **Chart.js tree-shaken vs. Recharts en `/analitica`** | **Chart.js v4 (`react-chartjs-2`) con importaciones explícitas *tree-shaken* bajo `React.lazy`** (reservado para Fase 4; en Inicio MVP se usan **sparklines SVG nativos**). | `[Seguro]` Datos verificados en 2026: Chart.js v4 *tree-shaken* pesa **~55–60 KB gzipped** (`~160 KB` min) frente a **~120–125 KB gzipped** (`~425 KB` min) de Recharts en una gráfica lineal típica. Además, `<canvas>` se acompaña obligatoriamente de la **`<table>` semántica accesible ("Ver como tabla")** y región `aria-live="polite"` exigidas en `[[Estructura/Narrativa-y-UX]]` §5.5. |
-| **3** | **Visibilidad MVP de OCR y Familia en navegación** | **Feature flags server-driven (`feature_flags` en `/api/v1/auth/me`)**. En MVP (Fase 1): **`ocr_enabled=false`**, **`family_enabled=false`**, **`budgets_enabled=false`**, **`analytics_enabled=false`**. Los ítems se **ocultan completamente** de la barra principal (sin badges *"Próximamente"* ruidosos); opcionalmente solo un renglón discreto informativo dentro de **Configuración → Hoja de ruta**. | `[Seguro]` Cumple la Big Idea *"menos complejidad visible"* y `[[Perfil-Cliente]]` §2.1, evitando frustrar al usuario con botones muertos o rutas inaccesibles en Fase 1, mientras mantiene preparación técnica limpia para activar Fases 3–5. |
+| **3** | **Visibilidad MVP de OCR y Familia en navegación** | **✅ CONFIRMADA — `D-04` (2026-12-19).** **Feature flags server-driven (`feature_flags` en `/api/v1/auth/me`)**. En el **MVP (Fase 2)**: **`ocr_enabled=false`**, **`family_enabled=false`**, **`budgets_enabled=false`**, **`analytics_enabled=false`** y **`goals_enabled=false`** (`Metas de ahorro`). Los módulos futuros (**`OCR / Escanear factura`**, **`Familia`**, **`Presupuestos avanzados`**, **`Analítica/Proyecciones`** y **`Metas de ahorro`**) permanecen **ocultos** de la navegación principal y del Quick Add, **sin** badges ni enlaces `"Próximamente"`. | `[Seguro]` Cumple la Big Idea *"menos complejidad visible"* y `[[Perfil-Cliente]]` §2.1, priorizando la simplicidad visual máxima y evitando botones muertos o rutas inaccesibles en MVP (Fase 2), mientras mantiene preparación técnica limpia para activar Fases 3–5. |
 | **4** | **Soporte PDF multipágina en OCR (Fase 3)** | **Pospuesto.** En el lanzamiento inicial de Fase 3 se admiten únicamente imágenes **JPG, PNG y WebP** (máx. `5 MB`, 1 comprobante por carga). PDF multipágina (`<= 3` páginas, selector previo al `202 Accepted`) se evaluará tras medir uso real. | `[Seguro]` Procesar/rasterizar PDF en contenedores free-tier de `512 MB RAM` y `0.1 vCPU` dispara riesgo de OOM/timeout y superficie de ataque de parsers PDF (Ghostscript/Poppler). |
 
 ---
@@ -312,7 +312,7 @@ CREATE TABLE receipt_documents (
   extracted_jsonb JSONB,                      -- montos SIEMPRE como string + ISO 4217
   confidence_jsonb JSONB,                     -- confianza por campo para "Revisar dato"
   duplicate_candidate_id UUID,                -- referencia a posible transacción duplicada
-  retention_expires_at TIMESTAMPTZ NOT NULL,
+  retention_expires_at TIMESTAMPTZ,           -- D-03: NULL = permanente para 'confirmed'; NOW() + 24 h para 'discarded'/'failed'
   owner_id UUID NOT NULL REFERENCES users(id),
   family_group_id UUID REFERENCES family_groups(id),
   created_by UUID NOT NULL,
@@ -320,6 +320,12 @@ CREATE TABLE receipt_documents (
   updated_by UUID NOT NULL,
   updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+-- Política de retención y compresión OCR (D-03, 2026-12-19):
+--   * Entrada admite JPG/PNG/WebP <= 5 MB; al persistir en Object Storage se convierte
+--     obligatoriamente a WebP (<= 200 KB, máx. 1200 px, strip EXIF/GPS).
+--   * 'confirmed': retention_expires_at = NULL (permanente hasta que el usuario elimine el adjunto o su cuenta).
+--   * 'discarded' / 'failed': TTL automático de 24 h (purge job elimina objeto y limpia storage_key).
+--   * Alerta de cuota al 80% del bucket (~5,000 facturas en Supabase Storage Free 1 GB / ~50,000 en R2 10 GB).
 
 -- 6. Ledger de Doble Entrada Minimalista
 CREATE TABLE ledger_transactions (
@@ -457,6 +463,9 @@ CREATE TABLE audit_events (
   updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 -- REVOKE UPDATE, DELETE ON audit_events, ledger_entries FROM app_role;
+-- Retención (D-03, 2026-12-19):
+--   * Permanente en PostgreSQL activo (~10 MB/año estimado para 10,000 eventos/hogar ≈ 1% de Neon Free 1 GB).
+--   * Gatillo de archivado frío cifrado (JSONL.zst): únicamente si audit_events supera 200 MB (20% de cuota) en Neon Free.
 ```
 
 - **Nota OCR Fase 3 — Referencia fiscal República Dominicana (`D-01`)**: `[Probable]` Al habilitar `receipt_documents` en Fase 3 para el país piloto República Dominicana (`DOP`/`RD$`), evaluar la incorporación opcional en `extracted_jsonb` (y `confidence_jsonb`) de campos de comprobantes fiscales dominicanos: **ITBIS (18%)** (`tax_itbis_amount` como `string` + `currency_code`, nunca `number`) y **NCF / e-CF** (`fiscal_receipt_number`). `[Seguro]` Esta referencia fiscal deberá **validarse explícitamente con el dueño antes de implementar Fase 3** y mantiene intacta la regla de **`0.00%` auto-confirmación**.
@@ -664,7 +673,7 @@ CREATE POLICY accounts_isolation ON accounts
 | **Headers HTTP y CSP** | `[Seguro]` `Content-Security-Policy: default-src 'self'; connect-src 'self'; script-src 'self'; frame-ancestors 'none'; base-uri 'self'`, `Strict-Transport-Security`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer` en rutas autenticadas, `Cache-Control: no-store` en `/api/*`. |
 | **Rate Limiting** | `[Seguro]` Por IP + `user_id` en login, register, forgot-password, CSV export y OCR upload (`429 Too Many Requests` + `Retry-After`). |
 | **Secretos** | `[Seguro]` Variables de entorno cifradas / GitHub Environments / Secret stores del proveedor; cero secretos en Git, logs ni bundle frontend. Rotación trimestral o ante incidente. |
-| **Comprobantes OCR (Fase 3)** | `[Seguro]` MIME allowlist (`image/jpeg`, `image/png`, `image/webp`), verificación de *magic bytes* en servidor, **strip de metadatos EXIF/GPS** antes de persistir, límite `5 MB`, almacenamiento en bucket **privado** con URLs prefirmadas de corta duración (`<= 5 min`), `retention_expires_at` configurable y borrado efectivo al descartar/eliminar cuenta. |
+| **Comprobantes OCR (Fase 3)** | `[Seguro]` MIME allowlist (`image/jpeg`, `image/png`, `image/webp`), verificación de *magic bytes* en servidor, entrada `<= 5 MB` con **compresión obligatoria a WebP (`<= 200 KB`, máx. `1200 px`, strip de metadatos EXIF/GPS)** antes de persistir en bucket **privado** con URLs prefirmadas de corta duración (`<= 5 min`). Política híbrida **`D-03`**: `confirmed` **permanente** (`retention_expires_at IS NULL`, hasta eliminación por usuario/cuenta) con alerta de cuota al `80%` (`[Probable]` `~5,000` en Supabase Storage Free `1 GB` / `~50,000` en R2 `10 GB`); `discarded`/`failed` con **TTL automático `24 h`** y borrado efectivo. |
 | **Credenciales bancarias** | `[Seguro]` **Prohibición arquitectónica absoluta** de solicitar, transmitir o almacenar usuarios, contraseñas o tokens bancarios en cualquier fase actual. |
 
 ### 3.5 Estrategia de Hosting Gratuito Verificada (Condiciones Reales 2026)
@@ -705,7 +714,7 @@ CREATE POLICY accounts_isolation ON accounts
 11. **Health checks**: verificación automatizada de `GET /healthz`, `GET /readyz`, cabeceras CSP/HSTS y prueba sintética sin PII; fallo dispara rollback inmediato.
 
 - **Rollback de aplicación**: `[Seguro]` Re-apuntar Cloudflare Pages al despliegue previo inmutable y hacer rollback de imagen/deploy en el host Go (las migraciones *expand/contract* garantizan compatibilidad N-1).
-- **Backup y recuperación de BD (`$0` free tier)**: `[Probable]` Como Neon Free solo incluye `6 h` de restore history, un workflow programado en GitHub Actions ejecutará `pg_dump --format=custom` diario cifrado con `age`/GPG (clave pública en repo, privada offline del dueño) hacia **artifact privado con retención 30 días** (o bucket R2 privado cuando sea aprobado), con prueba trimestral de restauración local.
+- **Backup y recuperación de BD (`$0` free tier — `D-03`)**: `[Probable]` Como Neon Free solo incluye `6 h` de restore history, un workflow programado en GitHub Actions ejecutará `pg_dump --format=custom` diario **rotativo de `30 días`** en **artifacts privados de GitHub Actions** (por límite de plataforma Free `~500 MB` / techo `90 d`; no pueden mantenerse permanentes ahí — o bucket R2 privado cuando sea aprobado), protegido con **cifrado asimétrico `age`** (solo la **llave pública** vive en **GitHub Secrets** para cifrar en CI; la **llave privada** se conserva **permanentemente offline** bajo custodia exclusiva del dueño), con prueba trimestral de restauración local.
   - **RPO estimado (free tier)**: `<= 6 h` (ventana Neon) / `<= 24 h` (backup externo cifrado).
   - **RTO estimado (free tier)**: `30–60 min` (aprovisionar nueva instancia PG + restaurar dump + redeploy).
 
@@ -758,7 +767,7 @@ Si en una etapa posterior la CEO aprueba explícitamente campañas pagadas (**Go
 
 1. **Stack free-tier definitivo de producción**: confirmar combinación sin tarjeta (**Cloudflare Pages + Render Free + Neon Free**) vs. habilitar tarjeta para **Google Cloud Run** y **Cloudflare R2** (Fase 3).
 2. **Proveedor futuro de correo transaccional** (para `email_verify` / `password_reset` real antes de apertura pública): validar cuota gratuita (`$0`) y aprobación Nivel 3.
-3. **Política de retención legal/privacidad**: definir ventana definitiva de retención de `audit_events` (sugerido `12–24 meses`) y TTL de comprobantes OCR descartados/confirmados (sugerido `24 h` descartados / `30–90 d` tras confirmación, con borrado manual inmediato).
+3. ~~**Política de retención legal/privacidad:**~~ **✅ RESUELTA — `D-03` (2026-12-19):** `[Seguro]` OCR Fase 3 `confirmed` permanente (`WebP <= 200 KB`, máx. `1200 px`, strip EXIF/GPS, alerta `80%`) / `discarded` y `failed` TTL `24 h`; `audit_events` permanente con archivado frío cifrado (`JSONL.zst`) al superar `200 MB` (`20%`); backups `pg_dump` `30 d` rotativos en GitHub Actions Artifacts con cifrado asimétrico `age` (llave pública en GitHub Secrets; **el dueño debe generar y resguardar offline su par de llaves `age` al iniciar Fase 2/6**).
 4. **Inicio de escritura de código en `<workspace>`** y creación de repositorio/CI en GitHub.
 5. **Confirmación de `estado_adr`**: paso de `"propuesto"` a `"aprobado"` por el dueño antes de arrancar Etapa I.
 

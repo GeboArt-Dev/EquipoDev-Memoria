@@ -531,7 +531,7 @@ Ratios exactos calculados por fórmula de luminancia relativa sRGB (`>= 4.5:1` t
 
 1. **Multimoneda en Dashboard**: ¿Agrupación por código ISO 4217 separado o selector de moneda base con FX manual referencial (`RA-01`)?
 2. **Chart.js vs Recharts en `/analitica`**: Decidir en Etapa S midiendo *bundle gzipped* bajo carga diferida `React.lazy`.
-3. **Visibilidad MVP de OCR y Familia**: ¿Ocultar por completo los ítems de Fase 3/5 en navegación MVP o mostrar etiqueta discreta `"Próximamente"`?
+3. ~~**Visibilidad MVP de OCR y Familia**~~ — **✅ RESUELTA — `D-04` (2026-12-19):** `[Seguro]` En el **MVP (Fase 2)**, los módulos futuros (**`OCR / Escanear factura`**, **`Familia`**, **`Presupuestos avanzados`**, **`Analítica/Proyecciones`** y **`Metas de ahorro`**) permanecen **ocultos** de la navegación principal y del Quick Add mediante *feature flags* server-driven (`false` por defecto), **sin** badges ni enlaces `"Próximamente"`, priorizando la simplicidad visual máxima.
 4. **Soporte PDF multipágina en OCR (Fase 3)**: Definir límite de páginas/peso en `ADR-Hibrido` y UX de selección de página previa al `202 Accepted`.
 
 ---
