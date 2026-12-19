@@ -175,7 +175,7 @@ Ningún agente ni proceso puede ejecutar cualquiera de las siguientes acciones s
 ### 4.1 Checklist de los 8 Requisitos de Aprobación Nivel 3
 
 - [ ] **1. Aprobación formal del ADR Híbrido:** autorizar cambio de `estado_adr: "propuesto"` → `"aprobado"` en `[[Sistema/ADR-Hibrido]]`.
-- [ ] **2. Aprobación de Spec MVP y resolución de preguntas abiertas (Q1–Q8):** validar `[[Specs/Spec - mvp-gestion-financiera]]` y responder las definiciones clave resumidas en §4.2.
+- [ ] **2. Aprobación de Spec MVP y resolución de preguntas abiertas (Q1–Q8):** validar `[[Specs/Spec - mvp-gestion-financiera]]` y responder las definiciones pendientes de §4.2 *(Q1 resuelta y Q5 resuelta parcialmente vía **`D-01`**, 2026-12-19)*.
 - [ ] **3. Autorización de escritura en `<workspace>` y arranque de Fase 2:** habilitar la tarea operativa **`OP-00`** (`.tete360-init.json` + `.gitignore` blindado), estructura del monorepo y configuración inicial de repositorio/CI en GitHub.
 - [ ] **4. Confirmación del stack gratuito definitivo (`$0.00 USD` sin tarjeta):** confirmar **Cloudflare Pages + Render Free + Neon Free + Cloudflare Zero Trust Free + GitHub Actions Free**, o autorizar explícitamente método de pago para **Google Cloud Run** / **Cloudflare R2** (Fase 3).
 - [ ] **5. Proveedor de correo transaccional gratuito:** definir qué servicio `$0` se autoriza para `email_verify`, `password_reset` y futuras invitaciones familiares antes de la apertura pública.
@@ -187,14 +187,23 @@ Ningún agente ni proceso puede ejecutar cualquiera de las siguientes acciones s
 
 | # | Tema (ref. Spec §7) | Decisión Necesaria del Dueño |
 | :---: | :--- | :--- |
-| **Q1** | **Moneda base y multimoneda** | ¿Moneda base sugerida (p. ej. `USD`, país o selección obligatoria sin preselección)? ¿Confirmar Dashboard agrupado por moneda `ISO 4217` + conversión manual opcional? |
+| **Q1** | **Moneda base y multimoneda** | **✅ RESUELTA — `D-01` (2026-12-19):** `[Seguro]` Moneda base **`DOP`** (`RD$`, ISO 4217, escala 2) y secundaria **`USD`** (`US$`, escala 2). Regla `RA-01`: subtotales nativos separados por `DOP` y `USD`; conversión consolidada opcional únicamente con tasa explícita `DOP <-> USD` en `fx_rates` (sin APIs FX pagas). |
 | **Q2** | **Retención OCR y auditoría** | Días exactos de conservación de imágenes OCR descartadas (`24 h` propuesto), confirmadas (`30–90 d` o borrado inmediato) y `audit_events` (`12–24 meses` propuesto). |
 | **Q3** | **Proveedores free y correo transaccional** | Confirmar arranque sin tarjeta (cold starts `30–60 s`) o tarjeta; indicar proveedor de correo transaccional gratuito real para apertura pública. |
 | **Q4** | **Modelo de monetización futuro** | ¿Producto gratuito, *freemium*/suscripción o comercial? Impacta términos de uso de hosting y prioridades de Fases 4–5. |
-| **Q5** | **País e impuestos prioritarios** | País/mercado piloto prioritario (formatos numéricos, moneda local, calendario fiscal/impuestos para OCR Fase 3). |
+| **Q5** | **País e impuestos prioritarios** | **✅ PARCIAL — `D-01` (2026-12-19):** `[Probable]` País piloto **República Dominicana** (`America/Santo_Domingo`, `UTC-4` sin DST). Referencia fiscal futura Fase 3 (OCR): **ITBIS (18%)** y comprobantes **NCF / e-CF** `[Probable]`, pendiente de validar antes de implementar Fase 3. |
 | **Q6** | **Visibilidad de `OCR` y `Familia` en MVP** | ¿Ocultar completamente en barra principal (`feature_flags=false`, propuesta ADR) o mostrar deshabilitados con `"Próximamente"`? |
 | **Q7** | **11 categorías iniciales y ubicación de CSV (`HU-20`)** | Proveer los 11 nombres canónicos y tipo (`income`/`expense`/`internal`); confirmar si Exportación CSV (`HU-20`) va en **Fase 2 (MVP)** o **Fase 3**. |
 | **Q8** | **Numeración unificada y cohorte piloto** | Confirmar **MVP = Fase 2** y definir canal/cohorte del piloto orgánico (`n >= 30` registros/usuarios durante `>= 7 días` continuos). |
+
+#### Decisiones Cerradas Registradas en Compuerta
+- **`D-01` (2026-12-19) — Moneda base, par secundario, país piloto y regla FX (`RA-01`):**
+  - `[Seguro]` Moneda base por defecto: **`DOP`** (`RD$`, ISO 4217, escala `2` decimales).
+  - `[Seguro]` Moneda secundaria: **`USD`** (`US$`, ISO 4217, escala `2` decimales).
+  - `[Probable]` País piloto: **República Dominicana** (derivado de `DOP`/`RD$`), zona horaria IANA por defecto **`America/Santo_Domingo`** (`UTC-4`, sin DST).
+  - `[Probable]` Referencia fiscal futura Fase 3 (OCR): **ITBIS (18%)** y comprobantes fiscales dominicanos (**NCF / e-CF**), a validar antes de implementar Fase 3.
+  - `[Seguro]` Regla multimoneda (`RA-01`): subtotales nativos separados por `DOP` y `USD` por defecto; conversión consolidada opcional únicamente con tasa explícita `DOP <-> USD` registrada en `fx_rates` (sin APIs FX pagas).
+  - `[Seguro]` *Estado de la compuerta:* **`BLK-RESPIRA-MoneyLive-20261219` permanece ABIERTA** (restan requisitos 1–8 y preguntas Q2, Q3, Q4, Q6, Q7, Q8).
 
 ### 4.3 Siguiente Paso Autorizado tras Firma
 - Con `"APROBADO"` en el chat (o `- [x]` en `[[Pendientes]]`), el flujo avanza a **`/implementacion MoneyLive`**, iniciando obligatoriamente por **`OP-00` (`.tete360-init.json` + `.gitignore`)** y la **Fase 2 (MVP funcional)**.

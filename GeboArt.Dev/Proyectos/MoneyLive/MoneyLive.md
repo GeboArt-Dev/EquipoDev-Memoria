@@ -34,6 +34,11 @@ tags: ["MoneyLive", "indice", "respira"]
 
 ## Decisiones Consolidadas y Gobernanza Nivel 3
 
+### Decisiones Registradas
+| ID | Fecha | Resumen de Decisión | Estado | Artefactos Actualizados |
+| :---: | :---: | :--- | :---: | :--- |
+| **D-01** | 2026-12-19 | `[Seguro]` Moneda base **`DOP`** (`RD$`, ISO 4217, escala 2) y secundaria **`USD`** (`US$`, escala 2); `RA-01` (subtotales nativos separados + conversión consolidada opcional únicamente con tasa explícita `DOP <-> USD` en `fx_rates`, sin APIs FX pagas). `[Probable]` País piloto **República Dominicana** (`America/Santo_Domingo`, `UTC-4` sin DST). Referencia fiscal futura OCR Fase 3: **ITBIS (18%)** y **NCF / e-CF** `[Probable]` (a validar antes de Fase 3). | Registrada | [[Specs/Spec - mvp-gestion-financiera]], [[Sistema/ADR-Hibrido]], [[Planificacion/Backlog-y-Presupuesto]], [[Pendientes]] |
+
 ### Numeración Canónica de 6 Fases (Armonizada en Etapa P)
 - `[Seguro]` **Fase 1** = Arquitectura y diseño (Etapas R/E/S/P, completada en Obsidian) | **Fase 2** = MVP funcional (`HU-01` a `HU-15` + `.tete360-init.json`/`.gitignore`) | **Fase 3** = Automatización (OCR `202`, reglas avanzadas, presupuestos/alertas) | **Fase 4** = Inteligencia financiera (analítica `Chart.js v4`, proyecciones `>= 3` meses cerrados y **`savings_goals` / `HU-19`**) | **Fase 5** = Finanzas familiares (exactamente 2 roles: `Administrador familiar` y `Miembro`) | **Fase 6** = Calidad y despliegue (`HV-FE-001` `legacy-scan`, WCAG 2.2 AA, backups probados, CI/CD 11 etapas).
 

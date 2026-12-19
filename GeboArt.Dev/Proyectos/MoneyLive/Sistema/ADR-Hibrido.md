@@ -117,7 +117,7 @@ flowchart TB
 
 | # | Pregunta Abierta UX | Decisión Arquitectónica Vinculante | Justificación Técnica y de Negocio |
 | :---: | :--- | :--- | :--- |
-| **1** | **Multimoneda en Dashboard (`RA-01`)** | **Subtotales nativos por moneda `ISO 4217` por defecto** + conversión consolidada **opcional** usando tasa `fx_rates` **manual/explícita** definida por el usuario (con fecha y aviso *"referencial"*). | `[Seguro]` Evita inventar tasas FX silenciosas, mantiene `$0.00 USD` (sin APIs FX de pago) y cumple `RA-01` al impedir mezclar `USD` + `EUR` + `COP` en una sola suma matemática. |
+| **1** | **Multimoneda en Dashboard (`RA-01`)** | **Subtotales nativos separados por `DOP` y `USD` (`ISO 4217`) por defecto** + conversión consolidada **opcional** únicamente con tasa explícita **`DOP <-> USD`** registrada en `fx_rates` por el usuario (con fecha y aviso *"referencial"*). *(Decisión `D-01`, 2026-12-19: `DOP`/`RD$` base escala 2; `USD`/`US$` secundaria escala 2).* | `[Seguro]` Evita inventar tasas FX silenciosas, mantiene `$0.00 USD` (sin APIs FX de pago) y cumple `RA-01` al impedir mezclar `DOP` + `USD` (u otras monedas) en una sola suma matemática. |
 | **2** | **Chart.js tree-shaken vs. Recharts en `/analitica`** | **Chart.js v4 (`react-chartjs-2`) con importaciones explícitas *tree-shaken* bajo `React.lazy`** (reservado para Fase 4; en Inicio MVP se usan **sparklines SVG nativos**). | `[Seguro]` Datos verificados en 2026: Chart.js v4 *tree-shaken* pesa **~55–60 KB gzipped** (`~160 KB` min) frente a **~120–125 KB gzipped** (`~425 KB` min) de Recharts en una gráfica lineal típica. Además, `<canvas>` se acompaña obligatoriamente de la **`<table>` semántica accesible ("Ver como tabla")** y región `aria-live="polite"` exigidas en `[[Estructura/Narrativa-y-UX]]` §5.5. |
 | **3** | **Visibilidad MVP de OCR y Familia en navegación** | **Feature flags server-driven (`feature_flags` en `/api/v1/auth/me`)**. En MVP (Fase 1): **`ocr_enabled=false`**, **`family_enabled=false`**, **`budgets_enabled=false`**, **`analytics_enabled=false`**. Los ítems se **ocultan completamente** de la barra principal (sin badges *"Próximamente"* ruidosos); opcionalmente solo un renglón discreto informativo dentro de **Configuración → Hoja de ruta**. | `[Seguro]` Cumple la Big Idea *"menos complejidad visible"* y `[[Perfil-Cliente]]` §2.1, evitando frustrar al usuario con botones muertos o rutas inaccesibles en Fase 1, mientras mantiene preparación técnica limpia para activar Fases 3–5. |
 | **4** | **Soporte PDF multipágina en OCR (Fase 3)** | **Pospuesto.** En el lanzamiento inicial de Fase 3 se admiten únicamente imágenes **JPG, PNG y WebP** (máx. `5 MB`, 1 comprobante por carga). PDF multipágina (`<= 3` páginas, selector previo al `202 Accepted`) se evaluará tras medir uso real. | `[Seguro]` Procesar/rasterizar PDF en contenedores free-tier de `512 MB RAM` y `0.1 vCPU` dispara riesgo de OOM/timeout y superficie de ataque de parsers PDF (Ghostscript/Poppler). |
@@ -130,7 +130,7 @@ flowchart TB
 
 - **Almacenamiento**: `[Seguro]` `NUMERIC(19,4)` en PostgreSQL para todo importe monetario (permite hasta `999,999,999,999,999.9999` con 4 decimales exactos). Para tasas de cambio `fx_rates`, `NUMERIC(19,8)`.
 - **Cálculo en Go**: `[Seguro]` Exclusivamente `github.com/shopspring/decimal`. Regla linter obligatoria (`golangci-lint` / test AST) que prohíbe `float32`/`float64` dentro de `internal/ledger`, `internal/accounts`, `internal/dashboard`, `internal/budgets` y `internal/goals`.
-- **Transporte JSON**: `[Seguro]` Todo monto viaja como `string` decimal canónico (ej. `"1250.5000"` o normalizado a la escala de la moneda `"1250.50"`), siempre acompañado de `currency_code` (`ISO 4217`, 3 letras mayúsculas, p. ej. `USD`, `EUR`, `COP`, `CLP`, `JPY`) y `currency_scale` (`0`, `2`, `3` o `4` según tabla maestra ISO 4217). Prohibido `number` JSON para dinero.
+- **Transporte JSON**: `[Seguro]` Todo monto viaja como `string` decimal canónico (ej. `"1250.5000"` o normalizado a la escala de la moneda `"1250.50"`), siempre acompañado de `currency_code` (`ISO 4217`, 3 letras mayúsculas, p. ej. par inicial `D-01`: `DOP` base escala 2 y `USD` secundaria escala 2; extensible a `EUR`, `COP`, `CLP`, `JPY`) y `currency_scale` (`0`, `2`, `3` o `4` según tabla maestra ISO 4217). Prohibido `number` JSON para dinero.
 - **Política única de redondeo y residuo**:
   - **Cálculo / agregación intermedia**: `ROUND_HALF_EVEN` (redondeo bancario) a 4 decimales internos (`NUMERIC(19,4)`).
   - **Presentación / cierre a escala de moneda** (p. ej. `USD` escala 2, `JPY` escala 0): `ROUND_HALF_UP` (consistente con expectativa de usuario final).
@@ -162,18 +162,18 @@ CREATE EXTENSION IF NOT EXISTS pgcrypto;
 -- 1. Usuarios y sesiones
 CREATE TABLE users (
   id UUID PRIMARY KEY,
-  email TEXT NOT NULL UNIQUE,                 -- normalizado lower(trim); NO es PK
+  email TEXT NOT NULL UNIQUE,                                   -- normalizado lower(trim); NO es PK
   email_verified_at TIMESTAMPTZ,
-  password_hash TEXT NOT NULL,                -- Argon2id (PHC string)
-  mfa_secret_encrypted BYTEA,                 -- AES-256-GCM; NULL si MFA inactivo
+  password_hash TEXT NOT NULL,                                  -- Argon2id (PHC string)
+  mfa_secret_encrypted BYTEA,                                   -- AES-256-GCM; NULL si MFA inactivo
   mfa_enabled BOOLEAN NOT NULL DEFAULT FALSE,
-  preferred_currency CHAR(3) NOT NULL,        -- ISO 4217
-  timezone_iana TEXT NOT NULL DEFAULT 'UTC',  -- ej. 'America/Bogota'
+  preferred_currency CHAR(3) NOT NULL DEFAULT 'DOP',            -- ISO 4217 (D-01: DOP/RD$ base escala 2; secundaria USD)
+  timezone_iana TEXT NOT NULL DEFAULT 'America/Santo_Domingo',  -- UTC-4 sin DST (D-01 [Probable])
   theme TEXT NOT NULL DEFAULT 'system' CHECK (theme IN ('light','dark','system')),
   discrete_mode BOOLEAN NOT NULL DEFAULT FALSE,
   status TEXT NOT NULL DEFAULT 'active' CHECK (status IN ('active','locked','deleted')),
-  owner_id UUID NOT NULL,                     -- = id del propio usuario
-  family_group_id UUID,                       -- nullable (Fase 5)
+  owner_id UUID NOT NULL,                                       -- = id del propio usuario
+  family_group_id UUID,                                         -- nullable (Fase 5)
   created_by UUID NOT NULL,
   created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
   updated_by UUID NOT NULL,
@@ -217,7 +217,7 @@ CREATE TABLE auth_tokens (                    -- verificación email / recovery 
 CREATE TABLE family_groups (
   id UUID PRIMARY KEY,
   name TEXT NOT NULL,
-  base_currency CHAR(3) NOT NULL,
+  base_currency CHAR(3) NOT NULL DEFAULT 'DOP', -- ISO 4217 (D-01)
   owner_id UUID NOT NULL REFERENCES users(id),
   family_group_id UUID,                       -- self-ref conceptual nullable
   created_by UUID NOT NULL,
@@ -433,6 +433,9 @@ CREATE TABLE fx_rates (
   updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
   UNIQUE (owner_id, base_currency, quote_currency, rate_date)
 );
+-- Par inicial D-01 bajo RA-01 (tasa explícita/manual, sin APIs FX pagas):
+-- Ejemplo: base_currency = 'USD', quote_currency = 'DOP', source = 'user_manual'
+-- Habilita conversión consolidada opcional DOP <-> USD en Dashboard con aviso "referencial".
 
 -- 8. Auditoría independiente e inmutable (append-only)
 CREATE TABLE audit_events (
@@ -456,6 +459,7 @@ CREATE TABLE audit_events (
 -- REVOKE UPDATE, DELETE ON audit_events, ledger_entries FROM app_role;
 ```
 
+- **Nota OCR Fase 3 — Referencia fiscal República Dominicana (`D-01`)**: `[Probable]` Al habilitar `receipt_documents` en Fase 3 para el país piloto República Dominicana (`DOP`/`RD$`), evaluar la incorporación opcional en `extracted_jsonb` (y `confidence_jsonb`) de campos de comprobantes fiscales dominicanos: **ITBIS (18%)** (`tax_itbis_amount` como `string` + `currency_code`, nunca `number`) y **NCF / e-CF** (`fiscal_receipt_number`). `[Seguro]` Esta referencia fiscal deberá **validarse explícitamente con el dueño antes de implementar Fase 3** y mantiene intacta la regla de **`0.00%` auto-confirmación**.
 - **Precedencia determinista de categorización**: `[Seguro]` Ejecutada en `internal/categorization` en orden estricto e inalterable:
   1. `user_custom` (selección manual explícita del usuario — prioridad absoluta).
   2. `rule_merchant` (coincidencia exacta/patrón sobre `merchant_normalized`).
