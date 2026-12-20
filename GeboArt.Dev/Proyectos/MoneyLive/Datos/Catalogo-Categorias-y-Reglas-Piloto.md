@@ -9,7 +9,7 @@ tags: ["MoneyLive", "datos", "categorias", "reglas-deterministas"]
 
 # Catálogo de Categorías y Reglas Deterministas Piloto — MoneyLive (`D-02`)
 
-**Diagnóstico de datos (`operations-director`):** `[Seguro]` A partir de las 43 filas brutas aportadas por el dueño para el mercado piloto de República Dominicana (`D-01`: `DOP`/`RD$` base, `USD`/`US$` secundaria), este documento separa estrictamente el catálogo en **Capa 1 (`system` — semilla limpia RD sin PII)** y **Capa 2 (`user_custom` — perfil privado importable por cuenta vía UI/CSV, nunca hardcodeado en el repositorio Git)**. `[Seguro]` Se aplicó depuración estricta de PII y ruido de encabezados PDF antes de persistir este borrador auditado; **no se incluye ningún nombre personal real ni dirección física**. `[Probable]` El catálogo requiere confirmar 5 decisiones puntuales de integridad contable y colisión de tokens (§4 y §5) antes de generar las migraciones semilla en la **Fase 2 (MVP)**.
+**Diagnóstico de datos (`operations-director`):** `[Seguro]` A partir de las 43 filas brutas aportadas por el dueño para el mercado piloto de República Dominicana (`D-01`: `DOP`/`RD$` base, `USD`/`US$` secundaria), este documento separa estrictamente el catálogo en **Capa 1 (`system` — semilla limpia RD sin PII)** y **Capa 2 (`user_custom` — perfil privado importable por cuenta vía UI/CSV, nunca hardcodeado en el repositorio Git)**. `[Seguro]` Se aplicó depuración estricta de PII y ruido de encabezados PDF antes de persistir este borrador auditado; **no se incluye ningún nombre personal real ni dirección física**. `[Probable]` Tras resolver el bloque `Inversion`/`Inversión` + `FACEBK` (2026-12-20), el catálogo mantiene pendientes en §4 y §5 los desempates de `Innovacentro` y `Smartcraft` y las demás confirmaciones abiertas antes de generar las migraciones semilla en la **Fase 2 (MVP)**.
 
 Referencias: [[MoneyLive]] | [[Specs/Spec - mvp-gestion-financiera]] | [[Sistema/ADR-Hibrido]] | [[Planificacion/Backlog-y-Presupuesto]] | [[Pendientes]]
 
@@ -24,7 +24,7 @@ Referencias: [[MoneyLive]] | [[Specs/Spec - mvp-gestion-financiera]] | [[Sistema
 | **Capa 1 (`system`)** | Semilla SQL versionada en migraciones (`is_default = true`, plantilla país `DO`). | Categorías genéricas de gasto, ingreso y movimientos neutros (`TRANSFER_INTERNAL`), además de comercios públicos dominicanos/internacionales frecuentes. | `[Seguro]` Cero PII, cero nombres personales, cero direcciones físicas, cero vehículos/entidades de un usuario particular y cero ruido de encabezados PDF. |
 | **Capa 2 (`user_custom`)** | Registros privados por `owner_id` (en `categories` y `categorization_rules`, aislados con `FORCE RLS` + `SET LOCAL`), importables vía UI/CSV desde Configuración. | Categorías familiares o de negocio propias del usuario y reglas personalizadas de comercios/bienes específicos. | `[Seguro]` **Nunca** se hardcodean en el repositorio Git ni en semillas globales de `<workspace>`. |
 
-> `[Seguro]` **Relación con `HU-07` (`11 categorías iniciales`):** La Spec base contempla un arranque compacto de `11` categorías iniciales. Este catálogo piloto amplía la referencia de dominio RD a **`28` categorías de gasto (tras unificar `Inversion`/`Inversión`) + `4` de ingreso + `4` neutras/contextuales (`system`) + `5` privadas (`user_custom`)**. En §5 el dueño decide si la semilla del MVP carga el set ampliado de Capa 1 o mantiene un subconjunto curado de `11` categorías principales con estas reglas como subcategorías/plantilla RD opcional.
+> `[Seguro]` **Relación con `HU-07` (`11 categorías iniciales`):** La Spec base contempla un arranque compacto de `11` categorías iniciales. Este catálogo piloto amplía la referencia de dominio RD a **`28` categorías de gasto (`Inversión` unificada tras resolver duplicado `Inversion`/`Inversión` y mover `FACEBK` a Capa 2 el 2026-12-20) + `4` de ingreso + `4` neutras/contextuales (`system`) + `6` privadas (`user_custom`)**. En §5 el dueño decide si la semilla del MVP carga el set ampliado de Capa 1 o mantiene un subconjunto curado de `11` categorías principales con estas reglas como subcategorías/plantilla RD opcional.
 
 ### 1.2 Normalización, Matching y Orden de Precedencia
 
@@ -69,7 +69,7 @@ Referencias: [[MoneyLive]] | [[Specs/Spec - mvp-gestion-financiera]] | [[Sistema
 | 11 | **Gastos Bancarios** | `expense` | `Cargo Por Mora`, `Cargo Por Sobregiros`, `Cargo De Seguro De Robo Y Fraude`, `Cargo Por Emision TC Principal`, `Interes Por Financiamiento`, `Interes Mes Corriente`, `Interes Mes Anterior`, `Cargos Por Sobregiros`, `avance efectivo`, `debito credito`, `tasa interes`, `Impuesto`, `Imp. Transf. y Pagos`, `COMISION POR MORA`, `COBRO IMP DGII 0.20%_TRANS TUB`, `IMP DGII`, `Reten.ley 253-12`, `Cargo Mensual Uso VD`, `Comision canal` | `[Seguro]` Excluido ruido de encabezados PDF (§4b). `[Probable]` Verificar tasa vigente DGII `0.15%` vs `0.20%` (§4e) y revisar `avance efectivo` (posible `TRANSFER_INTERNAL` entre TC y efectivo/cuenta). |
 | 12 | **Hogar y Ferretería** | `expense` | `Ikea`, `Ferrexperta`, `Ferreteria Fabregas`, `Rotulpak`, `Central Depot`, `Tienda Aliss`, `Benjamin Reparacion`, `Artículos para el hogar` | `[Seguro]` `Innovacentro` / `innova centro` en revisión de colisión con #4 (§4d). |
 | 13 | **Internet** | `expense` | `Claro` | `[Seguro]` `Claro Recar` en #20 debe evaluarse antes por `longest-match` para no caer en *Internet*. |
-| 14 | **Inversión** | `expense` | `Invertir` *(unificación propuesta de `Inversion` + `Inversión`)* | `[Probable]` `FACEBK` (proveniente del duplicado sin tilde `Inversion`) en revisión: decidir si va a `Pauta / Negocio` (Capa 2), `Inversión` o `Marketing` (§4c). |
+| 14 | **Inversión** | `expense` | `Invertir` | `[Seguro]` **Resuelto (2026-12-20):** unificada en una sola categoría `Inversión` (absorbe el duplicado sin tilde `Inversion`). `FACEBK` fue movido a Capa 2 `user_custom` bajo **Publicidad y Plataformas Digitales** (§3, §4c). |
 | 15 | **Luz Eléctrica** | `expense` | `Edeeste` | `[Seguro]` Sin colisiones detectadas. |
 | 16 | **Mantenimiento vehículo** | `expense` | `Next Aut`, `Centro Precission 4X4`, `Jrhp Car Wash`, `Lion Wash`, `Centro Autom Jaquez`, `Gpo Cometa`, `Seguros Pepin`, `La Colonial`, `Parking`, `Max Jqn Auto Paint`, `Parqueos` | `[Seguro]` Excluida palabra genérica `total` (§4d). Modelos de vehículo propios movidos a Capa 2 `user_custom` (§3). |
 | 17 | **Mascotas** | `expense` | `Pet Supermarket`, `Estiki` | `[Seguro]` Sin colisiones detectadas. |
@@ -118,6 +118,7 @@ Referencias: [[MoneyLive]] | [[Specs/Spec - mvp-gestion-financiera]] | [[Sistema
 | 3 | **GeboArt.Dev** | Ingreso negocio | *(por definir en perfil privado)* | `[Seguro]` Privada `user_custom`. |
 | 4 | **Tete Creativa** | Ingreso negocio | **Sin keywords aún** | `[Seguro]` Pendiente definir patrones de identificación (§4e). |
 | 5 | **Pago Proveedores** | Gasto negocio | **Sin keywords aún** | `[Seguro]` Pendiente definir patrones de identificación (§4e). |
+| 6 | **Publicidad y Plataformas Digitales** | Gasto negocio / pauta digital | `FACEBK` | `[Seguro]` **Resuelto (2026-12-20):** aclaración del dueño (`FACEBK` = Facebook, gasto publicitario / plataforma digital). Movido fuera de `Inversión` (Capa 1) a Capa 2 `user_custom` (§4c). |
 | — | **Regla personalizada vehículos** *(asociada a `Mantenimiento vehículo`)* | Regla `user_custom` / `rule_keyword` | `Ford Explorer`, `Kia Morning` | `[Seguro]` Tokens específicos de vehículo del dueño; movidos fuera de la semilla Capa 1 `system`. |
 
 ---
@@ -136,12 +137,12 @@ Referencias: [[MoneyLive]] | [[Specs/Spec - mvp-gestion-financiera]] | [[Sistema
 - `[Seguro]` En `Otros gastos` se excluyó ruido estructural de PDF/estados de cuenta: `producto`, `nombre`, `direccion`, `pagina`.
 - `[Seguro]` En `Gastos Bancarios` se excluyó ruido estructural de estados de cuenta PDF: `estado cuenta`, `tarjeta`, `divisas`, `cuota`, `disponible`, `interes`, `financiamiento`, `transaccion`, `entrada`, `titular`, `promedio diario`, `utilizados`, `consumos mes`, `capital mes`, `interes anual`. Mantenerlos habría provocado falsos positivos masivos al importar o leer descripciones bancarias.
 
-### (c) Duplicado por tilde: `Inversion` vs. `Inversión`
+### (c) Duplicado por tilde: `Inversion` vs. `Inversión` — **RESUELTO (2026-12-20)**
 - `[Seguro]` El catálogo bruto traía dos entradas equivalentes tras normalización Unicode `NFD`:
   - `Inversion` (sin tilde) con keyword **`FACEBK`**.
   - `Inversión` (con tilde) con keyword **`Invertir`**.
-- `[Seguro]` **Unificación obligatoria:** en el motor normalizado solo puede existir una categoría `Inversión` (`inversion`).
-- `[Probable]` **`FACEBK`** corresponde típicamente a facturación de Meta Ads / pauta digital (no inversión financiera de capital). Pendiente decisión del dueño: mover `FACEBK` a una categoría de negocio **`Pauta / Negocio`** (Capa 2 `user_custom`) o mantenerla en `Inversión` / `Marketing`.
+- `[Seguro]` **Unificación confirmada (2026-12-20):** en Capa 1 (`system`) queda una sola categoría canónica **`Inversión`** (`inversion`) con keyword `Invertir`.
+- `[Seguro]` **Reclasificación de `FACEBK` confirmada (2026-12-20):** el dueño aclaró que `FACEBK` corresponde a Facebook (**gasto publicitario / plataforma digital**). Se removió de `Inversión` (Capa 1) y se agregó a **Capa 2 (`user_custom`)** bajo la nueva categoría de gasto **`Publicidad y Plataformas Digitales`** (negocio / pauta digital, keyword `FACEBK`).
 
 ### (d) Colisiones de keywords y deduplicaciones detectadas
 1. **`Innovacentro` / `innova centro`:** `[Seguro]` Aparece simultáneamente como intención de compra en *Cuidado personal y Ropa* y *Hogar y Ferretería*. Por ser una tienda por departamentos / hogar y ferretería, se recomienda asignarla a una sola categoría canónica (**propuesta: `Hogar y Ferretería`**) y no duplicarla.
@@ -165,8 +166,8 @@ Referencias: [[MoneyLive]] | [[Specs/Spec - mvp-gestion-financiera]] | [[Sistema
 `[Seguro]` Resolver estos puntos antes de escribir las migraciones semilla (`OP-00` / `HU-07`) en `<workspace>`:
 
 - [ ] **1. Tamaño de semilla MVP (`HU-07`):** ¿Sembrar en Fase 2 las **`36` categorías Capa 1 `system`** (`28` gastos + `4` ingresos + `4` neutras/contextuales) o mantener un set compacto de **`11` categorías principales** en pantalla usando estas como subcategorías / plantilla RD opcional?
-- [ ] **2. Destino de `FACEBK` y unificación `Inversion`/`Inversión`:** confirmar fusión en `Inversión` (`Invertir`) y decidir si `FACEBK` pasa a **`Pauta / Negocio`** (Capa 2 `user_custom`) o permanece en Capa 1.
-- [ ] **3. Resolución de colisiones (`Innovacentro` y `Smartcraft`):** confirmar categoría única para `Innovacentro` / `innova centro` (propuesta: `Hogar y Ferretería`) y para `Smartcraft` / `Smartcraft LP` (`Suscripciones` vs. `Otros gastos`).
+- [x] **2. Destino de `FACEBK` y unificación `Inversion`/`Inversión` (RESUELTO 2026-12-20):** confirmado por el dueño. `Inversion`/`Inversión` queda unificada en **`Inversión`** (Capa 1 `system`, keyword `Invertir`). `FACEBK` (Facebook: gasto publicitario / plataforma digital) se mueve a **Capa 2 (`user_custom`)** bajo **`Publicidad y Plataformas Digitales`**.
+- [ ] **3. Resolución de colisiones (`Innovacentro` y `Smartcraft`):** confirmar categoría única para `Innovacentro` / `innova centro` (propuesta: `Hogar y Ferretería`) y para `Smartcraft` / `Smartcraft LP` (`Suscripciones` vs. `Otros gastos`). *(Únicos desempates de colisión pendientes tras resolver `Inversion`/`Inversión` + `FACEBK`.)*
 - [ ] **4. Confirmación de reglas neutras (`TRANSFER_INTERNAL`):** validar que `Entre cuentas`, `Pago tarjeta` (con contexto para `Abono`/`bancanet`), `Retiro Efectivo` y traspasos a `Ahorros` propios operen como `TRANSFER_INTERNAL` (`RA-04`), y que `TRANSFERENCIA DE` sea regla contextual con confirmación.
 - [ ] **5. Tasa vigente DGII y keywords faltantes:** confirmar si se mantiene el patrón literal `COBRO IMP DGII` / `IMP DGII` sin fijar porcentaje hardcodeado (`0.15%` vs `0.20%`), y aportar keywords opcionales para `Pago Proveedores` y `Tete Creativa` (se importarán en Capa 2 privada, no en Git).
 - [ ] **6. Ubicación de Exportación CSV (`HU-20`):** confirmar si entra en **Fase 2 (MVP)** o en **Fase 3** (parte remanente de `Q7`).
